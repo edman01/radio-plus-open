@@ -14,7 +14,7 @@ The owner also reports **dev36 working after updating to firmware
 `MQ001_2026.09.18.19.50`**, with stock `com.hcn.autoradio` version
 `V.1.0.202609181544-mt8768-beta`. This general confirmation does not establish
 that every feature was separately retested, or the updated firmware's API level.
-Community beta 5 retains the original firmware support and the dev35 fix that
+The current beta retains the original firmware support and the fix that
 avoids an extra audio handoff when opening Radio+ over an already-playing radio.
 Playback continuity and individual functions should still be checked on each firmware.
 Reglink S6.02 users also [reported FM audio and favorites with an earlier tester](https://github.com/edman01/radio-plus-open/issues/4).
@@ -56,9 +56,9 @@ Logo-isolation checks verify that the public build has no bundled station-logo
 collection. These checks do not verify radio hardware or audible playback.
 
 Experimental radio support has automated tests for radio detection, frequency
-handling and playback commands. It has not been tested on real head units.
-Community beta 5 includes the older HCN, TS, K4811 MCU, G5 MCU and SPD profiles;
-inclusion in the same APK does not change their experimental status.
+handling and playback commands. Passing these tests does not establish physical
+reception or audio. See [the compatibility guide](COMPATIBILITY.md) for the
+evidence available for each profile in the current beta.
 Experimental 2 adds regression tests for TS frequency-to-step conversion,
 invalid or changing tuning grids, cancellation during band changes, on-screen
 seek and step directions, access to manual tuning when automatic scanning is

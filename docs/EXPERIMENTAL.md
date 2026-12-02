@@ -17,9 +17,7 @@ September 2024 V1 PRO.C still need on-device verification.
 - Package: `fi.radioplus.app.play`; Android 8.1+ and a recognized stock backend required.
 - This is the same signed APK as S6.18 test1; no reinstall is needed for those testers.
 
-Dev36 adds support for Junsun V7 firmware `MQ001_2026.09.18.19.50` and retains
-its earlier firmware support, the dev35 playback-continuity fix and the existing
-experimental profiles. See the [release notes](RELEASE.md) for the V7 changes.
+See the [release notes](RELEASE.md) for changes to individual profiles.
 The older Experimental 3 download is retained [below](#download) for reference;
 it does not include G5 or SPD support.
 
@@ -35,7 +33,7 @@ S6.18 reception and call recovery still need confirmation on the head unit.
 
 To reproduce the tester: `gradle -I tools/reglink-s618.gradle -PreglinkStockAssisted=true :app:assemblePlayRelease`.
 
-**Included in Community Beta 6, not in beta 5. Disabled in default source builds.** See the opt-in build command in
+**Included in Community Beta 6. Disabled in default source builds.** See the opt-in build command in
 [BUILD.md](BUILD.md#reglink-device-test-build).
 
 For **Experimental Test Build 6** use `-PexperimentalTestBuild6=true`. Its
@@ -139,8 +137,7 @@ private until you export and send them; nothing is uploaded automatically.
 ## Development build 0.16.1-dev34 — SPD / Junsun V9 Plus
 
 Adds a separately recognized SPD profile for firmware
-`19449.2730.4FBC6B6.5CC38CB.20260130.191936`. **Included in community beta 5,
-not in the older Experimental 3 APK; not tested on a real head unit.**
+`19449.2730.4FBC6B6.5CC38CB.20260130.191936`. **Not tested on a real head unit.**
 
 - Requires the exact inspected `com.spd.radio` APK and matching system framework.
   A matching package, Android version or V9 Plus model name alone is insufficient.
@@ -184,8 +181,7 @@ See [source acknowledgement](../THIRD_PARTY_NOTICES.md#openradiofm).
 
 Added in dev33, the separately recognized **G5 MCU / tuner type 0** profile
 requires RadioService **2.4.2** and KernelService **2.6.2**, inspected in
-`G5_NWD_S212851.20260916.201422`. This is included in community beta 5, not in
-the older Experimental 3 APK, and has not been verified on a physical head unit.
+`G5_NWD_S212851.20260916.201422`. This profile has not been verified on a physical head unit.
 
 - Both installed service APK fingerprints must match the inspected pair.
   The runtime tuner type is checked before tuner or audio commands are sent.
@@ -308,7 +304,7 @@ Installed version: `0.16.1-dev31-play` · version code: `93`.
 Package: `fi.radioplus.app.play`. Requires Android 8.1+ and a recognized stock backend.
 
 All these builds update the same community app rather than installing alongside
-it. Beta 5 has version code 98; the older Experimental 3 APK cannot normally be
+it. Beta 6 has version code 115; the older Experimental 3 APK cannot normally be
 installed over it. Do not uninstall merely to downgrade: uninstalling removes
 saved stations, logos and settings.
 

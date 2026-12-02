@@ -12,17 +12,39 @@ steering-wheel controls confirmed on the original tested firmware
 
 **Junsun V7 / firmware `MQ001_2026.09.18.19.50`** — the owner reports dev36
 working with stock `com.hcn.autoradio` version
-`V.1.0.202609181544-mt8768-beta`. Community beta 5 adds this stock-app version
-and retains the original firmware support. Individual features have not all
+`V.1.0.202609181544-mt8768-beta`. Both firmware versions are recognized.
+Individual features have not all
 been reverified separately. The earlier Android 13 / API 33 observation does
 not establish the updated firmware's API level.
-See [device details](../README.md#compatibility) and [known issues](TESTING.md#known-issues).
+See [known issues and the steering-button retest](TESTING.md#known-issues).
+
+<details>
+<summary>Maintainer’s original Junsun V7: hardware and firmware</summary>
+
+| Detail | Reported value |
+| --- | --- |
+| Board / chipset | `tb8768p1_64_bsp` / MediaTek MT8768V/CX (reported as MT6765) |
+| Memory / storage / display | 6 GB / 128 GB / 1280 × 720 |
+| Original firmware | `MQ001_2025.12.29.16.58_6_6826_G` |
+| Original MCU | `MQ001-25.08.01_499` |
+| Android | Android 13 / API 33 in diagnostics; the OEM settings display Android 15. |
+
+</details>
+
+### Identify your stock radio
+
+Open Android **Settings → Apps**, show system apps if needed, select the factory
+radio and open **App info**. Look for its package identifier and version, not
+just the display name “Radio”. On the tested Junsun V7, the package is
+`com.hcn.autoradio`; other platforms use different packages. If your firmware
+hides the identifier, an installed app-info tool can show it. With an already
+authorized ADB connection, `adb shell pm list packages com.hcn.autoradio` can
+check for the HCN package. Leave the factory app installed and enabled.
 
 ## Experimental support
 
 **Experimental support — hardware results vary by firmware and tuner.**
 Included in [Community Beta 6](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta6).
-The older Experimental 3 APK contains only a subset of these profiles.
 Read the [profile limitations and installation notes](EXPERIMENTAL.md) before trying them.
 
 | Head unit / platform | Firmware version | Stock radio package |
@@ -41,7 +63,7 @@ Support currently covers the inspected stock radio apps from these firmware vers
 Beta 6 recognizes the V1 PRO.C / MT8163 stock radio
 `V.1.0.2409121625` (AJ `2024.09.28.12_3_2424`, [issue #6](https://github.com/edman01/radio-plus-open/issues/6)).
 It uses the legacy 25-method HCN profile; reception and station discovery still
-need confirmation in the car. Experimental 2 and community beta 5 lack this fingerprint.
+need confirmation in the car.
 Other versions may not be recognized. A matching model or package name alone
 does not guarantee compatibility.
 
@@ -60,10 +82,9 @@ Read the [complete limitations](EXPERIMENTAL.md#k4811-limitations) before instal
 
 ### G5 development profile
 
-Added in **0.16.1-dev33** and included in community beta 5: the inspected
+The G5 profile requires the inspected
 `G5_NWD_S212851.20260916.201422` RadioService **2.4.2** + KernelService **2.6.2**
-pair, **MCU / runtime tuner type 0 only**. This profile is not in the older
-Experimental 3 download. Manual FM, conditional AM, Radio+ stations/favorites, LOCAL/DX and
+pair, **MCU / runtime tuner type 0 only**. Manual FM, conditional AM, Radio+ stations/favorites, LOCAL/DX and
 source-based play/pause have synthetic contract tests, not physical device confirmation.
 ARM/Allwinner and other runtime types remain disabled.
 
@@ -74,11 +95,11 @@ See [G5 scope and limitations](EXPERIMENTAL.md#development-build-0161-dev33--g5-
 
 ### SPD / Junsun V9 Plus development profile
 
-Added in **0.16.1-dev34** and included in community beta 5: a narrowly identified SPD profile for
+The SPD profile is limited to firmware
 `19449.2730.4FBC6B6.5CC38CB.20260130.191936`, with the inspected `com.spd.radio`
 and matching system framework. Manual FM/AM and source-owned play/pause are
 experimental, not confirmed on hardware. Automatic scan, station seek and
-Radio+ steering-wheel navigation are unavailable. This is not in the older Experimental 3 APK.
+Radio+ steering-wheel navigation are unavailable.
 See [functions, limits and OpenRadioFM source credit](EXPERIMENTAL.md#development-build-0161-dev34--spd--junsun-v9-plus).
 
 ## Under investigation

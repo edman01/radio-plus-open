@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="48" viewBox="0 0 264 48" role="img" aria-labelledby="title">
+  <title id="title">Download APK — Community Beta 6</title>
+  <rect x="0.5" y="0.5" width="263" height="47" rx="8" fill="#b4f452" stroke="#688c35"/>
+  <g fill="none" stroke="#192411" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 14v13m-5-5 5 5 5-5m-13 6v5h16v-5"/>
+  </g>
+  <g fill="#192411" font-family="system-ui, sans-serif">
+    <text x="46" y="29.5" font-size="16" font-weight="700">Download APK</text>
+    <path d="M173 14v20" stroke="#739d3a"/>
+    <text x="187" y="29" font-size="14" font-weight="600">Beta 6</text>
+  </g>
+</svg>
