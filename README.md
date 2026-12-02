@@ -6,8 +6,9 @@ compatibility with those devices has not been verified.
 
 **[Download community beta 5 — 0.16.1-dev36](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta5)**
 
-**[Contribute code](#add-support-for-another-head-unit)** — Help Radio+ work on
-more head units by submitting a pull request for your factory radio.
+**[Contribute code](#add-support-for-another-head-unit)** · **[Support Radio+ on Ko-fi](https://ko-fi.com/edman01)**
+
+Help Radio+ work on more head units by submitting a pull request for your factory radio.
 
 Beta 5 also includes [experimental radio profiles](docs/EXPERIMENTAL.md), including
 K4811, G5 and SPD / Junsun V9 Plus. **Only the Junsun V7 has been confirmed on a
