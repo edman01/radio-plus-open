@@ -131,7 +131,7 @@ final class ReglinkRadioApi implements IRadioServiceAPI, AutoCloseable {
             SupportTestLog.problem(SupportTestLog.Problem.TUNER_NOT_SUPPORTED);
             throw new RemoteException("Reglink test build requires the external MCU tuner");
         }
-        s602External4754 = profile == RadioBackendProfile.REGLINK_S602_ASSISTED && "4754".equals(capabilities.module);
+        s602External4754 = assisted && profile.usesStock4754Contract(capabilities.module);
         stockSession = assisted ? new ReglinkStockSession(common, profile, capabilities.module) : null;
         if (assisted) SupportTestLog.event(SupportTestLog.Event.CAPABILITIES, capabilities.kind.ordinal(),
                 Integer.parseInt(capabilities.module));

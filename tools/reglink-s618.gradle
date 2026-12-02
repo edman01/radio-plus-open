@@ -1,0 +1,14 @@
+// Label the opt-in issue #4 tester without changing normal or older build variants.
+beforeProject { project ->
+    if (project.path == ':app') {
+        project.plugins.withId('com.android.application') {
+            if (project.findProperty('reglinkStockAssisted') != 'true') {
+                throw new GradleException('The S6.18 tester requires -PreglinkStockAssisted=true')
+            }
+            project.extensions.getByName('androidComponents').finalizeDsl { dsl ->
+                dsl.defaultConfig.versionCode = 115
+                dsl.defaultConfig.versionName = '0.16.1-reglink-s618-test1'
+            }
+        }
+    }
+}

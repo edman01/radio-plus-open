@@ -22,7 +22,17 @@ experimental profiles. See the [release notes](RELEASE.md) for the V7 changes.
 The older Experimental 3 download is retained [below](#download) for reference;
 it does not include G5 or SPD support.
 
-## Reglink device-test preview — S5.74 and S6.02
+## Reglink device-test preview — S5.74, S6.02 and S6.18
+
+The [S6.18 update reported in issue #4](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7353639909)
+replaced all three factory APKs. The S6.18 tester recognizes that exact set;
+mixed versions, the onboard tuner and an unverified audio route remain blocked.
+It uses the same inspected external 4754 tuning and stock-owned audio contract as S6.02.
+Start FM in the factory app, press Home, then open Radio+. Check audible FM tuning,
+scan, and recall from Favorites before trying AM/FM while parked at low volume.
+S6.18 reception and call recovery still need confirmation on the head unit.
+
+To reproduce the tester: `gradle -I tools/reglink-s618.gradle -PreglinkStockAssisted=true :app:assemblePlayRelease`.
 
 **Not included in community beta 5. Disabled in normal builds.** See the opt-in build command in
 [BUILD.md](BUILD.md#reglink-device-test-build).

@@ -23,7 +23,7 @@ final class ReglinkStockSession {
     }
 
     ReglinkStockSession(IBinder common, RadioBackendProfile profile, String module) throws RemoteException {
-        supportsRestored4754 = profile == RadioBackendProfile.REGLINK_S602_ASSISTED && "4754".equals(module);
+        supportsRestored4754 = profile.usesStock4754Contract(module);
         hub = service(common, "MediaHub", HUB_DESCRIPTOR);
         media = service(common, "Media", MEDIA_DESCRIPTOR);
     }
@@ -51,7 +51,7 @@ final class ReglinkStockSession {
         String after = read(hub, HUB_DESCRIPTOR, 7, null, Parcel::readString);
         boolean same = java.util.Arrays.equals(source, afterSource);
         boolean stockOwner = "radio".equals(before) && "radio".equals(after);
-        // S6.02's stock 4754 client can explicitly switch to 2/2 on focus
+        // The inspected S6.02/S6.18 stock 4754 client can switch to 2/2 on focus
         // regain. Observe only that exact unmixed switch; never request it.
         State state = new State(stockOwner && same
                 && source != null && source[0] == 2 && (source[1] == 1

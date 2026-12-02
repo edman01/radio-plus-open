@@ -15,7 +15,8 @@ enum RadioBackendProfile {
     REGLINK_S574_ASSISTED("Reglink / S5.74 (stock-assisted test)", true),
     UNKNOWN("Unrecognized stock radio", false),
     // Append profiles so previously exported diagnostic ordinals remain meaningful.
-    REGLINK_S602_ASSISTED("Reglink / S6.02 (stock-assisted test)", true);
+    REGLINK_S602_ASSISTED("Reglink / S6.02 (stock-assisted test)", true),
+    REGLINK_S618_ASSISTED("Reglink / S6.18 (stock-assisted test)", true);
 
     // Inspected APK fingerprints only; no vendor binaries or implementations are bundled.
     static final String V7_APK_SHA256 =
@@ -60,6 +61,12 @@ enum RadioBackendProfile {
             "251e5f5936fd47e4d88dd64e38da9f98b8b09901e08ffd7361a391e367faa557";
     static final String REGLINK_S602_RADIO_SHA256 =
             "900a3d20ef9b8bc2674b745b8cc76a6b5f8847762b79131c6011054746dc8a46";
+    static final String REGLINK_S618_SERVICE_SHA256 =
+            "fe459f1be7a7da493cac016897f59c223df1ce46bcd6c7963d9d0569f6f925b4";
+    static final String REGLINK_S618_RADIO_SHA256 =
+            "b9540692ad6f22df4113fba7f8b085eec7afb08a5dbb5d14e2756129ec641b4c";
+    static final String REGLINK_S618_TUNER_SHA256 =
+            "9ee4780316641db5a8cea46612f224975421b73b2e6ac87fce22b29f1fcab1be";
     static final String SPD_RADIO_SHA256 =
             "955899427a6d437d244dbdedc69b25c313e9ef86e0f2813345fa75ea4f67b57b";
     static final String SPD_FRAMEWORK_SHA256 =
@@ -90,6 +97,7 @@ enum RadioBackendProfile {
         if (REGLINK_S540_SERVICE_SHA256.equalsIgnoreCase(hash)) return REGLINK_S540;
         if (REGLINK_S574_SERVICE_SHA256.equalsIgnoreCase(hash)) return REGLINK_S574_ASSISTED;
         if (REGLINK_S602_SERVICE_SHA256.equalsIgnoreCase(hash)) return REGLINK_S602_ASSISTED;
+        if (REGLINK_S618_SERVICE_SHA256.equalsIgnoreCase(hash)) return REGLINK_S618_ASSISTED;
         return UNKNOWN;
     }
 
@@ -115,7 +123,13 @@ enum RadioBackendProfile {
     // contract: one-way tuning and source-only audio. Their ARM/AW implementations
     // have different lifecycle requirements and are rejected by NwdRadioApi.
     boolean isNwdMcu() { return this == NWD_230 || this == NWD_G5_242; }
-    boolean isAssistedReglink() { return this == REGLINK_S574_ASSISTED || this == REGLINK_S602_ASSISTED; }
+    boolean isAssistedReglink() {
+        return this == REGLINK_S574_ASSISTED || this == REGLINK_S602_ASSISTED || this == REGLINK_S618_ASSISTED;
+    }
+
+    boolean usesStock4754Contract(String module) {
+        return (this == REGLINK_S602_ASSISTED || this == REGLINK_S618_ASSISTED) && "4754".equals(module);
+    }
     boolean isReglink() { return this == REGLINK_S540 || isAssistedReglink(); }
     boolean isSpd() { return this == SPD_V9_34; }
 
@@ -125,6 +139,11 @@ enum RadioBackendProfile {
     }
 
     static boolean verifiedReglinkTriplet(String services, String radio, String tuner) {
+        // S6.18 also replaces mtkradio. Never accept a partially updated set.
+        if (REGLINK_S618_SERVICE_SHA256.equalsIgnoreCase(services)) {
+            return REGLINK_S618_RADIO_SHA256.equalsIgnoreCase(radio)
+                    && REGLINK_S618_TUNER_SHA256.equalsIgnoreCase(tuner);
+        }
         return ((REGLINK_S540_SERVICE_SHA256.equalsIgnoreCase(services)
                 && REGLINK_S540_RADIO_SHA256.equalsIgnoreCase(radio))
                 || (REGLINK_S574_SERVICE_SHA256.equalsIgnoreCase(services)

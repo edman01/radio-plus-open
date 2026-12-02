@@ -238,8 +238,16 @@ public final class ReglinkRadioInteropTest {
     }
 
     @Test public void s602CallBlocksCommandsAndOnlyStockCanRestoreAudio() throws Exception {
+        checkStockAudioAndTuning(RadioBackendProfile.REGLINK_S602_ASSISTED);
+    }
+
+    @Test public void s618CallBlocksCommandsAndOnlyStockCanRestoreAudio() throws Exception {
+        checkStockAudioAndTuning(RadioBackendProfile.REGLINK_S618_ASSISTED);
+    }
+
+    private void checkStockAudioAndTuning(RadioBackendProfile profile) throws Exception {
         Tuner tuner = new Tuner(); Common common = new Common(tuner);
-        try (ReglinkRadioApi api = ReglinkRadioApi.stockAssisted(common, RadioBackendProfile.REGLINK_S602_ASSISTED)) {
+        try (ReglinkRadioApi api = ReglinkRadioApi.stockAssisted(common, profile)) {
             assertTrue(api.requestStockPlayback());
             common.media.platform = 1; // Call route, even if hub still lists the stock radio.
             assertFalse(api.readHealth().radioOwnsSource());
@@ -441,13 +449,14 @@ public final class ReglinkRadioInteropTest {
 
     @Test public void restoredRouteIsNotABlanketFirmwareOrModuleException() throws Exception {
         for (RadioBackendProfile profile : new RadioBackendProfile[]{
-                RadioBackendProfile.REGLINK_S574_ASSISTED, RadioBackendProfile.REGLINK_S602_ASSISTED}) {
+                RadioBackendProfile.REGLINK_S574_ASSISTED, RadioBackendProfile.REGLINK_S602_ASSISTED,
+                RadioBackendProfile.REGLINK_S618_ASSISTED}) {
             for (String module : new String[]{"4754", "4755", "7786"}) {
                 Tuner tuner = new Tuner(); Common common = new Common(tuner); common.shared.module = module;
                 try (ReglinkRadioApi api = ReglinkRadioApi.stockAssisted(common, profile)) {
                     assertTrue(api.requestStockPlayback());
                     common.media.model = 2;
-                    if (profile == RadioBackendProfile.REGLINK_S602_ASSISTED && module.equals("4754")) {
+                    if (profile != RadioBackendProfile.REGLINK_S574_ASSISTED && module.equals("4754")) {
                         assertTrue(api.requestStockPlayback());
                         common.media.action = 2;
                     }
