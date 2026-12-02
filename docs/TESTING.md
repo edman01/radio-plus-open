@@ -17,7 +17,8 @@ that every feature was separately retested, or the updated firmware's API level.
 Community beta 5 retains the original firmware support and the dev35 fix that
 avoids an extra audio handoff when opening Radio+ over an already-playing radio.
 Playback continuity and individual functions should still be checked on each firmware.
-No other head-unit model has been physically verified.
+Reglink S6.02 users also [reported FM audio and favorites with an earlier tester](https://github.com/edman01/radio-plus-open/issues/4).
+This does not verify Beta 6 on S6.18 or on the V1 PRO.C September 2024 firmware.
 Results apply to this tested unit and the firmware versions listed above;
 other firmware versions may behave differently.
 

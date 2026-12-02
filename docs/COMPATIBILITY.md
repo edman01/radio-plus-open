@@ -20,14 +20,16 @@ See [device details](../README.md#compatibility) and [known issues](TESTING.md#k
 
 ## Experimental support
 
-**Experimental support — not yet tested on a real head unit.**
-Included in [community beta 5 (dev36)](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta5).
+**Experimental support — hardware results vary by firmware and tuner.**
+Included in [Community Beta 6](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta6).
 The older Experimental 3 APK contains only a subset of these profiles.
 Read the [profile limitations and installation notes](EXPERIMENTAL.md) before trying them.
 
 | Head unit / platform | Firmware version | Stock radio package |
 | --- | --- | --- |
 | Junsun V1 Pro C / MT8163 | AJ `2023.12.18.16_3` | `com.hcn.autoradio` |
+| Junsun V1 PRO.C / MT8163 | AJ `2024.09.28.12_3_2424` | `com.hcn.autoradio` |
+| Reglink (stock-assisted, external MCU only) | Matched S5.74, S6.02 or S6.18 package set | `com.reglink.services` + both stock radio packages; [setup and limits](EXPERIMENTAL.md#reglink-device-test-preview--s574-s602-and-s618) |
 | Junsun V1 Pro / AC8259 | UI02 V115 `20240307` | `com.ts.MainUI` |
 | Junsun 825X Pro (reported as 8257p) | UI02 V27 `20211201` | `com.ts.MainUI` |
 | Junsun / 8667Q | UI02 V23 `20221121` | `com.ts.MainUI` |
@@ -36,7 +38,7 @@ Read the [profile limitations and installation notes](EXPERIMENTAL.md) before tr
 | SPD / Junsun V9 Plus profile | `19449.2730.4FBC6B6.5CC38CB.20260130.191936`, matching stock app and system framework | `com.spd.radio` |
 
 Support currently covers the inspected stock radio apps from these firmware versions.
-Newer source builds also recognize the V1 PRO.C / MT8163 stock radio
+Beta 6 recognizes the V1 PRO.C / MT8163 stock radio
 `V.1.0.2409121625` (AJ `2024.09.28.12_3_2424`, [issue #6](https://github.com/edman01/radio-plus-open/issues/6)).
 It uses the legacy 25-method HCN profile; reception and station discovery still
 need confirmation in the car. Experimental 2 and community beta 5 lack this fingerprint.

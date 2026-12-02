@@ -1,59 +1,20 @@
-# Community beta 5 (dev36)
+# Radio+ Community Beta 6
 
-Free, open-source Radio+ for compatible Android head units.
-Tested on **Junsun V7**, with support for its newer stock radio app.
+**[Download the signed APK](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta6/RadioPlus-0.16.1-community-beta6.apk)** · [Compatibility and setup](https://github.com/edman01/radio-plus-open/blob/v0.16.1-community-beta6/docs/COMPATIBILITY.md)
 
-## Download and install
+## What's new since Community Beta 5
 
-- `RadioPlus-0.16.1-dev36.apk`: signed APK without bundled station logos.
-- `SHA256SUMS.txt`: checksum for the APK.
-- Source archives: source code for this release.
+- **Reglink (issue [#4](https://github.com/edman01/radio-plus-open/issues/4)):** The S6.18 firmware update changed the three factory radio packages, so the previous tester no longer recognized the radio. Beta 6 recognizes the matched S6.18 set and retains the S5.74 and S6.02 profiles. On supported external tuners, open the stock radio first, press Home, then open Radio+. The stock app continues to handle audio; the native MediaTek FM tuner and unrecognized package combinations remain disabled.
+- **Junsun V1 PRO.C (issue [#6](https://github.com/edman01/radio-plus-open/issues/6)):** Beta 5 did not recognize the September 2024 factory radio (`com.hcn.autoradio` version `V.1.0.2409121625`), so the Tuning screen was unavailable. Beta 6 recognizes it. Please check that Tuning opens, a scan finds FM stations, and one plays through the speakers.
+- **Station switching and playback:** Improved FM/AM station recall and recovery on supported Reglink 4754 configurations and handling of available RDS station names after scanning. AGAMA's arrows can follow the list the playing station came from. On supported Junsun V7 units, wheel presses are handled relative to the previous station; the app also attempts to restore button routing after startup or wake and avoids a second audio handoff when resuming.
+- **Favorites and controls:** Drag a station across a page boundary without restarting reorder mode. Station actions fit short displays better, logo import has localized guidance, and Junsun-specific auto-start instructions are shown only on identified Junsun units. No settings demo or station logo pack is bundled.
 
-Version: `0.16.1-dev36-play` · version code: `98`.
-Package: `fi.radioplus.app.play`.
+## Updating
 
-Requires **Android 8.1+** and a recognized stock radio service.
-Keep the original radio app installed and enabled. No firmware changes are needed.
-Install and test only while parked.
+Install `RadioPlus-0.16.1-community-beta6.apk` over Beta 5 without uninstalling. This is **the exact signed APK** shared for issues #4 and #6, published under a community filename. If you already have that tester, no reinstall is needed. Android will still show `0.16.1-reglink-s618-test1-play` (version code **115**, package `fi.radioplus.app.play`). The SHA-256 checksum is in `SHA256SUMS.txt`.
 
-## What's new
+Requires Android 8.1+ and a compatible factory radio installed and enabled. Install and configure only while parked. No root or firmware changes are needed. The APK has no internet permission. A bounded support log stays on the device unless you choose to export and share it.
 
-- Added support for Junsun V7 firmware `MQ001_2026.09.18.19.50`, with stock
-  `com.hcn.autoradio` version `V.1.0.202609181544-mt8768-beta`.
-- Retained support for the previously tested V7 firmware
-  `MQ001_2025.12.29.16.58_6_6826_G`.
-- Improved playback continuity: reopening Radio+ can reuse confirmed ongoing
-  radio playback without an extra audio handoff.
-- Corrected the HCN radio callback contract.
-- Retained the single-press steering-wheel and on-screen station-change fixes.
-- Included the existing experimental older HCN, TS, K4811 MCU, G5 MCU and SPD
-  profiles in this APK. Their support remains unverified on real head units.
-- Kept the interface and custom-logo import unchanged. No station logos are bundled.
+## What has been tested?
 
-The owner reports dev36 working on the updated V7. This is not a separate
-confirmation of every function. The original tested firmware reports Android
-13 / API 33 despite an Android 15 label in OEM settings; the updated firmware's
-API level has not been established here.
-
-## Features
-
-- 12 languages: English, Finnish, German, French, Spanish, Portuguese, Italian,
-  Swedish, Polish, Dutch, Turkish and Czech.
-- Station lists, favorites and long-press editing.
-- Custom PNG/JPEG logo import and removal.
-- Scrollable dialogs and improved text wrapping.
-
-## Known limitations
-
-Only the Junsun V7 has physical-device confirmation. AM, steering-wheel mute,
-sleep/wake and individual functions on the updated firmware need further testing.
-Experimental TS profiles do not provide automatic scan or LOCAL/DX controls.
-K4811 MCU, G5 MCU and SPD profiles do not provide automatic scan, station seek
-or preset preview, and native steering buttons may follow the stock radio
-rather than Radio+'s stations/favorites. Exact profile requirements and audio
-limitations are listed in the [experimental guide](https://github.com/edman01/radio-plus-open/blob/main/docs/EXPERIMENTAL.md).
-[Testing and known issues](https://github.com/edman01/radio-plus-open/blob/main/docs/TESTING.md).
-
-Station logos are not included. [Import your own logos](https://github.com/edman01/radio-plus-open/blob/main/docs/LOGOS.md).
-[Installation guide](https://github.com/edman01/radio-plus-open/blob/main/docs/INSTALL.md) ·
-[MIT license and third-party notices](https://github.com/edman01/radio-plus-open/blob/main/THIRD_PARTY_NOTICES.md).
+The signed Beta 5 → Beta 6 update and app launch were checked on an Android 8.1 emulator. Earlier physical reports cover Junsun V7 and Reglink S6.02; they **do not** confirm S6.18 FM/AM audio, V1 PRO.C station discovery, or the V7 steering fix after a restart. The HIZPO/ASSURET QS8 variant in [#3](https://github.com/edman01/radio-plus-open/issues/3) is not newly supported. If testing, please report the firmware version and distinguish a change on screen from sound through the speakers.

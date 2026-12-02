@@ -1,19 +1,19 @@
 # Radio+
 
-Free, open-source FM/AM radio tested on the **Junsun V7**, with favorites and custom logos.
-May also work on other Chinese Android head units with a compatible stock radio service;
-compatibility with those devices has not been verified.
+Free, open-source FM/AM radio for compatible Android head units, with favorites and custom station logos.
 
-**[Download community beta 5 — 0.16.1-dev36](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta5)**
+**[Download Community Beta 6 (.apk)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta6/RadioPlus-0.16.1-community-beta6.apk)** · [What's new](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta6) · [Supported radios](docs/COMPATIBILITY.md)
 
-**[Contribute code](#add-support-for-another-head-unit)** · **[Support Radio+ on Ko-fi](https://ko-fi.com/edman01)**
+> **☕ [Tip on Ko-fi](https://ko-fi.com/edman01)**
+>
+> Enjoy using Radio+? An optional tip helps maintain the app. Radio+ is free to use.
 
-Help Radio+ work on more head units by submitting a pull request for your factory radio.
+**[Contribute code](#add-support-for-another-head-unit)** — Help bring Radio+ to more head units by submitting support for your factory radio.
 
-Beta 5 also includes [experimental radio profiles](docs/EXPERIMENTAL.md), including
-K4811, G5 and SPD / Junsun V9 Plus. **Only the Junsun V7 has been confirmed on a
-real head unit; the additional profiles remain unverified.**
-[Supported models and limitations](docs/COMPATIBILITY.md#experimental-support).
+Beta 6 recognizes the inspected **Reglink S6.18** and **Junsun V1 PRO.C (September 2024)**
+stock radio versions. This is the same APK shared in issues #4 and #6; reception
+on those specific units still needs confirmation. Earlier builds have physical
+test reports for Junsun V7 and Reglink S6.02.
 
 ![Radio+ on a head unit](docs/images/radio-plus-head-unit-demo.png)
 
@@ -21,7 +21,7 @@ real head unit; the additional profiles remain unverified.**
 
 ## Compatibility
 
-The community beta 5 download requires Android 8.1+ and a recognized stock radio service.
+Community Beta 6 requires Android 8.1+ and a recognized stock radio service.
 **Keep the stock radio installed and enabled.** Radio+ does not replace it or change the firmware.
 
 On the tested Junsun V7, Radio+ controls the stock `com.hcn.autoradio` app through its **FMPlugService**.
@@ -29,8 +29,8 @@ Finding `com.hcn.autoradio` on your head unit is a promising compatibility clue:
 Radio+ **may** work, but the package name alone is not a guarantee. The firmware
 must still expose a compatible service/API.
 
-Older HCN, TS, K4811 MCU, G5 MCU and SPD interfaces have **experimental support,
-not yet tested on real head units**, in the same beta 5 APK. Each requires a
+Older HCN, TS, K4811 MCU, G5 MCU and SPD interfaces have **experimental support**
+in the same beta 6 APK. Each requires a
 recognized stock implementation; a model name alone is not enough.
 [Supported models and limitations](docs/COMPATIBILITY.md).
 
@@ -65,8 +65,8 @@ DevCheck and diagnostics report **Android 13 / API 33**. This does not establish
 the Android API level of the updated firmware.
 The owner reports dev36 working after the firmware update; this is not a separate
 confirmation of every feature. Support for the original firmware is retained.
-Physical testing is limited to this unit. Other models and firmware variants
-remain unverified, and not every feature is guaranteed.
+These are the maintainer's V7 results. For a different unit, see the
+[community's Reglink S6.02 test results and limitations](https://github.com/edman01/radio-plus-open/issues/4).
 See [test details and known issues](docs/TESTING.md).
 
 ## How it works
@@ -101,11 +101,10 @@ are available; [see the support-request guide](docs/COMPATIBILITY.md#request-sup
 
 ## Known issues
 
-Beta 5 retains the next/previous steering-wheel correction confirmed on the
-original tested **Junsun V7 / Android 13** configuration: one press changes one
-station, without the subsequent brief audio interruption. It also retains the
-playback-continuity fix for reopening Radio+ while the radio is already playing.
-Other head units and steering-wheel mute behavior still need separate verification.
+Beta 6 includes changes for V7 steering buttons that skip stations, including
+automatic recovery of button routing after startup or wake. This still needs a
+physical restart test. On Reglink, FM/AM switching, RDS and steering behavior
+can vary by firmware and tuner; the native MediaTek tuner is not enabled.
 [Details](docs/TESTING.md#known-issues).
 
 ## Using Radio+

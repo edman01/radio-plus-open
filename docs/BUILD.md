@@ -31,6 +31,13 @@ See [testing](TESTING.md) for instrumentation commands and hardware limitations.
 
 ## Reglink device-test build
 
+The published Community Beta 6 APK is the unchanged S6.18 test1 build. To
+reproduce its version (115) and enabled profiles, use the public project with:
+
+```sh
+gradle -I tools/reglink-s618.gradle -PreglinkStockAssisted=true :app:assemblePlayRelease
+```
+
 The stock-assisted Reglink preview is explicitly opt-in:
 
 ```sh

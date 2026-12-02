@@ -1,20 +1,21 @@
 # Experimental APK builds
 
-Test profiles for additional radio implementations, included in community beta 5.
-**This additional support has not been tested on real head units.**
+Test profiles for additional radio implementations, included in Community Beta 6.
+Hardware reports and remaining limitations are specific to each firmware.
 Keep the original radio app and its services installed and enabled.
 
-## Current download — community beta 5 (dev36)
+## Current download — Community Beta 6
 
-[Download community beta 5](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta5)
-includes the older HCN, TS, K4811 MCU, G5 MCU and SPD profiles described below.
-Only the Junsun V7 has physical-device confirmation. Other profiles remain
-experimental, with their existing scan, audio and native-button limitations.
+[Download Community Beta 6](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta6).
+It includes the matched Reglink stock-assisted profiles, the V1 PRO.C September
+2024 HCN profile, and the earlier HCN, TS, K4811 MCU, G5 MCU and SPD profiles.
+Earlier builds have device reports for V7 and Reglink S6.02; S6.18 and the
+September 2024 V1 PRO.C still need on-device verification.
 
-- APK: `RadioPlus-0.16.1-dev36.apk`, without bundled station logos.
-- Installed version: `0.16.1-dev36-play` · version code: `98`.
+- APK: `RadioPlus-0.16.1-community-beta6.apk`, without bundled station logos.
+- Installed version: `0.16.1-reglink-s618-test1-play` · version code: `115`.
 - Package: `fi.radioplus.app.play`; Android 8.1+ and a recognized stock backend required.
-- The interface and custom-logo import are unchanged.
+- This is the same signed APK as S6.18 test1; no reinstall is needed for those testers.
 
 Dev36 adds support for Junsun V7 firmware `MQ001_2026.09.18.19.50` and retains
 its earlier firmware support, the dev35 playback-continuity fix and the existing
@@ -34,7 +35,7 @@ S6.18 reception and call recovery still need confirmation on the head unit.
 
 To reproduce the tester: `gradle -I tools/reglink-s618.gradle -PreglinkStockAssisted=true :app:assemblePlayRelease`.
 
-**Not included in community beta 5. Disabled in normal builds.** See the opt-in build command in
+**Included in Community Beta 6, not in beta 5. Disabled in default source builds.** See the opt-in build command in
 [BUILD.md](BUILD.md#reglink-device-test-build).
 
 For **Experimental Test Build 6** use `-PexperimentalTestBuild6=true`. Its
@@ -297,7 +298,7 @@ Other G5 tuner types, FYT, Xtrons and ATOTO are not enabled by this work.
 [Download older Experimental 3](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-experimental3)
 
 This is an older build. For current V7 support and all enabled experimental
-profiles, use [community beta 5](#current-download--community-beta-5-dev36).
+profiles, use [Community Beta 6](#current-download--community-beta-6).
 Experimental 3 includes older HCN, TS and K4811 MCU profiles, but not G5 or SPD.
 
 - `RadioPlus-0.16.1-experimental3.apk`: signed APK without bundled station logos.
