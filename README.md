@@ -10,11 +10,25 @@ Free, open-source FM/AM radio for Android head units. Tune local stations, arran
 
 You need **Android 8.1 or newer** and a supported factory radio. Keep the factory radio app installed and enabled. No root or firmware change is needed. Install and configure while parked.
 
-| Head unit | What we know |
-| --- | --- |
-| **Junsun V7** | FM playback and steering-wheel station switching were confirmed on the original tested firmware. The Beta 6 change for buttons after restart still needs a car test. |
-| **Reglink S6.02** | Owners [reported FM audio and favorites](https://github.com/edman01/radio-plus-open/issues/4) on an earlier tester. AM behavior varies. |
-| **Reglink S6.18 · Junsun V1 PRO.C (Sept 2024)** | Beta 6 recognizes the reported factory radio versions. We’re waiting for [S6.18](https://github.com/edman01/radio-plus-open/issues/4) and [V1 PRO.C](https://github.com/edman01/radio-plus-open/issues/6) owners to confirm reception. |
+**Tested in a car: Junsun V7.** FM playback and steering-wheel station switching were confirmed on firmware `MQ001_2025.12.29.16.58_6_6826_G`. The Beta 6 steering-wheel fix after restart still needs a car test.
+
+**Experimental in Community Beta 6:** The same APK includes profiles for selected Reglink, Junsun V1, 825X, 8667Q, K4811, G5 and SPD / Junsun V9 Plus firmware. Check your exact version below. A match does not mean every feature works.
+
+<details>
+<summary>Check experimental models and firmware versions</summary>
+
+- **Reglink** — S5.74, S6.02 and S6.18; requires matching factory radio apps and an external MCU tuner. A [tester reported](https://github.com/edman01/radio-plus-open/issues/4) FM audio and favorites on an earlier S6.02 build, but presets stopped responding after switching to AM and back. S6.18 reception is not yet confirmed.
+- **Junsun V1 Pro C / MT8163** — AJ `2023.12.18.16_3` or AJ `2024.09.28.12_3_2424`. On the [September 2024 version](https://github.com/edman01/radio-plus-open/issues/6), reception and station discovery still need a car test.
+- **Junsun V1 Pro / AC8259** — UI02 V115 `20240307`.
+- **Junsun 825X Pro (8257p)** — UI02 V27 `20211201`.
+- **Junsun / 8667Q** — UI02 V23 `20221121`.
+- **K4811** — `K4811_NWD_S212851.20260507.044024`; MCU tuner type 0 only.
+- **G5** — `G5_NWD_S212851.20260916.201422`; MCU tuner type 0 only.
+- **SPD / Junsun V9 Plus** — `19449.2730.4FBC6B6.5CC38CB.20260130.191936`; requires the matching factory radio app and system framework.
+
+See [which features are available on each profile](docs/EXPERIMENTAL.md). Do not install another unit’s firmware to try Radio+.
+
+</details>
 
 **Another model?** [Find your exact firmware in the compatibility guide](docs/COMPATIBILITY.md) or [request support for a new unit](docs/COMPATIBILITY.md#request-support). A matching model name alone doesn’t guarantee support.
 
