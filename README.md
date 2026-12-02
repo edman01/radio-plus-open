@@ -74,6 +74,16 @@ which controls the radio hardware. It is not an internet radio player.
 The original radio app must stay installed and enabled, but its interface does
 not need to remain open. [How tuning, audio and station information work](docs/HOW_IT_WORKS.md).
 
+## Add support for another head unit
+
+Pull requests that add support for more factory radios are welcome. If you're new
+to the codebase, we recommend trying **Codex** or **Claude Code** to explore an
+existing radio integration and draft tests for your changes.
+
+Open a pull request with the head-unit model, firmware version, and what you
+tested. If you couldn't test on the hardware, say so — someone with that unit
+may be able to help. [Read the contribution guide](CONTRIBUTING.md).
+
 ## Community compatibility reports
 
 Tried Radio+ on your head unit? [Report your results](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml)
