@@ -1,14 +1,16 @@
 # Radio+
 
-Free, open-source FM/AM radio for Android head units. Tune local stations, arrange your favorites, and import your own station logos. Radio+ uses your car’s built-in tuner, not an internet stream.
+Radio+ is a free, open-source FM/AM app for listening to local stations through your Android head unit’s built-in tuner.
 
 [![Download Community Beta 6 APK](docs/images/download-apk.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta6/RadioPlus-0.16.1-community-beta6.apk)
 
-[Check compatibility](#compatibility) · [Install or update](docs/INSTALL.md) · [Release notes](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta6) · [Support & contribute](#support-radio)
+Android 8.1+ · Tested on Junsun V7 · [Check compatibility](#compatibility)
 
 ![Radio+ station view on a dashboard, with the current station and a row of favorites](docs/images/radio-plus-head-unit-demo.png)
 
 *AI-assisted illustration with fictional stations and logos. The APK does not include station logos; you can [import your own](docs/LOGOS.md).*
+
+[Install or update](docs/INSTALL.md) · [Release notes](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta6) · [Support & contribute](#support-radio)
 
 ## Compatibility
 
