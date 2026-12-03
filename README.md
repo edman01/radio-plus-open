@@ -2,8 +2,6 @@
 
 I built and tested Radio+ on my Junsun V7 to listen to local FM/AM stations through its built-in tuner. The app is free and open source, and I’ve added [experimental support for other Android head units](#compatibility).
 
-[![Download Community Beta 6 APK](docs/images/download-apk.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta6/RadioPlus-0.16.1-community-beta6.apk)
-
 Android 8.1+ · Tested on Junsun V7 · [Check compatibility](#compatibility)
 
 ![Radio+ station view on a dashboard, with the current station and a row of favorites](docs/images/radio-plus-head-unit-demo.png)
@@ -68,6 +66,8 @@ An optional tip helps maintain Radio+. The app is free to use.
 - **Language:** Choose one of 12 languages in **Settings → General → Language**.
 
 [Custom logo guide](docs/LOGOS.md) · [Known issues](docs/TESTING.md#known-issues) · [How the tuner works](docs/HOW_IT_WORKS.md) · [Build from source](docs/BUILD.md)
+
+[![Download Community Beta 6 APK](docs/images/download-apk.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta6/RadioPlus-0.16.1-community-beta6.apk)
 
 ---
 
