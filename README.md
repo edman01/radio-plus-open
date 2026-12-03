@@ -1,6 +1,6 @@
 # Radio+
 
-I built and tested Radio+ on my Junsun V7. It’s a free, open-source FM/AM app that gives the built-in tuner a Škoda-inspired interface. You can rename stations, add your own logos, and arrange your favorites in the order you want.
+Radio+ is a free, open-source FM/AM app I originally developed for my Junsun V7. It gives the built-in tuner a Škoda-inspired interface. You can rename stations, add your own logos, and arrange your favorites in the order you want.
 
 I’ve also added [experimental support for other Android head units](#compatibility). Compatibility depends on the factory radio software and tuner.
 
