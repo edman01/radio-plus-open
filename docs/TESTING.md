@@ -2,7 +2,7 @@
 
 ## Physical device testing
 
-The maintainer reports Radio+ confirmed working on their physical **Junsun V7**.
+I tested Radio+ on my **Junsun V7**.
 The original tested firmware is `MQ001_2025.12.29.16.58_6_6826_G`, reporting
 Android 13 / API 33 despite an Android 15 label in OEM settings.
 Next/previous steering-wheel controls were confirmed working with the correction
@@ -10,10 +10,8 @@ included in community beta 4. One press changes one station, and the brief audio
 interruption after the new station starts has been resolved on this tested unit.
 The optional accessibility service was not needed for these next/previous buttons.
 On-screen station selection was also confirmed without the delayed interruption.
-The owner also reports **dev36 working after updating to firmware
-`MQ001_2026.09.18.19.50`**, with stock `com.hcn.autoradio` version
-`V.1.0.202609181544-mt8768-beta`. This general confirmation does not establish
-that every feature was separately retested, or the updated firmware's API level.
+Community Beta 5 added support for Junsun V7 firmware `MQ001_2026.09.18.19.50`
+with factory radio `com.hcn.autoradio` version `V.1.0.202609181544-mt8768-beta`.
 The current beta retains the original firmware support and the fix that
 avoids an extra audio handoff when opening Radio+ over an already-playing radio.
 Playback continuity and individual functions should still be checked on each firmware.

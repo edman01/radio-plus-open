@@ -1,6 +1,6 @@
 # Radio+
 
-Radio+ is a free, open-source FM/AM app for listening to local stations through your Android head unit’s built-in tuner.
+I built and tested Radio+ on my Junsun V7 to listen to local FM/AM stations through its built-in tuner. The app is free and open source, and I’ve added [experimental support for other Android head units](#compatibility).
 
 [![Download Community Beta 6 APK](docs/images/download-apk.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta6/RadioPlus-0.16.1-community-beta6.apk)
 
@@ -18,12 +18,19 @@ You need **Android 8.1 or newer** and a supported factory radio. Keep the factor
 
 **Tested in a car: Junsun V7.** FM playback and steering-wheel station switching were confirmed on firmware `MQ001_2025.12.29.16.58_6_6826_G`. The Beta 6 steering-wheel fix after restart still needs a car test.
 
-On the newer V7 firmware `MQ001_2026.09.18.19.50`, the owner reported that dev36 worked; individual features were not all retested. [V7 hardware and test details](docs/COMPATIBILITY.md#tested-and-working).
+Community Beta 5 added support for Junsun V7 firmware `MQ001_2026.09.18.19.50`. [V7 hardware and test details](docs/COMPATIBILITY.md#tested-and-working).
 
-**Experimental in Community Beta 6:** The same APK includes profiles for selected Reglink, Junsun V1, 825X, 8667Q, K4811, G5 and SPD / Junsun V9 Plus firmware. Check your exact version below. A match does not mean every feature works.
+**Experimental support in Community Beta 6** covers selected firmware versions on these head units and platforms.
+
+- Junsun V1 Pro C (MT8163), V1 Pro (AC8259), 825X Pro (8257p), and 8667Q
+- Reglink S5.74, S6.02, and S6.18 with a supported external tuner
+- K4811 and G5 with an MCU type 0 tuner
+- SPD / Junsun V9 Plus
+
+Radio+ may also work on other Chinese Android head units that use the same factory radio software and a compatible tuner. Even units sold under the same model name can use different radio hardware or firmware.
 
 <details>
-<summary>Check experimental models and firmware versions</summary>
+<summary>Check exact firmware versions and feature limits</summary>
 
 - **Reglink** — S5.74, S6.02 and S6.18; requires matching factory radio apps and an external MCU tuner. A [tester reported](https://github.com/edman01/radio-plus-open/issues/4) FM audio and favorites on an earlier S6.02 build, but presets stopped responding after switching to AM and back. S6.18 reception is not yet confirmed.
 - **Junsun V1 Pro C / MT8163** — AJ `2023.12.18.16_3` or AJ `2024.09.28.12_3_2424`. On the [September 2024 version](https://github.com/edman01/radio-plus-open/issues/6), reception and station discovery still need a car test.
@@ -38,7 +45,11 @@ See [which features are available on each profile](docs/EXPERIMENTAL.md). Do not
 
 </details>
 
-**Not sure which radio you have?** On the head unit, open **Android Settings → Apps → your factory Radio app → App info**. Look for its package name and version (for example, `com.hcn.autoradio` on the tested V7). [How to identify your radio](docs/COMPATIBILITY.md#identify-your-stock-radio) · [Find your firmware](docs/COMPATIBILITY.md#experimental-support) · [Request support for another model](docs/COMPATIBILITY.md#request-support).
+### Request support for another head unit
+
+Tell me your head unit’s make, model, and firmware build number. The most useful starting point is an official download link for the exact firmware installed on your unit. If you can’t get the firmware, start with the factory radio app’s APK and, if your unit has a separate radio service, its APK too. On some units I may also need the tuner or audio service APK from the same firmware.
+
+Include the firmware link or list the APKs you can provide in your report. We can arrange to share the files separately. [Open a compatibility report](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) · [Find your factory radio’s package name and version](docs/COMPATIBILITY.md#identify-your-stock-radio)
 
 ## Support Radio+
 
