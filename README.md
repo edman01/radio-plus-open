@@ -16,7 +16,7 @@ Android 8.1+ · Tested on Junsun V7 · [Check compatibility](#compatibility)
 
 You need **Android 8.1 or newer** and a supported factory radio. Keep the factory radio app installed and enabled. No root or firmware change is needed. Install and configure while parked.
 
-**Tested in a car: Junsun V7.** FM playback and steering-wheel station switching were confirmed on firmware `MQ001_2025.12.29.16.58_6_6826_G`. The Beta 6 steering-wheel fix after restart still needs a car test.
+**Tested in a car: Junsun V7.** FM playback and steering-wheel station switching were confirmed on firmware `MQ001_2025.12.29.16.58_6_6826_G`.
 
 Community Beta 5 added support for Junsun V7 firmware `MQ001_2026.09.18.19.50`. [V7 hardware and test details](docs/COMPATIBILITY.md#tested-and-working).
 
