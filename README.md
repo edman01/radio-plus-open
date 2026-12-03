@@ -1,18 +1,22 @@
 # Radio+
 
-I built and tested Radio+ on my Junsun V7 to listen to local FM/AM stations through its built-in tuner. The app is free and open source, and I’ve added [experimental support for other Android head units](#compatibility).
+I built and tested Radio+ on my Junsun V7. It’s a free, open-source FM/AM app that gives the built-in tuner a Škoda-inspired interface. You can rename stations, add your own logos, and arrange your favorites in the order you want.
 
-Android 8.1+ · Tested on Junsun V7 · [Check compatibility](#compatibility)
+I’ve also added [experimental support for other Android head units](#compatibility). Compatibility depends on the factory radio software and tuner.
 
 ![Radio+ station view on a dashboard, with the current station and a row of favorites](docs/images/radio-plus-head-unit-demo.png)
 
 *AI-assisted illustration with fictional stations and logos. The APK does not include station logos; you can [import your own](docs/LOGOS.md).*
+
+Android 8.1+ · Tested on Junsun V7 · [Check compatibility](#compatibility)
 
 [Install or update](docs/INSTALL.md) · [Release notes](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta6) · [Support & contribute](#support-radio)
 
 ## Compatibility
 
 You need **Android 8.1 or newer** and a supported factory radio. Keep the factory radio app installed and enabled. No root or firmware change is needed. Install and configure while parked.
+
+You can scan for stations automatically on supported tuners. Check the [feature list for your head unit](docs/COMPATIBILITY.md#experimental-support) to see which tuning options are available.
 
 **Tested in a car: Junsun V7.** FM playback and steering-wheel station switching were confirmed on firmware `MQ001_2025.12.29.16.58_6_6826_G`.
 
