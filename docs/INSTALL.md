@@ -1,8 +1,8 @@
 # Install and update Radio+
 
 Radio+ requires **Android 8.1 or newer** and a compatible stock radio service.
-The community beta has been tested on **Junsun V7**. Dev36 is reported working
-with firmware `MQ001_2026.09.18.19.50` and retains the earlier tested firmware.
+Radio+ was developed and tested on the **Junsun V7**. Community Beta 5 added
+support for V7 firmware `MQ001_2026.09.18.19.50`.
 Other models remain experimental; see [compatibility](COMPATIBILITY.md).
 
 **Keep the original radio app installed and enabled.**

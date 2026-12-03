@@ -10,12 +10,8 @@ Keep the original radio app installed and enabled; no firmware changes are neede
 steering-wheel controls confirmed on the original tested firmware
 `MQ001_2025.12.29.16.58_6_6826_G`.
 
-**Junsun V7 / firmware `MQ001_2026.09.18.19.50`** — the owner reports dev36
-working with stock `com.hcn.autoradio` version
-`V.1.0.202609181544-mt8768-beta`. Both firmware versions are recognized.
-Individual features have not all
-been reverified separately. The earlier Android 13 / API 33 observation does
-not establish the updated firmware's API level.
+Community Beta 5 added support for Junsun V7 firmware `MQ001_2026.09.18.19.50`
+with factory radio `com.hcn.autoradio` version `V.1.0.202609181544-mt8768-beta`.
 See [known issues and the steering-button retest](TESTING.md#known-issues).
 
 <details>
@@ -123,14 +119,13 @@ compatible service pair, firmware or tuner implementation.
 
 ## Request support
 
-An original stock radio APK or firmware for your exact model can help us
-identify how to control its tuner. This helps us investigate; it does not
-guarantee that support can be added.
-
-Open an issue with your model, firmware version and stock radio package.
-Include an official firmware download link if available, or say whether you
-have the original radio APK. Do not attach manufacturer APKs, firmware or device
-dumps to a public issue; ask how to provide the relevant files separately.
+Open a compatibility report with your head unit’s make, model, and firmware build
+number. If possible, include an official download link for that exact firmware.
+Otherwise, the starting point is the factory radio app’s APK and the matching
+radio service APK if it is packaged separately. Some units also need the tuner
+or audio service APK from the same firmware. List the packages you can provide
+in the report and arrange to share the files separately. Do not attach manufacturer
+APKs, firmware, or device dumps to a public issue.
 
 ## Report your results
 
