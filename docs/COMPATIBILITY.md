@@ -9,6 +9,8 @@ Keep the original radio app installed and enabled; no firmware changes are neede
 **Junsun V7 / Android 13 (API 33)** — radio playback and next/previous
 steering-wheel controls confirmed on the original tested firmware
 `MQ001_2025.12.29.16.58_6_6826_G`.
+That earlier result does not cover every build: on one V7, steering-wheel
+Next still skipped stations in `0.16.1-af-test7`, even after manual restore.
 
 Community Beta 5 added support for Junsun V7 firmware `MQ001_2026.09.18.19.50`
 with factory radio `com.hcn.autoradio` version `V.1.0.202609181544-mt8768-beta`.
