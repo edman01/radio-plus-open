@@ -65,6 +65,10 @@ final class RadioPlaybackHealthReader {
     private Method setRadioMute;
     private Method setHardwareRadioMute;
 
+    synchronized void initializeSource() {
+        ensureSourceInitialized();
+    }
+
     synchronized Snapshot read() {
         boolean sourceKnown = false;
         String sourcePackage = "";

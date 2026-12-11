@@ -258,6 +258,11 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     return;
                 }
                 radio = api;
+                if (detection.profile == RadioBackendProfile.HCN_CURRENT_31) {
+                    // This firmware constructs a Handler inside SourceInfo.getInstance().
+                    // Resolve it on the main looper before the first tuner-executor read.
+                    playbackHealthReader.initializeSource();
+                }
                 if (shouldIgnoreRawMediaKeys()) resetRawMediaKeyDecisions();
                 Log.i(TAG, "Selected stock radio profile: " + detection.profile.label);
                 onRecognizedRadioConnected();
@@ -344,7 +349,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
         radioUiResumed = true;
         RadioPlaybackService s = runningInstance;
         if (s != null && !s.stopping && s.isVerifiedV7(s.radio)
-                && AutoStartPreferences.remembersWheelRestore(s)) {
+                && (AutoStartPreferences.remembersWheelRestore(s)
+                        || (s.restoredUiEndpoint == s.radio && s.restoredUiEpoch == s.playbackEpoch))) {
             // Warm return: the service is already running, so OPEN_UI is deliberately not sent.
             s.scheduleRoutingClaim(s.radio, s.playbackEpoch, RoutingReason.UI_REOPEN, s.uiBackgroundGeneration);
         }
@@ -1162,9 +1168,12 @@ public final class RadioPlaybackService extends MediaBrowserService {
             // The V7 PCM routing handoff is hardware-tested only on HCN.
             // On TS, Android PCM may itself switch the analog source to mode 0.
             // Do not apply that workaround before a TS device test verifies it.
-            if (ownResume) {
-                // The media session survived our pause. Do not play silent PCM
-                // and reselect analog FM after it has already become audible.
+            if (!startupWheel && radioUiResumed && isVerifiedV7(current)
+                    && oemRouteActive && (ownResume || requestFocus)) {
+                // Stock can take the media buttons when it unmutes FM, even though
+                // our session survives. Wait for the handoff before claiming keys.
+                scheduleRoutingClaim(current, epoch, RoutingReason.UI_PLAY, uiBackgroundGeneration);
+            } else if (ownResume) {
                 routingPulseStatus = "reused-after-pause";
             } else if (startupWheel) {
                 scheduleRoutingClaim(current, epoch, RoutingReason.STARTUP, sleepCycle);
@@ -1195,7 +1204,12 @@ public final class RadioPlaybackService extends MediaBrowserService {
         pendingRoutingClaim = null;
     }
 
-    private enum RoutingReason { PLAY, REPAIR, FIRST_UI_TUNE, STARTUP, UI_REOPEN }
+    private enum RoutingReason {
+        PLAY(0), REPAIR(0), FIRST_UI_TUNE(1), STARTUP(2), UI_REOPEN(4), UI_PLAY(5);
+
+        final int traceCode;
+        RoutingReason(int traceCode) { this.traceCode = traceCode; }
+    }
 
     private boolean androidMediaPlaying() {
         return audioManager != null && !audioManager.getActivePlaybackConfigurations().isEmpty();
@@ -1269,11 +1283,11 @@ public final class RadioPlaybackService extends MediaBrowserService {
     private void scheduleRoutingClaim(IRadioServiceAPI current, long epoch, RoutingReason reason, long generation) {
         boolean repair = reason != RoutingReason.PLAY;
         boolean startup = reason == RoutingReason.STARTUP;
-        boolean reopen = reason == RoutingReason.UI_REOPEN;
+        boolean foreground = reason == RoutingReason.UI_REOPEN || reason == RoutingReason.UI_PLAY;
         long sleepAtRequest = screenSleepGeneration;
-        int trigger = reopen ? 4 : startup ? 2 : reason == RoutingReason.FIRST_UI_TUNE ? 1 : 0;
+        int trigger = reason.traceCode;
         BooleanSupplier eligible = () -> isCurrentPlayback(epoch, current)
-                && (!reopen || (radioUiResumed && screenSleepGeneration == sleepAtRequest
+                && (!foreground || (radioUiResumed && screenSleepGeneration == sleepAtRequest
                         && oemRouteActive && activatedPlaybackEpoch == epoch))
                 && (!repair || (isVerifiedV7(current) && (startup
                         ? screenSleepGeneration == generation && oemRouteActive && activatedPlaybackEpoch == epoch
@@ -1285,8 +1299,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 scheduleRoutingClaim(current, epoch, RoutingReason.UI_REOPEN, uiBackgroundGeneration);
                 return;
             }
-            if (reopen) {
-                if (restoredUiEndpoint == current && restoredUiEpoch == epoch
+            if (foreground) {
+                if (reason == RoutingReason.UI_REOPEN && restoredUiEndpoint == current && restoredUiEpoch == epoch
                         && restoredUiSleep == sleepAtRequest && restoredUiGeneration == generation) return;
                 restoredUiEndpoint = current;
                 restoredUiEpoch = epoch;
@@ -1321,12 +1335,13 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     RadioPlaybackHealthReader.Snapshot health = readPlaybackHealth();
                     boolean otherSource = health.sourceKnown && !isRadioOrOwnSource(health);
                     boolean muted = repair && health.muteKnown && health.muted;
-                    if (reopen && !hasLiveHcnSource(current, epoch, health)) {
+                    if (foreground && !hasLiveHcnSource(current, epoch, health)) {
                         routingPulseStatus = otherSource ? "skipped-external-source" : muted ? "skipped-muted" : "skipped-unconfirmed-source";
+                        Log.i(TAG, "Foreground wheel routing: " + routingPulseStatus);
                         return;
                     }
-                    boolean busy = (startup || reopen) && androidMediaPlaying();
-                    if (reopen && busy) {
+                    boolean busy = (startup || foreground) && androidMediaPlaying();
+                    if (foreground && busy) {
                         holdForegroundFmKeys(current, epoch, live);
                         return;
                     }
@@ -1354,7 +1369,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     if (repair) SupportTestLog.event(SupportTestLog.Event.HCN_ROUTE_REPAIR,
                             result.status == MediaKeyRoutingPulse.Status.COMPLETED ? 2 : 0, trigger);
                     if (!live.getAsBoolean() || !result.trackCreated || !result.trackReleased) return;
-                    if (reopen) return; // A UI return may claim keys, never request OEM audio/focus or retune.
+                    if (foreground) return; // The selected FM station is already playing.
                     if (reason == RoutingReason.REPAIR && result.status == MediaKeyRoutingPulse.Status.COMPLETED)
                         AutoStartPreferences.rememberWheelRestore(RadioPlaybackService.this);
                     // The marker is released. Asking an already audible HCN radio for
@@ -1802,7 +1817,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 rememberConfirmedList(current, fromFavorites);
                 if (reuseV7Route && fromFavorites != null && selectionUi == uiBackgroundGeneration
                         && hcnAdoptedWheelEpoch.compareAndSet(epoch, -1L)) {
-                    scheduleRoutingClaim(current, epoch, RoutingReason.FIRST_UI_TUNE, selectionUi);
+                    RoutingReason reason = radioUiResumed ? RoutingReason.UI_PLAY : RoutingReason.FIRST_UI_TUNE;
+                    scheduleRoutingClaim(current, epoch, reason, selectionUi);
                 }
             }
             mainHandler.post(this::refreshMediaMetadataFromRadio);
@@ -1905,23 +1921,24 @@ public final class RadioPlaybackService extends MediaBrowserService {
         }
 
         for (int attempt = 1; attempt <= RadioTuneConfirmation.MAX_ATTEMPTS; attempt++) {
-            SystemClock.sleep(TUNE_CONFIRM_DELAY_MS);
-            if (!isCurrentPlayback(epoch, current)) return false;
-            int observedBand = normalizeBand(current.getCurrentBand());
-            int observedFrequency = current.getCurrentFreq();
-            if (RadioTuneConfirmation.matches(
-                    normalizedTarget,
-                    target.frequency,
-                    observedBand,
-                    observedFrequency
-            )) {
-                if (history != null) {
-                    long now = SystemClock.uptimeMillis();
-                    if (history == physicalWheel) history.confirmWheel(observedBand, observedFrequency, now);
-                    else history.record(observedBand, observedFrequency, now, true);
+            // V7 can still report the old frequency during its hardware mute window.
+            int readsRemaining = attempt == 1 && isVerifiedV7(current) ? 2 : 1;
+            int observedBand;
+            int observedFrequency;
+            do {
+                SystemClock.sleep(TUNE_CONFIRM_DELAY_MS);
+                if (!isCurrentPlayback(epoch, current)) return false;
+                observedBand = normalizeBand(current.getCurrentBand());
+                observedFrequency = current.getCurrentFreq();
+                if (RadioTuneConfirmation.matches(normalizedTarget, target.frequency, observedBand, observedFrequency)) {
+                    if (history != null) {
+                        long now = SystemClock.uptimeMillis();
+                        if (history == physicalWheel) history.confirmWheel(observedBand, observedFrequency, now);
+                        else history.record(observedBand, observedFrequency, now, true);
+                    }
+                    return true;
                 }
-                return true;
-            }
+            } while (--readsRemaining > 0);
             if (attempt < RadioTuneConfirmation.MAX_ATTEMPTS) {
                 if (!isCurrentPlayback(epoch, current)) return false;
                 Log.w(TAG, "Tuner did not confirm " + target.key()

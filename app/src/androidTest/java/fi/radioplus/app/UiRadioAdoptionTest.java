@@ -268,6 +268,29 @@ public final class UiRadioAdoptionTest {
         return (String) field(RadioPlaybackService.class, "routingPulseStatus", service);
     }
 
+    @Test public void firstVisibleStationSelectionClaimsKeysWhileStockAudioIsActive() throws Exception {
+        verifiedV7();
+        openUi();
+        assertAdoptedWithoutAudioWrites(claimId());
+        instrumentation.runOnMainSync(RadioPlaybackService::noteUiResumed);
+        android.media.AudioTrack stock = ForegroundFmKeyTrack.open();
+        try {
+            assertNotNull(stock);
+            await(() -> !audio.getActivePlaybackConfigurations().isEmpty(), "Stock audio was not active");
+            RadioPlaybackService.tuneStation(context, STATION, true);
+            await(() -> "holding-foreground-fm".equals(pulseStatus()), "The station selection did not claim the keys");
+            instrumentation.runOnMainSync(RadioPlaybackService::noteUiBackgrounded);
+            assertEquals("foreground-fm-released", pulseStatus());
+            instrumentation.runOnMainSync(RadioPlaybackService::noteUiResumed);
+            await(() -> "holding-foreground-fm".equals(pulseStatus()), "The same FM session lost the keys on return");
+            assertEquals(0, tuner.routes);
+            assertEquals(0, tuner.focusRequests);
+        } finally {
+            instrumentation.runOnMainSync(RadioPlaybackService::noteUiBackgrounded);
+            ForegroundFmKeyTrack.close(stock);
+        }
+    }
+
     @Test public void rememberedRepairReturnsOnWarmResumeWithoutSelectingAStation() throws Exception {
         verifiedV7();
         openUi();
