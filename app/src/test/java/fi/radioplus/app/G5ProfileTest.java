@@ -40,9 +40,11 @@ public final class G5ProfileTest {
 
     @Test public void olderAndNewerServicePairsCannotBeMixed() {
         String[] radios = {RadioBackendProfile.NWD_RADIO_SHA256,
-                RadioBackendProfile.NWD_230_RADIO_SHA256, RadioBackendProfile.NWD_G5_RADIO_SHA256};
+                RadioBackendProfile.NWD_230_RADIO_SHA256, RadioBackendProfile.NWD_G5_RADIO_SHA256,
+                RadioBackendProfile.NWD_QS8_RADIO_SHA256};
         String[] kernels = {RadioBackendProfile.NWD_KERNEL_SHA256,
-                RadioBackendProfile.NWD_230_KERNEL_SHA256, RadioBackendProfile.NWD_G5_KERNEL_SHA256};
+                RadioBackendProfile.NWD_230_KERNEL_SHA256, RadioBackendProfile.NWD_G5_KERNEL_SHA256,
+                RadioBackendProfile.NWD_QS8_KERNEL_SHA256};
         for (int radio = 0; radio < radios.length; radio++) {
             for (int kernel = 0; kernel < kernels.length; kernel++) {
                 assertEquals("Only an inspected matching pair may be recognized",
@@ -68,7 +70,8 @@ public final class G5ProfileTest {
         assertTrue(RadioBackendProfile.NWD_230.isNwdMcu());
         assertTrue(RadioBackendProfile.NWD_G5_242.isNwdMcu());
         for (RadioBackendProfile profile : RadioBackendProfile.values()) {
-            if (profile != RadioBackendProfile.NWD_230 && profile != RadioBackendProfile.NWD_G5_242) {
+            if (profile != RadioBackendProfile.NWD_230 && profile != RadioBackendProfile.NWD_G5_242
+                    && profile != RadioBackendProfile.NWD_QS8_235) {
                 assertFalse(profile.isNwdMcu());
             }
         }

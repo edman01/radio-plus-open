@@ -16,9 +16,14 @@ enum RadioBackendProfile {
     UNKNOWN("Unrecognized stock radio", false),
     // Append profiles so previously exported diagnostic ordinals remain meaningful.
     REGLINK_S602_ASSISTED("Reglink / S6.02 (stock-assisted test)", true),
-    REGLINK_S618_ASSISTED("Reglink / S6.18 (stock-assisted test)", true);
+    REGLINK_S618_ASSISTED("Reglink / S6.18 (stock-assisted test)", true),
+    NWD_QS8_235("HIZPO/ASSURET QS8 / MCU RadioService 2.3.5 (experimental)", true);
 
     // Inspected APK fingerprints only; no vendor binaries or implementations are bundled.
+    static final String NWD_QS8_RADIO_SHA256 =
+            "83a90b00ed78766888e50d75f11bcc4fe9cc9eaf557f1d42d225639fdf495dcd";
+    static final String NWD_QS8_KERNEL_SHA256 =
+            "f1eeda781b4d6a758e85de567363b0b4d0c412dbd06e4a4ebca47e597b77d7db";
     static final String V7_APK_SHA256 =
             "6498fcbc187db80043b4a4eac305bee1d0b95af7634eaf89d8e5a564006e44e9";
     // September 2026 firmware appends methods after the compatible first 31.
@@ -92,6 +97,7 @@ enum RadioBackendProfile {
         if (TS_8667Q_APK_SHA256.equalsIgnoreCase(hash)) return TS_8667Q_V23;
         if (NWD_RADIO_SHA256.equalsIgnoreCase(hash)) return NWD_222;
         if (NWD_230_RADIO_SHA256.equalsIgnoreCase(hash)) return NWD_230;
+        if (NWD_QS8_RADIO_SHA256.equalsIgnoreCase(hash)) return NWD_QS8_235;
         if (NWD_G5_RADIO_SHA256.equalsIgnoreCase(hash)) return NWD_G5_242;
         if (SPD_RADIO_SHA256.equalsIgnoreCase(hash)) return SPD_V9_34;
         if (REGLINK_S540_SERVICE_SHA256.equalsIgnoreCase(hash)) return REGLINK_S540;
@@ -111,6 +117,8 @@ enum RadioBackendProfile {
     static boolean verifiedNwdPair(String radioHash, String kernelHash) {
         return (NWD_RADIO_SHA256.equalsIgnoreCase(radioHash)
                 && NWD_KERNEL_SHA256.equalsIgnoreCase(kernelHash))
+                || (NWD_QS8_RADIO_SHA256.equalsIgnoreCase(radioHash)
+                && NWD_QS8_KERNEL_SHA256.equalsIgnoreCase(kernelHash))
                 || (NWD_230_RADIO_SHA256.equalsIgnoreCase(radioHash)
                 && NWD_230_KERNEL_SHA256.equalsIgnoreCase(kernelHash))
                 || (NWD_G5_RADIO_SHA256.equalsIgnoreCase(radioHash)
@@ -122,7 +130,7 @@ enum RadioBackendProfile {
     // These independently inspected service/kernel pairs share the type-0 MCU
     // contract: one-way tuning and source-only audio. Their ARM/AW implementations
     // have different lifecycle requirements and are rejected by NwdRadioApi.
-    boolean isNwdMcu() { return this == NWD_230 || this == NWD_G5_242; }
+    boolean isNwdMcu() { return this == NWD_230 || this == NWD_QS8_235 || this == NWD_G5_242; }
     boolean isAssistedReglink() {
         return this == REGLINK_S574_ASSISTED || this == REGLINK_S602_ASSISTED || this == REGLINK_S618_ASSISTED;
     }
