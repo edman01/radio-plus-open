@@ -22,25 +22,27 @@ other firmware versions may behave differently.
 
 ## Known issues
 
-On one Junsun V7, a steering-wheel press sometimes skipped several entries in
-Favorites or Stations, even though the on-screen arrows followed the displayed
-order. Radio+ now uses the station playing before the physical press when a
-fresh reading is available on the verified HCN V7 profiles. The stock tuner
-moving during a press is covered by emulator tests; this change still needs a
-physical retest. Other head units remain unverified for this behavior.
-In Experimental Test Build 11, the V7 steering diagnostic also showed tuner
-changes with no keys delivered. Test Build 12 additionally avoids redundant
-stock-source requests on screen navigation and provides a foreground
-media-button route recovery. This addresses Android routing, not firmware-only
-commands. Parked device retest: leave accessibility off, select a station in
-Favorites, press Next twice, and check the two consecutive tiles. Repeat in
-Stations. If keys still miss Radio+, use **Restore steering-wheel controls**
-once and repeat; a changed frequency on its own is not a successful key test.
-On one V7 the manual restore worked in Build 12 but the problem returned on restart.
-Build 13 adds automatic recovery on startup and wake. Parked hardware check:
-with Auto-start enabled and accessibility off, restart, wait for FM to settle,
-then press Next twice **without** using Restore or tapping a station first.
-Repeat after ACC sleep. Real steering behavior after restart still needs confirmation.
+### Junsun V7: steering-wheel Next skips stations
+
+**Still reproducible on one Junsun V7 with `0.16.1-af-test7`.** The driver
+reported that Next still skipped entries even after **Restore steering-wheel
+controls**. The on-screen arrow had followed the displayed list in earlier
+tests. Restore requests control; its confirmation does not mean Android
+delivered the next physical button press to Radio+.
+
+Manual restore helped temporarily in an earlier build, but the problem
+returned after reopening the app. Emulator tests cover the remembered restore
+on reopening; they cannot establish which app receives a button press in the
+car. No test7 trace of the failed press has been reviewed yet.
+
+**Parked retest:** With FM playing and Favorites selected, start **Record on
+radio screen (60 s)** under **Settings → General → Steering-wheel buttons**.
+During that recording, use Restore, return to the radio screen, wait a couple
+of seconds, then press steering-wheel Next once and tap the on-screen right
+arrow once. Before closing Radio+, export the support log under **Settings →
+General → About app**. This compares the two inputs against the same list;
+a frequency change alone does not identify which app handled the wheel press.
+
 Steering-wheel mute behavior needs separate testing. Successful volume control
 does not establish compatibility with every steering command. Behavior depends
 on how the firmware routes button events; test while parked.
