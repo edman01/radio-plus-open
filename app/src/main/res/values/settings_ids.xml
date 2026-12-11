@@ -2,6 +2,7 @@
 <resources>
     <item name="settings_af" type="id" />
     <item name="settings_steering" type="id" />
+    <item name="settings_help" type="id" />
     <item name="settings_close" type="id" />
     <item name="settings_auto_start" type="id" />
     <item name="settings_auto_start_state" type="id" />

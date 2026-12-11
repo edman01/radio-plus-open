@@ -2,7 +2,12 @@
 <resources>
     <string name="wheel_field_start">Registra nella schermata radio (60 s)</string>
     <string name="wheel_field_stop">Interrompi la registrazione</string>
-    <string name="wheel_field_help">Ad auto ferma premi Avanti o Indietro nei preferiti o nella lista delle stazioni. Il test rimane in memoria e un nuovo test lo sostituisce. Prima di chiudere Radio+, esporta il registro da Impostazioni → Generali → Informazioni.</string>
+    <string name="wheel_field_help">Ad auto ferma premi Avanti o Indietro nei preferiti o nella lista delle stazioni. Il test rimane in memoria e un nuovo test lo sostituisce. Prima di chiudere Radio+, esporta il registro da Impostazioni → Generali → Guida e risoluzione dei problemi.</string>
+    <string name="help_title">Guida e risoluzione dei problemi</string>
+    <string name="help_hint">Test dei comandi al volante e informazioni sulla radio.</string>
+    <string name="help_device">Informazioni sulla radio</string>
+    <string name="help_unknown_radio">Autoradio di serie non riconosciuta.</string>
+    <string name="help_restore">Richiedi di nuovo il controllo se i pulsanti comandano un altro lettore.</string>
     <string name="steering_restore_route">Ripristina i comandi al volante</string>
     <string name="steering_restore_requested">Richiesta inviata. Prova il tasto Avanti sul volante.</string>
     <string name="steering_restore_unavailable">Avvia la radio e riprova.</string>

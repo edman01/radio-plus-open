@@ -86,7 +86,8 @@ screen arrow or station tile. Opening an already audible radio adopts its tuning
 audio unchanged. With Auto-start off and no remembered repair, the first deliberate
 station selection can register Radio+ for media buttons.
 A frequency change alone is not a button press. In experimental builds, the
-**About app → Export support log** report distinguishes observed tuner changes
+**Export support log** report (under **General → Help & troubleshooting** in AF-test9,
+**General → About app** in Community Beta 6) distinguishes observed tuner changes
 from received list commands while the ordinary radio screen is open.
 In AGAMA 6.1.3's **Any active player** mode, its own virtual arrows step
 through the selected list immediately; they do not wait for a physical key release.

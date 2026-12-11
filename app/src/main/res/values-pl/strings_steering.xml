@@ -2,7 +2,12 @@
 <resources>
     <string name="wheel_field_start">Rejestruj na ekranie radia (60 s)</string>
     <string name="wheel_field_stop">Zakończ rejestrowanie</string>
-    <string name="wheel_field_help">Na postoju naciśnij Dalej lub Wstecz w ulubionych albo na liście stacji. Zapis pozostaje w pamięci, a nowy test go zastępuje. Przed zamknięciem Radio+ wyeksportuj dziennik w Ustawienia → Ogólne → Informacje o aplikacji.</string>
+    <string name="wheel_field_help">Na postoju naciśnij Dalej lub Wstecz w ulubionych albo na liście stacji. Zapis pozostaje w pamięci, a nowy test go zastępuje. Przed zamknięciem Radio+ wyeksportuj dziennik w Ustawienia → Ogólne → Pomoc i diagnostyka.</string>
+    <string name="help_title">Pomoc i diagnostyka</string>
+    <string name="help_hint">Test przycisków kierownicy i informacje o radiu.</string>
+    <string name="help_device">Informacje o radiu</string>
+    <string name="help_unknown_radio">Nie rozpoznano fabrycznego radia.</string>
+    <string name="help_restore">Poproś ponownie o sterowanie, jeśli przyciski obsługują inny odtwarzacz.</string>
     <string name="steering_restore_route">Przywróć sterowanie z kierownicy</string>
     <string name="steering_restore_requested">Wysłano żądanie. Naciśnij przycisk Dalej na kierownicy.</string>
     <string name="steering_restore_unavailable">Włącz radio i spróbuj ponownie.</string>

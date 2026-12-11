@@ -54,12 +54,15 @@ returned after reopening the app. Emulator tests cover the remembered restore
 on reopening; they cannot establish which app receives a button press in the
 car. No test7 trace of the failed press has been reviewed yet.
 
-**Parked retest:** With FM playing and Favorites selected, start **Record on
-radio screen (60 s)** under **Settings → General → Steering-wheel buttons**.
+**Parked retest (AF-test9):** With FM playing and Favorites selected, choose
+**Settings → General → Help & troubleshooting → Steering button test**
+and confirm to start the 60-second recording.
 During that recording, use Restore, return to the radio screen, wait a couple
 of seconds, then press steering-wheel Next once and tap the on-screen right
 arrow once. Before closing Radio+, export the support log under **Settings →
-General → About app**. This compares the two inputs against the same list;
+General → Help & troubleshooting**. In AF-test8 the recording is under
+**Steering-wheel buttons**, and export is under **About app**.
+This compares the two inputs against the same list;
 a frequency change alone does not identify which app handled the wheel press.
 
 Steering-wheel mute behavior needs separate testing. Successful volume control

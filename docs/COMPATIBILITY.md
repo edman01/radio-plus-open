@@ -149,7 +149,8 @@ APKs, firmware, or device dumps to a public issue.
 [Report compatibility](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml)
 with your head unit model, firmware, Radio+ version, stock radio package/version,
 and what works or does not. Development builds show the detected radio under
-**Settings → General → About app**.
+**Settings → General → Help & troubleshooting → Radio information** in AF-test9,
+or **Settings → General → About app** in earlier builds.
 Do not include device identifiers or account information.
 
 [Back to Radio+](../README.md)

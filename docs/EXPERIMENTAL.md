@@ -124,7 +124,8 @@ This is a limited device-test preview, not full Junsun V7-equivalent support.
 Do not install replacement stock APKs or change factory settings to force it.
 
 The opt-in test APK includes a bounded, persistent technical log. To send it:
-reproduce the issue, open **Settings → General → About app → Export support log**,
+reproduce the issue, open **Settings → General → Help & troubleshooting → Export support log**
+(**General → About app** on Community Beta 6),
 then save the text file and attach it to your report. The report includes detected
 APK fingerprints, tuner/source states, tuning/scan outcomes, sanitized app crash
 locations and suggested next checks. For a wheel test, try the keys in the
@@ -203,7 +204,8 @@ requires RadioService **2.4.2** and KernelService **2.6.2**, inspected in
   can complete delayed initialization/unmute work after an audio-source change;
   a safe cancellation mechanism has not been established. Other types are blocked too.
 - If the pair matches but the tuner type is unsupported, **Settings → General →
-  About app** reports that runtime type. Do not replace firmware or stock services
+  Help & troubleshooting → Radio information** in AF-test9 (**About app** in older builds)
+  reports that runtime type. Do not replace firmware or stock services
   to force recognition.
 
 This is limited experimental touch-control support, **not full Junsun V7-equivalent
@@ -320,7 +322,8 @@ messages. **Do not use Experimental 1 for TS testing:** it used the wrong tuning
 Test while parked, at low volume. Start with manual FM tuning and sound, then
 on-screen favorites, pause/resume, FM/AM selection and switching audio sources.
 Stop if controls behave unexpectedly. **Settings → General → About app** shows
-the app version and detected radio profile.
+the app version. In AF-test9, find the detected profile under
+**General → Help & troubleshooting → Radio information**; older builds show it in About.
 
 [Report your results](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml)
 with the model, firmware, app version and what works or does not.

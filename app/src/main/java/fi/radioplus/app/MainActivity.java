@@ -725,6 +725,7 @@ public final class MainActivity extends Activity implements
                     @Override public void onSensitivity() { showReceptionModeDialog(); }
                     @Override public void onSteeringKeys() { showSteeringKeySetup(); }
                     @Override public void onAbout() { showAboutDialog(); }
+                    @Override public void onHelp() { showHelpDialog(); }
                     @Override public void onAutoStartChanged(boolean enabled) {
                         setAutoStartEnabled(enabled);
                     }
@@ -776,11 +777,11 @@ public final class MainActivity extends Activity implements
         AlertDialog.Builder builder = new AlertDialog.Builder(this)
                 .setTitle(R.string.about_title)
                 .setMessage(getString(R.string.about_version, BuildConfig.VERSION_NAME)
-                        + "\n\n" + PROJECT_URL + "\n\n" + RadioApiFactory.description(this))
+                        + "\n\n" + PROJECT_URL + (RadioApiFactory.selectedIsUnknown()
+                        ? "\n\n" + getString(R.string.help_unknown_radio) : ""))
                 .setPositiveButton(R.string.about_open_github, null)
                 .setNegativeButton(R.string.settings_back, null);
-        if (BuildConfig.REGLINK_STOCK_ASSISTED) builder.setNeutralButton(
-                tr("Vie vianmääritysloki", "Export support log"), (ignored, which) -> exportSupportLog());
+
         AlertDialog dialog = builder.create();
         aboutDialog = dialog;
         dialog.setOnDismissListener(ignored -> {
@@ -798,6 +799,27 @@ public final class MainActivity extends Activity implements
                 toast(getString(R.string.about_browser_unavailable));
             }
         });
+    }
+
+    private void showHelpDialog() {
+        boolean exportAvailable = BuildConfig.REGLINK_STOCK_ASSISTED;
+        String test = getString(exportAvailable && WheelFieldTrace.INSTANCE.active()
+                ? R.string.wheel_field_stop : R.string.steering_test_title);
+        String device = getString(R.string.help_device);
+        String[] items = exportAvailable
+                ? new String[]{test, device, getString(R.string.support_log_export)} : new String[]{test, device};
+        showCarDialog(new AlertDialog.Builder(this).setTitle(R.string.help_title)
+                .setItems(items, (dialog, index) -> {
+                    if (index == 0) {
+                        if (exportAvailable) fieldTest(); else showSteeringDiagnostics();
+                    } else if (index == 1) {
+                        showCarDialog(new AlertDialog.Builder(this).setTitle(R.string.help_device)
+                                .setMessage(RadioApiFactory.description(this))
+                                .setNegativeButton(R.string.settings_back, null));
+                    } else {
+                        exportSupportLog();
+                    }
+                }).setNegativeButton(R.string.settings_back, null));
     }
 
     private void exportSupportLog() {
@@ -838,24 +860,14 @@ public final class MainActivity extends Activity implements
             return;
         }
         boolean repair = !debugPreview && RadioPlaybackService.supportsWheelRouteRepair();
-        if (repair || BuildConfig.AF_TEST) {
-            java.util.ArrayList<String> items = new java.util.ArrayList<>();
-            if (repair) items.add(getString(R.string.steering_restore_route));
-            if (BuildConfig.AF_TEST) items.add(getString(WheelFieldTrace.INSTANCE.active()
-                    ? R.string.wheel_field_stop : R.string.wheel_field_start));
-            items.add(getString(R.string.steering_test_buttons));
-            items.add(getString(R.string.steering_open_settings));
-            AlertDialog options = new AlertDialog.Builder(this).setTitle(R.string.settings_steering)
-                    .setItems(items.toArray(new String[0]),
-                            (ignored, which) -> {
-                                if (repair && which == 0) toast(getString(RadioPlaybackService.requestWheelRouteRepair()
-                                        ? R.string.steering_restore_requested : R.string.steering_restore_unavailable));
-                                else if (BuildConfig.AF_TEST && which == (repair ? 1 : 0)) fieldTest();
-                                else if (which == items.size() - 2) showSteeringDiagnostics();
-                                else showSteeringAccessSetup();
-                            }).setNegativeButton(R.string.settings_back, null).create();
-            options.show();
-            styleCarDialog(options);
+        if (repair) {
+            showCarDialog(new AlertDialog.Builder(this).setTitle(R.string.settings_steering)
+                    .setItems(new String[]{getString(R.string.steering_restore_route),
+                            getString(R.string.steering_open_settings)}, (ignored, which) -> {
+                        if (which == 0) toast(getString(RadioPlaybackService.requestWheelRouteRepair()
+                                ? R.string.steering_restore_requested : R.string.steering_restore_unavailable));
+                        else showSteeringAccessSetup();
+                    }).setNegativeButton(R.string.settings_back, null));
             return;
         }
         showSteeringAccessSetup();
@@ -895,8 +907,6 @@ public final class MainActivity extends Activity implements
                         toast(getString(R.string.steering_settings_unavailable));
                     }
                 })
-                .setNeutralButton(getString(R.string.steering_test_buttons), (ignored, which) ->
-                        showSteeringDiagnostics())
                 .setNegativeButton(R.string.settings_back, null).create();
         dialog.show();
         styleCarDialog(dialog);

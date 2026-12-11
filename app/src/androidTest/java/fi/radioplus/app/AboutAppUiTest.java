@@ -123,8 +123,10 @@ public final class AboutAppUiTest {
                 assertNotNull("Localized About title", title);
                 TextView message = about.findViewById(android.R.id.message);
                 assertEquals(activity.getString(R.string.about_version, BuildConfig.VERSION_NAME)
-                        + "\n\n" + PROJECT_URL + "\n\n" + RadioApiFactory.description(activity),
+                        + "\n\n" + PROJECT_URL + (RadioApiFactory.selectedIsUnknown()
+                        ? "\n\n" + activity.getString(R.string.help_unknown_radio) : ""),
                         message.getText().toString());
+                assertFalse(about.getButton(AlertDialog.BUTTON_NEUTRAL).isShown());
                 assertTextFits(title);
                 assertTextFits(message); // Full measured text may live inside a scrolling viewport.
                 assertEquals(activity.getString(R.string.about_open_github),
@@ -140,6 +142,34 @@ public final class AboutAppUiTest {
             assertTrue(((RadioSettingsDialog) field(MainActivity.class,
                     "settingsDialog", activity)).isShowing());
         }
+        assertNoPlayback();
+    }
+
+    @Test public void generalHelpHoldsDiagnosticsSeparatelyFromRadioControls() {
+        assumeTrue(android.os.Build.VERSION.SDK_INT >= 29);
+        openAboutThroughSettings();
+        clickAboutButton(AlertDialog.BUTTON_NEGATIVE);
+        RadioSettingsDialog settings = (RadioSettingsDialog) field(MainActivity.class, "settingsDialog", activity);
+        assertNull(settings.findViewById(R.id.settings_af));
+        clickSettingsAction(settings, R.id.settings_help);
+        instrumentation.runOnMainSync(() -> {
+            for (View root : WindowInspector.getGlobalWindowViews()) {
+                if (findText(root, activity.getString(R.string.help_device)) == null) continue;
+                assertNotNull(findText(root, activity.getString(R.string.steering_test_title)));
+                assertEquals(BuildConfig.REGLINK_STOCK_ASSISTED,
+                        findText(root, activity.getString(R.string.support_log_export)) != null);
+                assertNull(findText(root, activity.getString(R.string.steering_restore_route)));
+                return;
+            }
+            fail("Help must offer radio details and a single button test");
+        });
+        clickChildBack();
+        instrumentation.runOnMainSync(() -> {
+            findText(settings.getWindow().getDecorView(), activity.getString(R.string.settings_radio)).performClick();
+            settings.updateAf(true, false, false);
+            assertNotNull(settings.findViewById(R.id.settings_af));
+            assertNull(settings.findViewById(R.id.settings_help));
+        });
         assertNoPlayback();
     }
 

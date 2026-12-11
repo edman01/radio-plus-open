@@ -354,6 +354,10 @@ final class RadioApiFactory {
                 || (detection.profile.isAssistedReglink() && liveReglink())
                 || (detection.profile.isNwd() && api != null && api.asBinder().isBinderAlive() && api.supportsScanning()));
     }
+    static boolean selectedIsUnknown() {
+        Detection detection = latest;
+        return detection != null && detection.profile == RadioBackendProfile.UNKNOWN;
+    }
     static boolean selectedSupportsLocalMode() {
         Detection detection = latest;
         return (selectedSupportsScanning() && !selectedUsesReglink())

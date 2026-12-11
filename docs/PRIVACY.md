@@ -11,7 +11,8 @@ proof of a diagnosis or audible reception.
 
 No device identifiers, location, contact details, station names, typed text,
 logos, document URIs or full Android logcat are collected by this logger. It does
-not transmit anything. Export requires **About app → Export support log**, an
+not transmit anything. Export requires **Export support log** (under **General → About app**
+in Beta 6, or **General → Help & troubleshooting** in AF-test9), an
 explanation/confirmation and a save location chosen through Android's document
 picker. You decide whether and where to send that exported text file. Uninstalling
 or clearing app data removes the private log; separately exported copies remain

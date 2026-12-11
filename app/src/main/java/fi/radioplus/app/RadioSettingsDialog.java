@@ -30,6 +30,7 @@ final class RadioSettingsDialog extends Dialog {
         void onSensitivity();
         void onSteeringKeys();
         void onAbout();
+        default void onHelp() { }
         void onAutoStartChanged(boolean enabled);
         default void onAfChanged(boolean enabled) { }
         default void onFactoryRadio() { }
@@ -177,10 +178,12 @@ final class RadioSettingsDialog extends Dialog {
                     AppLanguage.displayName(activity),
                     listener::onLanguage);
             addAction(R.id.settings_steering, R.string.settings_steering,
-                    R.string.settings_steering_hint, listener::onSteeringKeys);
+                    RadioPlaybackService.supportsWheelRouteRepair()
+                            ? R.string.help_restore : R.string.settings_steering_hint, listener::onSteeringKeys);
             addAction(R.id.settings_about, R.string.settings_about,
                     activity.getString(R.string.about_version, BuildConfig.VERSION_NAME),
                     listener::onAbout);
+            addAction(R.id.settings_help, R.string.help_title, R.string.help_hint, listener::onHelp);
         }
     }
 

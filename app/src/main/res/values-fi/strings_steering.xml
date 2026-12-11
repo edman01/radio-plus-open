@@ -2,7 +2,12 @@
 <resources>
     <string name="wheel_field_start">Tallenna radionäkymässä (60 s)</string>
     <string name="wheel_field_stop">Lopeta radionäkymän tallennus</string>
-    <string name="wheel_field_help">Pysäköi auto. Paina ratista Seuraava tai Edellinen Suosikeissa tai Asemalistassa. Testi kestää 60 sekuntia ja säilyy muistissa. Uusi testi korvaa edellisen. Ennen kuin suljet Radio+:n, valitse Asetukset → Yleiset → Tietoja sovelluksesta → Vie vianmääritysloki.</string>
+    <string name="wheel_field_help">Pysäköi auto. Paina ratista Seuraava tai Edellinen Suosikeissa tai Asemalistassa. Testi kestää 60 sekuntia ja säilyy muistissa. Uusi testi korvaa edellisen. Ennen kuin suljet Radio+:n, valitse Asetukset → Yleiset → Ohje ja vianmääritys → Vie vianmääritysloki.</string>
+    <string name="help_title">Ohje ja vianmääritys</string>
+    <string name="help_hint">Rattipainiketesti ja radion tiedot.</string>
+    <string name="help_device">Radion tiedot</string>
+    <string name="help_unknown_radio">Vakioradiota ei tunnistettu.</string>
+    <string name="help_restore">Pyydä rattiohjausta takaisin, jos painikkeet ohjaavat toista soitinta.</string>
     <string name="steering_restore_route">Palauta rattiohjaus</string>
     <string name="steering_restore_requested">Rattiohjausta pyydetty. Kokeile ratin Seuraava-painiketta.</string>
     <string name="steering_restore_unavailable">Käynnistä radion toisto ja yritä uudelleen.</string>
