@@ -268,6 +268,87 @@ public final class UiRadioAdoptionTest {
         return (String) field(RadioPlaybackService.class, "routingPulseStatus", service);
     }
 
+    @Test public void rememberedRepairReturnsOnWarmResumeWithoutSelectingAStation() throws Exception {
+        verifiedV7();
+        openUi();
+        assertAdoptedWithoutAudioWrites(claimId());
+        instrumentation.runOnMainSync(RadioPlaybackService::noteUiResumed);
+        drain();
+        assertFalse("No automatic repair before the user opts in", sawPcm);
+        instrumentation.runOnMainSync(() -> assertTrue(RadioPlaybackService.requestWheelRouteRepair()));
+        await(() -> AutoStartPreferences.remembersWheelRestore(context), "Repair was not remembered");
+        long first = claimId();
+        instrumentation.runOnMainSync(RadioPlaybackService::noteUiBackgrounded);
+        android.media.AudioTrack stock = ForegroundFmKeyTrack.open();
+        try {
+            assertNotNull(stock);
+            await(() -> !audio.getActivePlaybackConfigurations().isEmpty(), "Stock PCM not active");
+            instrumentation.runOnMainSync(() -> {
+                RadioPlaybackService.ensureRunningForUi(context);
+                RadioPlaybackService.noteUiResumed();
+                RadioPlaybackService.noteUiResumed();
+            });
+            await(() -> "holding-foreground-fm".equals(pulseStatus()), "Warm return never restored the keys");
+            assertEquals("Only one repair per visible session", first + 1, claimId());
+            assertNoAudioWrites();
+            instrumentation.runOnMainSync(RadioPlaybackService::noteUiBackgrounded);
+            assertEquals("foreground-fm-released", pulseStatus());
+            source.packageName = "com.google.android.apps.youtube.music";
+            instrumentation.runOnMainSync(RadioPlaybackService::noteUiResumed);
+            await(() -> "skipped-external-source".equals(pulseStatus()), "Warm return did not yield to music");
+            assertNull(field(RadioPlaybackService.class, "foregroundFmKeys", service));
+            assertNoAudioWrites();
+        } finally {
+            instrumentation.runOnMainSync(RadioPlaybackService::noteUiBackgrounded);
+            ForegroundFmKeyTrack.close(stock);
+        }
+    }
+
+    @Test public void rememberedColdOpenAlsoRestoresWithStockPcmAlreadyPlaying() throws Exception {
+        verifiedV7();
+        AutoStartPreferences.rememberWheelRestore(context);
+        android.media.AudioTrack stock = ForegroundFmKeyTrack.open();
+        try {
+            assertNotNull(stock);
+            await(() -> !audio.getActivePlaybackConfigurations().isEmpty(), "Stock PCM not active");
+            instrumentation.runOnMainSync(RadioPlaybackService::noteUiResumed); // Route not adopted yet.
+            openUi();
+            await(() -> "holding-foreground-fm".equals(pulseStatus()), "Cold foreground open waited for silence");
+            assertNoAudioWrites();
+        } finally {
+            instrumentation.runOnMainSync(RadioPlaybackService::noteUiBackgrounded);
+            ForegroundFmKeyTrack.close(stock);
+        }
+    }
+
+    @Test public void rememberedColdOpenDoesNotActivateFmOverAnotherPlayer() throws Exception {
+        assertRememberedOpenLeavesPcmAlone("com.google.android.apps.youtube.music");
+    }
+
+    @Test public void rememberedColdOpenDoesNotClaimUnknownActiveAudio() throws Exception {
+        assertRememberedOpenLeavesPcmAlone("");
+    }
+
+    private void assertRememberedOpenLeavesPcmAlone(String activeSource) throws Exception {
+        verifiedV7();
+        AutoStartPreferences.rememberWheelRestore(context);
+        source.packageName = activeSource;
+        android.media.AudioTrack music = ForegroundFmKeyTrack.open();
+        try {
+            assertNotNull(music);
+            await(() -> !audio.getActivePlaybackConfigurations().isEmpty(), "Music PCM not active");
+            instrumentation.runOnMainSync(RadioPlaybackService::noteUiResumed);
+            openUi();
+            await(() -> (Long) field(RadioPlaybackService.class, "playbackRequestRevision", service) >= 2L
+                    && !RadioPlaybackService.isPlaybackRequested(), "Cold open did not leave music alone");
+            drain();
+            assertNoAudioWrites();
+        } finally {
+            instrumentation.runOnMainSync(RadioPlaybackService::noteUiBackgrounded);
+            ForegroundFmKeyTrack.close(music);
+        }
+    }
+
     @Test public void audibleV7AutoStartAdoptsThenRestoresWithoutAStationTap() throws Exception {
         verifiedV7();
         AutoStartPreferences.setEnabled(context, true);
