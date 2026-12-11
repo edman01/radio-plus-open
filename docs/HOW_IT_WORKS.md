@@ -83,8 +83,9 @@ If the only conflicting evidence is an old poll, navigation follows the live
 tuner just as it did in Community Beta 5.
 An already active V7 radio route is not requested again on a wheel step,
 screen arrow or station tile. Opening an already audible radio adopts its tuning and
-audio unchanged. With Auto-start off and no remembered repair, the first deliberate
-station selection can register Radio+ for media buttons.
+audio unchanged. In AF-test10, tapping a station in Favorites or Stations tunes FM
+without starting a silent Android track to claim media buttons. If the buttons
+control another player, use **Restore steering-wheel controls**.
 A frequency change alone is not a button press. In experimental builds, the
 **Export support log** report (under **General → Help & troubleshooting** in AF-test9,
 **General → About app** in Community Beta 6) distinguishes observed tuner changes
@@ -103,7 +104,9 @@ If the V7 steering test shows only tuner changes (`keys=0`), leave the radio
 playing. Under **Settings → General → Steering-wheel buttons → Restore
 steering-wheel controls**, Radio+ can ask Android to route media buttons to it
 again. This does not enable accessibility, change presets, tune a station or
-request audio focus. It uses one short local audio marker, then releases it.
+request audio focus. With no competing playback it uses a short local audio
+marker. If Android audio is already playing on a confirmed V7 FM route, an
+explicit restore can instead hold a silent track while the radio is in front.
 No marker is played repeatedly in the background. A completed request is not
 proof of delivery: test two separate presses against the displayed list while
 parked. This cannot redirect keys handled entirely inside the head unit.

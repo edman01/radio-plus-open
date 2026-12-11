@@ -65,6 +65,13 @@ General → Help & troubleshooting**. In AF-test8 the recording is under
 This compares the two inputs against the same list;
 a frequency change alone does not identify which app handled the wheel press.
 
+**AF-test10 touchscreen check (Junsun V7):** While parked with FM already playing,
+tap the adjacent station tile once. Leave the screen untouched for five seconds.
+The selected station should remain audible and selected. If it goes silent or
+changes again, note the station you tapped and the one you heard, then export
+the support log from **Settings → General → Help & troubleshooting**. There is
+no need to press a steering-wheel button or restore controls for this check.
+
 Steering-wheel mute behavior needs separate testing. Successful volume control
 does not establish compatibility with every steering command. Behavior depends
 on how the firmware routes button events; test while parked.

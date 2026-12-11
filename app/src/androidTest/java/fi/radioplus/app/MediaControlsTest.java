@@ -615,7 +615,7 @@ public final class MediaControlsTest {
         verifyV7Profile();
         long coldClaim = routingClaimId();
         expectTune(() -> RadioPlaybackService.tuneStation(context, ALPHA, true), ALPHA);
-        awaitRoutingClaimCompleted(coldClaim, 3);
+        assertEquals("Cold station selection must not schedule a PCM claim", coldClaim, routingClaimId());
         long claim = routingClaimId();
         int routes = tuner.routeRequests, focus = tuner.focusRequests;
         expectTune(() -> RadioPlaybackService.tuneStation(context, BRAVO, true), BRAVO);
@@ -635,7 +635,7 @@ public final class MediaControlsTest {
         long coldClaim = routingClaimId();
         assertEquals(0, tuner.routeRequests);
         expectTune(() -> RadioPlaybackService.tuneStation(context, ALPHA, true), ALPHA);
-        awaitRoutingClaimCompleted(coldClaim, 3);
+        assertEquals("Only explicit repair may claim the keys here", coldClaim, routingClaimId());
         int routes = tuner.routeRequests;
         instrumentation.runOnMainSync(() -> {
             assertTrue(RadioPlaybackService.requestWheelRouteRepair());
@@ -689,6 +689,8 @@ public final class MediaControlsTest {
                         log.contains("ms HCN_LIST_STEP a=1 b=" + (fav ? 3 : 2)));
                 assertTrue(log.contains("ms HCN_WHEEL_RESULT a=1 b=0"));
                 assertTrue(log.contains("ms HCN_WHEEL_RESULT a=2 b=0"));
+                assertTrue(log.contains("ms HCN_UI_TILE a=1 b=" + (fav ? 3 : 2)));
+                assertTrue(log.contains("ms HCN_LIST_SLOTS a=2 b=3"));
             }
         }
         assertEquals(0, tuner.seekCalls);
@@ -812,7 +814,8 @@ public final class MediaControlsTest {
         verifyV7Profile();
         long firstClaim = routingClaimId();
         expectTune(() -> RadioPlaybackService.tuneStation(context, ALPHA, true), ALPHA);
-        awaitRoutingClaimCompleted(firstClaim, 3); // cold-start wheel routing is unchanged
+        SystemClock.sleep(900L);
+        assertEquals("Cold tile selection must not also claim the wheel", firstClaim, routingClaimId());
         for (boolean launcher : new boolean[]{true, false}) {
             RadioPlaybackService.pause(context);
             await(() -> controller.getPlaybackState().getState() == PlaybackState.STATE_PAUSED, "Pause not published");
@@ -845,7 +848,9 @@ public final class MediaControlsTest {
         catalog.replaceOrder(Arrays.asList(ALPHA, CHARLIE, BRAVO, DELTA));
         long initialClaim = routingClaimId();
         expectTune(() -> RadioPlaybackService.tuneStation(context, ALPHA, true), ALPHA);
-        awaitRoutingClaimCompleted(initialClaim, 3);
+        instrumentation.runOnMainSync(() -> assertTrue(RadioPlaybackService.requestWheelRouteRepair()));
+        await(() -> routingClaimId() > initialClaim && "completed".equals(
+                field(RadioPlaybackService.class, "routingPulseStatus", service)), "Explicit repair did not complete");
         RadioPlaybackService.pause(context);
         await(() -> controller.getPlaybackState().getState() == PlaybackState.STATE_PAUSED, "Pause not published");
         controls().play();

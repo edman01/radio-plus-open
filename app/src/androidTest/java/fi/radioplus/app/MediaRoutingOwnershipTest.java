@@ -320,15 +320,15 @@ public final class MediaRoutingOwnershipTest {
         }
     }
 
-    @Test public void returningFavoriteTakesKeysBackFromAnotherUidWithoutRestartingStock() throws Exception {
+    @Test public void returningFavoriteLeavesKeysAloneUntilExplicitRepair() throws Exception {
         verifyReturningFavorite(false, false);
     }
 
-    @Test public void v7ConfirmedTileRecoversTwoSystemNextsWhileOtherUidKeepsPlaying() throws Exception {
+    @Test public void explicitRepairAfterTileRecoversTwoSystemNextsWhileOtherUidKeepsPlaying() throws Exception {
         verifyReturningFavorite(true, false);
     }
 
-    @Test public void v7ConfirmedTileStillRecoversBothNextsWhenSourceAppearsAfterTune() throws Exception {
+    @Test public void explicitRepairRecoversBothNextsWhenSourceAppearsAfterTune() throws Exception {
         verifyReturningFavorite(true, true);
     }
 
@@ -353,11 +353,12 @@ public final class MediaRoutingOwnershipTest {
             long claim = (Long) field(RadioPlaybackService.class, "routingClaimId", service);
             int routes = tuner.routeRequests, focus = tuner.focusRequests, releases = tuner.focusReleases;
             RadioPlaybackService.tuneStation(context, ALPHA, true);
-            if (lateSource) {
-                await(() -> "waiting-for-quiet".equals(pulseStatus()), "Busy, unknown source must be left alone");
-                assertEquals(EXTERNAL_FIXTURE_PACKAGE, sessions.getMediaKeyEventSessionPackageName());
-                hcn.packageGetterAvailable = true;
-            }
+            await(() -> tuner.tunes().contains(ALPHA), "Station tap never reached the tuner");
+            SystemClock.sleep(1_200L);
+            assertEquals(claim, (long) (Long) field(RadioPlaybackService.class, "routingClaimId", service));
+            assertEquals(EXTERNAL_FIXTURE_PACKAGE, sessions.getMediaKeyEventSessionPackageName());
+            if (lateSource) hcn.packageGetterAvailable = true;
+            instrumentation.runOnMainSync(() -> assertTrue(RadioPlaybackService.requestWheelRouteRepair()));
             await(() -> controller.getSessionToken().equals(sessions.getMediaKeyEventSession())
                     && (held ? "holding-foreground-fm" : "completed").equals(pulseStatus())
                     && audio.getActivePlaybackConfigurations().size() == (held ? 2 : 0),

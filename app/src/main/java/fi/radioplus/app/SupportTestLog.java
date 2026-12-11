@@ -16,7 +16,8 @@ final class SupportTestLog {
     enum Event { START, DETECTED, CONNECTED, CAPABILITIES, BIND_ERROR, SOURCE, TUNE_REQUEST, TUNE_CONFIRMED,
         SCAN_REQUEST, SCAN_RESULTS, COMMAND_REJECTED, ENDPOINT_ERROR, OWNER_STABLE, ROUTE, MIX_FLAGS, ROUTE_ACTION,
         BAND_RECALL, TUNE_READBACK, LAUNCHER_PRESET, SESSION_ARROW, WHEEL_LISTENER, WHEEL_OBSERVED, WHEEL_ARROW,
-        HCN_RF_CHANGE, HCN_LIST_STEP, HCN_WHEEL_RESULT, RDS_SCAN_CACHE, HCN_ROUTE_REPAIR, HCN_REPAIR_CHECK, HCN_REPAIR_CANCEL, HCN_REPAIR_TAIL, HCN_BUSY_TILE_CLAIM, HCN_FM_KEY_TRACK }
+        HCN_RF_CHANGE, HCN_LIST_STEP, HCN_WHEEL_RESULT, RDS_SCAN_CACHE, HCN_ROUTE_REPAIR, HCN_REPAIR_CHECK, HCN_REPAIR_CANCEL, HCN_REPAIR_TAIL, HCN_BUSY_TILE_CLAIM, HCN_FM_KEY_TRACK,
+        HCN_UI_TILE, HCN_LIST_SLOTS }
     enum Problem {
         STOCK_APK_UNKNOWN("The installed stock APK is not recognized. Send the stock radio/services APKs from this same firmware; do not replace them."),
         STOCK_COMBINATION("The three Reglink APKs do not match an inspected set. Send all three installed APKs from the same unit."),
@@ -152,7 +153,8 @@ final class SupportTestLog {
                 + "65/66=firmware previous/next notice, not proof Radio+ was offered the key. "
                 + "WHEEL_ARROW: 65/66, b=queued by Radio+ (1) or passed through (0). "
                 + "No notice is inconclusive; some CAN paths bypass the key dispatcher.\n"
-                + "HCN_RF_CHANGE: observed frequency change only, not evidence of a button. "
+                + "HCN_RF_CHANGE: observation only, not a command; a=list slot (0=not listed), b=1 stations, 2 favorites, 0 legacy/unknown. "
+                + "HCN_UI_TILE: a=tapped slot; b mask 1=favorites, 2=tuner confirmed. HCN_LIST_SLOTS: a=origin, b=expected neighbour; slots start at 1, 0=not listed.\n"
                 + "HCN_LIST_STEP: a=next (1) or previous (-1); b mask: 1=favorites (else stations), 2=timed key. "
                 + "HCN_WHEEL_RESULT: a=1 already on neighbour, 2 tuned, 0 unconfirmed, -1 unknown origin.\n"
                 + "HCN_ROUTE_REPAIR: requested (1), local marker completed (2), skipped/failed (0); b=0 repair button, 1 first station selection after adoption, 2 startup/wake, 3 first selection on return, 4 remembered foreground reopen, 5 foreground playback selection. Not proof of key delivery.\n"
