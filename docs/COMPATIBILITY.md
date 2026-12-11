@@ -98,6 +98,21 @@ experimental, not confirmed on hardware. Automatic scan, station seek and
 Radio+ steering-wheel navigation are unavailable.
 See [functions, limits and OpenRadioFM source credit](EXPERIMENTAL.md#development-build-0161-dev34--spd--junsun-v9-plus).
 
+### HIZPO/ASSURET QS8 (issue #3)
+
+**New experimental profile; not included in Community Beta 6.** The
+[QS8 report](https://github.com/edman01/radio-plus-open/issues/3) identifies
+`K4811_NWD_S212851.20260507.044024`, but the reporter's installed services
+are **RadioService 2.3.5 + KernelService 2.5.5**, not the earlier K4811 pair.
+Radio+ checks both exact APKs and reads the tuner type before sending commands.
+Only MCU type **0** is enabled. Keep the original services installed.
+
+Try manual tuning to a known FM station while parked; check both the frequency
+and audible playback. Automatic scan/seek and Radio+ steering controls are not
+implemented for this profile. If the diagnostic reports another tuner type,
+report that number rather than replacing the factory apps. Physical operation
+on the reporter's QS8 has not yet been confirmed.
+
 ## Under investigation
 
 - Xtrons IAP12CTS / IA series

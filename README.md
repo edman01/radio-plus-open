@@ -49,6 +49,10 @@ See [which features are available on each profile](docs/EXPERIMENTAL.md). Do not
 
 ### Request support for another head unit
 
+Testing a **HIZPO/ASSURET QS8**? The [new experimental QS8 profile](docs/COMPATIBILITY.md#hizpoassuret-qs8-issue-3)
+targets RadioService 2.3.5 + KernelService 2.5.5 with an MCU type 0 tuner.
+It is not in the Beta 6 download yet.
+
 Tell me your head unit’s make, model, and firmware build number. The most useful starting point is an official download link for the exact firmware installed on your unit. If you can’t get the firmware, start with the factory radio app’s APK and, if your unit has a separate radio service, its APK too. On some units I may also need the tuner or audio service APK from the same firmware.
 
 Include the firmware link or list the APKs you can provide in your report. We can arrange to share the files separately. [Open a compatibility report](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) · [Find your factory radio’s package name and version](docs/COMPATIBILITY.md#identify-your-stock-radio)
