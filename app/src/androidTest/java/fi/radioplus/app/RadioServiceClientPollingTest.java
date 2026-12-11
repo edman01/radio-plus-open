@@ -260,6 +260,28 @@ public final class RadioServiceClientPollingTest {
         } finally { f.close(); }
     }
 
+    @Test public void queuedRdsTuneYieldsToManualStationBeforeWritingToTuner() throws Exception {
+        Fixture f = new Fixture();
+        K4811InteropTest.Endpoint endpoint = new K4811InteropTest.Endpoint();
+        setService(f.client, new NwdRadioApi(RadioBackendProfile.NWD_G5_242, endpoint, endpoint.audio.routing));
+        CountDownLatch release = new CountDownLatch(1);
+        ExecutorService executor = actionExecutor(f.client);
+        try {
+            Future<Boolean> blocker = executor.submit(() -> release.await(5, TimeUnit.SECONDS));
+            f.client.tuneTo(0, 101700, StationNameResolutionPolicy.beginScan());
+            f.client.tuneTo(0, 98100); // The user's choice is already tuned.
+            release.countDown();
+            assertTrue(blocker.get(3, TimeUnit.SECONDS));
+            awaitActions(executor);
+            f.idle();
+            assertEquals(0L, endpoint.count(1));
+            assertTrue(f.errors.isEmpty());
+        } finally {
+            release.countDown();
+            f.close();
+        }
+    }
+
     @Test public void explicitSameFrequencyTuneDeliversFreshUnchangedHardwareState() throws Exception {
         Fixture f = new Fixture(); K4811InteropTest.Endpoint endpoint = new K4811InteropTest.Endpoint();
         setService(f.client, new NwdRadioApi(RadioBackendProfile.NWD_G5_242,

@@ -1,10 +1,26 @@
 package fi.radioplus.app;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
+import java.util.function.BooleanSupplier;
 import org.junit.Test;
 
 public final class StationNameResolutionPolicyTest {
+    @Test
+    public void pendingNameAndReturnTunesYieldToPlaybackOrANewerScan() {
+        BooleanSupplier first = StationNameResolutionPolicy.beginScan();
+        BooleanSupplier second = StationNameResolutionPolicy.beginScan();
+        assertFalse(first.getAsBoolean());
+        assertTrue(second.getAsBoolean());
+
+        StationNameResolutionPolicy.userSelectedPlayback();
+        assertFalse(second.getAsBoolean());
+        assertTrue(StationNameResolutionPolicy.beginScan().getAsBoolean());
+        assertFalse(second.getAsBoolean());
+    }
+
     @Test
     public void waitsForTunerToReachRequestedFrequency() {
         assertEquals(
