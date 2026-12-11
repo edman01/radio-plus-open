@@ -31,6 +31,8 @@ final class RadioSettingsDialog extends Dialog {
         void onSteeringKeys();
         void onAbout();
         void onAutoStartChanged(boolean enabled);
+        default void onAfChanged(boolean enabled) { }
+        default void onFactoryRadio() { }
     }
 
     private static final int WHITE = Color.rgb(240, 243, 247);
@@ -39,6 +41,8 @@ final class RadioSettingsDialog extends Dialog {
     private final Activity activity;
     private final Listener listener;
     private Boolean localMode;
+    private Boolean af;
+    private boolean afPending, factoryAf;
     private int selectedCategory;
     private final LinearLayout content;
     private final TextView[] categories = new TextView[2];
@@ -162,6 +166,11 @@ final class RadioSettingsDialog extends Dialog {
                     : localMode ? R.string.settings_local : R.string.settings_dx;
             addAction(R.id.settings_sensitivity, R.string.settings_sensitivity,
                     activity.getString(sensitivity), listener::onSensitivity, localMode == null);
+            if (factoryAf) {
+                addAction(R.id.settings_af, R.string.af_title, R.string.af_factory, listener::onFactoryRadio);
+            } else if (af != null) {
+                addToggle(R.id.settings_af, R.string.af_title, R.string.af_hint, af, listener::onAfChanged);
+            }
         } else {
             section(R.string.settings_general, R.string.settings_general_hint);
             addAction(R.id.settings_language, R.string.settings_language,
@@ -178,6 +187,12 @@ final class RadioSettingsDialog extends Dialog {
     void updateLocalMode(Boolean mode) {
         if (java.util.Objects.equals(localMode, mode)) return;
         localMode = mode;
+        if (selectedCategory == 0) showCategory(0);
+    }
+
+    void updateAf(Boolean confirmed, boolean factory, boolean pending) {
+        if (java.util.Objects.equals(af, confirmed) && factoryAf == factory && afPending == pending) return;
+        af = confirmed; factoryAf = factory; afPending = pending;
         if (selectedCategory == 0) showCategory(0);
     }
 
@@ -266,7 +281,7 @@ final class RadioSettingsDialog extends Dialog {
         row.addView(labels, new LinearLayout.LayoutParams(0, -2, 1));
         TextView state = text(checked ? R.string.settings_toggle_on : R.string.settings_toggle_off,
                 compact ? 16 : 18, WHITE);
-        state.setId(R.id.settings_auto_start_state);
+        if (id == R.id.settings_auto_start) state.setId(R.id.settings_auto_start_state);
         state.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         state.setPadding(dp(4), 0, dp(6), 0);
         row.addView(state, new LinearLayout.LayoutParams(-2, -2));
@@ -299,12 +314,23 @@ final class RadioSettingsDialog extends Dialog {
         toggle.setThumbTintList(null);
         toggle.setThumbDrawable(thumbSlot);
         toggle.setChecked(checked);
+        boolean hardware = id == R.id.settings_af;
+        if (hardware && afPending) toggle.setEnabled(false);
         toggle.setOnCheckedChangeListener((button, enabled) -> {
+            if (hardware) {
+                // The worker will refresh from the tuner. Keep the last confirmed state while waiting.
+                toggle.setChecked(checked);
+                if (!afPending) {
+                    updateAf(checked, false, true);
+                    listener.changed(enabled);
+                }
+                return;
+            }
             state.setText(enabled ? R.string.settings_toggle_on : R.string.settings_toggle_off);
             listener.changed(enabled);
         });
         addTrailingControl(row, toggle, dp(60));
-        row.setOnClickListener(v -> toggle.setChecked(!toggle.isChecked()));
+        row.setOnClickListener(v -> { if (toggle.isEnabled()) toggle.setChecked(!toggle.isChecked()); });
         row.setFocusable(false);
         row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
     }

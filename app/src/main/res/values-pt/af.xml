@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">Frequências alternativas (AF)</string>
+    <string name="af_hint">Permitir que o sintonizador mude para uma frequência FM mais forte da mesma estação.</string>
+    <string name="af_factory">Abrir o rádio de origem para ajustar a função AF.</string>
+    <string name="af_failed">O rádio não confirmou a definição de AF.</string>
+</resources>

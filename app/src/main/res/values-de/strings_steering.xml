@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="wheel_field_start">Im Radiobildschirm aufzeichnen (60 s)</string>
+    <string name="wheel_field_stop">Aufzeichnung beenden</string>
+    <string name="wheel_field_help">Drücke im geparkten Auto in den Favoriten oder der Senderliste auf Weiter oder Zurück. Die Aufzeichnung bleibt im Speicher; ein neuer Test ersetzt sie. Vor dem Schließen von Radio+ unter Einstellungen → Allgemein → App-Info das Diagnoseprotokoll exportieren.</string>
     <string name="steering_restore_route">Lenkradsteuerung wiederherstellen</string>
     <string name="steering_restore_requested">Lenkradsteuerung angefordert. Teste die Weiter-Taste am Lenkrad.</string>
     <string name="steering_restore_unavailable">Starte die Radiowiedergabe und versuche es erneut.</string>

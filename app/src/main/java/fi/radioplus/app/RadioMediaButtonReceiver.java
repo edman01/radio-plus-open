@@ -23,6 +23,7 @@ public final class RadioMediaButtonReceiver extends BroadcastReceiver {
         if (event == null) {
             return;
         }
+        WheelFieldTrace.INSTANCE.input(WheelFieldTrace.Input.RECEIVER, event);
         SteeringDiagnosticTrace.get().key("receiver", event.getKeyCode(),
                 event.getAction(), event.getMetaState(), event.getRepeatCount(),
                 event.getScanCode(), event.getFlags(), event.getSource(), event.getDownTime(), event.getEventTime());

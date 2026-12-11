@@ -841,6 +841,8 @@ public final class MediaControlsTest {
         org.junit.Assume.assumeTrue("Requires an isolated emulator with no competing media player",
                 "true".equals(InstrumentationRegistry.getArguments().getString("v7SystemWheel")));
         verifyV7Profile();
+        favorites.replaceOrder(Arrays.asList(ALPHA, BRAVO, DELTA));
+        catalog.replaceOrder(Arrays.asList(ALPHA, CHARLIE, BRAVO, DELTA));
         long initialClaim = routingClaimId();
         expectTune(() -> RadioPlaybackService.tuneStation(context, ALPHA, true), ALPHA);
         awaitRoutingClaimCompleted(initialClaim, 3);
@@ -855,12 +857,15 @@ public final class MediaControlsTest {
         for (boolean fav : new boolean[]{true, false}) {
             navigation.setFavoritesSelected(fav);
             int index = 0;
-            for (int key : new int[]{KeyEvent.KEYCODE_MEDIA_NEXT, KeyEvent.KEYCODE_MEDIA_PREVIOUS}) {
+            FavoriteStation[] path = fav ? new FavoriteStation[]{BRAVO, DELTA, BRAVO, ALPHA}
+                    : new FavoriteStation[]{CHARLIE, BRAVO, CHARLIE, ALPHA};
+            for (int key : new int[]{KeyEvent.KEYCODE_MEDIA_NEXT, KeyEvent.KEYCODE_MEDIA_NEXT,
+                    KeyEvent.KEYCODE_MEDIA_PREVIOUS, KeyEvent.KEYCODE_MEDIA_PREVIOUS}) {
                 int initialWrites = tuner.tunes().size();
                 long down = SystemClock.uptimeMillis();
                 audio.dispatchMediaKeyEvent(key(down, down, KeyEvent.ACTION_DOWN, key, 0, 0));
                 audio.dispatchMediaKeyEvent(key(down, down + 1, KeyEvent.ACTION_UP, key, 0, 0));
-                FavoriteStation expected = index++ == 0 ? (fav ? BRAVO : CHARLIE) : ALPHA;
+                FavoriteStation expected = path[index++];
                 await(() -> metadataMatches(expected), "Untargeted wheel event did not reach the correct list neighbour");
                 waitBeyondMediaKeyFallback();
                 assertActualStation(expected);
@@ -912,6 +917,28 @@ public final class MediaControlsTest {
         sendReceiverKey(key(down, down, KeyEvent.ACTION_DOWN, code, 0, 0));
         if (code == KeyEvent.KEYCODE_MEDIA_NEXT) moveStockTo(nativeTarget);
         sendReceiverKey(key(down, SystemClock.uptimeMillis(), KeyEvent.ACTION_UP, code, 0, 0));
+    }
+
+    @Test public void fieldTraceSeparatesReceivedWheelFromLaterTunerOnlyMovement() throws Exception {
+        verifyV7Profile();
+        navigation.setFavoritesSelected(true);
+        expectTune(() -> RadioPlaybackService.tuneStation(context, ALPHA, true), ALPHA);
+        WheelFieldTrace trace = WheelFieldTrace.INSTANCE;
+        trace.begin(SystemClock.uptimeMillis());
+        try {
+            expectTune(() -> sendReceiverPress(KeyEvent.KEYCODE_MEDIA_NEXT), BRAVO);
+            drainServiceCommands();
+            moveStockTo(CHARLIE);
+            String s = SupportTestLog.exportSnapshot();
+            s = s.substring(s.indexOf("--- Optional 60 s"));
+            assertTrue(s, s.contains("input=RECEIVER dir=next"));
+            assertTrue(s, s.contains("input=SERVICE dir=next"));
+            assertTrue(s, s.contains("origin=1 live=1 expected=2"));
+            assertTrue(s, s.contains("tune-readback list=favorites slot=2"));
+            assertTrue(s, s.contains("tuner-change list=favorites slot=3"));
+            assertEquals(s, s.indexOf("list-step="), s.lastIndexOf("list-step="));
+            assertFalse(s.contains(ALPHA.name));
+        } finally { trace.stop(); }
     }
 
     private void moveStockTo(FavoriteStation nativeTarget) {

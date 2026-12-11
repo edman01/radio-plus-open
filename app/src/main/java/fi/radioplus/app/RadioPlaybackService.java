@@ -65,6 +65,9 @@ public final class RadioPlaybackService extends MediaBrowserService {
     private static final long OEM_GAIN_SETTLE_MS = 650L;
     // The stock session can register again after the ordinary focus/unmute handoff.
     private static final long HCN_STARTUP_SETTLE_MS = 3_000L;
+    // Stock's wheel registration plays a finite silent media file. Its finish
+    // time is not tied to BOOT_COMPLETED or SCREEN_ON. Only observe while busy.
+    private static final long HCN_WHEEL_STARTUP_WINDOW_MS = 30_000L;
     // Junsun's framework exposes these as McuConstant.K_STEP_FORWARD (274)
     // and K_STEP_BACKWARD (275). They are not Android DPAD directions.
     private static final int KEYCODE_JUNSUN_TUNER_NEXT = 274;
@@ -122,8 +125,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
     private volatile long activatedPlaybackEpoch = -1L;
     private volatile boolean uiTakeoverRequired;
     private volatile long routingClaimId;
-    private volatile long uiBackgroundGeneration;
     private volatile AudioTrack foregroundFmKeys;
+    private volatile long uiBackgroundGeneration;
     // Activity can resume before the service or OEM binder exists. Read again on adoption.
     private static volatile boolean radioUiResumed;
     private long restoredUiGeneration = -1L;
@@ -132,7 +135,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
     private IRadioServiceAPI restoredUiEndpoint;
     private volatile long screenSleepGeneration;
     // Coalesce overlapping boot/ACC/UI intents, but not a new sleep cycle or OEM connection.
-    private long lastStartupWheelAt = -10_000L;
+    private long lastStartupWheelAt = -HCN_WHEEL_STARTUP_WINDOW_MS;
     private long lastStartupWheelCycle = -1L;
     private long lastStartupWheelEpoch = -1L;
     private IRadioServiceAPI lastStartupWheelEndpoint;
@@ -528,6 +531,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
         }
         if (Intent.ACTION_MEDIA_BUTTON.equals(action)) {
             KeyEvent event = intent.getParcelableExtra(Intent.EXTRA_KEY_EVENT);
+            WheelFieldTrace.INSTANCE.input(WheelFieldTrace.Input.SERVICE, event);
             handleMediaKeyEvent(event);
             return START_NOT_STICKY;
         }
@@ -590,7 +594,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
         pendingNwdPause = null;
         stopAfterNwdPause = false;
         playbackEpoch++;
-        cancelRoutingClaim();
+        cancelRoutingClaim(4);
         if (runningInstance == this) {
             runningInstance = null;
         }
@@ -624,6 +628,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 if (Intent.ACTION_SCREEN_OFF.equals(action)) {
                     screenSleepGeneration++;
                     releaseForegroundFmKeys();
+                    hcnAdoptedWheelEpoch.set(-1L);
                     hcnWheelHistory = new HcnWheelHistory();
                     hcnResumeEpoch.set(-1L);
                     screenOffAtElapsed = SystemClock.elapsedRealtime();
@@ -1082,6 +1087,11 @@ public final class RadioPlaybackService extends MediaBrowserService {
 
     private boolean activateOemPlayback(IRadioServiceAPI current, boolean explicitTakeover, long epoch,
             boolean startupWheel, long sleepCycle) throws RemoteException {
+        return activateOemPlayback(current, explicitTakeover, epoch, startupWheel, sleepCycle, false);
+    }
+
+    private boolean activateOemPlayback(IRadioServiceAPI current, boolean explicitTakeover, long epoch,
+            boolean startupWheel, long sleepCycle, boolean deferTileClaim) throws RemoteException {
         if (!isCurrentPlayback(epoch, current)) return false;
         if (current instanceof ReglinkRadioApi) {
             // Stock-assisted only: no focus request, source switch, PCM marker,
@@ -1169,7 +1179,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             // The V7 PCM routing handoff is hardware-tested only on HCN.
             // On TS, Android PCM may itself switch the analog source to mode 0.
             // Do not apply that workaround before a TS device test verifies it.
-            if (!startupWheel && radioUiResumed && isVerifiedV7(current)
+            if (!startupWheel && (!deferTileClaim || ownResume) && radioUiResumed && isVerifiedV7(current)
                     && oemRouteActive && (ownResume || requestFocus)) {
                 // Stock can take the media buttons when it unmutes FM, even though
                 // our session survives. Wait for the handoff before claiming keys.
@@ -1178,7 +1188,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 routingPulseStatus = "reused-after-pause";
             } else if (startupWheel) {
                 scheduleRoutingClaim(current, epoch, RoutingReason.STARTUP, sleepCycle);
-            } else if (RadioApiFactory.usesHcnFramework(current)) {
+            } else if (!deferTileClaim && RadioApiFactory.usesHcnFramework(current)) {
                 scheduleRoutingClaim(current, epoch);
             }
         }
@@ -1198,22 +1208,21 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 || health.sourcePackage.startsWith(getPackageName() + "/");
     }
 
-    private void cancelRoutingClaim() {
+    private void cancelRoutingClaim(int cause) {
         routingClaimId++;
         releaseForegroundFmKeys();
+        if (pendingRoutingClaim != null && BuildConfig.AF_TEST) {
+            SupportTestLog.event(SupportTestLog.Event.HCN_REPAIR_CANCEL, cause, 0);
+            if (WheelFieldTrace.INSTANCE.active()) WheelFieldTrace.INSTANCE.line("pending-route-cancelled cause=" + cause);
+        }
         if (pendingRoutingClaim != null) mainHandler.removeCallbacks(pendingRoutingClaim);
         pendingRoutingClaim = null;
     }
 
     private enum RoutingReason {
-        PLAY(0), REPAIR(0), FIRST_UI_TUNE(1), STARTUP(2), UI_REOPEN(4), UI_PLAY(5);
-
+        PLAY(0), REPAIR(0), FIRST_UI_TUNE(1), STARTUP(2), RETURN_UI_TUNE(3), UI_REOPEN(4), UI_PLAY(5);
         final int traceCode;
         RoutingReason(int traceCode) { this.traceCode = traceCode; }
-    }
-
-    private boolean androidMediaPlaying() {
-        return audioManager != null && !audioManager.getActivePlaybackConfigurations().isEmpty();
     }
 
     // Missing getRadioMute() is common on V7. It is not evidence that a cold radio
@@ -1224,17 +1233,28 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 && health.sourceKnown && health.hcnOwnsSource() && !(health.muteKnown && health.muted);
     }
 
+    private boolean androidMediaPlaying() {
+        return audioManager != null && !audioManager.getActivePlaybackConfigurations().isEmpty();
+    }
+
     private synchronized void releaseForegroundFmKeys() {
         AudioTrack previous = foregroundFmKeys;
         foregroundFmKeys = null;
         ForegroundFmKeyTrack.close(previous);
         if (previous != null) {
             routingPulseStatus = "foreground-fm-released";
-            SteeringDiagnosticTrace.get().event("routing-pulse", routingPulseStatus);
+            logForegroundFmTrack(2, routingPulseStatus);
         }
     }
 
-    private void holdForegroundFmKeys(IRadioServiceAPI endpoint, long epoch, BooleanSupplier live) {
+    private void logForegroundFmTrack(int state, String label) {
+        SupportTestLog.event(SupportTestLog.Event.HCN_FM_KEY_TRACK, state, 0);
+        SteeringDiagnosticTrace.get().event("routing-pulse", label);
+        if (WheelFieldTrace.INSTANCE.active()) WheelFieldTrace.INSTANCE.line("key-track=" + label);
+    }
+
+    private void holdForegroundFmKeys(IRadioServiceAPI endpoint, long epoch, BooleanSupplier live,
+            RoutingReason reason) {
         // AudioTrack construction stays off the main thread. A pause/background event
         // during construction invalidates the claim before we publish the new track.
         AudioTrack track = ForegroundFmKeyTrack.open();
@@ -1242,14 +1262,15 @@ public final class RadioPlaybackService extends MediaBrowserService {
             if (!live.getAsBoolean()) { ForegroundFmKeyTrack.close(track); return; }
             if (track == null) {
                 routingPulseStatus = "foreground-fm-failed";
-                SteeringDiagnosticTrace.get().event("routing-pulse", routingPulseStatus);
+                logForegroundFmTrack(0, routingPulseStatus);
                 hcnAdoptedWheelEpoch.set(epoch);
                 return;
             }
             foregroundFmKeys = track;
             routingPulseStatus = "holding-foreground-fm";
-            SteeringDiagnosticTrace.get().event("routing-pulse", routingPulseStatus);
+            logForegroundFmTrack(1, routingPulseStatus);
         }
+        if (reason == RoutingReason.REPAIR) AutoStartPreferences.rememberWheelRestore(this);
         // Observe only; never play the track again to take the keys away from a newer player.
         mainHandler.postDelayed(new Runnable() {
             @Override public void run() {
@@ -1285,11 +1306,13 @@ public final class RadioPlaybackService extends MediaBrowserService {
         boolean repair = reason != RoutingReason.PLAY;
         boolean startup = reason == RoutingReason.STARTUP;
         boolean foreground = reason == RoutingReason.UI_REOPEN || reason == RoutingReason.UI_PLAY;
+        boolean returning = reason == RoutingReason.RETURN_UI_TUNE;
         long sleepAtRequest = screenSleepGeneration;
         int trigger = reason.traceCode;
         BooleanSupplier eligible = () -> isCurrentPlayback(epoch, current)
                 && (!foreground || (radioUiResumed && screenSleepGeneration == sleepAtRequest
                         && oemRouteActive && activatedPlaybackEpoch == epoch))
+                && (!isVerifiedV7(current) || screenSleepGeneration == sleepAtRequest)
                 && (!repair || (isVerifiedV7(current) && (startup
                         ? screenSleepGeneration == generation && oemRouteActive && activatedPlaybackEpoch == epoch
                         : uiBackgroundGeneration == generation)));
@@ -1311,20 +1334,27 @@ public final class RadioPlaybackService extends MediaBrowserService {
             if (startup) {
                 long now = SystemClock.elapsedRealtime();
                 if (lastStartupWheelEndpoint == current && lastStartupWheelEpoch == epoch
-                        && lastStartupWheelCycle == generation && now - lastStartupWheelAt < 10_000L) return;
+                        && lastStartupWheelCycle == generation
+                        && now - lastStartupWheelAt < HCN_WHEEL_STARTUP_WINDOW_MS) return;
                 lastStartupWheelEndpoint = current;
                 lastStartupWheelEpoch = epoch;
                 lastStartupWheelCycle = generation;
                 lastStartupWheelAt = now;
             }
-            hcnAdoptedWheelEpoch.compareAndSet(epoch, -1L);
-            cancelRoutingClaim();
+            // A scheduled or deferred repair has not recovered anything yet. An
+            // explicit, confirmed selection can take over even during the initial settle.
+            if (startup) hcnAdoptedWheelEpoch.set(epoch);
+            else hcnAdoptedWheelEpoch.compareAndSet(epoch, -1L);
+            cancelRoutingClaim(1);
             long claim = routingClaimId;
             BooleanSupplier live = () -> eligible.getAsBoolean() && routingClaimId == claim;
             if (repair) SupportTestLog.event(SupportTestLog.Event.HCN_ROUTE_REPAIR, 1, trigger);
+            if (WheelFieldTrace.INSTANCE.active()) WheelFieldTrace.INSTANCE.line("route=" + reason + " scheduled");
             routingPulseStatus = "scheduled";
             class Attempt implements Runnable {
-                private int remainingQuietChecks = 2;
+                private int previousConditions = -1;
+                private boolean waitedForHcn;
+                private final long deadline = SystemClock.elapsedRealtime() + HCN_WHEEL_STARTUP_WINDOW_MS;
 
                 @Override public void run() {
                     pendingRoutingClaim = null;
@@ -1335,51 +1365,103 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     if (!live.getAsBoolean() || connected != current || commandEpoch != epoch) return;
                     RadioPlaybackHealthReader.Snapshot health = readPlaybackHealth();
                     boolean otherSource = health.sourceKnown && !isRadioOrOwnSource(health);
-                    boolean muted = repair && health.muteKnown && health.muted;
-                    if (foreground && !hasLiveHcnSource(current, epoch, health)) {
+                    boolean v7Play = reason == RoutingReason.PLAY && isVerifiedV7(current);
+                    boolean muted = (repair || v7Play) && health.muteKnown && health.muted;
+                    boolean liveHcn = hasLiveHcnSource(current, epoch, health);
+                    if ((foreground || returning || waitedForHcn) && !liveHcn) {
                         routingPulseStatus = otherSource ? "skipped-external-source" : muted ? "skipped-muted" : "skipped-unconfirmed-source";
-                        Log.i(TAG, "Foreground wheel routing: " + routingPulseStatus);
+                        if (repair) SupportTestLog.event(SupportTestLog.Event.HCN_ROUTE_REPAIR, 0, trigger);
                         return;
                     }
-                    boolean busy = (startup || foreground) && androidMediaPlaying();
-                    if (foreground && busy) {
-                        holdForegroundFmKeys(current, epoch, live);
-                        return;
+                    // The factory service can still be playing its own short media
+                    // track before the OEM source getter is ready. Don't race it
+                    // with our marker merely because the source is unknown.
+                    boolean waitForHcn = v7Play && liveHcn;
+                    boolean busy = (repair || waitForHcn) && androidMediaPlaying();
+                    // The factory radio itself can keep an Android audio track running
+                    // while its analog tuner plays. For a confirmed tile selection or
+                    // explicit wheel repair, waiting for *all* PCM to stop can therefore
+                    // starve the claim. Only override that wait on a positively identified
+                    // live HCN route, and never for an unattended startup or generic Play.
+                    boolean foregroundHcn = repair && !startup && liveHcn;
+                    boolean waitForPcm = busy && !foregroundHcn;
+                    if (repair) {
+                        int conditions = (health.sourceKnown ? 1 : 0) | (otherSource ? 2 : 0) | (muted ? 4 : 0)
+                                | (busy ? 8 : 0) | (health.muteKnown ? 16 : 0);
+                        if (previousConditions != conditions) {
+                            previousConditions = conditions;
+                            SupportTestLog.event(SupportTestLog.Event.HCN_REPAIR_CHECK, conditions, trigger);
+                            if (WheelFieldTrace.INSTANCE.active()) WheelFieldTrace.INSTANCE.line("route=" + reason
+                                    + " sourceKnown=" + health.sourceKnown + " otherSource=" + otherSource
+                                    + " muteKnown=" + health.muteKnown + " muted=" + muted + " startupPcmBusy=" + busy);
+                        }
                     }
-                    if (startup && health.sourceKnown && health.hcnOwnsSource() && (muted || busy)
-                            && remainingQuietChecks-- > 0) {
-                        // Stock may still be registering its media player. Wait without holding up
-                        // the tuner executor, and never emit a marker while someone's audio is active.
-                        routingPulseStatus = "waiting-for-quiet";
-                        mainHandler.post(() -> {
-                            if (!live.getAsBoolean()) return;
-                            pendingRoutingClaim = this;
-                            mainHandler.postDelayed(this, 1_000L);
-                        });
-                        return;
+                    if (!otherSource && (waitForPcm || (startup && muted))) {
+                        // The normal app cannot identify the owner of anonymous PCM. Never
+                        // preempt it in the background. Leave the existing one-shot
+                        // deliberate selection recovery armed while we wait.
+                        long remaining = deadline - SystemClock.elapsedRealtime();
+                        if (remaining > 0) {
+                            if (waitForHcn) waitedForHcn = true;
+                            routingPulseStatus = "waiting-for-quiet";
+                            mainHandler.post(() -> {
+                                if (!live.getAsBoolean()) return;
+                                pendingRoutingClaim = this;
+                                mainHandler.postDelayed(this, Math.min(1_000L, remaining));
+                            });
+                            return;
+                        }
                     }
-                    if (otherSource || muted || busy) {
+                    if (otherSource || muted || waitForPcm) {
+                        if (startup && otherSource) hcnAdoptedWheelEpoch.compareAndSet(epoch, -1L);
+                        if (!otherSource && !muted && waitForPcm && isVerifiedV7(current))
+                            hcnAdoptedWheelEpoch.set(epoch); // Next deliberate tile can retry; no background loop.
                         routingPulseStatus = otherSource ? "skipped-external-source" : muted ? "skipped-muted" : "skipped-active-media";
+                        if (WheelFieldTrace.INSTANCE.active()) WheelFieldTrace.INSTANCE.line("route=" + reason + " result=" + routingPulseStatus);
                         if (repair) SupportTestLog.event(SupportTestLog.Event.HCN_ROUTE_REPAIR, 0, trigger);
                         return; // Never reclaim radio from another app in a delayed callback.
+                    }
+                    if (busy && foregroundHcn) {
+                        SupportTestLog.event(SupportTestLog.Event.HCN_BUSY_TILE_CLAIM, 1, trigger);
+                        if (WheelFieldTrace.INSTANCE.active()) WheelFieldTrace.INSTANCE.line("route=" + reason
+                                + " busy-pcm=confirmed-fm-user-request");
+                        holdForegroundFmKeys(current, epoch, live, reason);
+                        return;
                     }
                     routingPulseStatus = "running";
                     MediaKeyRoutingPulse.Result result = MediaKeyRoutingPulse.run(() -> !live.getAsBoolean());
                     routingPulseStatus = result.status.name().toLowerCase(Locale.ROOT);
+                    if (WheelFieldTrace.INSTANCE.active()) WheelFieldTrace.INSTANCE.line("route=" + reason
+                            + " localMarker=" + result.status + " systemKeyTarget=unknown");
                     SteeringDiagnosticTrace.get().event("routing-pulse", result.diagnostic());
                     if (repair) SupportTestLog.event(SupportTestLog.Event.HCN_ROUTE_REPAIR,
                             result.status == MediaKeyRoutingPulse.Status.COMPLETED ? 2 : 0, trigger);
                     if (!live.getAsBoolean() || !result.trackCreated || !result.trackReleased) return;
-                    if (foreground) return; // The selected FM station is already playing.
+                    if (foreground) return; // FM is already playing. Never reselect audio or retune here.
+                    if (startup && result.status == MediaKeyRoutingPulse.Status.COMPLETED)
+                        hcnAdoptedWheelEpoch.compareAndSet(epoch, -1L);
                     if (reason == RoutingReason.REPAIR && result.status == MediaKeyRoutingPulse.Status.COMPLETED)
                         AutoStartPreferences.rememberWheelRestore(RadioPlaybackService.this);
                     // The marker is released. Asking an already audible HCN radio for
                     // its source again can put stock back in charge of the very next key.
-                    health = readPlaybackHealth();
-                    if (health.sourceKnown && !isRadioOrOwnSource(health)) return;
-                    // Unknown state is not permission for an unattended analog source switch.
-                    if (startup && (!health.sourceKnown || (health.muteKnown && health.muted))) return;
-                    if (isVerifiedV7(current) && health.audibleHcnRoute()) return;
+                    RadioPlaybackHealthReader.Snapshot after = readPlaybackHealth();
+                    if (!live.getAsBoolean()) return;
+                    if (repair) {
+                        // This was a wheel request, not Play. The only analog route
+                        // to restore is a known HCN source displaced by *our own*
+                        // marker. An unreadable owner is never evidence of that.
+                        boolean displaced = !returning && liveHcn && after.sourceKnown
+                                && !after.hcnOwnsSource() && isRadioOrOwnSource(after)
+                                && !(after.muteKnown && after.muted);
+                        int decision = (displaced ? 1 : 0) | (health.sourceKnown ? 2 : 0)
+                                | (after.sourceKnown ? 4 : 0);
+                        SupportTestLog.event(SupportTestLog.Event.HCN_REPAIR_TAIL, decision, trigger);
+                        if (WheelFieldTrace.INSTANCE.active()) WheelFieldTrace.INSTANCE.line("route=" + reason
+                                + " after-marker=" + (displaced ? "restore-displaced-fm" : "leave-source-alone"));
+                        if (!displaced) return;
+                    } else if ((after.sourceKnown && !isRadioOrOwnSource(after))
+                            || (isVerifiedV7(current) && after.audibleHcnRoute())
+                            || hasLiveHcnSource(current, epoch, after)) return;
                     if (!live.getAsBoolean()) return;
                     oemRouteActive = current.requestPlayAudio();
                     SteeringDiagnosticTrace.get().event("routing-pulse",
@@ -1461,13 +1543,6 @@ public final class RadioPlaybackService extends MediaBrowserService {
         }
     }
 
-    private boolean activateForTunerCommand(IRadioServiceAPI current, long epoch)
-            throws RemoteException {
-        // Selecting, seeking or tuning a station explicitly leaves the
-        // currently playing media source and makes the radio audible.
-        return activateOemPlayback(current, true, epoch);
-    }
-
     private boolean stationNavigationNeedsTakeover() {
         RadioPlaybackHealthReader.Snapshot health = readPlaybackHealth();
         return OemFocusInteropPolicy.shouldTakeOverForTuning(
@@ -1494,7 +1569,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
         lastStartupWheelEndpoint = null;
         hcnResumeEpoch.set(-1L);
         hcnAdoptedWheelEpoch.set(-1L);
-        cancelRoutingClaim();
+        cancelRoutingClaim(2);
         activatedPlaybackEpoch = -1L;
         oemRouteActive = false;
         oemFocusState.onServiceDisconnected();
@@ -1618,12 +1693,22 @@ public final class RadioPlaybackService extends MediaBrowserService {
         if (history != null) history.pinBeforeDown(event.getDownTime(), SystemClock.uptimeMillis());
     }
 
-    private static void observeHcn(HcnWheelHistory history, int band, int frequency) {
+    private void fieldObservation(String stage, int band, int frequency) {
+        WheelFieldTrace trace = WheelFieldTrace.INSTANCE;
+        if (!trace.active()) return;
+        boolean favorites = stationNavigationStore.favoritesSelected();
+        List<FavoriteStation> list = stationNavigationStore.load(favorites);
+        trace.line(stage + " list=" + (favorites ? "favorites" : "stations") + " slot="
+                + WheelFieldTrace.slot(list, band, frequency) + " count=" + list.size());
+    }
+
+    private void observeHcn(HcnWheelHistory history, int band, int frequency) {
         if (history.record(band, frequency, SystemClock.uptimeMillis(), false)) {
             // A changed tuner with no KEY is useful device evidence, never a
             // navigation command. No frequencies, station names or identifiers.
             SteeringDiagnosticTrace.get().event("tuner", "observed-station-change");
             SupportTestLog.event(SupportTestLog.Event.HCN_RF_CHANGE);
+            fieldObservation("tuner-change", band, frequency);
         }
     }
 
@@ -1636,7 +1721,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
         IRadioServiceAPI boundApi = service.radio;
         HcnWheelHistory history = service.wheelHistoryFor(boundApi);
         if (history != null && boundApi.asBinder() == endpoint.asBinder()) {
-            observeHcn(history, band, frequency);
+            service.observeHcn(history, band, frequency);
         }
     }
 
@@ -1654,6 +1739,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
         }
         List<FavoriteStation> visibleStations = launcherRadio == null ? stationNavigationStore.load(visibleFavorites) : null;
         if (visibleStations != null && visibleStations.isEmpty()) {
+            WheelFieldTrace.INSTANCE.line("list-step=ignored-empty-list");
             Log.i(TAG, "Media skip ignored: selected station list is empty");
             return;
         }
@@ -1689,6 +1775,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     // E.g. UP-only after a rebind: the tuner already moved, but
                     // we cannot reconstruct its starting point. Never add a second step.
                     SteeringDiagnosticTrace.get().event("navigation", "native-move-without-origin");
+                    if (WheelFieldTrace.INSTANCE.active()) WheelFieldTrace.INSTANCE.line("stroke="
+                            + WheelFieldTrace.INSTANCE.stroke(keyDown) + " result=native-move-without-origin");
                     SupportTestLog.event(SupportTestLog.Event.HCN_WHEEL_RESULT, -1, 0);
                     mainHandler.post(this::refreshMediaMetadataFromRadio);
                     return;
@@ -1705,6 +1793,12 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     frequency,
                     next
             );
+            WheelFieldTrace trace = WheelFieldTrace.INSTANCE;
+            if (trace.active()) trace.line("list-step=" + (next ? "next" : "prev") + " stroke=" + trace.stroke(keyDown)
+                    + " list=" + (fromFavorites ? "favorites" : "stations") + " count=" + stations.size()
+                    + " origin=" + WheelFieldTrace.slot(stations, band, frequency)
+                    + " live=" + WheelFieldTrace.slot(stations, liveBand, liveFrequency)
+                    + " expected=" + (target == null ? 0 : WheelFieldTrace.slot(stations, target.band, target.frequency)));
             if (target == null) {
                 SteeringDiagnosticTrace.get().event("navigation", "no-target");
                 return;
@@ -1720,6 +1814,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     wheel.confirmWheel(liveBand, liveFrequency, SystemClock.uptimeMillis());
                     SteeringDiagnosticTrace.get().event("navigation", "already-on-neighbour");
                     SupportTestLog.event(SupportTestLog.Event.HCN_WHEEL_RESULT, 1, 0);
+                    if (trace.active()) trace.line("stroke=" + trace.stroke(keyDown) + " result=already-on-neighbour");
                     mainHandler.post(this::refreshMediaMetadataFromRadio);
                     return;
                 }
@@ -1729,12 +1824,13 @@ public final class RadioPlaybackService extends MediaBrowserService {
                                 () -> isCurrentPlayback(epoch, current) && stillVisible.getAsBoolean())
                         : tuneTo(current, target, epoch, wheel);
                 SteeringDiagnosticTrace.get().event("tuner", "frequency-confirmed=" + tuned);
+                if (trace.active()) trace.line("stroke=" + trace.stroke(keyDown) + " tuneConfirmed=" + tuned);
                 if (wheel != null) SupportTestLog.event(SupportTestLog.Event.HCN_WHEEL_RESULT, tuned ? 2 : 0, 0);
                 if (tuned && isCurrentPlayback(epoch, current)) {
                     // Selecting the stock FM source again on every key can also
                     // hand media handling back to stock. An owned V7 route only
                     // needs the frequency write. Cold/resume still establish audio.
-                    if (!reuseV7Route) oemRouteActive = finishConfirmedTuneRoute(current);
+                    if (!reuseV7Route) oemRouteActive = finishConfirmedTuneRoute(current, epoch);
                     if (launcherRadio == null || wheelFavorites != null) rememberConfirmedList(current, fromFavorites);
                     SteeringDiagnosticTrace.get().event("tuner", "route-reported=" + oemRouteActive);
                     mainHandler.post(this::refreshMediaMetadataFromRadio);
@@ -1801,10 +1897,20 @@ public final class RadioPlaybackService extends MediaBrowserService {
         }
         executeRadioCommand("widget station", (current, epoch) -> {
             if (!validateStationTarget(current, target, epoch, requestRevision, previouslyRequested)) return;
-            boolean reuseV7Route = reusePlayback && previouslyRequested && isVerifiedV7(current)
-                    && isCurrentPlayback(epoch, current) && !stationNavigationNeedsTakeover();
-            boolean resumed = !reuseV7Route && (reusePlayback ? activateForStationNavigation(current, epoch)
-                    : activateForTunerCommand(current, epoch));
+            // onPause also fires for our log-export picker. Returning to the UI
+            // doesn't itself mean that either FM playback or focus was lost.
+            boolean returningToHcn = !reusePlayback && fromFavorites != null && previouslyRequested
+                    && selectionUi == uiBackgroundGeneration && isVerifiedV7(current)
+                    && hasLiveHcnSource(current, epoch, readPlaybackHealth());
+            boolean reuseV7Route = returningToHcn || (reusePlayback && previouslyRequested && isVerifiedV7(current)
+                    && isCurrentPlayback(epoch, current) && !stationNavigationNeedsTakeover());
+            boolean takeOver = !reuseV7Route && (!reusePlayback || stationNavigationNeedsTakeover());
+            // On the car a tap sometimes took the generic PLAY path before HCN had
+            // reported its source. Preserve where the request came from, but wait
+            // for a successful tune before granting it foreground wheel behavior.
+            boolean deferTileClaim = takeOver && fromFavorites != null && isVerifiedV7(current);
+            boolean resumed = !reuseV7Route && activateOemPlayback(current, takeOver, epoch,
+                    false, 0L, deferTileClaim);
             boolean stillOnStation = resumed && isCurrentPlayback(epoch, current)
                     && RadioTuneConfirmation.matches(normalizeBand(target.band), target.frequency,
                             normalizeBand(current.getCurrentBand()), current.getCurrentFreq());
@@ -1815,11 +1921,21 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     if (history != null) history.record(normalizeBand(target.band), target.frequency,
                             SystemClock.uptimeMillis(), true);
                 } else if (!reuseV7Route) {
-                    oemRouteActive = finishConfirmedTuneRoute(current);
+                    oemRouteActive = finishConfirmedTuneRoute(current, epoch);
                 }
                 rememberConfirmedList(current, fromFavorites);
-                if (reuseV7Route && fromFavorites != null && selectionUi == uiBackgroundGeneration
-                        && hcnAdoptedWheelEpoch.compareAndSet(epoch, -1L)) {
+                if (returningToHcn) {
+                    mainHandler.post(() -> {
+                        if (!isCurrentPlayback(epoch, current) || selectionUi != uiBackgroundGeneration
+                                || !uiTakeoverRequired) return;
+                        uiTakeoverRequired = false;
+                        scheduleRoutingClaim(current, epoch, RoutingReason.RETURN_UI_TUNE, selectionUi);
+                    });
+                } else if (fromFavorites != null && selectionUi == uiBackgroundGeneration
+                        && isVerifiedV7(current) && foregroundFmKeys == null
+                        && ((deferTileClaim && !resumed)
+                            || (reuseV7Route && hcnAdoptedWheelEpoch.compareAndSet(epoch, -1L))
+                            || (androidMediaPlaying() && hasLiveHcnSource(current, epoch, readPlaybackHealth())))) {
                     RoutingReason reason = radioUiResumed ? RoutingReason.UI_PLAY : RoutingReason.FIRST_UI_TUNE;
                     scheduleRoutingClaim(current, epoch, reason, selectionUi);
                 }
@@ -1846,7 +1962,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
         }
     }
 
-    private boolean finishConfirmedTuneRoute(IRadioServiceAPI current) throws RemoteException {
+    private boolean finishConfirmedTuneRoute(IRadioServiceAPI current, long epoch) throws RemoteException {
+        if (isVerifiedV7(current) && hasLiveHcnSource(current, epoch, readPlaybackHealth())) return true;
         if (current instanceof SpdRadioApi) {
             RadioPlaybackHealthReader.Snapshot health = ((SpdRadioApi) current).readHealth();
             return health.radioOwnsSource() && health.muteKnown && !health.muted;
@@ -1933,6 +2050,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 if (!isCurrentPlayback(epoch, current)) return false;
                 observedBand = normalizeBand(current.getCurrentBand());
                 observedFrequency = current.getCurrentFreq();
+                if (history != null) fieldObservation("tune-readback", observedBand, observedFrequency);
                 if (RadioTuneConfirmation.matches(normalizedTarget, target.frequency, observedBand, observedFrequency)) {
                     if (history != null) {
                         long now = SystemClock.uptimeMillis();
@@ -2429,6 +2547,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 KeyEvent event = mediaButtonIntent == null
                         ? null
                         : mediaButtonIntent.getParcelableExtra(Intent.EXTRA_KEY_EVENT);
+                WheelFieldTrace.INSTANCE.input(WheelFieldTrace.Input.MEDIA_SESSION, event);
                 if (event != null) SteeringDiagnosticTrace.get().key("media-session", event.getKeyCode(),
                         event.getAction(), event.getMetaState(), event.getRepeatCount(),
                         event.getScanCode(), event.getFlags(), event.getSource(), event.getDownTime(), event.getEventTime());
@@ -2481,6 +2600,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             public void onSkipToNext() {
                 if (RadioApiFactory.selectedUsesReglink() || radio instanceof ReglinkRadioApi) return;
                 SteeringDiagnosticTrace.get().event("transport", "next");
+                WheelFieldTrace.INSTANCE.line("transport=next (no key timestamp)");
                 selectAdjacentStation(true);
             }
 
@@ -2488,6 +2608,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             public void onSkipToPrevious() {
                 if (RadioApiFactory.selectedUsesReglink() || radio instanceof ReglinkRadioApi) return;
                 SteeringDiagnosticTrace.get().event("transport", "previous");
+                WheelFieldTrace.INSTANCE.line("transport=prev (no key timestamp)");
                 selectAdjacentStation(false);
             }
 
@@ -2567,6 +2688,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 || !AgamaLauncherControls.accepts(caller, event)) return false;
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
             SteeringDiagnosticTrace.get().event("launcher", "preset");
+            WheelFieldTrace.INSTANCE.line("launcher=untimed-arrow-accepted");
             selectAdjacentStation(event.getKeyCode() == KeyEvent.KEYCODE_MEDIA_NEXT);
         }
         return true;
@@ -2630,6 +2752,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             return false;
         }
         if (event.isCanceled()) {
+            fieldKeyDecision(keyCode, event.getDownTime(), "cancelled");
             SteeringDiagnosticTrace.get().event("handler", "canceled");
             mediaKeyPressTracker.cancel(keyCode, event.getDownTime());
             scheduleShortMediaKey();
@@ -2638,6 +2761,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
         if (!mediaKeyEvents.accept(keyCode, event.getAction(), event.getDownTime(),
                 event.getEventTime(), event.getRepeatCount())) {
             SteeringDiagnosticTrace.get().event("handler", "duplicate");
+            fieldKeyDecision(keyCode, event.getDownTime(), "duplicate-ignored");
             return true;
         }
         Log.i(TAG, "Media key received: code=" + keyCode
@@ -2673,6 +2797,13 @@ public final class RadioPlaybackService extends MediaBrowserService {
         if (delay >= 0L) mainHandler.postDelayed(pendingShortMediaTask, delay);
     }
 
+    private static void fieldKeyDecision(int command, long down, String result) {
+        WheelFieldTrace trace = WheelFieldTrace.INSTANCE;
+        if (trace.active() && (isNextMediaKey(command) || isPreviousMediaKey(command))) {
+            trace.line("stroke=" + trace.stroke(down) + " decision=" + result);
+        }
+    }
+
     private long mediaKeyFallbackTimeout() {
         return ViewConfiguration.getLongPressTimeout() + MEDIA_LONG_PRESS_GRACE_MS;
     }
@@ -2686,6 +2817,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             return;
         }
         SteeringDiagnosticTrace.get().event("tracker", decision.action.name() + " code=" + decision.keyCode);
+        fieldKeyDecision(decision.keyCode, decision.downTime, decision.action.name());
         if (decision.action == MediaKeyPressTracker.Action.DISPATCH_LONG) {
             // CAN adapters may flag even brief presses as repeats. Media skip
             // always means an adjacent saved station, never a frequency search.
@@ -2782,7 +2914,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
         if (!requested) {
             hcnWheelHistory = new HcnWheelHistory();
             hcnResumeEpoch.set(-1L);
-            cancelRoutingClaim();
+            cancelRoutingClaim(3);
             mainHandler.removeCallbacks(startupVolumePolicyTask);
             pendingWidgetStation = null;
             pendingRadioCommandName = "";

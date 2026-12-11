@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">Alternative frequencies (AF)</string>
+    <string name="af_hint">Let the tuner switch to a stronger FM frequency for the same station.</string>
+    <string name="af_factory">Open the factory radio to adjust AF there.</string>
+    <string name="af_failed">The radio did not confirm the AF setting.</string>
+</resources>

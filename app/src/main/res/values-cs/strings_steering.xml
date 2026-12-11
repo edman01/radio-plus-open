@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="wheel_field_start">Zaznamenat na obrazovce rádia (60 s)</string>
+    <string name="wheel_field_stop">Ukončit záznam</string>
+    <string name="wheel_field_help">V zaparkovaném autě stiskněte Další nebo Předchozí v oblíbených nebo v seznamu stanic. Záznam zůstává v paměti a nový test ho nahradí. Před zavřením Radio+ exportujte protokol v Nastavení → Obecné → O aplikaci.</string>
     <string name="steering_restore_route">Obnovit ovládání na volantu</string>
     <string name="steering_restore_requested">Požadavek odeslán. Zkuste na volantu stisknout Další.</string>
     <string name="steering_restore_unavailable">Spusťte přehrávání rádia a zkuste to znovu.</string>

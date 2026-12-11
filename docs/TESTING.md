@@ -22,6 +22,25 @@ other firmware versions may behave differently.
 
 ## Known issues
 
+### Experimental FM alternative frequencies (AF)
+
+The opt-in `-PafTest=true` configuration exposes AF only on recognized factory
+radio profiles. On supported FM tuners it reads the factory setting, changes
+it on request and reads it back. The tuner, not Radio+, chooses when to move
+to another frequency for the same station. AF is separate from steering-wheel
+Next and does not change the order of Favorites.
+
+- Direct control: the inspected September 2026 V7 HCN radio, supported TS
+  variants, matched NWD MCU profiles (including QS8), and SPD V9. The stock
+  service must report the required state; Radio+ does not enable master RDS.
+- On older recognized HCN and stock-assisted Reglink variants, the settings
+  screen can open the installed factory radio instead. This is not a Radio+
+  AF switch. Unknown or disabled profiles do not get direct AF control.
+
+AF-test8 includes the V7 steering-wheel list and RDS station-selection fixes.
+Emulator tests use simulated tuner responses; they do not confirm a frequency
+handoff or physical button delivery in a car. This is not a new community release.
+
 ### Junsun V7: steering-wheel Next skips stations
 
 **Still reproducible on one Junsun V7 with `0.16.1-af-test7`.** The driver

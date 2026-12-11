@@ -298,13 +298,14 @@ public final class MediaRoutingOwnershipTest {
             assertTrue(SteeringDiagnosticTrace.get().report().contains("keys=0 "));
             assertEquals(0, tuner.tunes().size());
 
-            int focus = tuner.focusRequests, releases = tuner.focusReleases;
+            int routes = tuner.routeRequests, focus = tuner.focusRequests, releases = tuner.focusReleases;
             instrumentation.runOnMainSync(() -> assertTrue(RadioPlaybackService.requestWheelRouteRepair()));
             await(() -> controller.getSessionToken().equals(sessions.getMediaKeyEventSession()),
                     "The recovery request did not restore the default Android media-key target");
             await(() -> "completed".equals(pulseStatus()) && audio.getActivePlaybackConfigurations().isEmpty(),
                     "Recovery must release its audio track");
             drainServiceCommands();
+            assertEquals("Recovering the real Android key target must not reselect stock on unknown health", routes, tuner.routeRequests);
             assertEquals("Recovery must not retune or cycle OEM focus", 0, tuner.tunes().size());
             assertEquals(focus, tuner.focusRequests);
             assertEquals(releases, tuner.focusReleases);
@@ -317,6 +318,69 @@ public final class MediaRoutingOwnershipTest {
             SteeringDiagnosticTrace.get().clear();
             sendFixtureCommand("stop");
         }
+    }
+
+    @Test public void returningFavoriteTakesKeysBackFromAnotherUidWithoutRestartingStock() throws Exception {
+        verifyReturningFavorite(false, false);
+    }
+
+    @Test public void v7ConfirmedTileRecoversTwoSystemNextsWhileOtherUidKeepsPlaying() throws Exception {
+        verifyReturningFavorite(true, false);
+    }
+
+    @Test public void v7ConfirmedTileStillRecoversBothNextsWhenSourceAppearsAfterTune() throws Exception {
+        verifyReturningFavorite(true, true);
+    }
+
+    private void verifyReturningFavorite(boolean held, boolean lateSource) throws Exception {
+        assumeTrue("Requires the separate player fixture",
+                Boolean.parseBoolean(InstrumentationRegistry.getArguments().getString("externalFixture")));
+        instrumentation.runOnMainSync(() -> setField(service, "boundDetection",
+                new RadioApiFactory.Detection(RadioBackendProfile.HCN_CURRENT_31, "", "", "")));
+        playAndAwaitReleasedPulse();
+        Object reader = field(RadioPlaybackService.class, "playbackHealthReader", service);
+        UiRadioAdoptionTest.Source hcn = new UiRadioAdoptionTest.Source();
+        hcn.packageGetterAvailable = !lateSource;
+        setField(reader, "sourceInfo", hcn);
+        setField(reader, "getSourcePackage", hcn.getClass().getMethod("getSourcePackage"));
+        setField(reader, "sourceAvailable", true);
+        setField(reader, "sourceInitialized", true); // Emulator has no OEM mute getter.
+        try {
+            instrumentation.runOnMainSync(RadioPlaybackService::noteUiBackgrounded);
+            sendFixtureCommand(held ? "held-playback" : "pulse");
+            await(() -> EXTERNAL_FIXTURE_PACKAGE.equals(sessions.getMediaKeyEventSessionPackageName())
+                    && audio.getActivePlaybackConfigurations().isEmpty() != held, "Second UID must own the default first");
+            long claim = (Long) field(RadioPlaybackService.class, "routingClaimId", service);
+            int routes = tuner.routeRequests, focus = tuner.focusRequests, releases = tuner.focusReleases;
+            RadioPlaybackService.tuneStation(context, ALPHA, true);
+            if (lateSource) {
+                await(() -> "waiting-for-quiet".equals(pulseStatus()), "Busy, unknown source must be left alone");
+                assertEquals(EXTERNAL_FIXTURE_PACKAGE, sessions.getMediaKeyEventSessionPackageName());
+                hcn.packageGetterAvailable = true;
+            }
+            await(() -> controller.getSessionToken().equals(sessions.getMediaKeyEventSession())
+                    && (held ? "holding-foreground-fm" : "completed").equals(pulseStatus())
+                    && audio.getActivePlaybackConfigurations().size() == (held ? 2 : 0),
+                    "Returning selection did not restore actual default ownership");
+            drainServiceCommands();
+            assertEquals(claim + 1, (long) (Long) field(RadioPlaybackService.class, "routingClaimId", service));
+            if (!lateSource) {
+                assertEquals(routes, tuner.routeRequests);
+                assertEquals(focus, tuner.focusRequests);
+                assertEquals(releases, tuner.focusReleases);
+            }
+            expectSystemTune(KeyEvent.KEYCODE_MEDIA_NEXT, CHARLIE, 0, held);
+            expectSystemTune(KeyEvent.KEYCODE_MEDIA_NEXT, BRAVO, 0, held);
+            if (held) {
+                new StationNavigationStore(context).setFavoritesSelected(false);
+                expectSystemTune(KeyEvent.KEYCODE_MEDIA_PREVIOUS, ALPHA, 0, true);
+                instrumentation.runOnMainSync(RadioPlaybackService::noteUiBackgrounded);
+                await(() -> "foreground-fm-released".equals(pulseStatus())
+                        && audio.getActivePlaybackConfigurations().size() == 1
+                        && EXTERNAL_FIXTURE_PACKAGE.equals(sessions.getMediaKeyEventSessionPackageName()),
+                        "Leaving the radio must give the still-playing external UID its keys back");
+            }
+        } finally { sendFixtureCommand("stop"); }
     }
 
     @Test public void deviceStartupRestoresActualDefaultAfterStockRegistersWithoutManualRepair() throws Exception {
@@ -386,6 +450,10 @@ public final class MediaRoutingOwnershipTest {
     }
 
     private void expectSystemTune(int keyCode, FavoriteStation expected, int expectedRouteRequests) throws Exception {
+        expectSystemTune(keyCode, expected, expectedRouteRequests, false);
+    }
+
+    private void expectSystemTune(int keyCode, FavoriteStation expected, int expectedRouteRequests, boolean held) throws Exception {
         assertEquals("Check default ownership before every untargeted key",
                 controller.getSessionToken(), sessions.getMediaKeyEventSession());
         drainServiceCommands();
@@ -405,9 +473,9 @@ public final class MediaRoutingOwnershipTest {
         // Observe from the already-owned route through the former 650 ms
         // claim delay and bounded pulse. Checking only after another pulse
         // completed hid the hardware's new-station -> gap -> resume defect.
-        assertQuietDefaultRouteFor(1_650L);
+        assertDefaultRouteFor(1_650L, held ? 2 : 0);
         drainServiceCommands();
-        assertFalse("Steady station navigation must not start a new PCM routing pulse", sawActivePcm);
+        if (!held) assertFalse("Steady station navigation must not start a new PCM routing pulse", sawActivePcm);
         assertEquals("Steady station navigation must not schedule another ownership claim",
                 claimBefore, (long) (Long) field(RadioPlaybackService.class, "routingClaimId", service));
         assertEquals("Steady navigation must not cycle OEM audio focus", focusBefore, tuner.focusRequests);
@@ -431,11 +499,15 @@ public final class MediaRoutingOwnershipTest {
     }
 
     private void assertQuietDefaultRouteFor(long durationMillis) {
+        assertDefaultRouteFor(durationMillis, 0);
+    }
+
+    private void assertDefaultRouteFor(long durationMillis, int expectedTracks) {
         long end = SystemClock.elapsedRealtime() + durationMillis;
         do {
-            assertTrue("A bounded claim must not become continuous PCM playback",
-                    audio.getActivePlaybackConfigurations().isEmpty());
-            assertEquals("Default media routing must persist after AudioTrack release",
+            assertEquals("Only the expected number of active players may remain",
+                    expectedTracks, audio.getActivePlaybackConfigurations().size());
+            assertEquals("Default media routing must remain stable",
                     controller.getSessionToken(), sessions.getMediaKeyEventSession());
             SystemClock.sleep(40L);
         } while (SystemClock.elapsedRealtime() < end);

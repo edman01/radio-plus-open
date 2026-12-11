@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="wheel_field_start">Registrar en la pantalla de radio (60 s)</string>
+    <string name="wheel_field_stop">Detener el registro</string>
+    <string name="wheel_field_help">Con el coche aparcado, pulsa Siguiente o Anterior en Favoritos o en la lista de emisoras. La prueba se guarda en memoria y una nueva la sustituye. Antes de cerrar Radio+, exporta el registro desde Ajustes → General → Acerca de la aplicación.</string>
     <string name="steering_restore_route">Recuperar los mandos del volante</string>
     <string name="steering_restore_requested">Se ha solicitado el control. Prueba el botón Siguiente del volante.</string>
     <string name="steering_restore_unavailable">Inicia la reproducción de la radio y vuelve a intentarlo.</string>

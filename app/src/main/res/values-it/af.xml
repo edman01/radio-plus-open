@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">Frequenze alternative (AF)</string>
+    <string name="af_hint">Consenti il passaggio a una frequenza FM più forte della stessa emittente.</string>
+    <string name="af_factory">Apri la radio di serie per regolare la funzione AF.</string>
+    <string name="af_failed">La radio non ha confermato l’impostazione AF.</string>
+</resources>

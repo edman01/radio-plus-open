@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="wheel_field_start">Registrera på radioskärmen (60 s)</string>
+    <string name="wheel_field_stop">Avsluta registreringen</string>
+    <string name="wheel_field_help">Parkera bilen. Tryck på Nästa eller Föregående i Favoriter eller Stationslistan. Testet sparas i minnet och ersätts av ett nytt test. Exportera felsökningsloggen under Inställningar → Allmänt → Om appen innan du stänger Radio+.</string>
     <string name="steering_restore_route">Återställ rattstyrningen</string>
     <string name="steering_restore_requested">Rattstyrning har begärts. Prova Nästa på ratten.</string>
     <string name="steering_restore_unavailable">Starta radiouppspelningen och försök igen.</string>

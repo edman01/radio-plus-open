@@ -69,6 +69,7 @@ final class TsRadioApi implements IRadioServiceAPI {
         throw new RemoteException("Unrecognized TS band " + raw);
     }
 
+    IBinder radioBinder() { return radio; }
     @Override public IBinder asBinder() { return common; }
     @Override public int getCurrentBand() throws RemoteException { return appBand(nativeBand()); }
     @Override public int getCurrentFreq() throws RemoteException { return frequency(nativeBand()); }

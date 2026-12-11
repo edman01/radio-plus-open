@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="wheel_field_start">Record on radio screen (60 s)</string>
+    <string name="wheel_field_stop">Stop recording on radio screen</string>
+    <string name="wheel_field_help">While parked, press Next or Previous in Favorites or Stations. The 60-second trace stays in memory; starting a new test replaces it. Before closing Radio+, save it under Settings → General → About → Export support log.</string>
     <string name="steering_restore_route">Restore steering-wheel controls</string>
     <string name="steering_restore_requested">Requested steering-wheel controls. Try Next on the wheel.</string>
     <string name="steering_restore_unavailable">Start radio playback, then try again.</string>

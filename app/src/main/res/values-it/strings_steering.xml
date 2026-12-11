@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="wheel_field_start">Registra nella schermata radio (60 s)</string>
+    <string name="wheel_field_stop">Interrompi la registrazione</string>
+    <string name="wheel_field_help">Ad auto ferma premi Avanti o Indietro nei preferiti o nella lista delle stazioni. Il test rimane in memoria e un nuovo test lo sostituisce. Prima di chiudere Radio+, esporta il registro da Impostazioni → Generali → Informazioni.</string>
     <string name="steering_restore_route">Ripristina i comandi al volante</string>
     <string name="steering_restore_requested">Richiesta inviata. Prova il tasto Avanti sul volante.</string>
     <string name="steering_restore_unavailable">Avvia la radio e riprova.</string>

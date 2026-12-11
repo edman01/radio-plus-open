@@ -6,6 +6,9 @@ import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.Intent;
 import android.media.AudioManager;
+import android.media.AudioAttributes;
+import android.media.AudioFormat;
+import android.media.AudioTrack;
 import android.media.AudioPlaybackConfiguration;
 import android.media.MediaMetadata;
 import android.media.browse.MediaBrowser;
@@ -245,6 +248,114 @@ public final class UiRadioAdoptionTest {
         assertEquals(0, tuner.routes);
     }
 
+    @Test public void v7FirstSelectionWithUnknownSourceDoesNotRestartStockAfterWheelClaim() throws Exception {
+        verifiedV7();
+        long before = claimId();
+        openUi();
+        assertAdoptedWithoutAudioWrites(before);
+        source.packageGetterAvailable = false;
+        player.muteGetterAvailable = false; // The car reported neither signal during the claim.
+        RadioPlaybackService.tuneStation(context, STATION, true);
+        await(() -> claimId() > before && "completed".equals(pulseStatus()), "First selection did not finish its claim");
+        drain(); // Completion is published before the optional route restore.
+        assertEquals(1, tuner.tunes);
+        assertEquals("Claiming buttons after a tile tap must not reselect stock on unknown health", 0, tuner.routes);
+        assertEquals(0, tuner.focusRequests);
+        assertEquals(0, tuner.focusReleases);
+    }
+
+    @Test public void v7FirstSelectionWithUnknownSourceWaitsForBusyPcmThenClaimsOnce() throws Exception {
+        verifiedV7();
+        long before = claimId();
+        openUi();
+        assertAdoptedWithoutAudioWrites(before);
+        source.packageGetterAvailable = false;
+        player.muteGetterAvailable = false;
+        RadioPlaybackHealthReader reader = (RadioPlaybackHealthReader)
+                field(RadioPlaybackService.class, "playbackHealthReader", service);
+        assertFalse("Unreadable OEM source must not look like a known HCN route", reader.read().sourceKnown);
+        AudioTrack busy = startBusyTrack();
+        try {
+            RadioPlaybackService.tuneStation(context, STATION, true);
+            await(() -> tuner.tunes == 1 && "waiting-for-quiet".equals(pulseStatus()),
+                    "Tune without playing a wheel marker over existing PCM");
+            SystemClock.sleep(1_200L); // At least one delayed check while the track is still active.
+            assertEquals("waiting-for-quiet", pulseStatus());
+            assertEquals(before + 1, claimId());
+        } finally { busy.release(); }
+        await(() -> "completed".equals(pulseStatus()), "Unknown source after quiet must not discard the claim");
+        drain();
+        assertFalse(reader.read().sourceKnown);
+        assertEquals(before + 1, claimId());
+        assertEquals(1, tuner.tunes);
+        assertEquals(0, tuner.routes);
+        assertEquals(0, tuner.focusRequests);
+        assertEquals(0, tuner.focusReleases);
+    }
+
+    @Test public void v7ManualRestoreWithUnknownSourceDoesNotRestartStockAfterWheelClaim() throws Exception {
+        verifiedV7();
+        long before = claimId();
+        openUi();
+        assertAdoptedWithoutAudioWrites(before);
+        source.packageGetterAvailable = false;
+        player.muteGetterAvailable = false;
+        instrumentation.runOnMainSync(() -> assertTrue(RadioPlaybackService.requestWheelRouteRepair()));
+        await(() -> claimId() > before && "completed".equals(pulseStatus()), "Manual restore did not finish its claim");
+        drain();
+        assertNoAudioWrites();
+    }
+
+    @Test public void v7ExplicitPlayStillRestoresPlaybackWithUnknownSource() throws Exception {
+        verifiedV7();
+        long before = claimId();
+        openUi();
+        assertAdoptedWithoutAudioWrites(before);
+        source.packageGetterAvailable = false;
+        player.muteGetterAvailable = false;
+        controller.getTransportControls().play();
+        assertExplicitFallback(before, 1); // Not a key-only repair: retain the V7 Play path.
+    }
+
+    @Test public void returningFavoriteWithUnreadableMuteNeverReactivatesStock() throws Exception {
+        verifiedV7();
+        long before = claimId();
+        openUi();
+        assertAdoptedWithoutAudioWrites(before);
+        player.muteGetterAvailable = false;
+        instrumentation.runOnMainSync(RadioPlaybackService::noteUiBackgrounded);
+        RadioPlaybackService.tuneStation(context, STATION, true);
+        await(() -> "completed".equals(pulseStatus()), "The returning selection never registered our media route");
+        drain();
+        assertEquals(before + 1, claimId());
+        assertEquals(1, tuner.tunes);
+        RadioPlaybackService.tuneStation(context, STATION, true);
+        await(() -> tuner.tunes == 2, "Second tile not tuned");
+        SystemClock.sleep(OBSERVE_MS);
+        drain();
+        assertEquals("No marker per tile", before + 1, claimId());
+        assertEquals("Neither the tune nor the marker should reselect stock", 0, tuner.routes);
+        assertEquals(0, tuner.focusRequests);
+        assertEquals(0, tuner.focusReleases);
+    }
+
+    @Test public void returningStationFromAnotherPlayerStillPerformsOneHandoff() throws Exception {
+        verifiedV7();
+        long before = claimId();
+        openUi();
+        assertAdoptedWithoutAudioWrites(before);
+        player.muteGetterAvailable = false;
+        instrumentation.runOnMainSync(RadioPlaybackService::noteUiBackgrounded);
+        source.packageName = "test.external.player";
+        RadioPlaybackService.tuneStation(context, STATION, false);
+        await(() -> "completed".equals(pulseStatus()), "Missing explicit handoff");
+        drain();
+        assertEquals(1, tuner.tunes);
+        assertEquals("Only the initial takeover should select stock", 1, tuner.routes);
+        assertEquals(1, tuner.focusRequests);
+        assertEquals(1, tuner.focusReleases);
+    }
+
     @Test public void repairLeavesAnExternalSourceAloneEvenIfRadioSessionIsStillPlaying() throws Exception {
         instrumentation.runOnMainSync(() -> setField(service, "boundDetection",
                 new RadioApiFactory.Detection(RadioBackendProfile.HCN_CURRENT_31, "", "", "")));
@@ -462,6 +573,105 @@ public final class UiRadioAdoptionTest {
         assertNoAudioWrites();
     }
 
+    // Independent of the fake tuner: this really appears in Android's playback
+    // configuration list, just as the stock player's startup audio does.
+    private AudioTrack startBusyTrack() {
+        int frames = 8000;
+        AudioTrack track = new AudioTrack.Builder()
+                .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build())
+                .setAudioFormat(new AudioFormat.Builder().setSampleRate(8000)
+                        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())
+                .setBufferSizeInBytes(frames * 2).setTransferMode(AudioTrack.MODE_STATIC).build();
+        try {
+            assertEquals(frames, track.write(new short[frames], 0, frames));
+            assertEquals(AudioTrack.SUCCESS, track.setLoopPoints(0, frames, -1));
+            track.play();
+            await(() -> !audio.getActivePlaybackConfigurations().isEmpty(), "Test PCM not active");
+            return track;
+        } catch (RuntimeException | AssertionError failure) { track.release(); throw failure; }
+    }
+
+    @Test public void longStartupAudioRecoversOnlyAfterQuietWithoutAnotherBootIntent() throws Exception {
+        verifiedV7();
+        AutoStartPreferences.setEnabled(context, true);
+        AudioTrack busy = startBusyTrack();
+        long claim;
+        try {
+            openUi();
+            await(() -> "waiting-for-quiet".equals(pulseStatus()), "No deferred startup repair");
+            claim = claimId();
+            SystemClock.sleep(7_500L); // More than ten seconds since scheduling (old dedup cutoff).
+            RadioPlaybackService.ensureRunningForDeviceStart(context);
+            instrumentation.waitForIdleSync();
+            drain();
+            assertEquals("Overlapping wake intent restarted the wait",claim,claimId());
+            assertEquals("waiting-for-quiet", pulseStatus());
+            assertNoAudioWrites();
+        } finally { busy.release(); }
+        await(() -> "completed".equals(pulseStatus()), "The automatic repair was lost while FM was starting");
+        assertEquals(claim, claimId());
+        int tunes = tuner.tunes;
+        RadioPlaybackService.tuneStation(context, STATION, true);
+        await(() -> tuner.tunes > tunes, "Tile not selected");
+        SystemClock.sleep(OBSERVE_MS);
+        assertEquals("No second pulse for a successfully repaired startup",claim,claimId());
+    }
+
+    @Test public void deliberateTileDuringBusyStartupReplacesTheWaitExactlyOnce() throws Exception {
+        verifiedV7();
+        AutoStartPreferences.setEnabled(context, true);
+        AudioTrack busy = startBusyTrack();
+        long first;
+        try {
+            openUi();
+            await(() -> "waiting-for-quiet".equals(pulseStatus()), "No pending repair");
+            first = claimId();
+            RadioPlaybackService.tuneStation(context, STATION, true);
+            await(() -> claimId() == first + 1 && tuner.tunes == 1 && "holding-foreground-fm".equals(pulseStatus()),
+                    "Confirmed HCN tile must take over the pending startup claim even with persistent PCM");
+            drain();
+            assertFalse("The active track must not have been stopped", audio.getActivePlaybackConfigurations().isEmpty());
+        } finally { busy.release(); }
+        await(() -> audio.getActivePlaybackConfigurations().isEmpty() && "foreground-fm-released".equals(pulseStatus()),
+                "Do not keep a key track when the competing playback ends");
+        SystemClock.sleep(OBSERVE_MS);
+        assertEquals("Old deferred repair must not fire after the UI repair",first + 1,claimId());
+        assertEquals(0,tuner.routes);
+        assertEquals(0,tuner.focusRequests);
+    }
+
+    @Test public void externalSourceAppearingDuringBusyWaitCancelsAutomaticRepair() throws Exception {
+        verifiedV7();
+        AutoStartPreferences.setEnabled(context, true);
+        AudioTrack busy = startBusyTrack();
+        try {
+            openUi();
+            await(() -> "waiting-for-quiet".equals(pulseStatus()), "No pending repair");
+            source.packageName = "test.external.player";
+            await(() -> "skipped-external-source".equals(pulseStatus()), "Ignored the source change");
+        } finally { busy.release(); }
+        SystemClock.sleep(OBSERVE_MS);
+        assertEquals("skipped-external-source",pulseStatus());
+        assertNoAudioWrites();
+    }
+
+    @Test public void confirmedForegroundClaimReleasesWhenSourceLeavesFmWithoutReclaiming() throws Exception {
+        verifiedV7();
+        openUi();
+        assertAdoptedWithoutAudioWrites(claimId());
+        AudioTrack other = startBusyTrack();
+        try {
+            RadioPlaybackService.tuneStation(context, STATION, true);
+            await(() -> "holding-foreground-fm".equals(pulseStatus())
+                    && audio.getActivePlaybackConfigurations().size() == 2, "No foreground claim");
+            source.packageName = "test.external.player";
+            await(() -> "foreground-fm-released".equals(pulseStatus())
+                    && audio.getActivePlaybackConfigurations().size() == 1, "FM track outlived its source");
+            assertEquals(0, tuner.routes);
+            assertEquals(0, tuner.focusRequests);
+        } finally { other.release(); }
+    }
+
     @Test public void explicitPlayAfterAdoptionStillPerformsTheOwnershipHandoff() throws Exception {
         long claimBefore = claimId();
         openUi();
@@ -664,8 +874,9 @@ public final class UiRadioAdoptionTest {
 
     public static final class Source {
         volatile String packageName = HCN_PACKAGE;
+        volatile boolean packageGetterAvailable = true;
         volatile int gainWrites;
-        public String getSourcePackage() { return packageName; }
+        public String getSourcePackage() { return packageGetterAvailable ? packageName : ""; }
         public synchronized void setInputPathVolume(int path, int gain) {
             assertEquals(0, path);
             assertEquals(RadioInputGainPolicy.NORMAL_GAIN_PERCENT, gain);

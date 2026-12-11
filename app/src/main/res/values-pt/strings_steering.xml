@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="wheel_field_start">Gravar no ecrã do rádio (60 s)</string>
+    <string name="wheel_field_stop">Parar gravação</string>
+    <string name="wheel_field_help">Com o carro estacionado, prima Seguinte ou Anterior nos favoritos ou na lista de estações. O teste fica na memória e um novo teste substitui o anterior. Antes de fechar o Radio+, exporte o registo em Definições → Geral → Acerca da aplicação.</string>
     <string name="steering_restore_route">Restaurar os comandos do volante</string>
     <string name="steering_restore_requested">Pedido enviado. Experimente o botão Seguinte no volante.</string>
     <string name="steering_restore_unavailable">Inicie a reprodução do rádio e tente novamente.</string>

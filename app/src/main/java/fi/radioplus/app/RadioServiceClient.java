@@ -340,6 +340,42 @@ final class RadioServiceClient {
         return current != null && RadioApiFactory.usesHcnFramework(current);
     }
 
+    AlternativeFrequencies.Kind afKind() {
+        return BuildConfig.AF_TEST && service != null ? AlternativeFrequencies.kind(boundDetection)
+                : AlternativeFrequencies.Kind.NONE;
+    }
+
+    void alternativeFrequencies(Boolean desired, java.util.function.Consumer<Boolean> done) {
+        final IRadioServiceAPI current = service;
+        final long generation = pollingGeneration;
+        final AlternativeFrequencies.Kind kind = afKind();
+        if (current == null || kind == AlternativeFrequencies.Kind.NONE) { done.accept(null); return; }
+        try {
+            actionExecutor.execute(() -> {
+                Boolean value = null;
+                try {
+                    if (isCurrentPoll(current, generation) && FrequencyRules.isFm(current.getCurrentBand())) {
+                        AlternativeFrequencies.Wire remote = AlternativeFrequencies.wire(current, kind);
+                        if (remote != null) {
+                            AlternativeFrequencies.Wire guarded = (code, args) -> {
+                                if (!isCurrentPoll(current, generation)) throw new RemoteException("Disconnected");
+                                return remote.call(code, args);
+                            };
+                            value = AlternativeFrequencies.access(kind, guarded, desired);
+                            // Some stock tuners publish asynchronously. Only retry READS.
+                            for (int i = 0; desired != null && value != null && !desired.equals(value) && i < 3; i++) {
+                                SystemClock.sleep(120);
+                                value = AlternativeFrequencies.access(kind, guarded, null);
+                            }
+                        }
+                    }
+                } catch (RemoteException | RuntimeException ignored) { value = null; }
+                final Boolean confirmed = value;
+                mainHandler.post(() -> done.accept(isCurrentPoll(current, generation) ? confirmed : null));
+            });
+        } catch (RejectedExecutionException ignored) { done.accept(null); }
+    }
+
     boolean canTuneForStationNames() {
         IRadioServiceAPI current = service;
         // Reglink has at most a frequency-keyed, read-only cache. Retuning

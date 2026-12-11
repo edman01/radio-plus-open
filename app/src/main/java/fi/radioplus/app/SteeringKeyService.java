@@ -48,6 +48,7 @@ public final class SteeringKeyService extends AccessibilityService {
             return false;
         }
         if (event != null && radioVisible) {
+            WheelFieldTrace.INSTANCE.input(WheelFieldTrace.Input.ACCESSIBILITY, event);
             SteeringDiagnosticTrace.get().key("accessibility", event.getKeyCode(),
                     event.getAction(), event.getMetaState(), event.getRepeatCount(),
                     event.getScanCode(), event.getFlags(), event.getSource(), event.getDownTime(), event.getEventTime());

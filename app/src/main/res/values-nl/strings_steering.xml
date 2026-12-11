@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="wheel_field_start">Opnemen op het radioscherm (60 s)</string>
+    <string name="wheel_field_stop">Opname stoppen</string>
+    <string name="wheel_field_help">Druk terwijl de auto geparkeerd staat op Volgende of Vorige in Favorieten of de zenderlijst. De test blijft in het geheugen. Een nieuwe test vervangt de vorige. Exporteer het logboek via Instellingen → Algemeen → Over de app voordat je Radio+ sluit.</string>
     <string name="steering_restore_route">Stuurwielbediening herstellen</string>
     <string name="steering_restore_requested">Stuurwielbediening aangevraagd. Probeer Volgende op het stuur.</string>
     <string name="steering_restore_unavailable">Start de radio en probeer het opnieuw.</string>

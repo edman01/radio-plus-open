@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="wheel_field_start">Enregistrer sur l’écran radio (60 s)</string>
+    <string name="wheel_field_stop">Arrêter l’enregistrement</string>
+    <string name="wheel_field_help">À l’arrêt, appuyez sur Suivant ou Précédent dans les favoris ou la liste des stations. Le test reste en mémoire et tout nouveau test le remplace. Avant de fermer Radio+, exportez le journal via Paramètres → Général → À propos.</string>
     <string name="steering_restore_route">Rétablir les commandes au volant</string>
     <string name="steering_restore_requested">Commandes au volant demandées. Essayez Suivant au volant.</string>
     <string name="steering_restore_unavailable">Lancez la radio, puis réessayez.</string>

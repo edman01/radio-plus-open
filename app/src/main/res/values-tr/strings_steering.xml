@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="wheel_field_start">Radyo ekranında kaydet (60 sn)</string>
+    <string name="wheel_field_stop">Kaydı durdur</string>
+    <string name="wheel_field_help">Araç park halindeyken favorilerde veya istasyon listesinde İleri ya da Geri düğmesine basın. Kayıt bellekte kalır ve yeni test öncekinin yerini alır. Radio+ uygulamasını kapatmadan önce Ayarlar → Genel → Uygulama hakkında bölümünden tanı günlüğünü dışa aktarın.</string>
     <string name="steering_restore_route">Direksiyon kumandasını geri yükle</string>
     <string name="steering_restore_requested">Direksiyon kumandası istendi. Direksiyondaki Sonraki tuşunu deneyin.</string>
     <string name="steering_restore_unavailable">Radyoyu çalmaya başlatıp tekrar deneyin.</string>

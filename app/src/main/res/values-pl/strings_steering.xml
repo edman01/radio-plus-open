@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="wheel_field_start">Rejestruj na ekranie radia (60 s)</string>
+    <string name="wheel_field_stop">Zakończ rejestrowanie</string>
+    <string name="wheel_field_help">Na postoju naciśnij Dalej lub Wstecz w ulubionych albo na liście stacji. Zapis pozostaje w pamięci, a nowy test go zastępuje. Przed zamknięciem Radio+ wyeksportuj dziennik w Ustawienia → Ogólne → Informacje o aplikacji.</string>
     <string name="steering_restore_route">Przywróć sterowanie z kierownicy</string>
     <string name="steering_restore_requested">Wysłano żądanie. Naciśnij przycisk Dalej na kierownicy.</string>
     <string name="steering_restore_unavailable">Włącz radio i spróbuj ponownie.</string>

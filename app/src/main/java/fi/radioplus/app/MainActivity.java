@@ -105,6 +105,7 @@ public final class MainActivity extends Activity implements
     private EditText manualFrequency;
     private AlertDialog manualTuningDialog;
     private RadioSettingsDialog settingsDialog;
+    private long afRequest;
     private AlertDialog aboutDialog;
     private SteeringDiagnosticsDialog steeringDiagnosticsDialog;
     private EditText manualTuningInput;
@@ -424,6 +425,7 @@ public final class MainActivity extends Activity implements
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        WheelFieldTrace.INSTANCE.input(WheelFieldTrace.Input.WINDOW, event);
         if (event != null) SteeringDiagnosticTrace.get().key("activity", event.getKeyCode(),
                 event.getAction(), event.getMetaState(), event.getRepeatCount(),
                 event.getScanCode(), event.getFlags(), event.getSource(), event.getDownTime(), event.getEventTime());
@@ -610,6 +612,7 @@ public final class MainActivity extends Activity implements
     }
 
     private boolean tuneAdjacentStation(boolean next) {
+        WheelFieldTrace.INSTANCE.line(next ? "ui-arrow=next" : "ui-arrow=prev");
         List<FavoriteStation> stations = stationNavigationStore.load();
         if (stations.isEmpty()) {
             toast(getString(showingFavorites ? R.string.favorites_empty : R.string.stations_empty));
@@ -725,8 +728,47 @@ public final class MainActivity extends Activity implements
                     @Override public void onAutoStartChanged(boolean enabled) {
                         setAutoStartEnabled(enabled);
                     }
+                    @Override public void onAfChanged(boolean enabled) { refreshAf(enabled); }
+                    @Override public void onFactoryRadio() {
+                        Intent intent = afFactoryIntent(radioClient.afKind());
+                        if (intent != null) {
+                            try { startActivity(intent); return; }
+                            catch (android.content.ActivityNotFoundException | SecurityException ignored) { }
+                        }
+                        android.widget.Toast.makeText(MainActivity.this, R.string.af_failed,
+                                android.widget.Toast.LENGTH_SHORT).show();
+                    }
                 });
         settingsDialog.show();
+        refreshAf(null);
+    }
+
+    private Intent afFactoryIntent(AlternativeFrequencies.Kind kind) {
+        String pkg = kind == AlternativeFrequencies.Kind.FACTORY_HCN ? "com.hcn.autoradio"
+                : kind == AlternativeFrequencies.Kind.FACTORY_REGLINK ? "com.reglink.apps.radio" : null;
+        if (pkg == null) return null;
+        Intent launch = getPackageManager().getLaunchIntentForPackage(pkg);
+        return launch != null && launch.getComponent() != null
+                && pkg.equals(launch.getComponent().getPackageName()) ? launch : null;
+    }
+
+    private void refreshAf(Boolean desired) {
+        RadioSettingsDialog dialog = settingsDialog;
+        if (dialog == null || !dialog.isShowing() || destroyed || !BuildConfig.AF_TEST) return;
+        long request = ++afRequest;
+        AlternativeFrequencies.Kind kind = radioClient.afKind();
+        if (kind == AlternativeFrequencies.Kind.NONE || kind == AlternativeFrequencies.Kind.FACTORY_HCN
+                || kind == AlternativeFrequencies.Kind.FACTORY_REGLINK) {
+            dialog.updateAf(null, afFactoryIntent(kind) != null, false);
+            return;
+        }
+        radioClient.alternativeFrequencies(desired, confirmed -> {
+            if (request != afRequest || destroyed || dialog != settingsDialog || !dialog.isShowing()) return;
+            dialog.updateAf(confirmed, false, false);
+            if (desired != null && !desired.equals(confirmed)) {
+                android.widget.Toast.makeText(this, R.string.af_failed, android.widget.Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void showAboutDialog() {
@@ -795,14 +837,21 @@ public final class MainActivity extends Activity implements
             showUnverifiedBackendFeature();
             return;
         }
-        if (!debugPreview && RadioPlaybackService.supportsWheelRouteRepair()) {
+        boolean repair = !debugPreview && RadioPlaybackService.supportsWheelRouteRepair();
+        if (repair || BuildConfig.AF_TEST) {
+            java.util.ArrayList<String> items = new java.util.ArrayList<>();
+            if (repair) items.add(getString(R.string.steering_restore_route));
+            if (BuildConfig.AF_TEST) items.add(getString(WheelFieldTrace.INSTANCE.active()
+                    ? R.string.wheel_field_stop : R.string.wheel_field_start));
+            items.add(getString(R.string.steering_test_buttons));
+            items.add(getString(R.string.steering_open_settings));
             AlertDialog options = new AlertDialog.Builder(this).setTitle(R.string.settings_steering)
-                    .setItems(new String[]{getString(R.string.steering_restore_route),
-                            getString(R.string.steering_test_buttons), getString(R.string.steering_open_settings)},
+                    .setItems(items.toArray(new String[0]),
                             (ignored, which) -> {
-                                if (which == 0) toast(getString(RadioPlaybackService.requestWheelRouteRepair()
+                                if (repair && which == 0) toast(getString(RadioPlaybackService.requestWheelRouteRepair()
                                         ? R.string.steering_restore_requested : R.string.steering_restore_unavailable));
-                                else if (which == 1) showSteeringDiagnostics();
+                                else if (BuildConfig.AF_TEST && which == (repair ? 1 : 0)) fieldTest();
+                                else if (which == items.size() - 2) showSteeringDiagnostics();
                                 else showSteeringAccessSetup();
                             }).setNegativeButton(R.string.settings_back, null).create();
             options.show();
@@ -810,6 +859,28 @@ public final class MainActivity extends Activity implements
             return;
         }
         showSteeringAccessSetup();
+    }
+
+    private void fieldTest() {
+        WheelFieldTrace trace = WheelFieldTrace.INSTANCE;
+        if (trace.active()) {
+            trace.stop();
+            return;
+        }
+        showCarDialog(new AlertDialog.Builder(this).setTitle(R.string.wheel_field_start)
+                .setMessage(R.string.wheel_field_help)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok, (dialog, button) -> {
+                    if (settingsDialog != null) settingsDialog.dismiss();
+                    trace.begin(android.os.SystemClock.uptimeMillis());
+                    List<FavoriteStation> list = stationNavigationStore.load(showingFavorites);
+                    trace.line("start list=" + (showingFavorites ? "favorites" : "stations") + " count=" + list.size()
+                            + " displayed=" + (currentState == null ? 0 : WheelFieldTrace.slot(list,
+                                    currentState.band, currentState.frequency))
+                            + " accessibilityConnected=" + SteeringKeyService.isConnected()
+                            + " filterRequested=" + SteeringKeyService.isFilterRequested());
+                    trace.line(RadioPlaybackService.steeringDiagnosticStatus().replace('\n', ' '));
+                }));
     }
 
     private void showSteeringAccessSetup() {
@@ -2162,6 +2233,10 @@ public final class MainActivity extends Activity implements
 
     @Override
     public void onTune(FavoriteStation station) {
+        if (station != null && WheelFieldTrace.INSTANCE.active()) {
+            WheelFieldTrace.INSTANCE.line("tile-tap list=" + (showingFavorites ? "favorites" : "stations")
+                    + " slot=" + WheelFieldTrace.slot(stationNavigationStore.load(showingFavorites), station.band, station.frequency));
+        }
         onTuneFromList(station, showingFavorites);
     }
 
@@ -2435,6 +2510,8 @@ public final class MainActivity extends Activity implements
             return;
         }
         radioConnected = connected;
+        if (settingsDialog != null && settingsDialog.isShowing())
+            getWindow().getDecorView().post(() -> refreshAf(null));
         if (!connected) settingsReportedLocalMode = null;
         refreshSettingsSensitivity();
         // Connection state is intentionally not part of the visible car UI.
@@ -2488,7 +2565,9 @@ public final class MainActivity extends Activity implements
         if (destroyed) {
             return;
         }
+        boolean afBandChanged = currentState == null || currentState.band != state.band;
         currentState = state;
+        if (afBandChanged) refreshAf(null);
         if (radioConnected) settingsReportedLocalMode = state.localMode;
         refreshSettingsSensitivity();
         captureManualStationIfReady(state);
@@ -2783,6 +2862,7 @@ public final class MainActivity extends Activity implements
     }
 
     private void showStationCatalog(boolean favorites) {
+        WheelFieldTrace.INSTANCE.line(favorites ? "selected-list=favorites" : "selected-list=stations");
         if (favoriteReordering && showingFavorites != favorites) finishFavoriteReorder(false);
         stationNavigationStore.setFavoritesSelected(favorites);
         if (showingFavorites != favorites) {

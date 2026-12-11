@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">Alternativfrequenzen (AF)</string>
+    <string name="af_hint">Bei schwachem Empfang auf eine stärkere UKW-Frequenz desselben Senders wechseln.</string>
+    <string name="af_factory">Werksradio öffnen, um AF dort einzustellen.</string>
+    <string name="af_failed">Das Radio hat die AF-Einstellung nicht bestätigt.</string>
+</resources>

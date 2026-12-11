@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">Alternatif frekanslar (AF)</string>
+    <string name="af_hint">Radyonun aynı istasyonun daha güçlü bir FM frekansına geçmesine izin verin.</string>
+    <string name="af_factory">AF ayarını değiştirmek için orijinal radyoyu açın.</string>
+    <string name="af_failed">Radyo AF ayarını doğrulamadı.</string>
+</resources>

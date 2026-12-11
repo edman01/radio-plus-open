@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">Alternatieve frequenties (AF)</string>
+    <string name="af_hint">Laat de tuner overschakelen naar een sterkere FM-frequentie van dezelfde zender.</string>
+    <string name="af_factory">Open de fabrieksradio om AF daar in te stellen.</string>
+    <string name="af_failed">De radio heeft de AF-instelling niet bevestigd.</string>
+</resources>
