@@ -289,6 +289,7 @@ public final class MainActivity extends Activity implements
         wheelResumed = true;
         updateWheelSession();
         SteeringKeyService.setRadioVisible(!debugPreview);
+        if (!debugPreview) RadioPlaybackService.noteUiResumed();
     }
 
     @Override

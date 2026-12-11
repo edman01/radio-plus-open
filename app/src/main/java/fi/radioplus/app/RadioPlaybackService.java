@@ -15,6 +15,7 @@ import android.graphics.BitmapFactory;
 import android.media.AudioAttributes;
 import android.media.AudioFocusRequest;
 import android.media.AudioManager;
+import android.media.AudioTrack;
 import android.media.MediaDescription;
 import android.media.MediaMetadata;
 import android.media.browse.MediaBrowser.MediaItem;
@@ -122,6 +123,13 @@ public final class RadioPlaybackService extends MediaBrowserService {
     private volatile boolean uiTakeoverRequired;
     private volatile long routingClaimId;
     private volatile long uiBackgroundGeneration;
+    private volatile AudioTrack foregroundFmKeys;
+    // Activity can resume before the service or OEM binder exists. Read again on adoption.
+    private static volatile boolean radioUiResumed;
+    private long restoredUiGeneration = -1L;
+    private long restoredUiEpoch = -1L;
+    private long restoredUiSleep = -1L;
+    private IRadioServiceAPI restoredUiEndpoint;
     private volatile long screenSleepGeneration;
     // Coalesce overlapping boot/ACC/UI intents, but not a new sleep cycle or OEM connection.
     private long lastStartupWheelAt = -10_000L;
@@ -332,11 +340,23 @@ public final class RadioPlaybackService extends MediaBrowserService {
         context.startForegroundService(service);
     }
 
+    static void noteUiResumed() {
+        radioUiResumed = true;
+        RadioPlaybackService s = runningInstance;
+        if (s != null && !s.stopping && s.isVerifiedV7(s.radio)
+                && AutoStartPreferences.remembersWheelRestore(s)) {
+            // Warm return: the service is already running, so OPEN_UI is deliberately not sent.
+            s.scheduleRoutingClaim(s.radio, s.playbackEpoch, RoutingReason.UI_REOPEN, s.uiBackgroundGeneration);
+        }
+    }
+
     static void noteUiBackgrounded() {
+        radioUiResumed = false;
         RadioPlaybackService current = runningInstance;
         if (current != null && !current.stopping) {
             current.uiTakeoverRequired = true;
             current.uiBackgroundGeneration++;
+            current.releaseForegroundFmKeys();
         }
     }
 
@@ -597,6 +617,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 String action = intent == null ? null : intent.getAction();
                 if (Intent.ACTION_SCREEN_OFF.equals(action)) {
                     screenSleepGeneration++;
+                    releaseForegroundFmKeys();
                     hcnWheelHistory = new HcnWheelHistory();
                     hcnResumeEpoch.set(-1L);
                     screenOffAtElapsed = SystemClock.elapsedRealtime();
@@ -829,8 +850,13 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 activateOemPlayback(current, true, epoch); // Preserve other backends' auto-start.
                 return;
             }
-            if (deviceStart && health.sourceKnown && !isRadioOrOwnSource(health)
-                    && (alreadyPlaying || androidMediaPlaying())) {
+            boolean rememberedUi = !deviceStart && v7 && AutoStartPreferences.remembersWheelRestore(this);
+            boolean externalAtBoot = deviceStart && health.sourceKnown && !isRadioOrOwnSource(health);
+            // With a remembered repair, opening the screen isn't consent to interrupt music.
+            // Anonymous Android playback is not proof of FM when the OEM source is unavailable.
+            boolean unconfirmedOnOpen = rememberedUi && (!health.sourceKnown || !health.hcnOwnsSource()
+                    || (health.muteKnown && health.muted));
+            if ((externalAtBoot || unconfirmedOnOpen) && (alreadyPlaying || androidMediaPlaying())) {
                 mainHandler.post(() -> {
                     if (isCurrentPlayback(epoch, current) && playbackRequestRevision == requestRevision)
                         setPlaybackRequested(false, false);
@@ -1164,14 +1190,76 @@ public final class RadioPlaybackService extends MediaBrowserService {
 
     private void cancelRoutingClaim() {
         routingClaimId++;
+        releaseForegroundFmKeys();
         if (pendingRoutingClaim != null) mainHandler.removeCallbacks(pendingRoutingClaim);
         pendingRoutingClaim = null;
     }
 
-    private enum RoutingReason { PLAY, REPAIR, FIRST_UI_TUNE, STARTUP }
+    private enum RoutingReason { PLAY, REPAIR, FIRST_UI_TUNE, STARTUP, UI_REOPEN }
 
     private boolean androidMediaPlaying() {
         return audioManager != null && !audioManager.getActivePlaybackConfigurations().isEmpty();
+    }
+
+    // Missing getRadioMute() is common on V7. It is not evidence that a cold radio
+    // is playing. But it is also not a reason to restart a live, accepted HCN route.
+    private boolean hasLiveHcnSource(IRadioServiceAPI current, long epoch, RadioPlaybackHealthReader.Snapshot health) {
+        return isVerifiedV7(current) && isCurrentPlayback(epoch, current)
+                && oemRouteActive && activatedPlaybackEpoch == epoch && !oemFocusState.wasFocusReleasedByRadioPlus()
+                && health.sourceKnown && health.hcnOwnsSource() && !(health.muteKnown && health.muted);
+    }
+
+    private synchronized void releaseForegroundFmKeys() {
+        AudioTrack previous = foregroundFmKeys;
+        foregroundFmKeys = null;
+        ForegroundFmKeyTrack.close(previous);
+        if (previous != null) {
+            routingPulseStatus = "foreground-fm-released";
+            SteeringDiagnosticTrace.get().event("routing-pulse", routingPulseStatus);
+        }
+    }
+
+    private void holdForegroundFmKeys(IRadioServiceAPI endpoint, long epoch, BooleanSupplier live) {
+        // AudioTrack construction stays off the main thread. A pause/background event
+        // during construction invalidates the claim before we publish the new track.
+        AudioTrack track = ForegroundFmKeyTrack.open();
+        synchronized (this) {
+            if (!live.getAsBoolean()) { ForegroundFmKeyTrack.close(track); return; }
+            if (track == null) {
+                routingPulseStatus = "foreground-fm-failed";
+                SteeringDiagnosticTrace.get().event("routing-pulse", routingPulseStatus);
+                hcnAdoptedWheelEpoch.set(epoch);
+                return;
+            }
+            foregroundFmKeys = track;
+            routingPulseStatus = "holding-foreground-fm";
+            SteeringDiagnosticTrace.get().event("routing-pulse", routingPulseStatus);
+        }
+        // Observe only; never play the track again to take the keys away from a newer player.
+        mainHandler.postDelayed(new Runnable() {
+            @Override public void run() {
+                synchronized (RadioPlaybackService.this) {
+                    if (foregroundFmKeys != track) return;
+                    if (!live.getAsBoolean()) { releaseForegroundFmKeys(); return; }
+                }
+                executeRadioCommand("foreground FM key check", (current, activeEpoch) -> {
+                    if (foregroundFmKeys != track) return;
+                    boolean keep = false;
+                    try {
+                        keep = live.getAsBoolean() && current == endpoint && activeEpoch == epoch
+                                && hasLiveHcnSource(current, epoch, readPlaybackHealth())
+                                && audioManager.getActivePlaybackConfigurations().size() > 1;
+                    } finally {
+                        synchronized (RadioPlaybackService.this) {
+                            if (foregroundFmKeys == track) {
+                                if (keep) mainHandler.postDelayed(this, 1_000L);
+                                else releaseForegroundFmKeys();
+                            }
+                        }
+                    }
+                });
+            }
+        }, 1_000L);
     }
 
     private void scheduleRoutingClaim(IRadioServiceAPI current, long epoch) {
@@ -1181,13 +1269,30 @@ public final class RadioPlaybackService extends MediaBrowserService {
     private void scheduleRoutingClaim(IRadioServiceAPI current, long epoch, RoutingReason reason, long generation) {
         boolean repair = reason != RoutingReason.PLAY;
         boolean startup = reason == RoutingReason.STARTUP;
-        int trigger = startup ? 2 : reason == RoutingReason.FIRST_UI_TUNE ? 1 : 0;
+        boolean reopen = reason == RoutingReason.UI_REOPEN;
+        long sleepAtRequest = screenSleepGeneration;
+        int trigger = reopen ? 4 : startup ? 2 : reason == RoutingReason.FIRST_UI_TUNE ? 1 : 0;
         BooleanSupplier eligible = () -> isCurrentPlayback(epoch, current)
+                && (!reopen || (radioUiResumed && screenSleepGeneration == sleepAtRequest
+                        && oemRouteActive && activatedPlaybackEpoch == epoch))
                 && (!repair || (isVerifiedV7(current) && (startup
                         ? screenSleepGeneration == generation && oemRouteActive && activatedPlaybackEpoch == epoch
                         : uiBackgroundGeneration == generation)));
         mainHandler.post(() -> {
             if (!eligible.getAsBoolean()) return;
+            if (startup && radioUiResumed && AutoStartPreferences.remembersWheelRestore(this)) {
+                // Cold return: onResume may have run before adoption/activation of the FM route.
+                scheduleRoutingClaim(current, epoch, RoutingReason.UI_REOPEN, uiBackgroundGeneration);
+                return;
+            }
+            if (reopen) {
+                if (restoredUiEndpoint == current && restoredUiEpoch == epoch
+                        && restoredUiSleep == sleepAtRequest && restoredUiGeneration == generation) return;
+                restoredUiEndpoint = current;
+                restoredUiEpoch = epoch;
+                restoredUiSleep = sleepAtRequest;
+                restoredUiGeneration = generation;
+            }
             if (startup) {
                 long now = SystemClock.elapsedRealtime();
                 if (lastStartupWheelEndpoint == current && lastStartupWheelEpoch == epoch
@@ -1216,7 +1321,15 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     RadioPlaybackHealthReader.Snapshot health = readPlaybackHealth();
                     boolean otherSource = health.sourceKnown && !isRadioOrOwnSource(health);
                     boolean muted = repair && health.muteKnown && health.muted;
-                    boolean busy = startup && androidMediaPlaying();
+                    if (reopen && !hasLiveHcnSource(current, epoch, health)) {
+                        routingPulseStatus = otherSource ? "skipped-external-source" : muted ? "skipped-muted" : "skipped-unconfirmed-source";
+                        return;
+                    }
+                    boolean busy = (startup || reopen) && androidMediaPlaying();
+                    if (reopen && busy) {
+                        holdForegroundFmKeys(current, epoch, live);
+                        return;
+                    }
                     if (startup && health.sourceKnown && health.hcnOwnsSource() && (muted || busy)
                             && remainingQuietChecks-- > 0) {
                         // Stock may still be registering its media player. Wait without holding up
@@ -1241,6 +1354,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     if (repair) SupportTestLog.event(SupportTestLog.Event.HCN_ROUTE_REPAIR,
                             result.status == MediaKeyRoutingPulse.Status.COMPLETED ? 2 : 0, trigger);
                     if (!live.getAsBoolean() || !result.trackCreated || !result.trackReleased) return;
+                    if (reopen) return; // A UI return may claim keys, never request OEM audio/focus or retune.
                     if (reason == RoutingReason.REPAIR && result.status == MediaKeyRoutingPulse.Status.COMPLETED)
                         AutoStartPreferences.rememberWheelRestore(RadioPlaybackService.this);
                     // The marker is released. Asking an already audible HCN radio for
