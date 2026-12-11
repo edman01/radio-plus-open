@@ -51,6 +51,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.BooleanSupplier;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -144,6 +145,8 @@ public final class MainActivity extends Activity implements
     private boolean autoScanObserved;
     private boolean autoScanStopRequested;
     private boolean autoScanFinalizing;
+    private int finalizingBand;
+    private BooleanSupplier scanMayTune = () -> false;
     private long autoScanRequestedAt;
     private boolean debugPreview;
     private boolean destroyed;
@@ -588,6 +591,7 @@ public final class MainActivity extends Activity implements
     }
 
     private void seekTunerFrequency(boolean higher) {
+        StationNameResolutionPolicy.userSelectedPlayback();
         // Manual tuning always controls the tuner, regardless of the list
         // visible behind its dialog (including an empty favorites list).
         manualTuneKey = "";
@@ -650,6 +654,7 @@ public final class MainActivity extends Activity implements
     }
 
     private void stepLowerFrequency() {
+        StationNameResolutionPolicy.userSelectedPlayback();
         manualTuneKey = "";
         if (debugPreview) {
             simulateDebugFrequency(false);
@@ -659,6 +664,7 @@ public final class MainActivity extends Activity implements
     }
 
     private void stepHigherFrequency() {
+        StationNameResolutionPolicy.userSelectedPlayback();
         manualTuneKey = "";
         if (debugPreview) {
             simulateDebugFrequency(true);
@@ -1671,6 +1677,7 @@ public final class MainActivity extends Activity implements
     }
 
     private void beginAutoScanTracking() {
+        scanMayTune = StationNameResolutionPolicy.beginScan();
         autoScanRequested = true;
         autoScanObserved = false;
         autoScanStopRequested = false;
@@ -1765,11 +1772,10 @@ public final class MainActivity extends Activity implements
         if (!autoScanRequested) {
             return;
         }
-        boolean stoppedByUser = autoScanStopRequested;
         autoScanRequested = false;
         autoScanObserved = false;
-        autoScanStopRequested = false;
         autoScanFinalizing = true;
+        finalizingBand = band;
         mainHandler.removeCallbacks(autoScanStartTimeoutTask);
         mainHandler.removeCallbacks(autoScanHardTimeoutTask);
         mainHandler.removeCallbacks(autoScanStopTimeoutTask);
@@ -1777,11 +1783,18 @@ public final class MainActivity extends Activity implements
                 "Viimeistellään asemalistaa…",
                 "Finalizing station list…"
         ));
+        readCompletedScan();
+    }
+
+    private void readCompletedScan() {
+        BooleanSupplier scan = scanMayTune;
         RadioServiceClient.PresetResult completion = (resultBand, frequencies, vendorAvailable, cachedNames) -> {
-            if (destroyed) {
+            if (destroyed || !autoScanFinalizing || scan != scanMayTune) {
                 return;
             }
             autoScanFinalizing = false;
+            boolean stoppedByUser = autoScanStopRequested;
+            autoScanStopRequested = false;
             int[] selected = frequencies;
             if (selected.length == 0
                     && radioClient.canUseObservedScanFallback()
@@ -1800,6 +1813,11 @@ public final class MainActivity extends Activity implements
                     selected,
                     names
             );
+            if (!scan.getAsBoolean()) {
+                refreshFavorites();
+                completeStoppedScan(selected.length, added);
+                return;
+            }
             favoritePage = 0;
             favoritePageManuallySelected = false;
             showStationCatalog(false);
@@ -1817,9 +1835,9 @@ public final class MainActivity extends Activity implements
         if (debugPreview) {
             // Preview has no tuner binding. Finish through the same callback
             // without requesting hardware metadata or inventing discovered stations.
-            completion.onResult(band, new int[0], false, java.util.Collections.emptyMap());
+            completion.onResult(finalizingBand, new int[0], false, java.util.Collections.emptyMap());
         } else {
-            radioClient.readPresetFrequencies(band, completion);
+            radioClient.readPresetFrequencies(finalizingBand, completion);
         }
     }
 
@@ -1876,6 +1894,10 @@ public final class MainActivity extends Activity implements
         if (!stationNameResolutionActive || destroyed || !activityStarted) {
             return;
         }
+        if (!scanMayTune.getAsBoolean()) {
+            stopStationNameResolutionByUser();
+            return;
+        }
         if (!radioClient.isConnected()) {
             return;
         }
@@ -1915,7 +1937,7 @@ public final class MainActivity extends Activity implements
         stationNameAttempt++;
         stationNameTuneRequestedAt = SystemClock.elapsedRealtime();
         stationNameMatchedAt = 0L;
-        radioClient.tuneTo(stationNameBand, targetFrequency);
+        radioClient.tuneTo(stationNameBand, targetFrequency, scanMayTune);
         mainHandler.removeCallbacks(stationNameCaptureTask);
         mainHandler.postDelayed(
                 stationNameCaptureTask,
@@ -1925,6 +1947,10 @@ public final class MainActivity extends Activity implements
 
     private void captureResolvedStationName() {
         if (!stationNameResolutionActive || destroyed || !activityStarted) {
+            return;
+        }
+        if (!scanMayTune.getAsBoolean()) {
+            stopStationNameResolutionByUser();
             return;
         }
         if (!radioClient.isConnected()) {
@@ -1986,46 +2012,33 @@ public final class MainActivity extends Activity implements
         resolveNextStationName();
     }
 
-    private void finishStationNameResolution() {
+    private void clearStationNameResolution() {
         mainHandler.removeCallbacks(stationNameCaptureTask);
         stationNameResolutionActive = false;
         stationNameFrequencies = new int[0];
         stationNameAttempt = 0;
         stationNameTuneRequestedAt = 0L;
         stationNameMatchedAt = 0L;
-        if (radioClient.isConnected()
+        if (scanMayTune.getAsBoolean() && radioClient.isConnected()
                 && FrequencyRules.isValid(
                 stationNameReturnBand,
                 stationNameReturnFrequency
         )) {
-            radioClient.tuneTo(stationNameReturnBand, stationNameReturnFrequency);
+            radioClient.tuneTo(stationNameReturnBand, stationNameReturnFrequency, scanMayTune);
         }
         stationNameReturnBand = -1;
         stationNameReturnFrequency = -1;
         refreshFavorites();
+    }
+
+    private void finishStationNameResolution() {
+        clearStationNameResolution();
         completeScan();
     }
 
     private void stopStationNameResolutionByUser() {
-        if (!stationNameResolutionActive) {
-            return;
-        }
-        mainHandler.removeCallbacks(stationNameCaptureTask);
-        stationNameResolutionActive = false;
-        stationNameFrequencies = new int[0];
-        stationNameAttempt = 0;
-        stationNameTuneRequestedAt = 0L;
-        stationNameMatchedAt = 0L;
-        if (radioClient.isConnected()
-                && FrequencyRules.isValid(
-                stationNameReturnBand,
-                stationNameReturnFrequency
-        )) {
-            radioClient.tuneTo(stationNameReturnBand, stationNameReturnFrequency);
-        }
-        stationNameReturnBand = -1;
-        stationNameReturnFrequency = -1;
-        refreshFavorites();
+        if (!stationNameResolutionActive) return;
+        clearStationNameResolution();
         updateScanUi(false, tr(
                 "Asemien nimeäminen lopetettiin",
                 "Station naming stopped"
@@ -2160,6 +2173,8 @@ public final class MainActivity extends Activity implements
             ));
             return;
         }
+        StationNameResolutionPolicy.userSelectedPlayback();
+        if (stationNameResolutionActive) stopStationNameResolutionByUser();
         manualTuneKey = "";
         favoritePageManuallySelected = false;
         boolean playbackActive = debugPreview
@@ -2435,6 +2450,9 @@ public final class MainActivity extends Activity implements
                     "Automaattihaku keskeytyi radioyhteyden katketessa",
                     "Automatic scan stopped when the radio connection was lost"
             ));
+        } else if (connected && autoScanFinalizing) {
+            // Unbinding in onStop discards the old preset callback.
+            readCompletedScan();
         } else if (connected && stationNameResolutionActive) {
             resolveNextStationName();
         }

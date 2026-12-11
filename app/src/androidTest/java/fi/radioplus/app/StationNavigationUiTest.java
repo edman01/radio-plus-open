@@ -152,6 +152,29 @@ public final class StationNavigationUiTest {
                 field(RadioPlaybackService.class, "runningInstance", null));
     }
 
+    @Test public void lateScanResultsPreserveNewFavoriteSelection() {
+        assertSelectedList(true);
+        instrumentation.runOnMainSync(() -> {
+            invoke(activity, "beginAutoScanTracking", new Class<?>[0]);
+            activity.onTune(new FavoriteStation(0, 99_700, "Favorite"));
+            invoke(activity, "finishAutoScan", new Class<?>[]{int.class}, 0);
+        });
+        assertSelectedList(true);
+        assertPreviewFrequency(99_700);
+        assertEquals(false, field(MainActivity.class, "stationNameResolutionActive", activity));
+    }
+
+    @Test public void reconnectFinishesPendingScanWithoutStartingANewScan() {
+        instrumentation.runOnMainSync(() -> {
+            invoke(activity, "beginAutoScanTracking", new Class<?>[0]);
+            setField("autoScanRequested", false);
+            setField("autoScanFinalizing", true);
+            activity.onConnectionChanged(true, "");
+        });
+        assertEquals(false, field(MainActivity.class, "autoScanFinalizing", activity));
+        assertSelectedList(false);
+    }
+
     @Test public void automaticScanCompletionPersistsItsSwitchToTheCatalog() {
         assertSelectedList(true);
         // Start the actual preview scan lifecycle, then deliver its completion
