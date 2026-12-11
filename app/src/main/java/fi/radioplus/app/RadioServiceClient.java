@@ -23,6 +23,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.function.BooleanSupplier;
 
 final class RadioServiceClient {
     private static final String TAG = "RadioServiceClient";
@@ -355,6 +356,7 @@ final class RadioServiceClient {
         long generation = pollingGeneration;
         IRadioServiceAPI current = service;
         if (!isCurrentPoll(current, generation)) return false;
+        StationNameResolutionPolicy.userSelectedPlayback();
         perform(current, generation, remote -> {
             if (remote instanceof ReglinkRadioApi && ((ReglinkRadioApi) remote).isS602External4754()) {
                 ((ReglinkRadioApi) remote).recallBandFrom(displayedBand, () -> isCurrentPoll(remote, generation));
@@ -433,6 +435,11 @@ final class RadioServiceClient {
     }
 
     void tuneTo(int targetBand, int frequency) {
+        if (FrequencyRules.isValid(targetBand, frequency)) StationNameResolutionPolicy.userSelectedPlayback();
+        tuneTo(targetBand, frequency, () -> true);
+    }
+
+    void tuneTo(int targetBand, int frequency, BooleanSupplier selectionCurrent) {
         long generation = pollingGeneration;
         IRadioServiceAPI current = service;
         if (!FrequencyRules.isValid(targetBand, frequency)) {
@@ -445,10 +452,12 @@ final class RadioServiceClient {
         // An explicit Tune needs a fresh hardware readback even when the
         // requested station is already current. Periodic polls stay deduplicated.
         perform(current, generation, true, remote -> {
-            if (!isCurrentPoll(remote, generation)) return;
+            BooleanSupplier mayTune = () -> selectionCurrent.getAsBoolean() && isCurrentPoll(remote, generation);
+            if (!mayTune.getAsBoolean()) return;
             if (remote instanceof ReglinkRadioApi) {
                 if (!((ReglinkRadioApi) remote).tuneToBand(targetBand, frequency,
-                        () -> isCurrentPoll(remote, generation))) {
+                        mayTune)) {
+                    if (!mayTune.getAsBoolean()) return;
                     throw new ReglinkRadioApi.CommandRejectedException("Reglink tuning was not confirmed");
                 }
                 return;
@@ -456,11 +465,13 @@ final class RadioServiceClient {
             if (remote instanceof SpdRadioApi) {
                 SpdRadioApi spd = (SpdRadioApi) remote;
                 spd.validateTuningTarget(targetBand, frequency);
-                if (!isCurrentPoll(remote, generation)) return;
-                if (!spd.requestPlayAudioForTuning(() -> isCurrentPoll(remote, generation))) {
+                if (!mayTune.getAsBoolean()) return;
+                if (!spd.requestPlayAudioForTuning(mayTune)) {
+                    if (!mayTune.getAsBoolean()) return;
                     throw new SpdRadioApi.CommandRejectedException("SPD playback was not confirmed");
                 }
-                if (!spd.tuneToBand(targetBand, frequency, () -> isCurrentPoll(remote, generation))) {
+                if (!spd.tuneToBand(targetBand, frequency, mayTune)) {
+                    if (!mayTune.getAsBoolean()) return;
                     throw new SpdRadioApi.CommandRejectedException("SPD tuning was not confirmed");
                 }
                 return;
@@ -468,19 +479,22 @@ final class RadioServiceClient {
             if (remote instanceof NwdRadioApi) {
                 try { ((NwdRadioApi) remote).validateTuningTarget(targetBand, frequency); }
                 catch (RemoteException error) {
+                    if (!mayTune.getAsBoolean()) return;
                     notifyError(remote, generation,
                             tr("Radio-ohjaus epäonnistui", "Radio control failed"));
                     return;
                 }
-                if (!isCurrentPoll(remote, generation)) return;
+                if (!mayTune.getAsBoolean()) return;
                 if (!remote.requestPlayAudio()) {
+                    if (!mayTune.getAsBoolean()) return;
                     notifyError(remote, generation,
                             tr("Radio-ohjaus epäonnistui", "Radio control failed"));
                     return;
                 }
-                if (!isCurrentPoll(remote, generation)) return;
+                if (!mayTune.getAsBoolean()) return;
                 if (!((NwdRadioApi) remote).tuneToBand(targetBand, frequency,
-                        () -> isCurrentPoll(remote, generation))) {
+                        mayTune)) {
+                    if (!mayTune.getAsBoolean()) return;
                     notifyError(remote, generation,
                             tr("Radiokaistaa ei voitu valita", "Could not select the radio band"));
                 }
@@ -488,25 +502,26 @@ final class RadioServiceClient {
             }
             if (remote instanceof TsRadioApi) {
                 if (!((TsRadioApi) remote).tuneToBand(targetBand, frequency,
-                        () -> isCurrentPoll(remote, generation))) {
+                        mayTune)) {
+                    if (!mayTune.getAsBoolean()) return;
                     notifyError(remote, generation,
                             tr("Radiokaistaa ei voitu valita", "Could not select the radio band"));
                     return;
                 }
-                if (isCurrentPoll(remote, generation)) remote.requestPlayAudio();
+                if (mayTune.getAsBoolean()) remote.requestPlayAudio();
                 return;
             }
             int currentBand = remote.getCurrentBand();
             int normalizedTarget = normalizeBand(targetBand);
             int guard = 0;
             while (normalizeBand(currentBand) != normalizedTarget && guard < 5) {
-                if (!isCurrentPoll(remote, generation)) return;
+                if (!mayTune.getAsBoolean()) return;
                 remote.onBandEvent();
-                if (!isCurrentPoll(remote, generation)) return;
+                if (!mayTune.getAsBoolean()) return;
                 currentBand = remote.getCurrentBand();
                 guard++;
             }
-            if (!isCurrentPoll(remote, generation)) return;
+            if (!mayTune.getAsBoolean()) return;
             if (normalizeBand(currentBand) == normalizedTarget) {
                 remote.gotoFreq(frequency);
             } else if (!metadataReader.tuneToBand(normalizedTarget, frequency)) {
@@ -515,7 +530,7 @@ final class RadioServiceClient {
                         "The selected radio band could not be opened"
                 ));
             }
-            if (isCurrentPoll(remote, generation)) remote.requestPlayAudio();
+            if (mayTune.getAsBoolean()) remote.requestPlayAudio();
         });
     }
 

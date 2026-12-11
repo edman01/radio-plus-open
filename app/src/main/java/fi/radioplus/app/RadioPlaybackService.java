@@ -896,6 +896,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     "Pause is unavailable in this Reglink test. Use the stock radio controls."), Toast.LENGTH_LONG).show();
             return;
         }
+        StationNameResolutionPolicy.userSelectedPlayback();
         SteeringDiagnosticTrace.get().event("playback", "pause-request");
         IRadioServiceAPI current = radio;
         boolean ownV7Pause = isVerifiedV7(current) &&
@@ -1641,6 +1642,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             Log.i(TAG, "Media skip ignored: selected station list is empty");
             return;
         }
+        StationNameResolutionPolicy.userSelectedPlayback();
         Log.i(TAG, next
                 ? "Media command: next preset"
                 : "Media command: previous preset");
@@ -1759,6 +1761,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             return;
         }
         FavoriteStation stored = findStoredStation(station.band, station.frequency);
+        StationNameResolutionPolicy.userSelectedPlayback();
         pendingWidgetStation = stored == null ? station : stored;
         pendingStationReusesPlayback = reusePlayback;
         pendingStationFromFavorites = fromFavorites;
