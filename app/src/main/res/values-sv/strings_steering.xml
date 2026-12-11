@@ -2,8 +2,8 @@
 <resources>
     <string name="wheel_field_start">Registrera på radioskärmen (60 s)</string>
     <string name="wheel_field_stop">Avsluta registreringen</string>
-    <string name="wheel_field_help">Parkera bilen. Tryck på Nästa eller Föregående i Favoriter eller Stationslistan. Testet sparas i minnet och ersätts av ett nytt test. Exportera felsökningsloggen under Inställningar → Allmänt → Hjälp och felsökning innan du stänger Radio+.</string>
-    <string name="help_title">Hjälp och felsökning</string>
+    <string name="wheel_field_help">Parkera bilen. Tryck på Nästa eller Föregående i Favoriter eller Stationslistan. Testet sparas i minnet och ersätts av ett nytt test. Exportera felsökningsloggen under Inställningar → Allmänt → Felsökning innan du stänger Radio+.</string>
+    <string name="help_title">Felsökning</string>
     <string name="help_hint">Test av rattknapparna och information om radion.</string>
     <string name="help_device">Radioinformation</string>
     <string name="help_unknown_radio">Fabriksradion kändes inte igen.</string>

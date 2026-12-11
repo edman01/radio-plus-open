@@ -86,6 +86,8 @@ public final class UiRadioAdoptionTest {
         assertNotNull(audio);
         await(() -> audio.getActivePlaybackConfigurations().isEmpty(),
                 "The emulator must have no unrelated PCM playback");
+        // A service-only fixture has no Activity to deliver the preceding test's onPause.
+        instrumentation.runOnMainSync(RadioPlaybackService::noteUiBackgrounded);
         connectPassiveBrowser();
         audio.registerAudioPlaybackCallback(playbackObserver, new Handler(Looper.getMainLooper()));
         observerRegistered = true;
@@ -99,6 +101,7 @@ public final class UiRadioAdoptionTest {
         try {
             if (ownsService) {
                 instrumentation.runOnMainSync(() -> {
+                    RadioPlaybackService.noteUiBackgrounded();
                     if (browser != null) browser.disconnect();
                     context.stopService(new Intent(context, RadioPlaybackService.class));
                 });
@@ -230,12 +233,15 @@ public final class UiRadioAdoptionTest {
         openUi();
         assertAdoptedWithoutAudioWrites(before);
         instrumentation.runOnMainSync(RadioPlaybackService::noteUiResumed);
+        await(() -> "completed".equals(pulseStatus()), "Opening FM must register once without a tile");
+        long openClaim = claimId();
+        sawPcm = false;
         RadioPlaybackService.tuneStation(context, STATION, true);
         await(() -> tuner.tunes == 1, "Favorite not tuned");
-        assertTuningOnly(before);
+        assertTuningOnly(openClaim);
         RadioPlaybackService.tuneStation(context, STATION, false);
         await(() -> tuner.tunes == 2, "Station not tuned");
-        assertTuningOnly(before);
+        assertTuningOnly(openClaim);
         assertFalse("Not even a brief PCM marker", sawPcm);
     }
 
@@ -360,6 +366,8 @@ public final class UiRadioAdoptionTest {
         openUi();
         assertAdoptedWithoutAudioWrites(before);
         instrumentation.runOnMainSync(RadioPlaybackService::noteUiResumed);
+        await(() -> "completed".equals(pulseStatus()), "Missing the separate opening handoff");
+        long openClaim = claimId();
         player.muteGetterAvailable = false;
         AudioTrack stock = startBusyTrack();
         try {
@@ -367,7 +375,7 @@ public final class UiRadioAdoptionTest {
                 final int count = i;
                 RadioPlaybackService.tuneStation(context, STATION, i == 1);
                 await(() -> tuner.tunes == count, "Station tap not processed");
-                assertTuningOnly(before);
+                assertTuningOnly(openClaim);
                 assertEquals("Only the pre-existing track", 1, audio.getActivePlaybackConfigurations().size());
             }
         } finally { stock.release(); }
@@ -379,7 +387,7 @@ public final class UiRadioAdoptionTest {
         assertAdoptedWithoutAudioWrites(claimId());
         instrumentation.runOnMainSync(RadioPlaybackService::noteUiResumed);
         drain();
-        assertFalse("No automatic repair before the user opts in", sawPcm);
+        await(() -> "completed".equals(pulseStatus()), "Visible V7 FM must register without a remembered repair");
         instrumentation.runOnMainSync(() -> assertTrue(RadioPlaybackService.requestWheelRouteRepair()));
         await(() -> AutoStartPreferences.remembersWheelRestore(context), "Repair was not remembered");
         long first = claimId();
@@ -409,9 +417,9 @@ public final class UiRadioAdoptionTest {
         }
     }
 
-    @Test public void rememberedColdOpenAlsoRestoresWithStockPcmAlreadyPlaying() throws Exception {
+    @Test public void coldForegroundOpenRegistersWithStockPcmWithoutRememberedRepair() throws Exception {
         verifiedV7();
-        AutoStartPreferences.rememberWheelRestore(context);
+        assertFalse(AutoStartPreferences.remembersWheelRestore(context));
         android.media.AudioTrack stock = ForegroundFmKeyTrack.open();
         try {
             assertNotNull(stock);
@@ -428,6 +436,19 @@ public final class UiRadioAdoptionTest {
 
     @Test public void rememberedColdOpenDoesNotActivateFmOverAnotherPlayer() throws Exception {
         assertRememberedOpenLeavesPcmAlone("com.google.android.apps.youtube.music");
+    }
+
+    @Test public void foregroundWaitsForLateFmConfirmationWithoutTouchingAudio() throws Exception {
+        verifiedV7();
+        openUi();
+        assertAdoptedWithoutAudioWrites(claimId());
+        source.packageGetterAvailable = false;
+        instrumentation.runOnMainSync(RadioPlaybackService::noteUiResumed);
+        await(() -> "waiting-for-fm-source".equals(pulseStatus()), "Must wait for the real FM source");
+        assertFalse(sawPcm);
+        source.packageGetterAvailable = true;
+        await(() -> "completed".equals(pulseStatus()), "No handoff after FM appeared");
+        assertNoAudioWrites();
     }
 
     @Test public void rememberedColdOpenDoesNotClaimUnknownActiveAudio() throws Exception {

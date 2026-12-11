@@ -863,6 +863,8 @@ public final class AboutAppUiTest {
                 fail("Unavailable sensitivity should explain the requirement");
             });
             latest.set(null, new RadioApiFactory.Detection(RadioBackendProfile.HCN_CURRENT_31, "", "", ""));
+            Method pending = MainActivity.class.getDeclaredMethod("awaitLocalModeConfirmation", boolean.class);
+            pending.setAccessible(true);
             instrumentation.runOnMainSync(() -> {
                 activity.onConnectionChanged(false, "");
                 activity.onStateChanged(sensitivityState(true)); // late state from the disconnected session
@@ -875,6 +877,13 @@ public final class AboutAppUiTest {
                 assertNotNull(findText(row, activity.getString(R.string.settings_dx)));
                 activity.onStateChanged(sensitivityState(true));
                 assertNotNull(findText(settings.findViewById(R.id.settings_sensitivity), activity.getString(R.string.settings_local)));
+                invokeUi(pending, false);
+                String dx = activity.getString(R.string.settings_dx);
+                assertNotNull(findText(settings.findViewById(R.id.settings_sensitivity), dx + "…"));
+                activity.onStateChanged(sensitivityState(true)); // stale poll
+                assertNotNull(findText(settings.findViewById(R.id.settings_sensitivity), dx + "…"));
+                activity.onStateChanged(sensitivityState(false)); // OEM confirmation
+                assertNotNull(findText(settings.findViewById(R.id.settings_sensitivity), dx));
             });
             clickSettingsAction(settings, R.id.settings_sensitivity);
             clickChildBack();
@@ -902,8 +911,28 @@ public final class AboutAppUiTest {
         RadioSettingsDialog settings = (RadioSettingsDialog) field(MainActivity.class,
                 "settingsDialog", activity);
         clickAboutButton(AlertDialog.BUTTON_NEGATIVE);
-        for (int id : new int[]{R.id.settings_language, R.id.settings_steering}) {
+        assertNull("Steering now lives under Troubleshooting", settings.findViewById(R.id.settings_steering));
+        assertNull(findText(settings.getWindow().getDecorView(), activity.getString(R.string.settings_general_hint)));
+        for (int id : new int[]{R.id.settings_language, R.id.settings_help}) {
             clickSettingsAction(settings, id);
+            if (id == R.id.settings_help) {
+                instrumentation.runOnMainSync(() -> {
+                    for (View root : WindowInspector.getGlobalWindowViews()) {
+                        TextView text = findText(root, activity.getString(R.string.settings_steering));
+                        if (text == null) continue;
+                        android.view.ViewParent ancestor = text.getParent();
+                        while (ancestor != null && !(ancestor instanceof android.widget.ListView)) ancestor = ancestor.getParent();
+                        if (!(ancestor instanceof android.widget.ListView)) continue;
+                        android.widget.ListView list = (android.widget.ListView) ancestor;
+                        assertEquals(activity.getString(R.string.settings_steering), list.getItemAtPosition(0));
+                        list.performItemClick(list.getChildAt(0), 0, list.getItemIdAtPosition(0));
+                        return;
+                    }
+                    fail("Missing Troubleshooting menu");
+                });
+                instrumentation.waitForIdleSync();
+                clickChildBack();
+            }
             clickChildBack();
             assertTrue("Child Back returns to settings", settings.isShowing());
             assertNotNull("General category preserved", settings.findViewById(R.id.settings_language));

@@ -72,6 +72,12 @@ changes again, note the station you tapped and the one you heard, then export
 the support log from **Settings → General → Help & troubleshooting**. There is
 no need to press a steering-wheel button or restore controls for this check.
 
+**AF-test11 (V7):** While parked, open Radio+ with FM playing. Without restoring
+controls or tapping a station, press Next twice, separately. Each press should
+move one entry in the displayed list and sound should continue. Tap a different
+station, wait five seconds, and repeat. Export the log under **Settings →
+General → Troubleshooting** if the station order or sound changes unexpectedly.
+
 Steering-wheel mute behavior needs separate testing. Successful volume control
 does not establish compatibility with every steering command. Behavior depends
 on how the firmware routes button events; test while parked.

@@ -2,8 +2,8 @@
 <resources>
     <string name="wheel_field_start">Enregistrer sur l’écran radio (60 s)</string>
     <string name="wheel_field_stop">Arrêter l’enregistrement</string>
-    <string name="wheel_field_help">À l’arrêt, appuyez sur Suivant ou Précédent dans les favoris ou la liste des stations. Le test reste en mémoire et tout nouveau test le remplace. Avant de fermer Radio+, exportez le journal via Paramètres → Général → Aide et dépannage.</string>
-    <string name="help_title">Aide et dépannage</string>
+    <string name="wheel_field_help">À l’arrêt, appuyez sur Suivant ou Précédent dans les favoris ou la liste des stations. Le test reste en mémoire et tout nouveau test le remplace. Avant de fermer Radio+, exportez le journal via Paramètres → Général → Dépannage.</string>
+    <string name="help_title">Dépannage</string>
     <string name="help_hint">Test des commandes au volant et informations sur la radio.</string>
     <string name="help_device">Informations sur la radio</string>
     <string name="help_unknown_radio">Autoradio d’origine non reconnu.</string>

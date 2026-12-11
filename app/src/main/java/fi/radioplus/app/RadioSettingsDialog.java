@@ -28,7 +28,6 @@ final class RadioSettingsDialog extends Dialog {
     interface Listener {
         void onLanguage();
         void onSensitivity();
-        void onSteeringKeys();
         void onAbout();
         default void onHelp() { }
         void onAutoStartChanged(boolean enabled);
@@ -42,6 +41,7 @@ final class RadioSettingsDialog extends Dialog {
     private final Activity activity;
     private final Listener listener;
     private Boolean localMode;
+    private boolean localModePending;
     private Boolean af;
     private boolean afPending, factoryAf;
     private int selectedCategory;
@@ -166,31 +166,37 @@ final class RadioSettingsDialog extends Dialog {
             int sensitivity = localMode == null ? R.string.settings_unknown
                     : localMode ? R.string.settings_local : R.string.settings_dx;
             addAction(R.id.settings_sensitivity, R.string.settings_sensitivity,
-                    activity.getString(sensitivity), listener::onSensitivity, localMode == null);
+                    activity.getString(sensitivity) + (localModePending ? "…" : ""),
+                    listener::onSensitivity, localMode == null);
             if (factoryAf) {
                 addAction(R.id.settings_af, R.string.af_title, R.string.af_factory, listener::onFactoryRadio);
             } else if (af != null) {
                 addToggle(R.id.settings_af, R.string.af_title, R.string.af_hint, af, listener::onAfChanged);
             }
         } else {
-            section(R.string.settings_general, R.string.settings_general_hint);
+            section(R.string.settings_general, 0);
             addAction(R.id.settings_language, R.string.settings_language,
                     AppLanguage.displayName(activity),
                     listener::onLanguage);
-            addAction(R.id.settings_steering, R.string.settings_steering,
-                    RadioPlaybackService.supportsWheelRouteRepair()
-                            ? R.string.help_restore : R.string.settings_steering_hint, listener::onSteeringKeys);
             addAction(R.id.settings_about, R.string.settings_about,
                     activity.getString(R.string.about_version, BuildConfig.VERSION_NAME),
                     listener::onAbout);
-            addAction(R.id.settings_help, R.string.help_title, R.string.help_hint, listener::onHelp);
+            addAction(R.id.settings_help, R.string.help_title, "", listener::onHelp);
         }
     }
 
-    void updateLocalMode(Boolean mode) {
-        if (java.util.Objects.equals(localMode, mode)) return;
+    void updateLocalMode(Boolean mode, boolean pending) {
+        if (java.util.Objects.equals(localMode, mode) && localModePending == pending) return;
         localMode = mode;
+        localModePending = pending;
         if (selectedCategory == 0) showCategory(0);
+    }
+
+    void showGeneral() { showCategory(1); }
+
+    void setLanguageSummary(String language) {
+        View row = findViewById(R.id.settings_language);
+        if (row != null) ((TextView) row.findViewById(android.R.id.summary)).setText(language);
     }
 
     void updateAf(Boolean confirmed, boolean factory, boolean pending) {
@@ -203,7 +209,9 @@ final class RadioSettingsDialog extends Dialog {
         TextView name = text(title, compact ? 24 : 26, WHITE);
         name.setTypeface(null, Typeface.BOLD);
         heading(name);
+        if (subtitle == 0) name.setPadding(0, 0, 0, dp(compact ? 12 : 18));
         content.addView(name);
+        if (subtitle == 0) return;
         TextView hint = text(subtitle, compact ? 16 : 18, MUTED);
         hint.setPadding(0, dp(6), 0, dp(compact ? 12 : 18));
         content.addView(hint);
@@ -242,7 +250,10 @@ final class RadioSettingsDialog extends Dialog {
         row.setId(id);
         row.setFocusable(true);
         LinearLayout labels = label(title, 0);
-        ((TextView) labels.getChildAt(1)).setText(subtitle);
+        TextView summary = (TextView) labels.getChildAt(1);
+        if (id == R.id.settings_language) summary.setId(android.R.id.summary);
+        summary.setText(subtitle);
+        if (subtitle.isEmpty()) summary.setVisibility(View.GONE);
         row.addView(labels, new LinearLayout.LayoutParams(0, -2, 1));
         View indicator;
         if (infoOnly) {

@@ -37,8 +37,8 @@ android {
         applicationId "fi.radioplus.app"
         minSdk 27
         targetSdk 33
-        versionCode (afTest ? 126 : experimentalTestBuild6 ? 106 : reglinkTestEnabled ? 104 : 103)
-        versionName (afTest ? "0.16.1-af-test10" : experimentalTestBuild6 ? "0.16.1-experimental-testbuild6" : reglinkTestEnabled ? "0.16.1-dev42-reglink-test" : "0.16.1-dev41")
+        versionCode (afTest ? 127 : experimentalTestBuild6 ? 106 : reglinkTestEnabled ? 104 : 103)
+        versionName (afTest ? "0.16.1-af-test11" : experimentalTestBuild6 ? "0.16.1-experimental-testbuild6" : reglinkTestEnabled ? "0.16.1-dev42-reglink-test" : "0.16.1-dev41")
         buildConfigField "boolean", "AF_TEST", afTest.toString()
         buildConfigField "boolean", "REGLINK_STOCK_ASSISTED",
                 reglinkTestEnabled.toString()

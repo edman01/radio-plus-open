@@ -2,8 +2,8 @@
 <resources>
     <string name="wheel_field_start">Record on radio screen (60 s)</string>
     <string name="wheel_field_stop">Stop recording on radio screen</string>
-    <string name="wheel_field_help">While parked, press Next or Previous in Favorites or Stations. The 60-second trace stays in memory; starting a new test replaces it. Before closing Radio+, save it under Settings → General → Help &amp; troubleshooting → Export support log.</string>
-    <string name="help_title">Help &amp; troubleshooting</string>
+    <string name="wheel_field_help">While parked, press Next or Previous in Favorites or Stations. The 60-second trace stays in memory; starting a new test replaces it. Before closing Radio+, save it under Settings → General → Troubleshooting → Export support log.</string>
+    <string name="help_title">Troubleshooting</string>
     <string name="help_hint">Button test and radio information.</string>
     <string name="help_device">Radio information</string>
     <string name="help_unknown_radio">Factory radio not recognized.</string>

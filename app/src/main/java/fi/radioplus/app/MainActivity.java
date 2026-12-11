@@ -141,6 +141,13 @@ public final class MainActivity extends Activity implements
     private RadioServiceClient radioClient;
     private RadioServiceClient.RadioState currentState;
     private Boolean settingsReportedLocalMode;
+    private Boolean pendingLocalMode;
+    private boolean reopenGeneralForLanguage;
+    private static final String REOPEN_GENERAL = "settings.language.reopenGeneral";
+    private final Runnable finishLocalModeWait = () -> {
+        pendingLocalMode = null;
+        refreshSettingsSensitivity(); // Fall back to the last actual tuner readback.
+    };
 
     private boolean autoScanRequested;
     private boolean autoScanObserved;
@@ -228,6 +235,18 @@ public final class MainActivity extends Activity implements
             seedDebugPreview();
         }
         refreshFavorites();
+        if (savedInstanceState != null && savedInstanceState.getBoolean(REOPEN_GENERAL)) {
+            getWindow().getDecorView().post(() -> {
+                if (destroyed || isFinishing()) return;
+                showMoreControlsDialog();
+                if (settingsDialog != null) settingsDialog.showGeneral();
+            });
+        }
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putBoolean(REOPEN_GENERAL, reopenGeneralForLanguage);
     }
 
     private void migrateLegacyStationStorage() {
@@ -319,6 +338,7 @@ public final class MainActivity extends Activity implements
         if (!debugPreview) {
             radioConnected = false;
             settingsReportedLocalMode = null;
+            clearPendingLocalMode();
             refreshSettingsSensitivity();
             setRadioControlsEnabled(false);
             radioClient.unbind();
@@ -723,7 +743,6 @@ public final class MainActivity extends Activity implements
                 new RadioSettingsDialog.Listener() {
                     @Override public void onLanguage() { showLanguageDialog(); }
                     @Override public void onSensitivity() { showReceptionModeDialog(); }
-                    @Override public void onSteeringKeys() { showSteeringKeySetup(); }
                     @Override public void onAbout() { showAboutDialog(); }
                     @Override public void onHelp() { showHelpDialog(); }
                     @Override public void onAutoStartChanged(boolean enabled) {
@@ -741,6 +760,7 @@ public final class MainActivity extends Activity implements
                     }
                 });
         settingsDialog.show();
+        refreshSettingsSensitivity();
         refreshAf(null);
     }
 
@@ -806,20 +826,28 @@ public final class MainActivity extends Activity implements
         String test = getString(exportAvailable && WheelFieldTrace.INSTANCE.active()
                 ? R.string.wheel_field_stop : R.string.steering_test_title);
         String device = getString(R.string.help_device);
+        String steering = getString(R.string.settings_steering);
         String[] items = exportAvailable
-                ? new String[]{test, device, getString(R.string.support_log_export)} : new String[]{test, device};
-        showCarDialog(new AlertDialog.Builder(this).setTitle(R.string.help_title)
-                .setItems(items, (dialog, index) -> {
-                    if (index == 0) {
-                        if (exportAvailable) fieldTest(); else showSteeringDiagnostics();
-                    } else if (index == 1) {
-                        showCarDialog(new AlertDialog.Builder(this).setTitle(R.string.help_device)
-                                .setMessage(RadioApiFactory.description(this))
-                                .setNegativeButton(R.string.settings_back, null));
-                    } else {
-                        exportSupportLog();
-                    }
-                }).setNegativeButton(R.string.settings_back, null));
+                ? new String[]{steering, test, device, getString(R.string.support_log_export)}
+                : new String[]{steering, test, device};
+        AlertDialog menu = new AlertDialog.Builder(this).setTitle(R.string.help_title)
+                .setItems(items, null).setNegativeButton(R.string.settings_back, null).create();
+        menu.show();
+        styleCarDialog(menu);
+        menu.getListView().setOnItemClickListener((parent, view, index, id) -> {
+            if (index == 0) {
+                showSteeringKeySetup(); // Back returns to Troubleshooting.
+            } else if (index == 1) {
+                menu.dismiss(); // The recording takes place on the radio screen.
+                if (exportAvailable) fieldTest(); else showSteeringDiagnostics();
+            } else if (index == 2) {
+                showCarDialog(new AlertDialog.Builder(this).setTitle(R.string.help_device)
+                        .setMessage(RadioApiFactory.description(this))
+                        .setNegativeButton(R.string.settings_back, null));
+            } else {
+                exportSupportLog();
+            }
+        });
     }
 
     private void exportSupportLog() {
@@ -935,10 +963,17 @@ public final class MainActivity extends Activity implements
     }
 
     private void refreshSettingsSensitivity() {
-        if (settingsDialog != null && settingsDialog.isShowing()) settingsDialog.updateLocalMode(settingsSensitivity());
+        if (settingsDialog != null && settingsDialog.isShowing()) settingsDialog.updateLocalMode(
+                pendingLocalMode != null ? pendingLocalMode : settingsSensitivity(), pendingLocalMode != null);
+    }
+
+    private void clearPendingLocalMode() {
+        mainHandler.removeCallbacks(finishLocalModeWait);
+        pendingLocalMode = null;
     }
 
     private void showReceptionModeDialog() {
+        if (pendingLocalMode != null) return;
         Boolean mode = settingsSensitivity();
         if (mode == null) {
             showCarDialog(new AlertDialog.Builder(this).setTitle(R.string.settings_sensitivity)
@@ -979,9 +1014,12 @@ public final class MainActivity extends Activity implements
                     boolean changed = AppLanguage.set(this, language);
                     choiceDialog.dismiss();
                     if (changed) {
-                        StationWidgetProvider.updateAll(this);
-                        RadioPlaybackService.refreshLocalizedText();
+                        reopenGeneralForLanguage = settingsDialog != null && settingsDialog.isShowing();
+                        if (reopenGeneralForLanguage) settingsDialog.setLanguageSummary(languages[which]);
+                        // Rendering the new locale must not wait for widget-host Binder calls.
+                        StationWidgetProvider.refreshLanguageAsync(getApplicationContext());
                         recreate();
+                        RadioPlaybackService.refreshLocalizedText();
                     }
                 })
                 .setNegativeButton(R.string.settings_back, null)
@@ -1415,7 +1453,7 @@ public final class MainActivity extends Activity implements
             ));
             return;
         }
-        if (currentState.localMode == localMode) {
+        if (pendingLocalMode != null || currentState.localMode == localMode) {
             return;
         }
         if (debugPreview) {
@@ -1436,7 +1474,18 @@ public final class MainActivity extends Activity implements
             ));
             return;
         }
-        runRadio(remote -> remote.onLocDxEvent());
+        if (runRadio(remote -> {
+            // The OEM operation is a toggle. A late state update must not invert the choice.
+            if (remote.IsDxLocal() != localMode) remote.onLocDxEvent();
+        })) {
+            awaitLocalModeConfirmation(localMode);
+        }
+    }
+
+    private void awaitLocalModeConfirmation(boolean localMode) {
+        pendingLocalMode = localMode;
+        refreshSettingsSensitivity();
+        mainHandler.postDelayed(finishLocalModeWait, 3000L);
     }
 
     private void requestManualCatalogTune(EditText input, int band, int frequency) {
@@ -2522,7 +2571,10 @@ public final class MainActivity extends Activity implements
         radioConnected = connected;
         if (settingsDialog != null && settingsDialog.isShowing())
             getWindow().getDecorView().post(() -> refreshAf(null));
-        if (!connected) settingsReportedLocalMode = null;
+        if (!connected) {
+            settingsReportedLocalMode = null;
+            clearPendingLocalMode();
+        }
         refreshSettingsSensitivity();
         // Connection state is intentionally not part of the visible car UI.
         connectionText.setText("");
@@ -2578,7 +2630,10 @@ public final class MainActivity extends Activity implements
         boolean afBandChanged = currentState == null || currentState.band != state.band;
         currentState = state;
         if (afBandChanged) refreshAf(null);
-        if (radioConnected) settingsReportedLocalMode = state.localMode;
+        if (radioConnected) {
+            settingsReportedLocalMode = state.localMode;
+            if (pendingLocalMode != null && pendingLocalMode == state.localMode) clearPendingLocalMode();
+        }
         refreshSettingsSensitivity();
         captureManualStationIfReady(state);
         updateManualTuningDialog(state);

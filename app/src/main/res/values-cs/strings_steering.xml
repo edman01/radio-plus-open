@@ -2,8 +2,8 @@
 <resources>
     <string name="wheel_field_start">Zaznamenat na obrazovce rádia (60 s)</string>
     <string name="wheel_field_stop">Ukončit záznam</string>
-    <string name="wheel_field_help">V zaparkovaném autě stiskněte Další nebo Předchozí v oblíbených nebo v seznamu stanic. Záznam zůstává v paměti a nový test ho nahradí. Před zavřením Radio+ exportujte protokol v Nastavení → Obecné → Nápověda a řešení potíží.</string>
-    <string name="help_title">Nápověda a řešení potíží</string>
+    <string name="wheel_field_help">V zaparkovaném autě stiskněte Další nebo Předchozí v oblíbených nebo v seznamu stanic. Záznam zůstává v paměti a nový test ho nahradí. Před zavřením Radio+ exportujte protokol v Nastavení → Obecné → Řešení potíží.</string>
+    <string name="help_title">Řešení potíží</string>
     <string name="help_hint">Test tlačítek na volantu a informace o rádiu.</string>
     <string name="help_device">Informace o rádiu</string>
     <string name="help_unknown_radio">Původní rádio nebylo rozpoznáno.</string>

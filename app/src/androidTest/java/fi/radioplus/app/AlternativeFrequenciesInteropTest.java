@@ -50,7 +50,7 @@ public class AlternativeFrequenciesInteropTest {
                 int[] changes = {0}, launches = {0};
                 RadioSettingsDialog d = new RadioSettingsDialog(activity,null,new RadioSettingsDialog.Listener() {
                     public void onAutoStartChanged(boolean b) {} public void onAbout() {}
-                    public void onLanguage() {} public void onSensitivity() {} public void onSteeringKeys() {}
+                    public void onLanguage() {} public void onSensitivity() {}
                     public void onAfChanged(boolean b) { assertTrue(b); changes[0]++; }
                     public void onFactoryRadio() { launches[0]++; }
                 });

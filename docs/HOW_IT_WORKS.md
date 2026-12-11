@@ -101,12 +101,15 @@ accessibility service is needed. Enable the optional service only if the
 buttons do not work on your head unit.
 
 If the V7 steering test shows only tuner changes (`keys=0`), leave the radio
-playing. Under **Settings → General → Steering-wheel buttons → Restore
-steering-wheel controls**, Radio+ can ask Android to route media buttons to it
-again. This does not enable accessibility, change presets, tune a station or
+playing. In AF-test11, open **Settings → General → Troubleshooting → Steering-wheel buttons → Restore
+steering-wheel controls** to ask Android to route media buttons to Radio+ again.
+On the current V7, AF-test11 also makes this request once when FM is confirmed
+in the foreground; selecting another station does not repeat it.
+This does not enable accessibility, change presets, tune a station or
 request audio focus. With no competing playback it uses a short local audio
-marker. If Android audio is already playing on a confirmed V7 FM route, an
-explicit restore can instead hold a silent track while the radio is in front.
+marker. If Android audio is already playing on a confirmed V7 FM route,
+foreground registration or a manual restore can instead hold a silent track
+while the radio is in front.
 No marker is played repeatedly in the background. A completed request is not
 proof of delivery: test two separate presses against the displayed list while
 parked. This cannot redirect keys handled entirely inside the head unit.
@@ -114,7 +117,7 @@ parked. This cannot redirect keys handled entirely inside the head unit.
 On the verified current V7, Auto-start also requests the wheel route after
 startup or ACC wake, without waiting for a station tap. A completed manual
 repair in Test Build 13 or later remembers this behavior even with Auto-start
-off; it does not enable Auto-start or launch a stopped app. The automatic
+off; it does not enable Auto-start or launch a stopped app. The background
 request waits for the stock radio to settle, does not claim over active Android
 audio or a known external source, and is cancelled if playback stops. It does
 not repeat on every screen visit or station change.

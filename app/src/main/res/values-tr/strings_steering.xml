@@ -2,8 +2,8 @@
 <resources>
     <string name="wheel_field_start">Radyo ekranında kaydet (60 sn)</string>
     <string name="wheel_field_stop">Kaydı durdur</string>
-    <string name="wheel_field_help">Araç park halindeyken favorilerde veya istasyon listesinde İleri ya da Geri düğmesine basın. Kayıt bellekte kalır ve yeni test öncekinin yerini alır. Radio+ uygulamasını kapatmadan önce Ayarlar → Genel → Yardım ve sorun giderme bölümünden tanı günlüğünü dışa aktarın.</string>
-    <string name="help_title">Yardım ve sorun giderme</string>
+    <string name="wheel_field_help">Araç park halindeyken favorilerde veya istasyon listesinde İleri ya da Geri düğmesine basın. Kayıt bellekte kalır ve yeni test öncekinin yerini alır. Radio+ uygulamasını kapatmadan önce Ayarlar → Genel → Sorun giderme bölümünden tanı günlüğünü dışa aktarın.</string>
+    <string name="help_title">Sorun giderme</string>
     <string name="help_hint">Direksiyon düğmesi testi ve radyo bilgileri.</string>
     <string name="help_device">Radyo bilgileri</string>
     <string name="help_unknown_radio">Fabrika radyosu tanınmadı.</string>

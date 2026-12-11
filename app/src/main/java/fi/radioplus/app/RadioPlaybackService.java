@@ -347,9 +347,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
     static void noteUiResumed() {
         radioUiResumed = true;
         RadioPlaybackService s = runningInstance;
-        if (s != null && !s.stopping && s.isVerifiedV7(s.radio)
-                && (AutoStartPreferences.remembersWheelRestore(s)
-                        || (s.restoredUiEndpoint == s.radio && s.restoredUiEpoch == s.playbackEpoch))) {
+        if (s != null && !s.stopping && s.isVerifiedV7(s.radio)) {
             // Warm return: the service is already running, so OPEN_UI is deliberately not sent.
             s.scheduleRoutingClaim(s.radio, s.playbackEpoch, RoutingReason.UI_REOPEN, s.uiBackgroundGeneration);
         }
@@ -881,7 +879,11 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 oemFocusState.markRouteRequested();
                 oemFocusState.markFocusResumed();
                 activatedPlaybackEpoch = epoch;
-                if (startupWheel) scheduleRoutingClaim(current, epoch, RoutingReason.STARTUP, sleepCycle);
+                if (v7 && radioUiResumed) {
+                    // onResume may have arrived before binding. Register once per visible
+                    // FM visit, independently of station selection and the Auto-start setting.
+                    scheduleRoutingClaim(current, epoch, RoutingReason.UI_REOPEN, uiBackgroundGeneration);
+                } else if (startupWheel) scheduleRoutingClaim(current, epoch, RoutingReason.STARTUP, sleepCycle);
                 uiTakeoverRequired = false;
                 Log.i(TAG, "Already-playing stock radio adopted without audio reinitialization");
                 return;
@@ -1310,7 +1312,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                         : uiBackgroundGeneration == generation)));
         mainHandler.post(() -> {
             if (!eligible.getAsBoolean()) return;
-            if (startup && radioUiResumed && AutoStartPreferences.remembersWheelRestore(this)) {
+            if (startup && radioUiResumed) {
                 // Cold return: onResume may have run before adoption/activation of the FM route.
                 scheduleRoutingClaim(current, epoch, RoutingReason.UI_REOPEN, uiBackgroundGeneration);
                 return;
@@ -1341,6 +1343,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             routingPulseStatus = "scheduled";
             class Attempt implements Runnable {
                 private int previousConditions = -1;
+                private int sourceReadsLeft = 4;
                 private boolean waitedForHcn;
                 private final long deadline = SystemClock.elapsedRealtime() + HCN_WHEEL_STARTUP_WINDOW_MS;
 
@@ -1357,6 +1360,17 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     boolean muted = (repair || v7Play) && health.muteKnown && health.muted;
                     boolean liveHcn = hasLiveHcnSource(current, epoch, health);
                     if ((foreground || waitedForHcn) && !liveHcn) {
+                        // Some V7s publish their FM source after the screen resumes. Recheck
+                        // briefly; never play a track, retune or switch source based on a guess.
+                        if (reason == RoutingReason.UI_REOPEN && !health.sourceKnown && !muted && sourceReadsLeft-- > 0) {
+                            routingPulseStatus = "waiting-for-fm-source";
+                            mainHandler.post(() -> {
+                                if (!live.getAsBoolean()) return;
+                                pendingRoutingClaim = this;
+                                mainHandler.postDelayed(this, 400L);
+                            });
+                            return;
+                        }
                         routingPulseStatus = otherSource ? "skipped-external-source" : muted ? "skipped-muted" : "skipped-unconfirmed-source";
                         if (repair) SupportTestLog.event(SupportTestLog.Event.HCN_ROUTE_REPAIR, 0, trigger);
                         return;

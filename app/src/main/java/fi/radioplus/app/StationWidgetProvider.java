@@ -100,6 +100,13 @@ public final class StationWidgetProvider extends AppWidgetProvider {
         }
     }
 
+    static void refreshLanguageAsync(Context app) {
+        new Thread(() -> {
+            try { updateAll(app); }
+            catch (RuntimeException e) { android.util.Log.w("RadioWidget", "Could not refresh widget language", e); }
+        }, "RadioWidgetLanguage").start();
+    }
+
     static void requestDataRefresh(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         int[] ids = manager.getAppWidgetIds(new ComponentName(

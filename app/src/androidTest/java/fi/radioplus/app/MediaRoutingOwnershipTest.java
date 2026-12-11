@@ -333,6 +333,14 @@ public final class MediaRoutingOwnershipTest {
     }
 
     private void verifyReturningFavorite(boolean held, boolean lateSource) throws Exception {
+        verifyReturningFavorite(held, lateSource, false);
+    }
+
+    @Test public void visibleV7RecoversRealSystemNextWithoutManualRestoreOrTileClaim() throws Exception {
+        verifyReturningFavorite(true, false, true);
+    }
+
+    private void verifyReturningFavorite(boolean held, boolean lateSource, boolean openRadio) throws Exception {
         assumeTrue("Requires the separate player fixture",
                 Boolean.parseBoolean(InstrumentationRegistry.getArguments().getString("externalFixture")));
         instrumentation.runOnMainSync(() -> setField(service, "boundDetection",
@@ -352,13 +360,21 @@ public final class MediaRoutingOwnershipTest {
                     && audio.getActivePlaybackConfigurations().isEmpty() != held, "Second UID must own the default first");
             long claim = (Long) field(RadioPlaybackService.class, "routingClaimId", service);
             int routes = tuner.routeRequests, focus = tuner.focusRequests, releases = tuner.focusReleases;
+            if (openRadio) {
+                assertFalse(AutoStartPreferences.remembersWheelRestore(context));
+                instrumentation.runOnMainSync(RadioPlaybackService::noteUiResumed);
+                await(() -> controller.getSessionToken().equals(sessions.getMediaKeyEventSession())
+                        && "holding-foreground-fm".equals(pulseStatus()), "Opening FM did not recover the default route");
+            }
             RadioPlaybackService.tuneStation(context, ALPHA, true);
             await(() -> tuner.tunes().contains(ALPHA), "Station tap never reached the tuner");
             SystemClock.sleep(1_200L);
-            assertEquals(claim, (long) (Long) field(RadioPlaybackService.class, "routingClaimId", service));
-            assertEquals(EXTERNAL_FIXTURE_PACKAGE, sessions.getMediaKeyEventSessionPackageName());
-            if (lateSource) hcn.packageGetterAvailable = true;
-            instrumentation.runOnMainSync(() -> assertTrue(RadioPlaybackService.requestWheelRouteRepair()));
+            if (!openRadio) {
+                assertEquals(claim, (long) (Long) field(RadioPlaybackService.class, "routingClaimId", service));
+                assertEquals(EXTERNAL_FIXTURE_PACKAGE, sessions.getMediaKeyEventSessionPackageName());
+                if (lateSource) hcn.packageGetterAvailable = true;
+                instrumentation.runOnMainSync(() -> assertTrue(RadioPlaybackService.requestWheelRouteRepair()));
+            }
             await(() -> controller.getSessionToken().equals(sessions.getMediaKeyEventSession())
                     && (held ? "holding-foreground-fm" : "completed").equals(pulseStatus())
                     && audio.getActivePlaybackConfigurations().size() == (held ? 2 : 0),

@@ -82,7 +82,21 @@ public final class LanguageLayoutTest {
                     .putExtra("preview", true));
             for (int index : new int[]{2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 1, 0}) {
                 Activity old = current;
-                    instrumentation.runOnMainSync(() -> invoke(old, "showLanguageDialog", new Class<?>[]{}));
+                    instrumentation.runOnMainSync(() -> {
+                        if (index == 2) {
+                            old.findViewById(R.id.more_button).performClick();
+                            try {
+                                java.lang.reflect.Field f = MainActivity.class.getDeclaredField("settingsDialog");
+                                f.setAccessible(true);
+                                ((RadioSettingsDialog) f.get(old)).showGeneral();
+                            } catch (ReflectiveOperationException e) { throw new AssertionError(e); }
+                        }
+                        for (View root : WindowInspector.getGlobalWindowViews()) {
+                            View row = root.findViewById(R.id.settings_language);
+                            if (row != null && row.isShown()) { row.performClick(); return; }
+                        }
+                        fail("The language change did not keep General settings open");
+                    });
                     instrumentation.waitForIdleSync();
                     instrumentation.runOnMainSync(() -> {
                         android.widget.ListView list = null;
@@ -163,7 +177,6 @@ public final class LanguageLayoutTest {
                         settings[0] = new RadioSettingsDialog(activity, false, new RadioSettingsDialog.Listener() {
                             public void onLanguage() {}
                             public void onSensitivity() {}
-                            public void onSteeringKeys() {}
                             public void onAbout() {}
                             public void onAutoStartChanged(boolean enabled) {}
                         });

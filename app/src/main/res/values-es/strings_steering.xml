@@ -2,8 +2,8 @@
 <resources>
     <string name="wheel_field_start">Registrar en la pantalla de radio (60 s)</string>
     <string name="wheel_field_stop">Detener el registro</string>
-    <string name="wheel_field_help">Con el coche aparcado, pulsa Siguiente o Anterior en Favoritos o en la lista de emisoras. La prueba se guarda en memoria y una nueva la sustituye. Antes de cerrar Radio+, exporta el registro desde Ajustes → General → Ayuda y diagnóstico.</string>
-    <string name="help_title">Ayuda y diagnóstico</string>
+    <string name="wheel_field_help">Con el coche aparcado, pulsa Siguiente o Anterior en Favoritos o en la lista de emisoras. La prueba se guarda en memoria y una nueva la sustituye. Antes de cerrar Radio+, exporta el registro desde Ajustes → General → Diagnóstico.</string>
+    <string name="help_title">Diagnóstico</string>
     <string name="help_hint">Prueba de los botones del volante e información de la radio.</string>
     <string name="help_device">Información de la radio</string>
     <string name="help_unknown_radio">No se reconoce la radio de fábrica.</string>

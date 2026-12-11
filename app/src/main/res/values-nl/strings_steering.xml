@@ -2,8 +2,8 @@
 <resources>
     <string name="wheel_field_start">Opnemen op het radioscherm (60 s)</string>
     <string name="wheel_field_stop">Opname stoppen</string>
-    <string name="wheel_field_help">Druk terwijl de auto geparkeerd staat op Volgende of Vorige in Favorieten of de zenderlijst. De test blijft in het geheugen. Een nieuwe test vervangt de vorige. Exporteer het logboek via Instellingen → Algemeen → Hulp en probleemoplossing voordat je Radio+ sluit.</string>
-    <string name="help_title">Hulp en probleemoplossing</string>
+    <string name="wheel_field_help">Druk terwijl de auto geparkeerd staat op Volgende of Vorige in Favorieten of de zenderlijst. De test blijft in het geheugen. Een nieuwe test vervangt de vorige. Exporteer het logboek via Instellingen → Algemeen → Probleemoplossing voordat je Radio+ sluit.</string>
+    <string name="help_title">Probleemoplossing</string>
     <string name="help_hint">Test de stuurknoppen en bekijk radiogegevens.</string>
     <string name="help_device">Radiogegevens</string>
     <string name="help_unknown_radio">Fabrieksradio niet herkend.</string>
