@@ -24,6 +24,11 @@ version, whether the stock radio works, reproduction steps, expected/actual
 behavior and whether the issue occurs after sleep or switching audio sources.
 For tuner problems distinguish UI changes/RDS updates from actual speaker audio.
 
+If possible, include the Radio+ diagnostic log recorded right after the problem
+occurs. If the app crashes, a short Logcat excerpt from the time of the crash is
+especially helpful. Remove personal information and device identifiers before
+sharing. Please don't upload a full device log.
+
 Do not post serial numbers, VINs, device/account identifiers, email addresses,
 home/work locations, passwords or complete device dumps. Redact screenshots and
 log snippets. Do not upload the stock radio APK or firmware to this repository.
