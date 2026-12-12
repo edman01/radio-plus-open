@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_toggle_on">"Увімкнено"</string>
+    <string name="settings_toggle_off">"Вимкнено"</string>
+    <string name="settings_more_info">"Докладніше"</string>
+    <string name="settings_sensitivity_requirement">"Чутливість пошуку можна змінювати лише після підключення до радіо з підтримкою LOCAL/DX. Якщо ця функція недоступна, Radio+ залишає налаштування приймача без змін."</string>
+</resources>

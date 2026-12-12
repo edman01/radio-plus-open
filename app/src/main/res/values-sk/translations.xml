@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_000" formatted="false">"Moja stanica"</string>
+    <string name="message_001" formatted="false">"Názov "</string>
+    <string name="message_002" formatted="false">"Prázdne"</string>
+    <string name="message_003" formatted="false">", medzi obľúbenými."</string>
+    <string name="message_004" formatted="false">", mimo obľúbených."</string>
+    <string name="message_005" formatted="false">" Ťuknutím si stanicu vypočujete a môžete ju pomenovať."</string>
+    <string name="message_006" formatted="false">" Podržaním upravíte."</string>
+    <string name="message_007" formatted="false">"Vlastné logo bolo uložené"</string>
+    <string name="message_008" formatted="false">"Obrázok sa nepodarilo použiť ako logo"</string>
+    <string name="message_009" formatted="false">"Žiadne obľúbené stanice"</string>
+    <string name="message_010" formatted="false">"LOCAL len silný signál"</string>
+    <string name="message_011" formatted="false">"DX aj slabý signál"</string>
+    <string name="message_012" formatted="false">"Citlivosť vyhľadávania"</string>
+    <string name="message_013" formatted="false">"Zavrieť"</string>
+    <string name="settings_auto_start_enabled">"Automatické spustenie je zapnuté"</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"Automatické spustenie je zapnuté. V nastaveniach Junsun nastavte aplikáciu pri spustení na možnosť Prázdne."</string>
+    <string name="settings_auto_start_disabled" formatted="false">"Automatické spustenie je vypnuté"</string>
+    <string name="message_016" formatted="false">"Jazyk"</string>
+    <string name="message_017" formatted="false">"Zrušiť"</string>
+    <string name="message_018" formatted="false">"Dokončuje sa zoznam staníc…"</string>
+    <string name="message_019" formatted="false">"Zastavuje sa automatické vyhľadávanie…"</string>
+    <string name="message_020" formatted="false">"Zastaviť automatické vyhľadávanie"</string>
+    <string name="message_021" formatted="false">"Zastaviť zisťovanie názvov"</string>
+    <string name="message_022" formatted="false">"Naladené stanice sa ukladajú do zoznamu staníc."</string>
+    <string name="message_023" formatted="false">"LOCAL silný signál"</string>
+    <string name="message_024" formatted="false">"◀  Hľadať nižšie"</string>
+    <string name="message_025" formatted="false">"Hľadať vyššie  ▶"</string>
+    <string name="message_026" formatted="false">"Hľadá sa stanica na nižšej frekvencii…"</string>
+    <string name="message_027" formatted="false">"Hľadá sa stanica na vyššej frekvencii…"</string>
+    <string name="message_028" formatted="false">"Ručné ladenie"</string>
+    <string name="message_029" formatted="false">"Naladiť"</string>
+    <string name="message_030" formatted="false">"Počkajte na načítanie informácií o rádiu"</string>
+    <string name="message_031" formatted="false">"Ladenie "</string>
+    <string name="message_032" formatted="false">"Hľadá sa stanica…"</string>
+    <string name="message_033" formatted="false">"Naladené • "</string>
+    <string name="message_034" formatted="false">"Názov RDS chýba. Skontrolujte príjem počúvaním."</string>
+    <string name="message_035" formatted="false">"Pridané do zoznamu staníc"</string>
+    <string name="message_036" formatted="false">"Zoznam staníc bol aktualizovaný"</string>
+    <string name="message_037" formatted="false">"Zadajte frekvenciu od 87,5 do 108,0 MHz v krokoch po 100 kHz"</string>
+    <string name="message_038" formatted="false">"Zadajte frekvenciu od 522 do 1620 kHz v krokoch po 9 kHz"</string>
+    <string name="message_039" formatted="false">"Rádio nereaguje. Frekvencia sa nenaladila."</string>
+    <string name="message_040" formatted="false">"Rádio nereaguje. Skúste to znova."</string>
+    <string name="message_041" formatted="false">"Rádio nereaguje. Automatické vyhľadávanie sa nespustilo."</string>
+    <string name="message_042" formatted="false">"Automatické vyhľadávanie sa nepodarilo spustiť"</string>
+    <string name="message_043" formatted="false">"Prehľadáva sa celé frekvenčné pásmo…"</string>
+    <string name="message_044" formatted="false">"Automatické vyhľadávanie bolo zrušené pred spustením"</string>
+    <string name="message_045" formatted="false">"Vyhľadávanie zastavené • uložené stanice: %d • nové: %d"</string>
+    <string name="message_046" formatted="false">"Zisťujú sa názvy staníc %d/%d…"</string>
+    <string name="message_047" formatted="false">"Zisťovanie názvov staníc bolo zastavené"</string>
+    <string name="message_048" formatted="false">"Zisťovanie názvov zastavené • nájdené stanice sú uložené"</string>
+    <string name="message_049" formatted="false">"Vyhľadávanie dokončené • stanice: %d • nové: %d"</string>
+    <string name="message_050" formatted="false">"Vyhľadávanie dokončené • zoznam staníc sa nepodarilo načítať"</string>
+    <string name="message_051" formatted="false">"Vyhľadávanie dokončené • nenašli sa žiadne stanice"</string>
+    <string name="message_052" formatted="false">"Zadajte frekvenciu FM od 87,5 do 108,0 MHz, napríklad 101,7"</string>
+    <string name="message_053" formatted="false">"Zadajte frekvenciu AM od 522 do 1620 kHz"</string>
+    <string name="message_054" formatted="false">"Zoznam staníc"</string>
+    <string name="message_055" formatted="false">"Žiadne uložené stanice. Najprv spustite automatické vyhľadávanie."</string>
+    <string name="message_056" formatted="false">"Uložená frekvencia stanice je neplatná"</string>
+    <string name="message_057" formatted="false">"Premenovať stanicu"</string>
+    <string name="message_058" formatted="false">"Odstrániť z obľúbených"</string>
+    <string name="message_059" formatted="false">"Pridať medzi obľúbené"</string>
+    <string name="message_060" formatted="false">"Premenovať"</string>
+    <string name="message_061" formatted="false">"Zmeniť logo"</string>
+    <string name="message_062" formatted="false">"Zmeniť poradie obľúbených"</string>
+    <string name="message_063" formatted="false">"Zmeniť poradie staníc"</string>
+    <string name="message_064" formatted="false">"Pridané medzi obľúbené"</string>
+    <string name="message_065" formatted="false">"Odstránené z obľúbených"</string>
+    <string name="message_066" formatted="false">"Logo stanice"</string>
+    <string name="message_067" formatted="false">"Pridať vlastné logo zo zariadenia…"</string>
+    <string name="message_068" formatted="false">"Odstrániť logo"</string>
+    <string name="message_069" formatted="false">"Automatický výber loga podľa názvu stanice"</string>
+    <string name="message_070" formatted="false">"Logo bolo odstránené"</string>
+    <string name="message_071" formatted="false">"Automatický výber loga je zapnutý"</string>
+    <string name="message_072" formatted="false">"Logo bolo zmenené"</string>
+    <string name="message_073" formatted="false">"V zariadení chýba nástroj na výber obrázkov"</string>
+    <string name="message_074" formatted="false">"Odstrániť z obľúbených?"</string>
+    <string name="message_075" formatted="false">"Odstrániť"</string>
+    <string name="message_076" formatted="false">"Napríklad Radio Nova"</string>
+    <string name="message_077" formatted="false">"Uložiť"</string>
+    <string name="message_078" formatted="false">"Zadajte názov stanice"</string>
+    <string name="message_079" formatted="false">"Automatické vyhľadávanie sa zastavilo po strate spojenia s rádiom"</string>
+    <string name="message_080" formatted="false">"Vyberte stanicu"</string>
+    <string name="message_081" formatted="false">"PRIPRAVENÉ"</string>
+    <string name="message_082" formatted="false">"Pripravené na automatické vyhľadávanie"</string>
+    <string name="message_083" formatted="false">"Automatické hľadanie"</string>
+    <string name="message_084" formatted="false">"Vyhľadávanie"</string>
+    <string name="message_085" formatted="false">"Hľadanie"</string>
+    <string name="message_086" formatted="false">"Prehrávanie"</string>
+    <string name="message_087" formatted="false">"Vyhľadávajú sa stanice…"</string>
+    <string name="message_088" formatted="false">"Potiahnutím zmeníte poradie staníc"</string>
+    <string name="message_089" formatted="false">"Poradie staníc bolo uložené"</string>
+    <string name="message_090" formatted="false">"Režim ukážky"</string>
+    <string name="message_091" formatted="false">"Obľúbené"</string>
+    <string name="message_092" formatted="false">"Obľúbené stanice uložené v Radio+"</string>
+    <string name="message_093" formatted="false">"Všetky nájdené stanice"</string>
+    <string name="message_094" formatted="false">"Prehrávanie rádia na pozadí"</string>
+    <string name="message_095" formatted="false">"Rádio hrá ďalej, aj keď je aplikácia na pozadí"</string>
+    <string name="message_096" formatted="false">"Predchádzajúca stanica"</string>
+    <string name="message_097" formatted="false">"Pozastaviť"</string>
+    <string name="message_098" formatted="false">"Prehrať"</string>
+    <string name="message_099" formatted="false">"Ďalšia stanica"</string>
+    <string name="message_100" formatted="false">"Zastaviť"</string>
+    <string name="message_101" formatted="false">"Rádio hrá na pozadí"</string>
+    <string name="message_102" formatted="false">"Prehrávanie rádia je pozastavené"</string>
+    <string name="message_103" formatted="false">"Rádioprijímač je pripojený"</string>
+    <string name="message_104" formatted="false">"Spojenie s rádioprijímačom sa prerušilo"</string>
+    <string name="message_105" formatted="false">"Rádioprijímač sa reštartuje"</string>
+    <string name="message_106" formatted="false">"Rádioprijímač neposkytol rozhranie na ovládanie"</string>
+    <string name="message_107" formatted="false">"Pôvodná služba tunera sa nenašla"</string>
+    <string name="message_108" formatted="false">"Firmvér zablokoval prístup k rádioprijímaču"</string>
+    <string name="message_109" formatted="false">"Rádioprijímač nie je dostupný"</string>
+    <string name="message_110" formatted="false">"Rádioprijímač nie je pripojený"</string>
+    <string name="message_111" formatted="false">"Ovládanie rádia zlyhalo"</string>
+    <string name="message_112" formatted="false">"Neplatná frekvencia ladenia"</string>
+    <string name="message_113" formatted="false">"Zvolené pásmo rádia sa nepodarilo otvoriť"</string>
+    <string name="message_114" formatted="false">"Stav rádia sa nepodarilo načítať"</string>
+    <string name="message_115" formatted="false">"ZOZNAM STANÍC"</string>
+    <string name="message_116" formatted="false">"OBĽÚBENÉ"</string>
+    <string name="message_117" formatted="false">"Zatiaľ sa nenašli žiadne stanice"</string>
+    <string name="message_118" formatted="false">"Zatiaľ nemáte obľúbené stanice"</string>
+    <string name="station_logo_library">"Vstavané logá (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG alebo WebP · napr. 400 × 240 px"</string>
+    <string name="support_log_saved">"Denník bol uložený. Súbor môžete poslať vývojárovi."</string>
+    <string name="support_log_save_failed">"Denník pre podporu sa nepodarilo uložiť"</string>
+    <string name="support_log_export">"Exportovať denník pre podporu"</string>
+    <string name="support_log_title">"Denník pre podporu"</string>
+    <string name="support_log_description">"Súbor obsahuje verziu aplikácie, profil rádia, príkazy ladenia, technické stavy a miesta pádov aplikácie v kóde. Neobsahuje mená, polohu ani úplný denník Androidu. Sami si zvolíte, kam ho uložíte a komu ho odošlete."</string>
+    <string name="support_log_picker_unavailable">"Výber dokumentov nie je dostupný"</string>
+    <string name="reglink_pause_stock">"Na pozastavenie použite ovládacie prvky pôvodného rádia."</string>
+    <string name="reglink_pause_unavailable">"V tejto testovacej verzii pre Reglink nie je pozastavenie dostupné. Použite ovládacie prvky pôvodného rádia."</string>
+    <string name="reglink_start_stock">"Najprv spustite pôvodnú aplikáciu rádia a nechajte ju bežať na pozadí."</string>
+</resources>

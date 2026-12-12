@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wheel_field_start">"Запис на екрані радіо (60 с)"</string>
+    <string name="wheel_field_stop">"Зупинити запис на екрані радіо"</string>
+    <string name="wheel_field_help">"Припаркуйте авто. У розділі «Обране» або «Станції» натисніть кнопку переходу до наступної або попередньої станції. Запис за 60 секунд зберігається в пам’яті до наступного тесту. Перед закриттям Radio+ збережіть його в меню «Налаштування → Загальні → Усунення несправностей → Експортувати журнал для підтримки»."</string>
+    <string name="help_title">"Усунення несправностей"</string>
+    <string name="help_hint">"Перевірка кнопок і відомості про радіо."</string>
+    <string name="help_device">"Відомості про радіо"</string>
+    <string name="help_unknown_radio">"Не вдалося розпізнати штатне радіо."</string>
+    <string name="help_restore">"Якщо кнопки на кермі керують іншим програвачем, повторно надішліть запит на керування."</string>
+    <string name="steering_restore_route">"Відновити керування з керма"</string>
+    <string name="steering_restore_requested">"Запит на керування надіслано. Натисніть на кермі кнопку переходу до наступної станції."</string>
+    <string name="steering_restore_unavailable">"Увімкніть відтворення радіо та повторіть спробу."</string>
+    <string name="steering_automatic_hint">"Зазвичай кнопки на кермі працюють автоматично завдяки засобам керування медіа в Android. На перевіреній магнітолі Junsun V7 вони працюють і без цієї служби спеціальних можливостей. Увімкніть цю додаткову службу, лише якщо кнопки на вашій магнітолі не працюють."</string>
+    <string name="steering_test_buttons">"Перевірити кнопки"</string>
+    <string name="steering_test_title">"Перевірка кнопок на кермі"</string>
+    <string name="steering_test_instructions">"Спершу припаркуйте авто. Запустіть тест на 30 с і натисніть на кермі кнопки переходу до наступної та попередньої станцій. Тут показано лише коди кнопок і технічний стан. Файли не зберігаються й не надсилаються. Сфотографуйте результат."</string>
+    <string name="steering_test_start">"Почати (30 с)"</string>
+    <string name="steering_test_previous">"Перевірити «Назад»"</string>
+    <string name="steering_test_next">"Перевірити «Далі»"</string>
+    <string name="steering_test_recording">"Запис у пам’ять"</string>
+    <string name="steering_test_stopped">"Запис зупинено"</string>
+    <string name="steering_test_unknown_target">"Невідомо, який застосунок отримує натискання медіакнопок. Активний сеанс цього не підтверджує."</string>
+    <string name="reglink_wheel_seek">"Пошук штатним радіо (типово)"</string>
+    <string name="reglink_wheel_list">"За списком Radio+ (експериментально)"</string>
+</resources>

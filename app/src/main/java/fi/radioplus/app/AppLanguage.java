@@ -10,9 +10,9 @@ import java.util.Locale;
 final class AppLanguage {
     static final String ENGLISH = "en";
     static final String FINNISH = "fi";
-    private static final String[] CODES = {"en", "fi", "de", "fr", "es", "pt", "it", "sv", "pl", "nl", "tr", "cs", "ro", "el", "hu"};
+    private static final String[] CODES = {"en", "fi", "de", "fr", "es", "pt", "it", "sv", "pl", "nl", "tr", "cs", "ro", "el", "hu", "uk", "sk"};
     private static final String[] NAMES = {"English", "Suomi", "Deutsch", "Français", "Español", "Português", "Italiano",
-            "Svenska", "Polski", "Nederlands", "Türkçe", "Čeština", "Română", "Ελληνικά", "Magyar"};
+            "Svenska", "Polski", "Nederlands", "Türkçe", "Čeština", "Română", "Ελληνικά", "Magyar", "Українська", "Slovenčina"};
 
     static String[] codes() { return CODES.clone(); }
     static String[] names() { return NAMES.clone(); }

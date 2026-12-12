@@ -71,7 +71,7 @@ An optional tip helps maintain Radio+. The app is free to use.
 
 - **Stations and favorites:** Open **Tuning** to find stations. Press and hold a station to rename it, reorder it, or change its logo.
 - **Your own logos:** Hold a station, then choose **Change logo → Add custom logo from device…** and select a PNG or JPEG from the head unit or a USB drive.
-- **Language:** Choose one of 15 languages in **Settings → General → Language**.
+- **Language:** Choose one of 17 languages in **Settings → General → Language**.
 
 [Custom logo guide](docs/LOGOS.md) · [Known issues](docs/TESTING.md#known-issues) · [How the tuner works](docs/HOW_IT_WORKS.md) · [Build from source](docs/BUILD.md)
 

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_steering">"Tlačidlá na volante"</string>
+    <string name="settings_steering_hint">"Voliteľné presmerovanie tlačidiel, keď je Radio+ na obrazovke."</string>
+    <string name="steering_service_name">"Tlačidlá na volante pre Radio+"</string>
+    <string name="steering_open_settings">"Otvoriť nastavenia Androidu"</string>
+    <string name="steering_settings_unavailable">"V nastaveniach Androidu otvorte Prístupnosť."</string>
+    <string name="steering_permission_description">"Ak tlačidlá ovládajú pôvodné rádio, v nastaveniach prístupnosti Androidu zapnite Tlačidlá na volante pre Radio+. Táto voliteľná služba spracúva len tlačidlá Ďalej, Späť a Stlmiť/Prehrať, a to len keď je Radio+ na obrazovke. Nečíta obsah obrazovky ani zadávaný text. Neovláda iné aplikácie ani tlačidlá hlasitosti. Tlačidlá zachytené firmvérom vozidla takto nemožno presmerovať. V Androide 13 môže byť potrebné najprv povoliť obmedzené nastavenia v informáciách o aplikácii. Službu zapínajte len v zaparkovanom vozidle."</string>
+    <string name="settings_close">"Zavrieť"</string>
+    <string name="settings_radio">"Rádio"</string>
+    <string name="settings_general">"Všeobecné"</string>
+    <string name="settings_playback">"Prehrávanie a ladenie"</string>
+    <string name="settings_playback_hint">"Nastavte, ako sa rádio spúšťa a vyhľadáva stanice."</string>
+    <string name="settings_auto_start_hint">"Spustiť Radio+ pri zapnutí alebo prebudení zariadenia."</string>
+    <string name="settings_general_hint">"Prispôsobte si aplikáciu podľa seba."</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"Automatické spustenie"</string>
+    <string name="settings_language">"Jazyk"</string>
+    <string name="settings_sensitivity">"Citlivosť vyhľadávania"</string>
+    <string name="settings_local">"Len silný signál"</string>
+    <string name="settings_dx">"Aj slabý signál"</string>
+    <string name="settings_unknown">"Nedostupné"</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"Zatiaľ sa nenašli žiadne stanice.\nSpustite automatické vyhľadávanie v ponuke Ladenie."</string>
+    <string name="favorites_empty">"Zatiaľ nemáte obľúbené stanice.\nPodržte stanicu v zozname a vyberte Pridať medzi obľúbené."</string>
+    <string name="content_edit">"Premenovať stanicu"</string>
+    <string name="content_delete">"Odstrániť obľúbenú stanicu"</string>
+    <string name="content_add_favorite">"Pridať medzi obľúbené"</string>
+    <string name="content_remove_favorite">"Odstrániť z obľúbených"</string>
+    <string name="content_seek_down">"Nájsť ďalšiu stanicu na nižšej frekvencii"</string>
+    <string name="content_seek_up">"Nájsť ďalšiu stanicu na vyššej frekvencii"</string>
+    <string name="content_more">"Zobraziť nastavenia rádia"</string>
+    <string name="content_previous_favorite">"Predchádzajúca obľúbená stanica"</string>
+    <string name="content_next_favorite">"Ďalšia obľúbená stanica"</string>
+    <string name="station_waiting">"Vyberte stanicu"</string>
+    <string name="service_ready">"Tu sa zobrazia údaje o stanici a skladbe"</string>
+    <string name="action_auto_store">"Ladenie"</string>
+    <string name="content_tuning">"Vyberte automatické vyhľadávanie alebo ručné ladenie"</string>
+    <string name="tuning_automatic">"Automatické vyhľadávanie"</string>
+    <string name="tuning_manual">"Ručné ladenie"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"Prepnúť pásmo. Aktívne pásmo: %1$s"</string>
+    <string name="action_stations">"Stanice"</string>
+    <string name="action_saved">"Obľúbené"</string>
+    <string name="action_setup">"Nastavenia"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"Strana staníc %1$d z %2$d"</string>
+    <string name="widget_name">"Stanice Radio+"</string>
+    <string name="widget_description">"Na ploche si môžete prezerať a ladiť stanice zo zoznamu alebo z obľúbených v Radio+."</string>
+    <string name="widget_configure_title">"Vyberte obsah miniaplikácie"</string>
+    <string name="widget_configure_description">"Obsah môžete vybrať osobitne pre každú miniaplikáciu Radio+."</string>
+    <string name="widget_favorites">"Obľúbené"</string>
+    <string name="widget_station_list">"Zoznam staníc"</string>
+    <string name="widget_cancel">"Zrušiť"</string>
+    <string name="content_previous_station">"Predchádzajúca stanica"</string>
+    <string name="content_next_station">"Ďalšia stanica"</string>
+</resources>

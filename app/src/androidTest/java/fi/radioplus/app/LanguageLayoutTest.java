@@ -31,8 +31,8 @@ public final class LanguageLayoutTest {
         Context context = instrumentation.getTargetContext();
         String previous = AppLanguage.get(context);
         try {
-            assertEquals(15, AppLanguage.codes().length);
-            assertEquals(15, AppLanguage.names().length);
+            assertEquals(17, AppLanguage.codes().length);
+            assertEquals(17, AppLanguage.names().length);
             for (String language : AppLanguage.codes()) {
                 AppLanguage.set(context, language);
                 assertEquals(language, AppLanguage.get(context));
@@ -80,10 +80,13 @@ public final class LanguageLayoutTest {
             current = instrumentation.startActivitySync(new Intent(context, MainActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK)
                     .putExtra("preview", true));
-            for (int index : new int[]{2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 1, 0}) {
+            int languageCount = AppLanguage.codes().length;
+            for (int step = 0; step < languageCount; step++) {
+                final int index = (step + 1) % languageCount;
+                final boolean firstSelection = step == 0;
                 Activity old = current;
                     instrumentation.runOnMainSync(() -> {
-                        if (index == 2) {
+                        if (firstSelection) {
                             old.findViewById(R.id.more_button).performClick();
                             try {
                                 java.lang.reflect.Field f = MainActivity.class.getDeclaredField("settingsDialog");
@@ -105,7 +108,7 @@ public final class LanguageLayoutTest {
                             if (candidate != null) list = candidate;
                         }
                         assertNotNull("language list", list);
-                        assertEquals(15, list.getAdapter().getCount());
+                        assertEquals(languageCount, list.getAdapter().getCount());
                         View row = list.getAdapter().getView(index, null, list);
                         list.performItemClick(row, index, list.getAdapter().getItemId(index));
                     });

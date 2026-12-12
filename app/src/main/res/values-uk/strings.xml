@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"Станцій ще не знайдено.\nЗапустіть автоматичний пошук у меню «Пошук»."</string>
+    <string name="favorites_empty">"Обраних станцій ще немає.\nНатисніть і утримуйте станцію у списку та виберіть «Додати до обраного»."</string>
+    <string name="content_edit">"Перейменувати станцію"</string>
+    <string name="content_delete">"Вилучити обрану станцію"</string>
+    <string name="content_add_favorite">"Додати до обраного"</string>
+    <string name="content_remove_favorite">"Вилучити з обраного"</string>
+    <string name="content_seek_down">"Знайти наступну станцію на нижчій частоті"</string>
+    <string name="content_seek_up">"Знайти наступну станцію на вищій частоті"</string>
+    <string name="content_more">"Показати налаштування радіо"</string>
+    <string name="content_previous_favorite">"Попередня обрана станція"</string>
+    <string name="content_next_favorite">"Наступна обрана станція"</string>
+    <string name="station_waiting">"Виберіть станцію"</string>
+    <string name="service_ready">"Тут з’являться відомості про станцію та композицію"</string>
+    <string name="action_auto_store">"Пошук"</string>
+    <string name="content_tuning">"Виберіть автоматичний пошук або ручне налаштування"</string>
+    <string name="tuning_automatic">"Автоматичний пошук"</string>
+    <string name="tuning_manual">"Ручне налаштування"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"Змінити діапазон. Поточний: %1$s"</string>
+    <string name="action_stations">"Станції"</string>
+    <string name="action_saved">"Обране"</string>
+    <string name="action_setup">"Налаштування"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"Сторінка станцій %1$d із %2$d"</string>
+    <string name="widget_name">"Станції Radio+"</string>
+    <string name="widget_description">"Переглядайте й вибирайте станції зі списку або з обраного Radio+ на головному екрані."</string>
+    <string name="widget_configure_title">"Виберіть вміст віджета"</string>
+    <string name="widget_configure_description">"Для кожного віджета Radio+ можна вибрати окремо."</string>
+    <string name="widget_favorites">"Обране"</string>
+    <string name="widget_station_list">"Список станцій"</string>
+    <string name="widget_cancel">"Скасувати"</string>
+    <string name="content_previous_station">"Попередня станція"</string>
+    <string name="content_next_station">"Наступна станція"</string>
+</resources>

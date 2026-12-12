@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_steering">"Кнопки на кермі"</string>
+    <string name="settings_steering_hint">"За бажанням можна перенаправляти натискання кнопок, коли Radio+ на екрані."</string>
+    <string name="steering_service_name">"Кнопки на кермі для Radio+"</string>
+    <string name="steering_open_settings">"Відкрити налаштування Android"</string>
+    <string name="steering_settings_unavailable">"Відкрийте розділ «Спеціальні можливості» в налаштуваннях Android."</string>
+    <string name="steering_permission_description">"Якщо кнопки керують штатним радіо, увімкніть «Кнопки на кермі для Radio+» у розділі «Спеціальні можливості» в налаштуваннях Android. Ця додаткова служба обробляє лише кнопки переходу вперед і назад та вимкнення звуку й відтворення, лише коли Radio+ на екрані. Вона не читає вміст екрана чи введений текст і не керує іншими застосунками або кнопками гучності. Кнопки, які перехоплює прошивка авто, у такий спосіб перенаправити не можна. В Android 13 спершу може знадобитися дозвіл на обмежені налаштування у відомостях про застосунок. Вмикайте службу лише після паркування."</string>
+    <string name="settings_close">"Закрити"</string>
+    <string name="settings_radio">"Радіо"</string>
+    <string name="settings_general">"Загальні"</string>
+    <string name="settings_playback">"Відтворення та налаштування станцій"</string>
+    <string name="settings_playback_hint">"Виберіть, як радіо запускається та шукає станції."</string>
+    <string name="settings_auto_start_hint">"Запускати Radio+ під час увімкнення пристрою або виходу зі сну."</string>
+    <string name="settings_general_hint">"Налаштуйте застосунок на свій смак."</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"Автозапуск"</string>
+    <string name="settings_language">"Мова"</string>
+    <string name="settings_sensitivity">"Чутливість пошуку"</string>
+    <string name="settings_local">"Лише сильний сигнал"</string>
+    <string name="settings_dx">"Також слабкий сигнал"</string>
+    <string name="settings_unknown">"Недоступно"</string>
+</resources>

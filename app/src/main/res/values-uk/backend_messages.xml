@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backend_feature_unverified">"Цю функцію ще не перевірено на вашому штатному радіо."</string>
+    <string name="backend_unrecognized">"Radio+ поки не підтримує поточну версію прошивки вашої магнітоли. Можете повідомити модель магнітоли та версію прошивки на GitHub."</string>
+    <string name="backend_awaiting">"Виявлення штатного радіо: очікування підключення"</string>
+    <string name="backend_control_prefix">"Керування радіо: "</string>
+    <string name="backend_band_failed">"Не вдалося вибрати діапазон"</string>
+</resources>

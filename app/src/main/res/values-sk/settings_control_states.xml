@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_toggle_on">"Zapnuté"</string>
+    <string name="settings_toggle_off">"Vypnuté"</string>
+    <string name="settings_more_info">"Viac informácií"</string>
+    <string name="settings_sensitivity_requirement">"Citlivosť vyhľadávania možno meniť len pri pripojení k rádiu s podporou LOCAL/DX. Ak táto možnosť nie je k dispozícii, Radio+ ponechá nastavenie tunera bez zmeny."</string>
+</resources>

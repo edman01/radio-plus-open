@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_000" formatted="false">"Моя станція"</string>
+    <string name="message_001" formatted="false">"Назва "</string>
+    <string name="message_002" formatted="false">"Порожньо"</string>
+    <string name="message_003" formatted="false">", в обраному."</string>
+    <string name="message_004" formatted="false">", не в обраному."</string>
+    <string name="message_005" formatted="false">" Торкніться, щоб прослухати станцію та дати їй назву."</string>
+    <string name="message_006" formatted="false">" Торкніться й утримуйте, щоб змінити."</string>
+    <string name="message_007" formatted="false">"Власний логотип збережено"</string>
+    <string name="message_008" formatted="false">"Не вдалося використати зображення як логотип"</string>
+    <string name="message_009" formatted="false">"Немає обраних станцій"</string>
+    <string name="message_010" formatted="false">"LOCAL лише сильний сигнал"</string>
+    <string name="message_011" formatted="false">"DX також слабкий сигнал"</string>
+    <string name="message_012" formatted="false">"Чутливість пошуку"</string>
+    <string name="message_013" formatted="false">"Закрити"</string>
+    <string name="settings_auto_start_enabled">"Автозапуск увімкнено"</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"Автозапуск увімкнено. У налаштуваннях Junsun виберіть «Порожньо» для застосунку запуску."</string>
+    <string name="settings_auto_start_disabled" formatted="false">"Автозапуск вимкнено"</string>
+    <string name="message_016" formatted="false">"Мова"</string>
+    <string name="message_017" formatted="false">"Скасувати"</string>
+    <string name="message_018" formatted="false">"Завершення створення списку станцій…"</string>
+    <string name="message_019" formatted="false">"Зупинення автоматичного пошуку…"</string>
+    <string name="message_020" formatted="false">"Зупинити автоматичний пошук"</string>
+    <string name="message_021" formatted="false">"Зупинити визначення назв"</string>
+    <string name="message_022" formatted="false">"Налаштовані станції зберігаються у списку станцій."</string>
+    <string name="message_023" formatted="false">"LOCAL сильний сигнал"</string>
+    <string name="message_024" formatted="false">"◀  Шукати нижче"</string>
+    <string name="message_025" formatted="false">"Шукати вище  ▶"</string>
+    <string name="message_026" formatted="false">"Пошук станції на нижчій частоті…"</string>
+    <string name="message_027" formatted="false">"Пошук станції на вищій частоті…"</string>
+    <string name="message_028" formatted="false">"Ручне налаштування"</string>
+    <string name="message_029" formatted="false">"Налаштувати"</string>
+    <string name="message_030" formatted="false">"Зачекайте, поки завантажаться відомості про радіо"</string>
+    <string name="message_031" formatted="false">"Налаштування "</string>
+    <string name="message_032" formatted="false">"Пошук станції…"</string>
+    <string name="message_033" formatted="false">"Налаштовано • "</string>
+    <string name="message_034" formatted="false">"Немає назви RDS. Перевірте якість прийому на слух."</string>
+    <string name="message_035" formatted="false">"Додано до списку станцій"</string>
+    <string name="message_036" formatted="false">"Список станцій оновлено"</string>
+    <string name="message_037" formatted="false">"Введіть частоту від 87,5 до 108,0 МГц із кроком 100 кГц"</string>
+    <string name="message_038" formatted="false">"Введіть частоту від 522 до 1620 кГц із кроком 9 кГц"</string>
+    <string name="message_039" formatted="false">"Радіо не відповідає. Частоту не налаштовано."</string>
+    <string name="message_040" formatted="false">"Радіо не відповідає. Повторіть спробу."</string>
+    <string name="message_041" formatted="false">"Радіо не відповідає. Автоматичний пошук не запущено."</string>
+    <string name="message_042" formatted="false">"Не вдалося запустити автоматичний пошук"</string>
+    <string name="message_043" formatted="false">"Пошук у всьому діапазоні частот…"</string>
+    <string name="message_044" formatted="false">"Автоматичний пошук скасовано до початку"</string>
+    <string name="message_045" formatted="false">"Пошук зупинено • збережено станцій: %d • нових: %d"</string>
+    <string name="message_046" formatted="false">"Визначення назв станцій %d/%d…"</string>
+    <string name="message_047" formatted="false">"Визначення назв станцій зупинено"</string>
+    <string name="message_048" formatted="false">"Визначення назв зупинено • знайдені станції збережено"</string>
+    <string name="message_049" formatted="false">"Пошук завершено • станцій: %d • нових: %d"</string>
+    <string name="message_050" formatted="false">"Пошук завершено • не вдалося прочитати список станцій"</string>
+    <string name="message_051" formatted="false">"Пошук завершено • станцій не знайдено"</string>
+    <string name="message_052" formatted="false">"Введіть частоту FM від 87,5 до 108,0 МГц, наприклад 101,7"</string>
+    <string name="message_053" formatted="false">"Введіть частоту AM від 522 до 1620 кГц"</string>
+    <string name="message_054" formatted="false">"Список станцій"</string>
+    <string name="message_055" formatted="false">"Немає збережених станцій. Спершу запустіть автоматичний пошук."</string>
+    <string name="message_056" formatted="false">"Збережена частота станції некоректна"</string>
+    <string name="message_057" formatted="false">"Перейменувати станцію"</string>
+    <string name="message_058" formatted="false">"Вилучити з обраного"</string>
+    <string name="message_059" formatted="false">"Додати до обраного"</string>
+    <string name="message_060" formatted="false">"Перейменувати"</string>
+    <string name="message_061" formatted="false">"Змінити логотип"</string>
+    <string name="message_062" formatted="false">"Змінити порядок обраних станцій"</string>
+    <string name="message_063" formatted="false">"Змінити порядок станцій"</string>
+    <string name="message_064" formatted="false">"Додано до обраного"</string>
+    <string name="message_065" formatted="false">"Вилучено з обраного"</string>
+    <string name="message_066" formatted="false">"Логотип станції"</string>
+    <string name="message_067" formatted="false">"Додати власний логотип із пристрою…"</string>
+    <string name="message_068" formatted="false">"Видалити логотип"</string>
+    <string name="message_069" formatted="false">"Автоматичний вибір логотипа за назвою станції"</string>
+    <string name="message_070" formatted="false">"Логотип видалено"</string>
+    <string name="message_071" formatted="false">"Увімкнено автоматичний вибір логотипа"</string>
+    <string name="message_072" formatted="false">"Логотип змінено"</string>
+    <string name="message_073" formatted="false">"На пристрої немає засобу вибору зображень"</string>
+    <string name="message_074" formatted="false">"Вилучити з обраного?"</string>
+    <string name="message_075" formatted="false">"Видалити"</string>
+    <string name="message_076" formatted="false">"Наприклад, Radio Nova"</string>
+    <string name="message_077" formatted="false">"Зберегти"</string>
+    <string name="message_078" formatted="false">"Введіть назву станції"</string>
+    <string name="message_079" formatted="false">"Автоматичний пошук зупинено через втрату зв’язку з радіо"</string>
+    <string name="message_080" formatted="false">"Виберіть станцію"</string>
+    <string name="message_081" formatted="false">"ГОТОВО"</string>
+    <string name="message_082" formatted="false">"Усе готово до автоматичного пошуку"</string>
+    <string name="message_083" formatted="false">"Автопошук"</string>
+    <string name="message_084" formatted="false">"Сканування"</string>
+    <string name="message_085" formatted="false">"Пошук"</string>
+    <string name="message_086" formatted="false">"Відтворення"</string>
+    <string name="message_087" formatted="false">"Пошук станцій…"</string>
+    <string name="message_088" formatted="false">"Перетягніть, щоб змінити порядок станцій"</string>
+    <string name="message_089" formatted="false">"Порядок станцій збережено"</string>
+    <string name="message_090" formatted="false">"Режим попереднього перегляду"</string>
+    <string name="message_091" formatted="false">"Обране"</string>
+    <string name="message_092" formatted="false">"Обрані станції, збережені в Radio+"</string>
+    <string name="message_093" formatted="false">"Усі знайдені станції"</string>
+    <string name="message_094" formatted="false">"Відтворення радіо у фоновому режимі"</string>
+    <string name="message_095" formatted="false">"Радіо продовжує грати, коли застосунок працює у фоновому режимі"</string>
+    <string name="message_096" formatted="false">"Попередня станція"</string>
+    <string name="message_097" formatted="false">"Пауза"</string>
+    <string name="message_098" formatted="false">"Відтворити"</string>
+    <string name="message_099" formatted="false">"Наступна станція"</string>
+    <string name="message_100" formatted="false">"Зупинити"</string>
+    <string name="message_101" formatted="false">"Радіо грає у фоновому режимі"</string>
+    <string name="message_102" formatted="false">"Відтворення радіо призупинено"</string>
+    <string name="message_103" formatted="false">"Радіоприймач підключено"</string>
+    <string name="message_104" formatted="false">"Зв’язок із радіоприймачем втрачено"</string>
+    <string name="message_105" formatted="false">"Радіоприймач перезапускається"</string>
+    <string name="message_106" formatted="false">"Радіоприймач не надав інтерфейсу керування"</string>
+    <string name="message_107" formatted="false">"Не знайдено штатну службу радіоприймача"</string>
+    <string name="message_108" formatted="false">"Прошивка заблокувала доступ до радіоприймача"</string>
+    <string name="message_109" formatted="false">"Радіоприймач недоступний"</string>
+    <string name="message_110" formatted="false">"Радіоприймач не підключено"</string>
+    <string name="message_111" formatted="false">"Не вдалося виконати команду керування радіо"</string>
+    <string name="message_112" formatted="false">"Некоректна частота налаштування"</string>
+    <string name="message_113" formatted="false">"Не вдалося відкрити вибраний діапазон"</string>
+    <string name="message_114" formatted="false">"Не вдалося зчитати стан радіо"</string>
+    <string name="message_115" formatted="false">"СПИСОК СТАНЦІЙ"</string>
+    <string name="message_116" formatted="false">"ОБРАНЕ"</string>
+    <string name="message_117" formatted="false">"Станцій ще не знайдено"</string>
+    <string name="message_118" formatted="false">"Обраних станцій ще немає"</string>
+    <string name="station_logo_library">"Вбудовані логотипи (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG або WebP · наприклад, 400 × 240 пкс"</string>
+    <string name="support_log_saved">"Журнал збережено. Можете надіслати файл розробнику."</string>
+    <string name="support_log_save_failed">"Не вдалося зберегти журнал для підтримки"</string>
+    <string name="support_log_export">"Експортувати журнал для підтримки"</string>
+    <string name="support_log_title">"Журнал для підтримки"</string>
+    <string name="support_log_description">"Файл містить версію застосунку, профіль радіо, команди налаштування, технічні стани й місця збоїв у коді. Імен, геоданих і повного журналу Android у ньому немає. Ви вибираєте, де зберегти файл і кому його надіслати."</string>
+    <string name="support_log_picker_unavailable">"Засіб вибору документів недоступний"</string>
+    <string name="reglink_pause_stock">"Щоб призупинити відтворення, скористайтеся кнопками штатного радіо."</string>
+    <string name="reglink_pause_unavailable">"У цій тестовій версії Reglink пауза недоступна. Скористайтеся кнопками штатного радіо."</string>
+    <string name="reglink_start_stock">"Спершу запустіть штатний застосунок радіо та залиште його працювати у фоновому режимі."</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">"Alternatívne frekvencie (AF)"</string>
+    <string name="af_hint">"Povoliť prepnutie na FM frekvenciu tej istej stanice so silnejším signálom."</string>
+    <string name="af_factory">"Ak chcete nastaviť AF, otvorte pôvodnú aplikáciu rádia."</string>
+    <string name="af_failed">"Rádio nepotvrdilo nastavenie AF."</string>
+</resources>

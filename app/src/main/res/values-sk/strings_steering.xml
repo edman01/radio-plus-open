@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wheel_field_start">"Záznam na obrazovke rádia (60 s)"</string>
+    <string name="wheel_field_stop">"Zastaviť záznam na obrazovke rádia"</string>
+    <string name="wheel_field_help">"Zaparkujte a v časti Obľúbené alebo Stanice stlačte tlačidlo Ďalej alebo Späť. Záznam trvá 60 sekúnd a zostane v pamäti, kým ho nenahradí nový test. Pred zatvorením Radio+ ho uložte cez Nastavenia → Všeobecné → Riešenie problémov → Exportovať denník pre podporu."</string>
+    <string name="help_title">"Riešenie problémov"</string>
+    <string name="help_hint">"Test tlačidiel a informácie o rádiu."</string>
+    <string name="help_device">"Informácie o rádiu"</string>
+    <string name="help_unknown_radio">"Pôvodné rádio sa nepodarilo rozpoznať."</string>
+    <string name="help_restore">"Ak tlačidlá na volante ovládajú iný prehrávač, znova požiadajte o ovládanie."</string>
+    <string name="steering_restore_route">"Obnoviť ovládanie z volantu"</string>
+    <string name="steering_restore_requested">"Žiadosť o ovládanie bola odoslaná. Skúste stlačiť Ďalej na volante."</string>
+    <string name="steering_restore_unavailable">"Spustite prehrávanie rádia a skúste to znova."</string>
+    <string name="steering_automatic_hint">"Tlačidlá na volante zvyčajne fungujú automaticky vďaka ovládaniu médií v Androide. Na testovanom rádiu Junsun V7 fungujú aj bez tejto služby prístupnosti. Túto voliteľnú službu zapnite, len ak tlačidlá na vašom autorádiu nefungujú."</string>
+    <string name="steering_test_buttons">"Otestovať tlačidlá"</string>
+    <string name="steering_test_title">"Test tlačidiel na volante"</string>
+    <string name="steering_test_instructions">"Najprv zaparkujte. Spustite 30-sekundový test a na volante stlačte Ďalej a Späť. Zobrazia sa iba kódy tlačidiel a technický stav. Žiadne súbory sa neukladajú ani neodosielajú. Výsledok odfoťte."</string>
+    <string name="steering_test_start">"Spustiť (30 s)"</string>
+    <string name="steering_test_previous">"Otestovať Späť"</string>
+    <string name="steering_test_next">"Otestovať Ďalej"</string>
+    <string name="steering_test_recording">"Záznam do pamäte"</string>
+    <string name="steering_test_stopped">"Záznam zastavený"</string>
+    <string name="steering_test_unknown_target">"Nie je známe, ktorá aplikácia prijíma povely z tlačidiel médií. Aktívna relácia to nepotvrdzuje."</string>
+    <string name="reglink_wheel_seek">"Vyhľadávanie pôvodným rádiom (predvolené)"</string>
+    <string name="reglink_wheel_list">"Podľa zoznamu Radio+ (experimentálne)"</string>
+</resources>

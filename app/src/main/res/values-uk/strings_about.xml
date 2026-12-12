@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_back">"← Назад"</string>
+    <string name="settings_navigate_back">"Назад"</string>
+    <string name="settings_about">"Про застосунок"</string>
+    <string name="about_title">"Про Radio+"</string>
+    <string name="about_version">"Версія %1$s"</string>
+    <string name="about_open_github">"Відкрити GitHub"</string>
+    <string name="about_free">"Radio+ — безкоштовний застосунок."</string>
+    <string name="about_support">"Подобається Radio+? За бажанням можете підтримати розвиток застосунку, пригостивши розробника кавою на Ko-fi."</string>
+    <string name="about_open_kofi">"Відкрити Ko-fi"</string>
+    <string name="about_browser_unavailable">"Не вдалося відкрити посилання. Перевірте, чи встановлено браузер."</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backend_feature_unverified">"Táto funkcia ešte nebola overená na vašom pôvodnom rádiu."</string>
+    <string name="backend_unrecognized">"Radio+ zatiaľ nepodporuje aktuálny firmvér vášho rádia. Model autorádia a verziu firmvéru môžete nahlásiť na GitHube."</string>
+    <string name="backend_awaiting">"Rozpoznávanie pôvodného rádia: čaká sa na pripojenie"</string>
+    <string name="backend_control_prefix">"Ovládanie rádia: "</string>
+    <string name="backend_band_failed">"Nepodarilo sa zvoliť pásmo"</string>
+</resources>

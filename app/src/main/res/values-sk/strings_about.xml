@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_back">"← Späť"</string>
+    <string name="settings_navigate_back">"Späť"</string>
+    <string name="settings_about">"O aplikácii"</string>
+    <string name="about_title">"O aplikácii Radio+"</string>
+    <string name="about_version">"Verzia %1$s"</string>
+    <string name="about_open_github">"Otvoriť GitHub"</string>
+    <string name="about_free">"Radio+ je zadarmo."</string>
+    <string name="about_support">"Páči sa vám Radio+? Ak chcete podporiť vývoj, môžete vývojárovi kúpiť kávu cez Ko-fi."</string>
+    <string name="about_open_kofi">"Otvoriť Ko-fi"</string>
+    <string name="about_browser_unavailable">"Odkaz sa nepodarilo otvoriť. Skontrolujte, či je nainštalovaný prehliadač."</string>
+</resources>
