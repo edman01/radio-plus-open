@@ -15,7 +15,7 @@
     <string name="message_012" formatted="false">"Чутливість пошуку"</string>
     <string name="message_013" formatted="false">"Закрити"</string>
     <string name="settings_auto_start_enabled">"Автозапуск увімкнено"</string>
-    <string name="settings_auto_start_enabled_junsun" formatted="false">"Автозапуск увімкнено. У налаштуваннях Junsun виберіть «Порожньо» для застосунку запуску."</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"Автозапуск увімкнено. У налаштуваннях Junsun виберіть «Порожньо» для застосунку запуску. (Empty)"</string>
     <string name="settings_auto_start_disabled" formatted="false">"Автозапуск вимкнено"</string>
     <string name="message_016" formatted="false">"Мова"</string>
     <string name="message_017" formatted="false">"Скасувати"</string>
@@ -131,4 +131,5 @@
     <string name="reglink_pause_stock">"Щоб призупинити відтворення, скористайтеся кнопками штатного радіо."</string>
     <string name="reglink_pause_unavailable">"У цій тестовій версії Reglink пауза недоступна. Скористайтеся кнопками штатного радіо."</string>
     <string name="reglink_start_stock">"Спершу запустіть штатний застосунок радіо та залиште його працювати у фоновому режимі."</string>
+    <string name="language_automatic">Автоматично</string>
 </resources>

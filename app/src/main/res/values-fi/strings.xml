@@ -23,7 +23,6 @@
     <string name="action_stations">Asemalista</string>
     <string name="action_saved">Suosikit</string>
     <string name="action_setup">Asetukset</string>
-    <string name="frequency_hint" translatable="false">101.7</string>
     <string name="station_meta">%1$s  •  %2$s</string>
     <string name="station_page_description">Asemasivu %1$d / %2$d</string>
     <string name="widget_name">Radio+ asemat</string>

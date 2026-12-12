@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">"תדרים חלופיים (AF)"</string>
+    <string name="af_hint">"מעבר אוטומטי לתדר FM חזק יותר של אותה תחנה."</string>
+    <string name="af_factory">"יש לפתוח את יישום הרדיו המקורי כדי להגדיר את AF."</string>
+    <string name="af_failed">"הרדיו לא אישר את הגדרת AF."</string>
+    <string name="backend_feature_unverified">"תכונה זו לא אושרה עבור אפליקציית הרדיו המקורית."</string>
+    <string name="backend_unrecognized">"Radio+\u200E עדיין לא תומך בקושחה הנוכחית של הרדיו. אפשר לדווח על דגם המכשיר ועל גרסת הקושחה ב־GitHub."</string>
+    <string name="backend_awaiting">"מחכה לקשר עם אפליקציית הרדיו המקורית"</string>
+    <string name="backend_control_prefix">"שליטה ברדיו: "</string>
+    <string name="backend_band_failed">"לא ניתן לבחור את פס תדר הרדיו"</string>
+    <string name="settings_toggle_on">"פעיל"</string>
+    <string name="settings_toggle_off">"כבוי"</string>
+    <string name="settings_more_info">"מידע נוסף"</string>
+    <string name="settings_sensitivity_requirement">"ניתן לשנות את רגישות הסריקה רק כאשר הרדיו המחובר תומך ב־LOCAL/DX. אחרת ההגדרות יישארו ללא שינוי."</string>
+    <string name="settings_steering">"לחצני ההגה"</string>
+    <string name="settings_steering_hint">"שליטה אופציונלית בלחצנים כאשר Radio+\u200E מוצג."</string>
+    <string name="steering_service_name">"Radio+\u200E · לחצני ההגה"</string>
+    <string name="steering_open_settings">"פתיחת הגדרות Android"</string>
+    <string name="steering_settings_unavailable">"פתח נגישות בהגדרות אנדרואיד."</string>
+    <string name="steering_permission_description">"אם הרדיו המקורי מגיב ללחצני ההגה, אפשר להפעיל את שירות לחצני ההגה של Radio+\u200E בהגדרות הנגישות של Android. השירות האופציונלי מטפל רק בלחצנים הבא, הקודם, השתקה והפעלה ורק כאשר Radio+\u200E מוצג. הוא אינו קורא את תוכן המסך או את הטקסט המוקלד ואינו שולט ביישומים אחרים או בעוצמת הקול. לא ניתן לנתב מחדש לחצנים שקושחת הרכב מיירטת. ב־Android 13 ייתכן שצריך תחילה להתיר הגדרות מוגבלות בפרטי היישום. יש להפעיל את השירות רק כשהרכב חונה."</string>
+    <string name="settings_close">"סגירה"</string>
+    <string name="settings_radio">"רדיו"</string>
+    <string name="settings_general">"כללי"</string>
+    <string name="settings_playback">"הפעלה וכיוון"</string>
+    <string name="settings_playback_hint">"בחירת אופן הפעלת הרדיו וחיפוש התחנות."</string>
+    <string name="settings_auto_start_hint">"הפעלת Radio+\u200E בעת הפעלת המכשיר או יציאה ממצב שינה."</string>
+    <string name="settings_radio_text">"הצגת טקסט רדיו RDS"</string>
+    <string name="settings_radio_text_hint">"הטקסט מופיע אם הרדיו תומך בו והתחנה משדרת אותו."</string>
+    <string name="settings_general_hint">"התאמה אישית של היישום."</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"הפעלה אוטומטית"</string>
+    <string name="settings_language">"שפה"</string>
+    <string name="settings_sensitivity">"רגישות הסריקה"</string>
+    <string name="settings_local">"רק תחנות חזקות"</string>
+    <string name="settings_dx">"גם תחנות חלשות"</string>
+    <string name="settings_unknown">"לא זמין"</string>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"טרם נמצאו תחנות\nכיוון תדר ← סריקה אוטומטית"</string>
+    <string name="favorites_empty">"עדיין אין מועדפים\nלחץ והחזק על תחנה ברשימה ובחר את האפשרות להוסיף אותה לבחירות שלך."</string>
+    <string name="content_edit">"שינוי שם התחנה"</string>
+    <string name="content_delete">"הסרה מהמועדפים"</string>
+    <string name="content_add_favorite">"הוספה למועדפים"</string>
+    <string name="content_remove_favorite">"הסרה מהמועדפים"</string>
+    <string name="content_seek_down">"חיפוש תחנת הרדיו הבאה בתדר נמוך יותר"</string>
+    <string name="content_seek_up">"חיפוש תחנת הרדיו הבאה בתדר גבוה יותר"</string>
+    <string name="content_more">"הראה הגדרות רדיו"</string>
+    <string name="content_previous_favorite">"התחנה האהובה הקודמת"</string>
+    <string name="content_next_favorite">"התחנה האהובה הבאה"</string>
+    <string name="station_waiting">"בחירת תחנה"</string>
+    <string name="service_ready">"מידע על התחנה והשיר יופיע כאן"</string>
+    <string name="action_auto_store">"כיוון תדר"</string>
+    <string name="content_tuning">"בחר חיפוש אוטומטי או כיוון ידני"</string>
+    <string name="tuning_automatic">"סריקה אוטומטית"</string>
+    <string name="tuning_manual">"כיוון ידני"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"החלפת תחום תדרים · %1$s"</string>
+    <string name="action_stations">"תחנות"</string>
+    <string name="action_saved">"מועדפים"</string>
+    <string name="action_setup">"הגדרות"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"תחנות · %1$d/%2$d"</string>
+    <string name="widget_name">"Radio+\u200E · תחנות"</string>
+    <string name="widget_description">"בחר תחנה אהובה או תחנה מהרשימה על מסך הבית."</string>
+    <string name="widget_configure_title">"בחירת תוכן הווידג׳ט"</string>
+    <string name="widget_configure_description">"אפשר לבחור תוכן שונה לכל ווידג׳ט של Radio+\u200E."</string>
+    <string name="widget_favorites">"מועדפים"</string>
+    <string name="widget_station_list">"רשימת תחנות"</string>
+    <string name="widget_cancel">"ביטול"</string>
+    <string name="content_previous_station">"תחנה קודמת"</string>
+    <string name="content_next_station">"תחנה הבאה"</string>
+    <string name="settings_back">"→ חזרה"</string>
+    <string name="settings_navigate_back">"חזרה"</string>
+    <string name="settings_about">"אודות היישום"</string>
+    <string name="about_title">"אודות Radio+\u200E"</string>
+    <string name="about_version">"גרסה \u200E%1$s\u200E"</string>
+    <string name="about_open_github">"פתיחה GitHub"</string>
+    <string name="about_free">"השימוש ב־Radio+\u200E חינם."</string>
+    <string name="about_support">"נהנים מ־Radio+\u200E? אם תרצו לתמוך בפיתוח, תוכלו להזמין את המפתח לקפה דרך Ko-fi."</string>
+    <string name="about_open_kofi">"פתיחה Ko-fi"</string>
+    <string name="about_browser_unavailable">"לא ניתן לפתוח את הקישור. בדוק שהדפדפן מותקן."</string>
+    <string name="wheel_field_start">"התחלת רישום במסך הרדיו (60 שניות)"</string>
+    <string name="wheel_field_stop">"עצירת הרישום במסך הרדיו"</string>
+    <string name="wheel_field_help">"תחילה יש להחנות את הרכב. במועדפים או בתחנות, יש ללחוץ על הלחצן לתחנה הבאה או הקודמת. ההקלטה בת 60 השניות נשמרת בזיכרון עד לבדיקה הבאה. לפני סגירת Radio+\u200E יש לשמור אותה דרך\nהגדרות ← כללי ← פתרון בעיות ← ייצוא יומן תמיכה"</string>
+    <string name="help_title">"פתרון בעיות"</string>
+    <string name="help_hint">"בדיקת לחצנים ומידע על הרדיו."</string>
+    <string name="help_device">"מידע רדיו"</string>
+    <string name="help_unknown_radio">"אפליקציית הרדיו המקורית לא זוהתה."</string>
+    <string name="help_restore">"אם לחצני ההגה שולטים בנגן אחר, יש לבקש שוב שליטה."</string>
+    <string name="steering_restore_route">"שחזור השליטה באמצעות לחצני ההגה"</string>
+    <string name="steering_restore_requested">"נשלחה בקשת שליטה. נסו את הלחצן ״הבא״ בהגה."</string>
+    <string name="steering_restore_unavailable">"יש להפעיל את הרדיו ולנסות שוב."</string>
+    <string name="steering_automatic_hint">"לחצני ההגה פועלים בדרך כלל באופן אוטומטי דרך בקרי המדיה של Android. במכשיר Junsun V7 שנבדק הם פעלו ללא שירות נגישות זה. יש להפעיל אותו רק אם הלחצנים אינם פועלים."</string>
+    <string name="steering_test_buttons">"בדוק את הכפתורים"</string>
+    <string name="steering_test_title">"בדיקת לחצני ההגה"</string>
+    <string name="steering_test_instructions">"תחילה יש להחנות את הרכב. יש להתחיל בדיקה של 30 שניות וללחוץ על לחצני התחנה הבאה והקודמת בהגה. מוצגים רק קודי הלחצנים והמצב הטכני. אין שמירה או העלאה של קבצים. יש לצלם את התוצאה."</string>
+    <string name="steering_test_start">"התחל בדיקה (30 s)"</string>
+    <string name="steering_test_previous">"בדוק את הכפתור הקודם"</string>
+    <string name="steering_test_next">"בדוק את הכפתור הבא"</string>
+    <string name="steering_test_recording">"רישום בזיכרון"</string>
+    <string name="steering_test_stopped">"הרישום הופסק"</string>
+    <string name="steering_test_unknown_target">"לא ידוע איזו אפליקציה מקבלת את פקודות המדיה. הפעלה פעילה אינה מבטיחה שליטה."</string>
+    <string name="reglink_wheel_seek">"חיפוש באמצעות הרדיו המקורי (ברירת מחדל)"</string>
+    <string name="reglink_wheel_list">"השתמש ברשימת Radio+\u200E הנבחרת (ניסויי)"</string>
+    <string name="message_000" formatted="false">"התחנה שלי"</string>
+    <string name="message_001" formatted="false">"שינוי שם "</string>
+    <string name="message_002" formatted="false">"ריק"</string>
+    <string name="message_003" formatted="false">", תחנה אהובה."</string>
+    <string name="message_004" formatted="false">", לא בבחירות."</string>
+    <string name="message_005" formatted="false">" לחץ כדי להקשיב ולתת שם לתחנה."</string>
+    <string name="message_006" formatted="false">" לחץ והחזק כדי לערוך."</string>
+    <string name="message_007" formatted="false">"שמור לוגו מותאם אישית"</string>
+    <string name="message_008" formatted="false">"אי אפשר להשתמש בתמונה זו כלוגו"</string>
+    <string name="message_009" formatted="false">"עדיין אין מועדפים"</string>
+    <string name="message_010" formatted="false">"LOCAL · רק תחנות חזקות"</string>
+    <string name="message_011" formatted="false">"DX · גם תחנות חלשות"</string>
+    <string name="message_012" formatted="false">"רגישות הסריקה"</string>
+    <string name="message_013" formatted="false">"סגירה"</string>
+    <string name="settings_auto_start_enabled">"הפעלה אוטומטית · פעיל"</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"הפעלה אוטומטית · פעיל\nיש להשאיר את שדה היישום להפעלה אוטומטית ריק בהגדרות Junsun. (Empty)"</string>
+    <string name="settings_auto_start_disabled" formatted="false">"הפעלה אוטומטית · כבוי"</string>
+    <string name="message_016" formatted="false">"שפה"</string>
+    <string name="message_017" formatted="false">"ביטול"</string>
+    <string name="message_018" formatted="false">"מסיים את רשימת תחנות הרדיו…"</string>
+    <string name="message_019" formatted="false">"עוצרת את החיפוש האוטומטי…"</string>
+    <string name="message_020" formatted="false">"עצור את החיפוש האוטומטי"</string>
+    <string name="message_021" formatted="false">"הפסקת הקצאת שמות תחנות"</string>
+    <string name="message_022" formatted="false">"תחנות מוקלטות נשמרים ברשימת התחנות."</string>
+    <string name="message_023" formatted="false">"LOCAL · רק תחנות חזקות"</string>
+    <string name="message_024" formatted="false">"▶  חיפוש בתדרים נמוכים"</string>
+    <string name="message_025" formatted="false">"חיפוש בתדרים גבוהים  ◀"</string>
+    <string name="message_026" formatted="false">"מחפש בתדר נמוך יותר…"</string>
+    <string name="message_027" formatted="false">"מחפש בתדירות גבוהה יותר…"</string>
+    <string name="message_028" formatted="false">"כיוון ידני"</string>
+    <string name="message_029" formatted="false">"כיוון"</string>
+    <string name="message_030" formatted="false">"חכה לטעינת מידע הרדיו"</string>
+    <string name="message_031" formatted="false">"כיוון תדר "</string>
+    <string name="message_032" formatted="false">"מחפש תחנת רדיו…"</string>
+    <string name="message_033" formatted="false">"התדר כוון • "</string>
+    <string name="message_034" formatted="false">"אין שם RDS. יש להאזין כדי לבדוק את הקליטה."</string>
+    <string name="message_035" formatted="false">"התחנה נוספה לרשימה"</string>
+    <string name="message_036" formatted="false">"רשימת התחנות עודכנה"</string>
+    <string name="message_037" formatted="false">"FM · 87.5–108.0 MHz · 100 kHz"</string>
+    <string name="message_038" formatted="false">"AM · 522–1620 kHz · 9 kHz"</string>
+    <string name="message_039" formatted="false">"הרדיו לא מגיב, התדר לא השתנה."</string>
+    <string name="message_040" formatted="false">"הרדיו לא מגיב, נסה שוב."</string>
+    <string name="message_041" formatted="false">"הרדיו לא מגיב, החיפוש האוטומטי לא התחיל."</string>
+    <string name="message_042" formatted="false">"לא ניתן להתחיל את החיפוש האוטומטי"</string>
+    <string name="message_043" formatted="false">"מחפשים בכל טווח התדרים…"</string>
+    <string name="message_044" formatted="false">"החיפוש האוטומטי בוטל לפני שהחל"</string>
+    <string name="message_045" formatted="false">"החיפוש עצר • שמורות: %d • חדשות: %d"</string>
+    <string name="message_046" formatted="false">"הקצאת שמות תחנות %d/%d…"</string>
+    <string name="message_047" formatted="false">"הקצאת שמות לתחנות הופסקה"</string>
+    <string name="message_048" formatted="false">"הקצאת השמות הופסקה. התחנות שנמצאו נשמרו."</string>
+    <string name="message_049" formatted="false">"החיפוש הושלם • תחנות: %d • חדשות: %d"</string>
+    <string name="message_050" formatted="false">"החיפוש הושלם. לא ניתן לקרוא את רשימת התחנות."</string>
+    <string name="message_051" formatted="false">"החיפוש הושלם • טרם נמצאו תחנות"</string>
+    <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (דוגמה: 101.7)"</string>
+    <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
+    <string name="message_054" formatted="false">"רשימת תחנות"</string>
+    <string name="message_055" formatted="false">"אין תחנות שמור. להתחיל חיפוש אוטומטי קודם."</string>
+    <string name="message_056" formatted="false">"התדר של התחנה שנשמר אינו תקין"</string>
+    <string name="message_057" formatted="false">"שינוי שם התחנה"</string>
+    <string name="message_058" formatted="false">"הסרה מהמועדפים"</string>
+    <string name="message_059" formatted="false">"הוספה למועדפים"</string>
+    <string name="message_060" formatted="false">"שינוי שם"</string>
+    <string name="message_061" formatted="false">"שינוי לוגו"</string>
+    <string name="message_062" formatted="false">"שינוי סדר המועדפים"</string>
+    <string name="message_063" formatted="false">"שינוי סדר התחנות"</string>
+    <string name="message_064" formatted="false">"התחנה נוספה למועדפים"</string>
+    <string name="message_065" formatted="false">"התחנה הוסרה מהמועדפים"</string>
+    <string name="message_066" formatted="false">"סמל התחנה"</string>
+    <string name="message_067" formatted="false">"בחר לוגו מותאם אישית מהמכשיר…"</string>
+    <string name="message_068" formatted="false">"הסר את הלוגו"</string>
+    <string name="message_069" formatted="false">"לוגו אוטומטי בהתבסס על שם התחנה"</string>
+    <string name="message_070" formatted="false">"הלוגו הוסר"</string>
+    <string name="message_071" formatted="false">"הפעלת לוגו אוטומטי"</string>
+    <string name="message_072" formatted="false">"הלוגו השתנה"</string>
+    <string name="message_073" formatted="false">"לא נמצאה במכשיר אפליקציה לבחירת תמונה"</string>
+    <string name="message_074" formatted="false">"להוריד את התחנה הזו מהאהובים?"</string>
+    <string name="message_075" formatted="false">"מחיקה"</string>
+    <string name="message_076" formatted="false">"דוגמה: Radio Nova"</string>
+    <string name="message_077" formatted="false">"שמירה"</string>
+    <string name="message_078" formatted="false">"הזן את שם תחנת הרדיו"</string>
+    <string name="message_079" formatted="false">"החיפוש האוטומטי נעצר בגלל אובדן החיבור לרדיו"</string>
+    <string name="message_080" formatted="false">"בחירת תחנה"</string>
+    <string name="message_081" formatted="false">"מוכן"</string>
+    <string name="message_082" formatted="false">"מוכן לחיפוש אוטומטי"</string>
+    <string name="message_083" formatted="false">"סריקה אוטומטית"</string>
+    <string name="message_084" formatted="false">"מחפש תחנות"</string>
+    <string name="message_085" formatted="false">"מחפש תדר"</string>
+    <string name="message_086" formatted="false">"מתנגן"</string>
+    <string name="message_087" formatted="false">"מחפש תחנות…"</string>
+    <string name="message_088" formatted="false">"סרקו כדי לסדר מחדש תחנות"</string>
+    <string name="message_089" formatted="false">"סדר התחנות נשמר"</string>
+    <string name="message_090" formatted="false">"מצב תצוגה מקדימה"</string>
+    <string name="message_091" formatted="false">"מועדפים"</string>
+    <string name="message_092" formatted="false">"תחנות מועדפות שנשמרו ב־Radio+\u200E"</string>
+    <string name="message_093" formatted="false">"כל התחנות נמצאו"</string>
+    <string name="message_094" formatted="false">"ניגון רדיו ברקע"</string>
+    <string name="message_095" formatted="false">"הרדיו ממשיך לנגן כאשר התוכנית נמצאת ברקע"</string>
+    <string name="message_096" formatted="false">"תחנה קודמת"</string>
+    <string name="message_097" formatted="false">"השהיה"</string>
+    <string name="message_098" formatted="false">"הפעלה"</string>
+    <string name="message_099" formatted="false">"תחנה הבאה"</string>
+    <string name="message_100" formatted="false">"עצירה"</string>
+    <string name="message_101" formatted="false">"הרדיו מנגן ברקע"</string>
+    <string name="message_102" formatted="false">"השמעת הרדיו מושהית"</string>
+    <string name="message_103" formatted="false">"התקן רדיו מחובר"</string>
+    <string name="message_104" formatted="false">"החיבור לרדיו נותק"</string>
+    <string name="message_105" formatted="false">"הרדיו מתחיל מחדש."</string>
+    <string name="message_106" formatted="false">"הרדיו לא מספק ממשק שליטה."</string>
+    <string name="message_107" formatted="false">"שירות המקלט של הרדיו המקורי לא נמצא"</string>
+    <string name="message_108" formatted="false">"הקושחה חסמה את הגישה לרדיו"</string>
+    <string name="message_109" formatted="false">"הרדיו אינו זמין."</string>
+    <string name="message_110" formatted="false">"הרדיו אינו מחובר"</string>
+    <string name="message_111" formatted="false">"לא ניתן לשלוט ברדיו"</string>
+    <string name="message_112" formatted="false">"תדר הרדיו אינו תקין"</string>
+    <string name="message_113" formatted="false">"לא ניתן לפתוח את פס הרדיו הנבחר"</string>
+    <string name="message_114" formatted="false">"לא ניתן לקרוא את מצב הרדיו"</string>
+    <string name="message_115" formatted="false">"רשימת תחנות"</string>
+    <string name="message_116" formatted="false">"מועדפים"</string>
+    <string name="message_117" formatted="false">"טרם נמצאו תחנות"</string>
+    <string name="message_118" formatted="false">"עדיין אין מועדפים"</string>
+    <string name="station_logo_library">"לוגואים בתוך (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG, WebP · דוגמה: 400 × 240 px"</string>
+    <string name="support_log_saved">"יומן השירות נשמר. אתה יכול לשלוח את הקובץ למפתח."</string>
+    <string name="support_log_save_failed">"לא ניתן לשמור את יומן התמיכה"</string>
+    <string name="support_log_export">"ייצוא יומן תמיכה"</string>
+    <string name="support_log_title">"יומן תמיכה"</string>
+    <string name="support_log_description">"הקובץ מכיל את הגרסה, פרופיל הרדיו, פקודות כיוון, מצב טכני ופרטים על היכן האפליקציה התרסקה. הוא לא מכיל שמות, נתוני מיקום או יומן אנדרואיד מלא. אתה מחליט איפה לשמור את הקובץ ולמי לשלוח אותו."</string>
+    <string name="support_log_picker_unavailable">"בורר המסמכים אינו זמין"</string>
+    <string name="reglink_pause_stock">"להשהיית ההשמעה יש להשתמש בפקדים של הרדיו המקורי."</string>
+    <string name="reglink_pause_unavailable">"אין אפשרות להשהות את ההשמעה בגרסת הניסיון הזו של Reglink. יש להשתמש בפקדים של הרדיו המקורי."</string>
+    <string name="reglink_start_stock">"תחילה יש להפעיל את אפליקציית הרדיו המקורית ולהשאיר אותה פועלת ברקע."</string>
+    <string name="language_automatic">"אוטומטי"</string>
+</resources>

@@ -21,7 +21,7 @@ Install and configure only while parked.
    [change its logo](LOGOS.md).
 
 Choose your language in **Settings → General → Language**.
-All 17 languages are included and work offline. English is the default.
+Community Beta 7 includes 17 offline languages and starts in English. See [language support](LOCALIZATION.md) for changes in the next beta.
 
 Station names and RDS text depend on reception and the stock radio service.
 You can rename a station if its name is missing.

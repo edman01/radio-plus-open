@@ -15,11 +15,26 @@ function Read-Strings([string]$Directory) {
 }
 $resources = Join-Path $ProjectRoot 'app/src/main/res'
 $english = Read-Strings (Join-Path $resources 'values')
-foreach ($locale in @('fi','de','fr','es','pt','it','sv','pl','nl','tr','cs','ro','el','hu','uk','sk')) {
+$languageSource = Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $ProjectRoot 'app/src/main/java/fi/radioplus/app/AppLanguage.java')
+$codes = [regex]::Match($languageSource, '(?s)String\[\] CODES\s*=\s*\{([^}]+)\}').Groups[1].Value
+$locales = @([regex]::Matches($codes, '"([^"]+)"') | ForEach-Object { $_.Groups[1].Value })
+if ($locales.Count -ne 40 -or ($locales | Sort-Object -Unique).Count -ne 40) { throw 'Expected 40 distinct UI languages' }
+$qualifiers = @{ 'sr-Latn' = 'b+sr+Latn'; 'id' = 'in'; 'he' = 'iw'; 'fil' = 'b+fil' }
+foreach ($language in $locales) {
+    if ($language -eq 'en') { continue }
+    $locale = if ($qualifiers.ContainsKey($language)) { $qualifiers[$language] } else { $language }
     $localized = Read-Strings (Join-Path $resources "values-$locale")
+    foreach ($key in $localized.Keys) {
+        if (-not $english.ContainsKey($key)) { throw "$locale unexpected key $key" }
+    }
     foreach ($key in $english.Keys) {
         if (-not $localized.ContainsKey($key)) { throw "$locale missing $key" }
         if ([string]::IsNullOrWhiteSpace($localized[$key])) { throw "$locale empty $key" }
+        foreach ($edge in @('^ +', ' +$')) {
+            if ([regex]::Match($english[$key], $edge).Value -cne [regex]::Match($localized[$key], $edge).Value) {
+                throw "$locale whitespace differs for $key"
+            }
+        }
         $expected = @([regex]::Matches($english[$key], '%(?:[0-9]+\$)?[ds]') | ForEach-Object Value) -join '|'
         $actual = @([regex]::Matches($localized[$key], '%(?:[0-9]+\$)?[ds]') | ForEach-Object Value) -join '|'
         if ($expected -cne $actual) { throw "$locale placeholders differ: $key" }

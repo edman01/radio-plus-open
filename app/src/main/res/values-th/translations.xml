@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">"ความถี่ทางเลือก (AF)"</string>
+    <string name="af_hint">"เปลี่ยนไปใช้ความถี่ FM ที่มีสัญญาณแรงกว่าของสถานีเดิมโดยอัตโนมัติ"</string>
+    <string name="af_factory">"เปิดแอปวิทยุเดิมเพื่อตั้งค่า AF"</string>
+    <string name="af_failed">"วิทยุไม่ยืนยันการตั้งค่า AF"</string>
+    <string name="backend_feature_unverified">"ตัวเลือกนี้ยังไม่ได้ตรวจสอบสำหรับแอพวิทยุต้นฉบับ"</string>
+    <string name="backend_unrecognized">"Radio+ ยังไม่รองรับเฟิร์มแวร์ปัจจุบันของวิทยุ คุณสามารถแจ้งรุ่นเครื่องและเวอร์ชันเฟิร์มแวร์ได้ที่ GitHub"</string>
+    <string name="backend_awaiting">"กำลังรอการเชื่อมต่อกับแอพวิทยุต้นฉบับ"</string>
+    <string name="backend_control_prefix">"การควบคุมวิทยุ: "</string>
+    <string name="backend_band_failed">"ไม่สามารถเลือกแถบความถี่วิทยุได้"</string>
+    <string name="settings_toggle_on">"เปิด"</string>
+    <string name="settings_toggle_off">"ปิด"</string>
+    <string name="settings_more_info">"ข้อมูลเพิ่มเติม"</string>
+    <string name="settings_sensitivity_requirement">"ปรับความไวได้เฉพาะเมื่อเชื่อมต่อกับวิทยุที่รองรับ LOCAL/DX มิฉะนั้นการตั้งค่าจะคงเดิม"</string>
+    <string name="settings_steering">"ปุ่มบนพวงมาลัย"</string>
+    <string name="settings_steering_hint">"เปิดใช้การควบคุมด้วยปุ่มขณะที่ Radio+ แสดงอยู่บนหน้าจอ"</string>
+    <string name="steering_service_name">"Radio+ · ปุ่มบนพวงมาลัย"</string>
+    <string name="steering_open_settings">"เปิดการตั้งค่า Android"</string>
+    <string name="steering_settings_unavailable">"เปิดเมนูการช่วยเหลือพิเศษในการตั้งค่า Android"</string>
+    <string name="steering_permission_description">"หากวิทยุเดิมตอบสนองต่อปุ่มบนพวงมาลัย ให้เปิดบริการ Radio+ ในเมนูการช่วยเหลือพิเศษของ Android บริการเสริมนี้จะรับเฉพาะปุ่มถัดไป ก่อนหน้า ปิดเสียง และเล่น เมื่อ Radio+ แสดงอยู่บนหน้าจอเท่านั้น บริการนี้ไม่อ่านเนื้อหาบนหน้าจอหรือข้อความที่พิมพ์ ไม่ควบคุมแอปอื่นหรือปุ่มเพิ่มและลดเสียง และไม่สามารถเปลี่ยนเส้นทางคำสั่งจากปุ่มที่เฟิร์มแวร์ของรถดักไว้ได้ ใน Android 13 คุณอาจต้องอนุญาตการตั้งค่าที่จำกัดในเมนูข้อมูลแอปก่อน เปิดใช้บริการนี้เมื่อจอดรถแล้วเท่านั้น"</string>
+    <string name="settings_close">"ปิด"</string>
+    <string name="settings_radio">"วิทยุ"</string>
+    <string name="settings_general">"ทั่วไป"</string>
+    <string name="settings_playback">"การเล่นและจูนคลื่น"</string>
+    <string name="settings_playback_hint">"เลือกวิธีการที่วิทยุจะเริ่มและค้นหาสถานี"</string>
+    <string name="settings_auto_start_hint">"เปิด Radio+ เมื่อเครื่องเริ่มทำงานหรือตื่นจากโหมดพัก"</string>
+    <string name="settings_radio_text">"แสดงข้อความวิทยุ RDS"</string>
+    <string name="settings_radio_text_hint">"ข้อความจะปรากฏขึ้น ถ้าวิทยุรองรับมัน และสถานีออกอากาศมัน"</string>
+    <string name="settings_general_hint">"ปรับแต่งแอปตามต้องการ"</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"เริ่มอัตโนมัติ"</string>
+    <string name="settings_language">"ภาษา"</string>
+    <string name="settings_sensitivity">"ความไวในการค้นหา"</string>
+    <string name="settings_local">"เฉพาะสัญญาณแรง"</string>
+    <string name="settings_dx">"รวมสัญญาณอ่อน"</string>
+    <string name="settings_unknown">"ไม่พร้อมใช้งาน"</string>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"ยังไม่พบสถานี\nจูนคลื่น → ค้นหาอัตโนมัติ"</string>
+    <string name="favorites_empty">"ยังไม่มีสถานีโปรด\nกดและกดไว้สถานีในรายการ และเลือกตัวเลือกที่จะเพิ่มมันไปยังรายการโปรดของคุณ"</string>
+    <string name="content_edit">"เปลี่ยนชื่อสถานี"</string>
+    <string name="content_delete">"นำออกจากรายการโปรด"</string>
+    <string name="content_add_favorite">"เพิ่มในรายการโปรด"</string>
+    <string name="content_remove_favorite">"นำออกจากรายการโปรด"</string>
+    <string name="content_seek_down">"ค้นหาสถานีวิทยุถัดไปที่ความถี่ต่ำกว่า"</string>
+    <string name="content_seek_up">"ค้นหาสถานีวิทยุถัดไปที่ความถี่สูงกว่า"</string>
+    <string name="content_more">"แสดงการตั้งค่าวิทยุ"</string>
+    <string name="content_previous_favorite">"สถานีโปรดก่อนหน้านี้"</string>
+    <string name="content_next_favorite">"สถานีโปรดถัดไป"</string>
+    <string name="station_waiting">"เลือกสถานี"</string>
+    <string name="service_ready">"ข้อมูลสถานีและเพลงจะปรากฏที่นี่"</string>
+    <string name="action_auto_store">"จูนคลื่น"</string>
+    <string name="content_tuning">"เลือกการค้นหาอัตโนมัติ หรือ การปรับแต่งด้วยมือ"</string>
+    <string name="tuning_automatic">"ค้นหาอัตโนมัติ"</string>
+    <string name="tuning_manual">"จูนด้วยตนเอง"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"เปลี่ยนย่านความถี่ · %1$s"</string>
+    <string name="action_stations">"สถานี"</string>
+    <string name="action_saved">"รายการโปรด"</string>
+    <string name="action_setup">"การตั้งค่า"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"สถานี · %1$d/%2$d"</string>
+    <string name="widget_name">"Radio+ · สถานี"</string>
+    <string name="widget_description">"เลือกสถานีโปรด หรือ สถานีจากรายการบนหน้าจอหลัก"</string>
+    <string name="widget_configure_title">"เลือกเนื้อหาวิดเจ็ต"</string>
+    <string name="widget_configure_description">"เลือกเนื้อหาที่จะแสดงในวิดเจ็ตแต่ละอันของ Radio+ ได้แยกกัน"</string>
+    <string name="widget_favorites">"รายการโปรด"</string>
+    <string name="widget_station_list">"รายชื่อสถานี"</string>
+    <string name="widget_cancel">"ยกเลิก"</string>
+    <string name="content_previous_station">"สถานีก่อนหน้า"</string>
+    <string name="content_next_station">"สถานีถัดไป"</string>
+    <string name="settings_back">"← กลับ"</string>
+    <string name="settings_navigate_back">"กลับ"</string>
+    <string name="settings_about">"เกี่ยวกับแอป"</string>
+    <string name="about_title">"เกี่ยวกับ Radio+"</string>
+    <string name="about_version">"เวอร์ชัน %1$s"</string>
+    <string name="about_open_github">"เปิด GitHub"</string>
+    <string name="about_free">"Radio+ ใช้งานได้ฟรี"</string>
+    <string name="about_support">"ชอบ Radio+ ไหม หากต้องการสนับสนุนการพัฒนา คุณสามารถเลี้ยงกาแฟนักพัฒนาผ่าน Ko-fi ได้"</string>
+    <string name="about_open_kofi">"เปิด Ko-fi"</string>
+    <string name="about_browser_unavailable">"ไม่สามารถเปิดลิงก์ได้ ตรวจสอบว่ามีการติดตั้งเบราว์เซอร์หรือไม่"</string>
+    <string name="wheel_field_start">"เริ่มบันทึกบนจอวิทยุ (60 s)"</string>
+    <string name="wheel_field_stop">"หยุดบันทึกบนจอวิทยุ"</string>
+    <string name="wheel_field_help">"โปรดจอดรถก่อน กดปุ่มถัดไปหรือก่อนหน้าในรายการโปรดหรือสถานี ข้อมูลทดสอบ 60 วินาทีจะอยู่ในหน่วยความจำจนกว่าจะถูกแทนที่ด้วยการทดสอบใหม่ ก่อนปิด Radio+ ให้บันทึกข้อมูลที่\nการตั้งค่า → ทั่วไป → การแก้ไขปัญหา → ส่งออกบันทึกการสนับสนุน"</string>
+    <string name="help_title">"การแก้ไขปัญหา"</string>
+    <string name="help_hint">"ทดสอบปุ่มและข้อมูลวิทยุ"</string>
+    <string name="help_device">"ข้อมูลวิทยุ"</string>
+    <string name="help_unknown_radio">"แอพวิทยุดั้งเดิมไม่ถูกรับรู้"</string>
+    <string name="help_restore">"ขอสิทธิ์ควบคุมอีกครั้งหากปุ่มบนพวงมาลัยควบคุมแอปเล่นเพลงอื่น"</string>
+    <string name="steering_restore_route">"คืนค่าการควบคุมด้วยปุ่มบนพวงมาลัย"</string>
+    <string name="steering_restore_requested">"ขอสิทธิ์ควบคุมแล้ว ลองกดปุ่มถัดไปบนพวงมาลัย"</string>
+    <string name="steering_restore_unavailable">"เริ่มเล่นวิทยุ แล้วลองใหม่"</string>
+    <string name="steering_automatic_hint">"โดยปกติปุ่มบนพวงมาลัยจะทำงานอัตโนมัติผ่านส่วนควบคุมสื่อของ Android ในการทดสอบกับ Junsun V7 ปุ่มทำงานได้โดยไม่ต้องใช้บริการการช่วยเหลือพิเศษนี้ เปิดใช้บริการนี้เฉพาะเมื่อปุ่มบนเครื่องของคุณไม่ทำงาน"</string>
+    <string name="steering_test_buttons">"ทดสอบปุ่ม"</string>
+    <string name="steering_test_title">"ทดสอบปุ่มบนพวงมาลัย"</string>
+    <string name="steering_test_instructions">"โปรดจอดรถก่อน เริ่มการทดสอบ 30 วินาที แล้วกดปุ่มถัดไปและก่อนหน้าบนพวงมาลัย ระบบจะแสดงเฉพาะรหัสปุ่มและสถานะทางเทคนิค ไม่มีการบันทึกหรืออัปโหลดไฟล์ โปรดถ่ายรูปผลการทดสอบ"</string>
+    <string name="steering_test_start">"เริ่มการทดสอบ (30 s)"</string>
+    <string name="steering_test_previous">"ทดสอบปุ่มก่อนหน้า"</string>
+    <string name="steering_test_next">"ทดสอบปุ่มถัดไป"</string>
+    <string name="steering_test_recording">"กำลังบันทึกในหน่วยความจำ"</string>
+    <string name="steering_test_stopped">"การบันทึกหยุดแล้ว"</string>
+    <string name="steering_test_unknown_target">"ไม่รู้จักเป้าหมายของปุ่มสื่อระบบ วาระงานที่ทำงานอยู่ไม่ได้มอบหมายให้ควบคุม"</string>
+    <string name="reglink_wheel_seek">"ค้นหาสถานีด้วยวิทยุเดิม (ค่าเริ่มต้น)"</string>
+    <string name="reglink_wheel_list">"ใช้รายการที่เลือกใน Radio+ (ทดลอง)"</string>
+    <string name="message_000" formatted="false">"สถานีของฉัน"</string>
+    <string name="message_001" formatted="false">"เปลี่ยนชื่อ "</string>
+    <string name="message_002" formatted="false">"ว่าง"</string>
+    <string name="message_003" formatted="false">", สถานีโปรด."</string>
+    <string name="message_004" formatted="false">", ไม่ได้อยู่ในรายการโปรด."</string>
+    <string name="message_005" formatted="false">" คลิกเพื่อฟังและตั้งชื่อสถานี"</string>
+    <string name="message_006" formatted="false">" กดและกดไว้เพื่อแก้ไข"</string>
+    <string name="message_007" formatted="false">"บันทึกโลโก้ที่กำหนดเอง"</string>
+    <string name="message_008" formatted="false">"ใช้ภาพนี้เป็นโลโก้ไม่ได้"</string>
+    <string name="message_009" formatted="false">"ยังไม่มีสถานีโปรด"</string>
+    <string name="message_010" formatted="false">"LOCAL · เฉพาะสัญญาณแรง"</string>
+    <string name="message_011" formatted="false">"DX · รวมสัญญาณอ่อน"</string>
+    <string name="message_012" formatted="false">"ความไวในการค้นหา"</string>
+    <string name="message_013" formatted="false">"ปิด"</string>
+    <string name="settings_auto_start_enabled">"เริ่มอัตโนมัติ · เปิด"</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"เริ่มอัตโนมัติ · เปิด\nเว้นช่องแอปเริ่มต้นในหน้าการตั้งค่า Junsun ให้ว่างไว้ (Empty)"</string>
+    <string name="settings_auto_start_disabled" formatted="false">"เริ่มอัตโนมัติ · ปิด"</string>
+    <string name="message_016" formatted="false">"ภาษา"</string>
+    <string name="message_017" formatted="false">"ยกเลิก"</string>
+    <string name="message_018" formatted="false">"กำลังเสร็จสิ้นการสร้างรายการสถานีวิทยุ…"</string>
+    <string name="message_019" formatted="false">"หยุดการค้นหาอัตโนมัติ…"</string>
+    <string name="message_020" formatted="false">"หยุดการค้นหาอัตโนมัติ"</string>
+    <string name="message_021" formatted="false">"หยุดการตั้งชื่อสถานี"</string>
+    <string name="message_022" formatted="false">"สถานีที่ปรับให้เข้ากับสถานีอื่นจะถูกบันทึกไว้ในรายการสถานี"</string>
+    <string name="message_023" formatted="false">"LOCAL · เฉพาะสัญญาณแรง"</string>
+    <string name="message_024" formatted="false">"◀  ค้นหาความถี่ต่ำ"</string>
+    <string name="message_025" formatted="false">"ค้นหาความถี่ที่สูงกว่า  ▶"</string>
+    <string name="message_026" formatted="false">"กำลังค้นหาในความถี่ต่ำ…"</string>
+    <string name="message_027" formatted="false">"กำลังค้นหาในความถี่ที่สูงขึ้น…"</string>
+    <string name="message_028" formatted="false">"จูนด้วยตนเอง"</string>
+    <string name="message_029" formatted="false">"จูน"</string>
+    <string name="message_030" formatted="false">"รอให้ข้อมูลวิทยุโหลด"</string>
+    <string name="message_031" formatted="false">"จูนคลื่น "</string>
+    <string name="message_032" formatted="false">"กำลังค้นหาสถานีวิทยุ…"</string>
+    <string name="message_033" formatted="false">"จูนแล้ว • "</string>
+    <string name="message_034" formatted="false">"ไม่มีชื่อ RDS โปรดฟังเพื่อตรวจสอบสัญญาณ"</string>
+    <string name="message_035" formatted="false">"เพิ่มเข้าไปในรายการสถานี"</string>
+    <string name="message_036" formatted="false">"ปรับปรุงรายการสถานี"</string>
+    <string name="message_037" formatted="false">"FM · 87.5–108.0 MHz · 100 kHz"</string>
+    <string name="message_038" formatted="false">"AM · 522–1620 kHz · 9 kHz"</string>
+    <string name="message_039" formatted="false">"วิทยุไม่ตอบสนอง ความถี่ไม่ได้เปลี่ยน"</string>
+    <string name="message_040" formatted="false">"วิทยุไม่ตอบสนอง ลองใหม่อีกที"</string>
+    <string name="message_041" formatted="false">"วิทยุไม่ตอบสนอง การค้นหาอัตโนมัติยังไม่เริ่ม"</string>
+    <string name="message_042" formatted="false">"ไม่สามารถเริ่มการค้นหาอัตโนมัติได้"</string>
+    <string name="message_043" formatted="false">"กำลังค้นหาในช่วงความถี่ทั้งหมด…"</string>
+    <string name="message_044" formatted="false">"การค้นหาอัตโนมัติถูกยกเลิกก่อนที่จะเริ่ม"</string>
+    <string name="message_045" formatted="false">"การค้นหาหยุดแล้ว • บันทึกแล้ว: %d • ใหม่: %d"</string>
+    <string name="message_046" formatted="false">"ตั้งชื่อสถานี %d/%d…"</string>
+    <string name="message_047" formatted="false">"การตั้งชื่อสถานีหยุดแล้ว"</string>
+    <string name="message_048" formatted="false">"การตั้งชื่อสถานีหยุด สถานีที่พบได้ถูกบันทึกไว้แล้ว"</string>
+    <string name="message_049" formatted="false">"ค้นหาเสร็จสมบูรณ์แล้ว • สถานี: %d • ใหม่: %d"</string>
+    <string name="message_050" formatted="false">"ค้นหาเสร็จสมบูรณ์แล้ว ไม่สามารถอ่านรายการสถานีได้"</string>
+    <string name="message_051" formatted="false">"ค้นหาเสร็จสมบูรณ์แล้ว • ยังไม่พบสถานี"</string>
+    <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (ตัวอย่าง: 101.7)"</string>
+    <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
+    <string name="message_054" formatted="false">"รายชื่อสถานี"</string>
+    <string name="message_055" formatted="false">"ไม่มีสถานีที่บันทึกไว้ เริ่มการค้นหาอัตโนมัติก่อน"</string>
+    <string name="message_056" formatted="false">"ความถี่ของสถานีที่บันทึกไว้ไม่ถูกต้อง"</string>
+    <string name="message_057" formatted="false">"เปลี่ยนชื่อสถานี"</string>
+    <string name="message_058" formatted="false">"นำออกจากรายการโปรด"</string>
+    <string name="message_059" formatted="false">"เพิ่มในรายการโปรด"</string>
+    <string name="message_060" formatted="false">"เปลี่ยนชื่อ"</string>
+    <string name="message_061" formatted="false">"เปลี่ยนโลโก้"</string>
+    <string name="message_062" formatted="false">"จัดเรียงสถานีโปรดใหม่"</string>
+    <string name="message_063" formatted="false">"จัดเรียงสถานีวิทยุใหม่"</string>
+    <string name="message_064" formatted="false">"เพิ่มไปยังรายการโปรด"</string>
+    <string name="message_065" formatted="false">"ถูกเอาออกจากรายการโปรด"</string>
+    <string name="message_066" formatted="false">"โลโก้สถานี"</string>
+    <string name="message_067" formatted="false">"เลือกโลโก้ที่กำหนดเองจากอุปกรณ์…"</string>
+    <string name="message_068" formatted="false">"ลบโลโก้"</string>
+    <string name="message_069" formatted="false">"โลโก้อัตโนมัติที่ใช้ชื่อสถานี"</string>
+    <string name="message_070" formatted="false">"ลบโลโก้ออก"</string>
+    <string name="message_071" formatted="false">"เปิดใช้โลโก้อัตโนมัติ"</string>
+    <string name="message_072" formatted="false">"เปลี่ยนโลโก้"</string>
+    <string name="message_073" formatted="false">"ไม่มีตัวเลือกภาพบนอุปกรณ์"</string>
+    <string name="message_074" formatted="false">"ลบสถานีนี้ออกจากรายการโปรดหรือไม่?"</string>
+    <string name="message_075" formatted="false">"ลบ"</string>
+    <string name="message_076" formatted="false">"ตัวอย่าง: Radio Nova"</string>
+    <string name="message_077" formatted="false">"บันทึก"</string>
+    <string name="message_078" formatted="false">"ป้อนชื่อสถานีวิทยุ"</string>
+    <string name="message_079" formatted="false">"การค้นหาอัตโนมัติหยุดชะงัก เนื่องจากการเสียการเชื่อมต่อกับวิทยุ"</string>
+    <string name="message_080" formatted="false">"เลือกสถานี"</string>
+    <string name="message_081" formatted="false">"พร้อม"</string>
+    <string name="message_082" formatted="false">"เตรียมพร้อมสำหรับการค้นหาอัตโนมัติ"</string>
+    <string name="message_083" formatted="false">"ค้นหาอัตโนมัติ"</string>
+    <string name="message_084" formatted="false">"กำลังค้นหาสถานี"</string>
+    <string name="message_085" formatted="false">"กำลังค้นหาความถี่"</string>
+    <string name="message_086" formatted="false">"กำลังเล่น"</string>
+    <string name="message_087" formatted="false">"กำลังค้นหาสถานี…"</string>
+    <string name="message_088" formatted="false">"ลากเพื่อจัดเรียงสถานีใหม่"</string>
+    <string name="message_089" formatted="false">"บันทึกลำดับสถานีแล้ว"</string>
+    <string name="message_090" formatted="false">"โหมดแสดงตัวอย่าง"</string>
+    <string name="message_091" formatted="false">"รายการโปรด"</string>
+    <string name="message_092" formatted="false">"สถานีโปรดที่บันทึกไว้ใน Radio+"</string>
+    <string name="message_093" formatted="false">"พบสถานีทั้งหมด"</string>
+    <string name="message_094" formatted="false">"การเล่นวิทยุในพื้นหลัง"</string>
+    <string name="message_095" formatted="false">"วิทยุจะเล่นต่อไปเมื่อแอพพลิเคชั่นอยู่ในภายหลัง"</string>
+    <string name="message_096" formatted="false">"สถานีก่อนหน้า"</string>
+    <string name="message_097" formatted="false">"หยุดชั่วคราว"</string>
+    <string name="message_098" formatted="false">"เล่น"</string>
+    <string name="message_099" formatted="false">"สถานีถัดไป"</string>
+    <string name="message_100" formatted="false">"หยุด"</string>
+    <string name="message_101" formatted="false">"วิทยุกำลังเล่นอยู่ในเบื้องหลัง"</string>
+    <string name="message_102" formatted="false">"วิทยุถูกหยุดชั่วคราว"</string>
+    <string name="message_103" formatted="false">"อุปกรณ์วิทยุถูกเชื่อมต่อแล้ว"</string>
+    <string name="message_104" formatted="false">"การเชื่อมต่อกับวิทยุขาดหาย"</string>
+    <string name="message_105" formatted="false">"วิทยุกำลังเริ่มทำงานใหม่"</string>
+    <string name="message_106" formatted="false">"วิทยุไม่ได้ให้การควบคุมอินเทอร์เฟซ"</string>
+    <string name="message_107" formatted="false">"ไม่พบบริการตั้งค่าวิทยุดั้งเดิม"</string>
+    <string name="message_108" formatted="false">"เฟิร์มแวร์บล็อกการเข้าถึงวิทยุ"</string>
+    <string name="message_109" formatted="false">"วิทยุไม่สามารถใช้ได้"</string>
+    <string name="message_110" formatted="false">"ไม่ได้เชื่อมต่อวิทยุ"</string>
+    <string name="message_111" formatted="false">"ไม่สามารถควบคุมวิทยุได้"</string>
+    <string name="message_112" formatted="false">"ความถี่วิทยุไม่ถูกต้อง"</string>
+    <string name="message_113" formatted="false">"ไม่สามารถเปิดแถบวิทยุที่เลือกได้"</string>
+    <string name="message_114" formatted="false">"ไม่สามารถอ่านสถานะวิทยุได้"</string>
+    <string name="message_115" formatted="false">"รายชื่อสถานี"</string>
+    <string name="message_116" formatted="false">"รายการโปรด"</string>
+    <string name="message_117" formatted="false">"ยังไม่พบสถานี"</string>
+    <string name="message_118" formatted="false">"ยังไม่มีสถานีโปรด"</string>
+    <string name="station_logo_library">"โลโก้ที่ติดตั้งไว้ (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG, WebP · ตัวอย่าง: 400 × 240 px"</string>
+    <string name="support_log_saved">"ปูมบันทึกการสนับสนุนได้ถูกบันทึกไว้แล้ว คุณสามารถส่งแฟ้มไปยังผู้พัฒนาได้"</string>
+    <string name="support_log_save_failed">"ไม่สามารถบันทึกปูมบันทึกการสนับสนุนได้"</string>
+    <string name="support_log_export">"ส่งออกบันทึกการสนับสนุน"</string>
+    <string name="support_log_title">"บันทึกการสนับสนุน"</string>
+    <string name="support_log_description">"แฟ้มนี้มีข้อมูลเกี่ยวกับรุ่น, โปรไฟล์วิทยุ, คำสั่งปรับตั้ง, สถานะทางเทคนิค และรายละเอียดของที่ที่แอพพลิเคชันล้มเหลว มันไม่มีชื่อ ข้อมูลที่อยู่ หรือบันทึกของแอนดรอยด์ คุณตัดสินใจเองว่าจะเก็บไฟล์ไว้ที่ไหน และส่งไปให้ใคร"</string>
+    <string name="support_log_picker_unavailable">"ไม่สามารถใช้ตัวเลือกเอกสารได้"</string>
+    <string name="reglink_pause_stock">"ใช้การควบคุมวิทยุดั้งเดิมเพื่อหยุดเล่น"</string>
+    <string name="reglink_pause_unavailable">"ไม่มีตัวเลือกหยุดชั่วคราวในการทดสอบ Reglink นี้ ใช้การควบคุมวิทยุดั้งเดิม"</string>
+    <string name="reglink_start_stock">"เริ่มแอพวิทยุตัวเดิมก่อน และปล่อยให้มันทำงานในเบื้องหลัง"</string>
+    <string name="language_automatic">"อัตโนมัติ"</string>
+</resources>

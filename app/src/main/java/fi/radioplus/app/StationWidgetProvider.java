@@ -13,6 +13,18 @@ import android.widget.RemoteViews;
 public final class StationWidgetProvider extends AppWidgetProvider {
 
     @Override
+    public void onReceive(Context context, Intent intent) {
+        if (Intent.ACTION_LOCALE_CHANGED.equals(intent.getAction())) {
+            if (AppLanguage.AUTO.equals(AppLanguage.selection(context))) {
+                RadioPlaybackService.refreshLocalizedText();
+                updateAll(context);
+            }
+            return;
+        }
+        super.onReceive(context, intent);
+    }
+
+    @Override
     public void onUpdate(
             Context context,
             AppWidgetManager appWidgetManager,

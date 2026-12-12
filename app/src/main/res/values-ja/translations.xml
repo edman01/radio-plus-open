@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">"代替周波数 (AF)"</string>
+    <string name="af_hint">"同じ放送局のより電波の強いFM周波数に自動で切り替えます。"</string>
+    <string name="af_factory">"純正ラジオアプリを開いてAFを設定してください。"</string>
+    <string name="af_failed">"ラジオからAF設定の確認が得られませんでした。"</string>
+    <string name="backend_feature_unverified">"この機能はオリジナルのラジオアプリケーションでは検証されていません。"</string>
+    <string name="backend_unrecognized">"Radio+ は現在のラジオのファームウェアにまだ対応していません。機種名とファームウェアのバージョンを GitHub でお知らせください。"</string>
+    <string name="backend_awaiting">"元のラジオアプリケーションへの接続を待っています"</string>
+    <string name="backend_control_prefix">"ラジオ操作: "</string>
+    <string name="backend_band_failed">"ラジオ周波数帯域を選択できません"</string>
+    <string name="settings_toggle_on">"オン"</string>
+    <string name="settings_toggle_off">"オフ"</string>
+    <string name="settings_more_info">"詳細情報"</string>
+    <string name="settings_sensitivity_requirement">"接続したラジオが LOCAL/DX に対応している場合のみ検索感度を変更できます。それ以外は設定を変更しません。"</string>
+    <string name="settings_steering">"ステアリングスイッチ"</string>
+    <string name="settings_steering_hint">"Radio+ の表示中にボタン操作を受け取ります（任意）。"</string>
+    <string name="steering_service_name">"Radio+ · ステアリングスイッチ"</string>
+    <string name="steering_open_settings">"Android の設定を開く"</string>
+    <string name="steering_settings_unavailable">"Androidの設定で「ユーザー補助」を開いてください。"</string>
+    <string name="steering_permission_description">"純正ラジオがボタン操作を受け取る場合は、Android のユーザー補助設定で Radio+ のステアリングスイッチを有効にしてください。このオプションは Radio+ の表示中だけ、次へ、前へ、ミュート、再生の操作を処理します。画面の内容や入力した文字は読み取りません。他のアプリや音量ボタンは操作しません。車両のファームウェアが処理するボタン操作は転送できません。Android 13 では、先にアプリ情報から制限付き設定を許可する必要がある場合があります。必ず駐車中に有効にしてください。"</string>
+    <string name="settings_close">"閉じる"</string>
+    <string name="settings_radio">"ラジオ"</string>
+    <string name="settings_general">"一般"</string>
+    <string name="settings_playback">"再生と選局"</string>
+    <string name="settings_playback_hint">"ラジオの起動方法と放送局の検索方法を設定します。"</string>
+    <string name="settings_auto_start_hint">"端末の起動時やスリープ解除時に Radio+ を起動します。"</string>
+    <string name="settings_radio_text">"RDS ラジオテキストを表示"</string>
+    <string name="settings_radio_text_hint">"チューナーが対応し、放送局がテキストを送信している場合に表示します。"</string>
+    <string name="settings_general_hint">"アプリをカスタマイズします。"</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"自動起動"</string>
+    <string name="settings_language">"言語"</string>
+    <string name="settings_sensitivity">"スキャン感度"</string>
+    <string name="settings_local">"強い電波のみ"</string>
+    <string name="settings_dx">"弱い電波も含める"</string>
+    <string name="settings_unknown">"利用不可"</string>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"放送局がまだ見つかっていません\n選局 → 自動スキャン"</string>
+    <string name="favorites_empty">"お気に入りはまだありません\n放送局一覧で局を長押しし、「お気に入りに追加」を選択します。"</string>
+    <string name="content_edit">"放送局名を変更"</string>
+    <string name="content_delete">"お気に入りから削除"</string>
+    <string name="content_add_favorite">"お気に入りに追加"</string>
+    <string name="content_remove_favorite">"お気に入りから削除"</string>
+    <string name="content_seek_down">"低い周波数の次の放送局を探す"</string>
+    <string name="content_seek_up">"高い周波数の次の放送局を探す"</string>
+    <string name="content_more">"ラジオの設定を表示"</string>
+    <string name="content_previous_favorite">"前の好きな放送局"</string>
+    <string name="content_next_favorite">"次の好きな放送局"</string>
+    <string name="station_waiting">"放送局を選択"</string>
+    <string name="service_ready">"放送局と曲の情報がここに表示されます"</string>
+    <string name="action_auto_store">"選局"</string>
+    <string name="content_tuning">"自動検索か手動チューニングを選択"</string>
+    <string name="tuning_automatic">"自動スキャン"</string>
+    <string name="tuning_manual">"手動選局"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"バンド切替 · %1$s"</string>
+    <string name="action_stations">"放送局"</string>
+    <string name="action_saved">"お気に入り"</string>
+    <string name="action_setup">"設定"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"放送局 · %1$d/%2$d"</string>
+    <string name="widget_name">"Radio+ · 放送局"</string>
+    <string name="widget_description">"ホーム画面からお気に入りや放送局一覧を表示し、選局できます。"</string>
+    <string name="widget_configure_title">"ウィジェットの内容を選択"</string>
+    <string name="widget_configure_description">"各 Radio+ ウィジェットのために異なるコンテンツを選択できます。"</string>
+    <string name="widget_favorites">"お気に入り"</string>
+    <string name="widget_station_list">"放送局一覧"</string>
+    <string name="widget_cancel">"キャンセル"</string>
+    <string name="content_previous_station">"前の放送局"</string>
+    <string name="content_next_station">"次の放送局"</string>
+    <string name="settings_back">"← 戻る"</string>
+    <string name="settings_navigate_back">"戻る"</string>
+    <string name="settings_about">"アプリ情報"</string>
+    <string name="about_title">"Radio+ について"</string>
+    <string name="about_version">"バージョン %1$s"</string>
+    <string name="about_open_github">"GitHub を開く"</string>
+    <string name="about_free">"Radio+ は無料です。"</string>
+    <string name="about_support">"Radio+ を気に入っていただけましたか？開発を応援したい方は、Ko-fi で開発者にコーヒーをごちそういただけます。"</string>
+    <string name="about_open_kofi">"Ko-fi を開く"</string>
+    <string name="about_browser_unavailable">"リンクを開けませんでした。 ブラウザがインストールされているか確認します。"</string>
+    <string name="wheel_field_start">"ラジオ画面で操作を記録（60 秒）"</string>
+    <string name="wheel_field_stop">"ラジオ画面での操作記録を停止"</string>
+    <string name="wheel_field_help">"先に車を駐車してください。 お気に入りまたは放送局一覧で次または前のボタンを押します。60 秒間の記録はメモリに残り、新しいテストで上書きされます。Radio+ を閉じる前に次のメニューから保存してください。\n設定 → 一般 → トラブルシューティング → サポートログをエクスポート"</string>
+    <string name="help_title">"トラブルシューティング"</string>
+    <string name="help_hint">"ボタンテストとラジオ情報"</string>
+    <string name="help_device">"ラジオ情報"</string>
+    <string name="help_unknown_radio">"純正ラジオアプリを認識できませんでした。"</string>
+    <string name="help_restore">"ステアリングスイッチで他のプレーヤーが動く場合は操作権限を再度要求してください。"</string>
+    <string name="steering_restore_route">"ステアリングボタンの操作を復元"</string>
+    <string name="steering_restore_requested">"制御をリクエストしました。ステアリングの「次へ」ボタンを試してください。"</string>
+    <string name="steering_restore_unavailable">"ラジオを再生し、もう一度試してください。"</string>
+    <string name="steering_automatic_hint">"ステアリングスイッチは通常、Android のメディア操作で自動的に動作します。テストした Junsun V7 ではこのユーザー補助サービスは不要でした。ボタンが動作しない場合にのみ有効にしてください。"</string>
+    <string name="steering_test_buttons">"ボタンをテスト"</string>
+    <string name="steering_test_title">"ハンドルボタンテスト"</string>
+    <string name="steering_test_instructions">"先に車を駐車してください。 30 秒間のテストを開始し、ステアリングの次と前のボタンを押します。ボタンコードと技術的な状態のみが表示されます。ファイルの保存や送信は行いません。結果を撮影してください。"</string>
+    <string name="steering_test_start">"テストを開始 (30 s)"</string>
+    <string name="steering_test_previous">"前のボタンをテスト"</string>
+    <string name="steering_test_next">"次のボタンをテスト"</string>
+    <string name="steering_test_recording">"メモリに記録"</string>
+    <string name="steering_test_stopped">"録音を停止"</string>
+    <string name="steering_test_unknown_target">"システムのメディアボタンターゲットは不明です。 アクティブなセッションは制御を保証しない。"</string>
+    <string name="reglink_wheel_seek">"純正ラジオで選局（既定）"</string>
+    <string name="reglink_wheel_list">"選択した Radio+ リストを使う (実験的)"</string>
+    <string name="message_000" formatted="false">"自分の放送局"</string>
+    <string name="message_001" formatted="false">"名前を変更 "</string>
+    <string name="message_002" formatted="false">"空"</string>
+    <string name="message_003" formatted="false">", 好きな放送局."</string>
+    <string name="message_004" formatted="false">", お気に入りにない."</string>
+    <string name="message_005" formatted="false">" 聴くにはタップして、ステーションの名前を入力します。"</string>
+    <string name="message_006" formatted="false">" 編集するには押しておく。"</string>
+    <string name="message_007" formatted="false">"カスタムロゴが保存されました"</string>
+    <string name="message_008" formatted="false">"この画像をロゴとして使用できません"</string>
+    <string name="message_009" formatted="false">"お気に入りはまだありません"</string>
+    <string name="message_010" formatted="false">"LOCAL · 強い電波のみ"</string>
+    <string name="message_011" formatted="false">"DX · 弱い電波も含める"</string>
+    <string name="message_012" formatted="false">"スキャン感度"</string>
+    <string name="message_013" formatted="false">"閉じる"</string>
+    <string name="settings_auto_start_enabled">"自動起動 · オン"</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"自動起動 · オン\nJunsun の設定で起動アプリを「空」にしてください。 (Empty)"</string>
+    <string name="settings_auto_start_disabled" formatted="false">"自動起動 · オフ"</string>
+    <string name="message_016" formatted="false">"言語"</string>
+    <string name="message_017" formatted="false">"キャンセル"</string>
+    <string name="message_018" formatted="false">"ラジオ局リストを完成…"</string>
+    <string name="message_019" formatted="false">"自動検索を停止…"</string>
+    <string name="message_020" formatted="false">"自動検索を停止"</string>
+    <string name="message_021" formatted="false">"局名の取得を停止"</string>
+    <string name="message_022" formatted="false">"チューニングした局は局リストに保存されます。"</string>
+    <string name="message_023" formatted="false">"LOCAL · 強い電波のみ"</string>
+    <string name="message_024" formatted="false">"◀  低い周波数を探す"</string>
+    <string name="message_025" formatted="false">"高い周波数を探す  ▶"</string>
+    <string name="message_026" formatted="false">"低周波で探索…"</string>
+    <string name="message_027" formatted="false">"より高い周波数で探索…"</string>
+    <string name="message_028" formatted="false">"手動選局"</string>
+    <string name="message_029" formatted="false">"選局"</string>
+    <string name="message_030" formatted="false">"ラジオ情報が読み込まれるまでお待ちください"</string>
+    <string name="message_031" formatted="false">"選局 "</string>
+    <string name="message_032" formatted="false">"ラジオ局を検索…"</string>
+    <string name="message_033" formatted="false">"選局済み • "</string>
+    <string name="message_034" formatted="false">"RDS 名がありません。音声で受信状態を確認してください。"</string>
+    <string name="message_035" formatted="false">"局リストに追加"</string>
+    <string name="message_036" formatted="false">"放送局一覧を更新しました"</string>
+    <string name="message_037" formatted="false">"FM · 87.5–108.0 MHz · 100 kHz"</string>
+    <string name="message_038" formatted="false">"AM · 522–1620 kHz · 9 kHz"</string>
+    <string name="message_039" formatted="false">"ラジオが反応しない 周波数は変更されてない"</string>
+    <string name="message_040" formatted="false">"ラジオが応答しません。もう一度お試しください"</string>
+    <string name="message_041" formatted="false">"ラジオが応答しません。自動検索は開始されませんでした。"</string>
+    <string name="message_042" formatted="false">"自動検索を開始できませんでした"</string>
+    <string name="message_043" formatted="false">"周波数範囲全体を探索…"</string>
+    <string name="message_044" formatted="false">"自動スキャンは開始前にキャンセルされました"</string>
+    <string name="message_045" formatted="false">"検索を停止 • 保存済み: %d • 新規: %d"</string>
+    <string name="message_046" formatted="false">"局名を取得中 %d/%d…"</string>
+    <string name="message_047" formatted="false">"放送局名の取得を停止しました"</string>
+    <string name="message_048" formatted="false">"局名の取得を停止しました。検出した局は保存されました。"</string>
+    <string name="message_049" formatted="false">"検索完了 • 放送局: %d • 新規: %d"</string>
+    <string name="message_050" formatted="false">"検索完了。局リストを読み込めませんでした。"</string>
+    <string name="message_051" formatted="false">"検索完了 • 放送局がまだ見つかっていません"</string>
+    <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (例: 101.7)"</string>
+    <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
+    <string name="message_054" formatted="false">"放送局一覧"</string>
+    <string name="message_055" formatted="false">"保存された局はありません。まず自動検索を開始してください。"</string>
+    <string name="message_056" formatted="false">"保存された局の周波数が無効です"</string>
+    <string name="message_057" formatted="false">"放送局名を変更"</string>
+    <string name="message_058" formatted="false">"お気に入りから削除"</string>
+    <string name="message_059" formatted="false">"お気に入りに追加"</string>
+    <string name="message_060" formatted="false">"名前を変更"</string>
+    <string name="message_061" formatted="false">"ロゴを変更"</string>
+    <string name="message_062" formatted="false">"お気に入りの放送局の順序を変更"</string>
+    <string name="message_063" formatted="false">"放送局の順序変更"</string>
+    <string name="message_064" formatted="false">"お気に入りに追加しました"</string>
+    <string name="message_065" formatted="false">"お気に入りから削除しました"</string>
+    <string name="message_066" formatted="false">"放送局のロゴ"</string>
+    <string name="message_067" formatted="false">"デバイスからカスタムロゴを選択…"</string>
+    <string name="message_068" formatted="false">"ロゴを削除"</string>
+    <string name="message_069" formatted="false">"放送局名からロゴを自動選択"</string>
+    <string name="message_070" formatted="false">"ロゴを削除"</string>
+    <string name="message_071" formatted="false">"自動ロゴ有効"</string>
+    <string name="message_072" formatted="false">"ロゴ変更"</string>
+    <string name="message_073" formatted="false">"デバイスに画像選択ツールが見つかりません"</string>
+    <string name="message_074" formatted="false">"この放送局をお気に入りから削除しますか？"</string>
+    <string name="message_075" formatted="false">"削除"</string>
+    <string name="message_076" formatted="false">"例: Radio Nova"</string>
+    <string name="message_077" formatted="false">"保存"</string>
+    <string name="message_078" formatted="false">"ラジオ局名を入力"</string>
+    <string name="message_079" formatted="false">"ラジオ接続が切れたため、自動検索を停止しました。"</string>
+    <string name="message_080" formatted="false">"放送局を選択"</string>
+    <string name="message_081" formatted="false">"準備完了"</string>
+    <string name="message_082" formatted="false">"自動検索の準備ができています"</string>
+    <string name="message_083" formatted="false">"自動スキャン"</string>
+    <string name="message_084" formatted="false">"局を探す"</string>
+    <string name="message_085" formatted="false">"周波数を探す"</string>
+    <string name="message_086" formatted="false">"再生中"</string>
+    <string name="message_087" formatted="false">"局を探す…"</string>
+    <string name="message_088" formatted="false">"ドラッグしてステーションの順序を変更"</string>
+    <string name="message_089" formatted="false">"放送局の順序を保存しました"</string>
+    <string name="message_090" formatted="false">"プレビューモード"</string>
+    <string name="message_091" formatted="false">"お気に入り"</string>
+    <string name="message_092" formatted="false">"Radio+に保存されたお気に入りの放送局"</string>
+    <string name="message_093" formatted="false">"見つかったすべての放送局"</string>
+    <string name="message_094" formatted="false">"ラジオをバックグラウンドで再生"</string>
+    <string name="message_095" formatted="false">"アプリケーションがバックグラウンドである間はラジオを再生し続ける"</string>
+    <string name="message_096" formatted="false">"前の放送局"</string>
+    <string name="message_097" formatted="false">"一時停止"</string>
+    <string name="message_098" formatted="false">"再生"</string>
+    <string name="message_099" formatted="false">"次の放送局"</string>
+    <string name="message_100" formatted="false">"停止"</string>
+    <string name="message_101" formatted="false">"ラジオをバックグラウンドで再生中"</string>
+    <string name="message_102" formatted="false">"ラジオを一時停止中"</string>
+    <string name="message_103" formatted="false">"ラジオデバイスが接続されました"</string>
+    <string name="message_104" formatted="false">"ラジオとの接続が切れました"</string>
+    <string name="message_105" formatted="false">"ラジオが再起動中"</string>
+    <string name="message_106" formatted="false">"ラジオは制御インタフェースを提供しませんでした"</string>
+    <string name="message_107" formatted="false">"オリジナルのラジオチューナーサービスが見つかりませんでした"</string>
+    <string name="message_108" formatted="false">"ファームウェアがラジオへのアクセスをブロックしました"</string>
+    <string name="message_109" formatted="false">"ラジオが利用できません"</string>
+    <string name="message_110" formatted="false">"ラジオが接続されていません"</string>
+    <string name="message_111" formatted="false">"ラジオを制御できません"</string>
+    <string name="message_112" formatted="false">"無効なラジオ周波数"</string>
+    <string name="message_113" formatted="false">"選択したラジオバンドを開けません"</string>
+    <string name="message_114" formatted="false">"ラジオの状態を読み込めません"</string>
+    <string name="message_115" formatted="false">"放送局一覧"</string>
+    <string name="message_116" formatted="false">"お気に入り"</string>
+    <string name="message_117" formatted="false">"放送局がまだ見つかっていません"</string>
+    <string name="message_118" formatted="false">"お気に入りはまだありません"</string>
+    <string name="station_logo_library">"内蔵ロゴ (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG, WebP · 例: 400 × 240 px"</string>
+    <string name="support_log_saved">"サポートログが保存されました。ファイルを開発者に送信できます。"</string>
+    <string name="support_log_save_failed">"サポートログを保存できませんでした"</string>
+    <string name="support_log_export">"サポートログをエクスポート"</string>
+    <string name="support_log_title">"サポートログ"</string>
+    <string name="support_log_description">"ファイルにはバージョン、ラジオプロファイル、チューニングコマンド、技術的状態、アプリがクラッシュした場所の詳細が含まれています。 これには名前や位置データ、Androidのログが含まれていない。 あなたが決める ファイルをどこに保存し 誰に送るか"</string>
+    <string name="support_log_picker_unavailable">"ドキュメント選択機能を利用できません"</string>
+    <string name="reglink_pause_stock">"再生を一時停止するには、オリジナルのラジオコントロールを使用してください。"</string>
+    <string name="reglink_pause_unavailable">"一時停止はこの Reglink テストでは使用できません。オリジナルのラジオコントロールを使ってください。"</string>
+    <string name="reglink_start_stock">"まずオリジナルのラジオアプリケーションを起動し、バックグラウンドで実行させてください。"</string>
+    <string name="language_automatic">"自動"</string>
+</resources>

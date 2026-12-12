@@ -131,4 +131,5 @@
     <string name="reglink_pause_stock">Käytä tauotukseen vakioradion ohjausta.</string>
     <string name="reglink_pause_unavailable">Tauotus ei ole käytössä Reglink-testissä. Käytä vakioradion ohjausta.</string>
     <string name="reglink_start_stock">Käynnistä vakioradio ensin ja jätä se taustalle.</string>
+    <string name="language_automatic">Automaattinen</string>
 </resources>

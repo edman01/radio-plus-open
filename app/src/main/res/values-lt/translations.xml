@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">"Alternatyvūs dažniai (AF)"</string>
+    <string name="af_hint">"Automatiškai perjungti į stipresnį tos pačios stoties FM dažnį."</string>
+    <string name="af_factory">"Norėdami nustatyti AF, atidarykite gamyklinę radijo programėlę."</string>
+    <string name="af_failed">"Radijas nepatvirtino AF nuostatos."</string>
+    <string name="backend_feature_unverified">"Ši funkcija nebuvo patikrinta originalaus radijo app."</string>
+    <string name="backend_unrecognized">"Radio+ dar nepalaiko dabartinės radijo programinės aparatinės įrangos. Įrenginio modelį ir programinės aparatinės įrangos versiją galite nurodyti „GitHub“."</string>
+    <string name="backend_awaiting">"Laukiama ryšio su pradine radijo programėle"</string>
+    <string name="backend_control_prefix">"Radijo valdymas: "</string>
+    <string name="backend_band_failed">"Nepavyksta pasirinkti radijo dažnių juostos"</string>
+    <string name="settings_toggle_on">"Įj."</string>
+    <string name="settings_toggle_off">"Išj."</string>
+    <string name="settings_more_info">"Daugiau informacijos"</string>
+    <string name="settings_sensitivity_requirement">"Paieškos jautrumą galima keisti tik prijungus radiją, kuris palaiko LOCAL/DX. Kitu atveju nustatymai nesikeičia."</string>
+    <string name="settings_steering">"Vairo mygtukai"</string>
+    <string name="settings_steering_hint">"Pasirenkamas mygtuko valdymas, kai matomas „Radio+“."</string>
+    <string name="steering_service_name">"Radio+ · Vairo mygtukai"</string>
+    <string name="steering_open_settings">"Atidaryti „Android“ nustatymus"</string>
+    <string name="steering_settings_unavailable">"„Android“ nustatymuose atverkite skiltį „Pritaikymas neįgaliesiems“."</string>
+    <string name="steering_permission_description">"Jei vairo mygtukus perima gamyklinė radijo programėlė, „Android“ pritaikymo neįgaliesiems nustatymuose įjunkite „Radio+“ vairo mygtukų paslaugą. Ji reaguoja tik į kitos ir ankstesnės stoties, nutildymo ir paleidimo mygtukus, kai matoma „Radio+“. Ji neskaito ekrano ar įvedamo teksto, nevaldo kitų programėlių ar garsumo. Automobilio programinės įrangos perimamų komandų nukreipti negalima. Sistemoje „Android 13“ gali tekti pirmiausia leisti ribojamus nustatymus programėlės informacijoje. Paslaugą įjunkite tik pastatę automobilį."</string>
+    <string name="settings_close">"Uždaryti"</string>
+    <string name="settings_radio">"Radijas"</string>
+    <string name="settings_general">"Bendrieji"</string>
+    <string name="settings_playback">"Atkūrimas ir derinimas"</string>
+    <string name="settings_playback_hint">"Pasirinkite, kaip radijas pradeda ir ieško stočių."</string>
+    <string name="settings_auto_start_hint">"Paleisti „Radio+“ įjungus įrenginį ar pažadinus jį iš miego režimo."</string>
+    <string name="settings_radio_text">"Rodyti RDS radijo tekstą"</string>
+    <string name="settings_radio_text_hint">"Tekstas rodomas, jei radijas jį palaiko ir stotis jį transliuoja."</string>
+    <string name="settings_general_hint">"Pritaikykite programėlę."</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"Automatinis paleidimas"</string>
+    <string name="settings_language">"Kalba"</string>
+    <string name="settings_sensitivity">"Paieškos jautrumas"</string>
+    <string name="settings_local">"Tik stiprios stotys"</string>
+    <string name="settings_dx">"Ir silpnos stotys"</string>
+    <string name="settings_unknown">"Nepasiekiama"</string>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"Stočių dar nerasta\nDerinimas → Automatinė paieška"</string>
+    <string name="favorites_empty">"Dar nėra mėgstamų stočių\nPaspauskite ir palaikykite stotį sąraše ir pasirinkite parinktį, kad pridėtumėte ją prie mėgstamiausių."</string>
+    <string name="content_edit">"Pervadinti stotį"</string>
+    <string name="content_delete">"Pašalinti iš mėgstamų"</string>
+    <string name="content_add_favorite">"Pridėti prie mėgstamų"</string>
+    <string name="content_remove_favorite">"Pašalinti iš mėgstamų"</string>
+    <string name="content_seek_down">"Ieškokite kitos radijo stoties žemesniu dažniu"</string>
+    <string name="content_seek_up">"Ieškokite kitos radijo stoties aukštesniu dažniu"</string>
+    <string name="content_more">"Rodyti radijo nustatymus"</string>
+    <string name="content_previous_favorite">"Ankstesnė mėgstamiausia stotis"</string>
+    <string name="content_next_favorite">"Kita mėgstamiausia stotis"</string>
+    <string name="station_waiting">"Pasirinkite stotį"</string>
+    <string name="service_ready">"Čia bus rodoma stoties ir dainos informacija"</string>
+    <string name="action_auto_store">"Derinimas"</string>
+    <string name="content_tuning">"Pasirinkite automatinę paiešką arba rankinio derinimo"</string>
+    <string name="tuning_automatic">"Automatinė paieška"</string>
+    <string name="tuning_manual">"Rankinis derinimas"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"Keisti diapazoną · %1$s"</string>
+    <string name="action_stations">"Stotys"</string>
+    <string name="action_saved">"Mėgstamos"</string>
+    <string name="action_setup">"Nustatymai"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"Stotys · %1$d/%2$d"</string>
+    <string name="widget_name">"Radio+ · Stotys"</string>
+    <string name="widget_description">"Pasirinkite mėgstamą stotį arba stotį iš sąrašo pagrindiniame ekrane."</string>
+    <string name="widget_configure_title">"Pasirinkite valdiklio turinį"</string>
+    <string name="widget_configure_description">"Kiekvienam „Radio+“ valdikliui galite pasirinkti skirtingą turinį."</string>
+    <string name="widget_favorites">"Mėgstamos"</string>
+    <string name="widget_station_list">"Stočių sąrašas"</string>
+    <string name="widget_cancel">"Atšaukti"</string>
+    <string name="content_previous_station">"Ankstesnė stotis"</string>
+    <string name="content_next_station">"Kita stotis"</string>
+    <string name="settings_back">"← Atgal"</string>
+    <string name="settings_navigate_back">"Atgal"</string>
+    <string name="settings_about">"Apie programėlę"</string>
+    <string name="about_title">"Apie „Radio+“"</string>
+    <string name="about_version">"Versija %1$s"</string>
+    <string name="about_open_github">"Atidaryti GitHub"</string>
+    <string name="about_free">"„Radio+“ yra nemokama."</string>
+    <string name="about_support">"Patinka „Radio+“? Jei norite paremti kūrimą, galite pavaišinti kūrėją kava per „Ko-fi“."</string>
+    <string name="about_open_kofi">"Atidaryti Ko-fi"</string>
+    <string name="about_browser_unavailable">"Nepavyko atidaryti nuorodos. Patikrinkite, ar įdiegta naršyklė."</string>
+    <string name="wheel_field_start">"Pradėkite įrašinėti radijo ekrane (60 s)"</string>
+    <string name="wheel_field_stop">"Sustabdykite įrašymą radijo ekrane"</string>
+    <string name="wheel_field_help">"Pirmiausia pastatykite automobilį. Mėgstamų arba visų stočių sąraše paspauskite kitos arba ankstesnės stoties mygtuką. 60 sekundžių įrašas lieka atmintyje iki kito bandymo. Prieš užverdami „Radio+“ išsaugokite jį meniu\nNustatymai → Bendrieji → Trikčių šalinimas → Eksportuoti pagalbos žurnalą"</string>
+    <string name="help_title">"Trikčių šalinimas"</string>
+    <string name="help_hint">"Mygtukų patikra ir radijo informacija."</string>
+    <string name="help_device">"Informacija apie radiją"</string>
+    <string name="help_unknown_radio">"Originali radijo programa nebuvo atpažinta."</string>
+    <string name="help_restore">"Jei vairo mygtukai valdo kitą leistuvą, vėl paprašykite valdymo."</string>
+    <string name="steering_restore_route">"Atkurti valdymą vairo mygtukais"</string>
+    <string name="steering_restore_requested">"Paprašyta valdymo teisių. Išbandykite vairo mygtuką „Kita“."</string>
+    <string name="steering_restore_unavailable">"Pradėkite radijo atkūrimą ir bandykite dar kartą."</string>
+    <string name="steering_automatic_hint">"Vairo mygtukai paprastai veikia automatiškai su „Android“ medijos valdikliais. Išbandytame „Junsun V7“ jie dirba be šios prieinamumo paslaugos. Įjunkite šią pasirinktinę paslaugą tik tuo atveju, jei mygtukai neveikia jūsų prietaise."</string>
+    <string name="steering_test_buttons">"Išbandykite mygtukus"</string>
+    <string name="steering_test_title">"Vairo mygtukų patikra"</string>
+    <string name="steering_test_instructions">"Pirmiausia pastatykite automobilį. Pradėkite 30 sekundžių bandymą ir paspauskite ant vairo esančius kitos ir ankstesnės stoties mygtukus. Rodomi tik mygtukų kodai ir techninė būsena. Failai neišsaugomi ir nesiunčiami. Nufotografuokite rezultatą."</string>
+    <string name="steering_test_start">"Pradėti testą (30 s)"</string>
+    <string name="steering_test_previous">"Išbandyti ankstesnį mygtuką"</string>
+    <string name="steering_test_next">"Išbandyti kitą mygtuką"</string>
+    <string name="steering_test_recording">"Įrašymas į atmintį"</string>
+    <string name="steering_test_stopped">"Įrašymas sustabdytas"</string>
+    <string name="steering_test_unknown_target">"Sistemos medijos mygtuko paskirtis nežinoma. Aktyvus seansas negarantuoja kontrolės."</string>
+    <string name="reglink_wheel_seek">"Originali radijo stočių paieška (numatyta)"</string>
+    <string name="reglink_wheel_list">"Naudoti pasirinktą Radio+ sąrašą (eksperimentinis)"</string>
+    <string name="message_000" formatted="false">"Mano stotis"</string>
+    <string name="message_001" formatted="false">"Pervadinti "</string>
+    <string name="message_002" formatted="false">"Tuščia"</string>
+    <string name="message_003" formatted="false">", Mėgstamiausia stotis."</string>
+    <string name="message_004" formatted="false">", Ne mėgstamiausiuose."</string>
+    <string name="message_005" formatted="false">" Palieskite, kad klausytumėte ir pavadintumėte stotį."</string>
+    <string name="message_006" formatted="false">" Paspauskite ir palaikykite, kad redaguotumėte."</string>
+    <string name="message_007" formatted="false">"Custom logo išsaugotas"</string>
+    <string name="message_008" formatted="false">"Negalima naudoti šio paveikslėlio kaip logotipo"</string>
+    <string name="message_009" formatted="false">"Dar nėra mėgstamų stočių"</string>
+    <string name="message_010" formatted="false">"LOCAL · Tik stiprios stotys"</string>
+    <string name="message_011" formatted="false">"DX · Ir silpnos stotys"</string>
+    <string name="message_012" formatted="false">"Paieškos jautrumas"</string>
+    <string name="message_013" formatted="false">"Uždaryti"</string>
+    <string name="settings_auto_start_enabled">"Automatinis paleidimas · Įj."</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"Automatinis paleidimas · Įj.\nJunsun nustatymuose palikite paleisties programėlės lauką tuščią. (Empty)"</string>
+    <string name="settings_auto_start_disabled" formatted="false">"Automatinis paleidimas · Išj."</string>
+    <string name="message_016" formatted="false">"Kalba"</string>
+    <string name="message_017" formatted="false">"Atšaukti"</string>
+    <string name="message_018" formatted="false">"Radijo stočių sąrašo užbaigimas…"</string>
+    <string name="message_019" formatted="false">"Automatinės paieškos sustabdymas…"</string>
+    <string name="message_020" formatted="false">"Automatinės paieškos sustabdymas"</string>
+    <string name="message_021" formatted="false">"Stabdyti stočių pavadinimų priskyrimą"</string>
+    <string name="message_022" formatted="false">"Suderintos stotys išsaugomos stočių sąraše."</string>
+    <string name="message_023" formatted="false">"LOCAL · Tik stiprios stotys"</string>
+    <string name="message_024" formatted="false">"◀  Ieškoti žemesnių dažnių"</string>
+    <string name="message_025" formatted="false">"Ieškoti aukštesnių dažnių  ▶"</string>
+    <string name="message_026" formatted="false">"Ieškoti žemesniu dažniu…"</string>
+    <string name="message_027" formatted="false">"Ieškoti aukštesniu dažniu…"</string>
+    <string name="message_028" formatted="false">"Rankinis derinimas"</string>
+    <string name="message_029" formatted="false">"Derinti"</string>
+    <string name="message_030" formatted="false">"Palaukite, kol bus įkelta radijo informacija"</string>
+    <string name="message_031" formatted="false">"Derinimas "</string>
+    <string name="message_032" formatted="false">"Radijo stoties paieška…"</string>
+    <string name="message_033" formatted="false">"Suderinta • "</string>
+    <string name="message_034" formatted="false">"Nėra RDS pavadinimo. Įvertinkite priėmimą klausydamiesi."</string>
+    <string name="message_035" formatted="false">"Pridėta į stočių sąrašą"</string>
+    <string name="message_036" formatted="false">"Stočių sąrašas atnaujintas"</string>
+    <string name="message_037" formatted="false">"FM · 87.5–108.0 MHz · 100 kHz"</string>
+    <string name="message_038" formatted="false">"AM · 522–1620 kHz · 9 kHz"</string>
+    <string name="message_039" formatted="false">"Radijas neatsako, dažnis nepakito."</string>
+    <string name="message_040" formatted="false">"Radijas neatsako."</string>
+    <string name="message_041" formatted="false">"Radijas neatsako. Automatinė paieška nepradėjo veikti."</string>
+    <string name="message_042" formatted="false">"Nepavyko paleisti automatinės paieškos"</string>
+    <string name="message_043" formatted="false">"Ieškoti viso dažnių diapazono…"</string>
+    <string name="message_044" formatted="false">"Automatinė paieška buvo atšaukta prieš ją pradedant"</string>
+    <string name="message_045" formatted="false">"Paieška sustabdyta • Išsaugotos: %d • Naujos: %d"</string>
+    <string name="message_046" formatted="false">"Stočių pavadinimų priskyrimas %d/%d…"</string>
+    <string name="message_047" formatted="false">"Stočių pavadinimų priskyrimas sustabdytas"</string>
+    <string name="message_048" formatted="false">"Stočių pavadinimų suteikimas sustabdytas. Rastos stotys buvo išsaugotos."</string>
+    <string name="message_049" formatted="false">"Paieška baigta • Stotys: %d • Naujos: %d"</string>
+    <string name="message_050" formatted="false">"Paieška baigta. Nepavyko nuskaityti stočių sąrašo."</string>
+    <string name="message_051" formatted="false">"Paieška baigta • Stočių dar nerasta"</string>
+    <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Pavyzdys: 101.7)"</string>
+    <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
+    <string name="message_054" formatted="false">"Stočių sąrašas"</string>
+    <string name="message_055" formatted="false">"Nėra išsaugotų stočių. Pirmiausia paleiskite automatinę paiešką."</string>
+    <string name="message_056" formatted="false">"Išsaugotas stoties dažnis yra neteisingas"</string>
+    <string name="message_057" formatted="false">"Pervadinti stotį"</string>
+    <string name="message_058" formatted="false">"Pašalinti iš mėgstamų"</string>
+    <string name="message_059" formatted="false">"Pridėti prie mėgstamų"</string>
+    <string name="message_060" formatted="false">"Pervadinti"</string>
+    <string name="message_061" formatted="false">"Pakeisti logotipą"</string>
+    <string name="message_062" formatted="false">"Mėgstamiausių stočių pertvarkymas"</string>
+    <string name="message_063" formatted="false">"Radijo stočių pertvarkymas"</string>
+    <string name="message_064" formatted="false">"Pridėta prie mėgstamiausių"</string>
+    <string name="message_065" formatted="false">"Pašalintas iš mėgstamiausių"</string>
+    <string name="message_066" formatted="false">"Stoties logotipas"</string>
+    <string name="message_067" formatted="false">"Pasirinkite pasirinktinį logotipą iš įrenginio…"</string>
+    <string name="message_068" formatted="false">"Pašalinti logotipą"</string>
+    <string name="message_069" formatted="false">"Automatinis logotipas pagal stoties pavadinimą"</string>
+    <string name="message_070" formatted="false">"Logotipas pašalintas"</string>
+    <string name="message_071" formatted="false">"Automatinis logotipas įjungtas"</string>
+    <string name="message_072" formatted="false">"Logotipas pasikeitė"</string>
+    <string name="message_073" formatted="false">"Įrenginyje nerastas vaizdo parinkiklis"</string>
+    <string name="message_074" formatted="false">"Pašalinti šią stotį iš mėgstamiausių?"</string>
+    <string name="message_075" formatted="false">"Ištrinti"</string>
+    <string name="message_076" formatted="false">"Pavyzdys: Radio Nova"</string>
+    <string name="message_077" formatted="false">"Išsaugoti"</string>
+    <string name="message_078" formatted="false">"Įveskite radijo stoties pavadinimą"</string>
+    <string name="message_079" formatted="false">"Automatinė paieška sustabdyta dėl prarasto ryšio su radijo imtuvu"</string>
+    <string name="message_080" formatted="false">"Pasirinkite stotį"</string>
+    <string name="message_081" formatted="false">"Paruošta"</string>
+    <string name="message_082" formatted="false">"Paruošta automatinei paieškai"</string>
+    <string name="message_083" formatted="false">"Automatinė paieška"</string>
+    <string name="message_084" formatted="false">"Stočių paieška"</string>
+    <string name="message_085" formatted="false">"Dažnio paieška"</string>
+    <string name="message_086" formatted="false">"Grojama"</string>
+    <string name="message_087" formatted="false">"Stočių paieška…"</string>
+    <string name="message_088" formatted="false">"Vilkite, jei norite pertvarkyti stotis"</string>
+    <string name="message_089" formatted="false">"Stočių eilės tvarka išsaugota"</string>
+    <string name="message_090" formatted="false">"Peržiūros režimas"</string>
+    <string name="message_091" formatted="false">"Mėgstamos"</string>
+    <string name="message_092" formatted="false">"Mėgstamiausios stotys, išsaugotos programoje „Radio+“"</string>
+    <string name="message_093" formatted="false">"Rastos visos stotys"</string>
+    <string name="message_094" formatted="false">"Radijo atkūrimas fone"</string>
+    <string name="message_095" formatted="false">"Radijas ir toliau žaidžia, kai programa yra fone"</string>
+    <string name="message_096" formatted="false">"Ankstesnė stotis"</string>
+    <string name="message_097" formatted="false">"Pristabdyti"</string>
+    <string name="message_098" formatted="false">"Leisti"</string>
+    <string name="message_099" formatted="false">"Kita stotis"</string>
+    <string name="message_100" formatted="false">"Stabdyti"</string>
+    <string name="message_101" formatted="false">"Radijas groja fone"</string>
+    <string name="message_102" formatted="false">"Radijas pristabdytas"</string>
+    <string name="message_103" formatted="false">"Prijungtas radijo įrenginys"</string>
+    <string name="message_104" formatted="false">"Ryšys su radijo stotimi nutrūko"</string>
+    <string name="message_105" formatted="false">"Radijas paleidžiamas iš naujo"</string>
+    <string name="message_106" formatted="false">"Radijas neturi valdymo sąsajos"</string>
+    <string name="message_107" formatted="false">"Nerasta originali radijo imtuvo paslauga"</string>
+    <string name="message_108" formatted="false">"Programinė aparatinė įranga užblokavo prieigą prie radijo"</string>
+    <string name="message_109" formatted="false">"Radijas yra neprieinamas"</string>
+    <string name="message_110" formatted="false">"Nėra ryšio su radiju"</string>
+    <string name="message_111" formatted="false">"Nepavyksta valdyti radijo"</string>
+    <string name="message_112" formatted="false">"Netinkamas radijo dažnis"</string>
+    <string name="message_113" formatted="false">"Nepavyksta atidaryti pasirinkto radijo dažnių diapazono"</string>
+    <string name="message_114" formatted="false">"Nepavyksta nuskaityti radijo būsenos"</string>
+    <string name="message_115" formatted="false">"STOČIŲ SĄRAŠAS"</string>
+    <string name="message_116" formatted="false">"MĖGSTAMOS"</string>
+    <string name="message_117" formatted="false">"Stočių dar nerasta"</string>
+    <string name="message_118" formatted="false">"Dar nėra mėgstamų stočių"</string>
+    <string name="station_logo_library">"Įmontuoti logotipai (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG, WebP · Pavyzdys: 400 × 240 px"</string>
+    <string name="support_log_saved">"Palaikymo žurnalas buvo išsaugotas. Galite nusiųsti failą kūrėjams."</string>
+    <string name="support_log_save_failed">"Nepavyksta įrašyti palaikymo žurnalo"</string>
+    <string name="support_log_export">"Eksportuoti pagalbos žurnalą"</string>
+    <string name="support_log_title">"Pagalbos žurnalas"</string>
+    <string name="support_log_description">"Faile yra versija, radijo profilis, derinimo komandos, techniniai duomenys ir programėlės strigčių vietos. Jame nėra vardų, vietos duomenų ar viso „Android“ žurnalo. Jūs pasirenkate, kur failą išsaugoti ir kam siųsti."</string>
+    <string name="support_log_picker_unavailable">"Dokumentų pasirinkimas nepasiekiamas"</string>
+    <string name="reglink_pause_stock">"Naudokite originalų radijo valdiklius pristabdyti atkūrimą."</string>
+    <string name="reglink_pause_unavailable">"Šiame Reglink teste pauzės nėra. Naudokite originalius radijo valdiklius."</string>
+    <string name="reglink_start_stock">"Pradėti originalų radijo programą pirmiausia ir palikti jį veikia fone."</string>
+    <string name="language_automatic">"Automatiškai"</string>
+</resources>

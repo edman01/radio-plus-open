@@ -188,4 +188,5 @@
     <string name="reglink_pause_stock">Use os controlos do rádio de origem para fazer uma pausa.</string>
     <string name="reglink_pause_unavailable">A pausa não está disponível neste teste Reglink. Use os controlos do rádio de origem.</string>
     <string name="reglink_start_stock">Abra primeiro a aplicação de rádio de origem e deixe-a em segundo plano.</string>
+    <string name="language_automatic">Automático</string>
 </resources>

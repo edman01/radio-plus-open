@@ -121,7 +121,7 @@ public final class AboutAppUiTest {
                     activity.getString(R.string.about_title));
             instrumentation.runOnMainSync(() -> {
                 assertEquals(language, activity.getResources().getConfiguration()
-                        .getLocales().get(0).getLanguage());
+                        .getLocales().get(0).toLanguageTag());
                 TextView title = findText(about.getWindow().getDecorView(),
                         activity.getString(R.string.about_title));
                 assertNotNull("Localized About title", title);

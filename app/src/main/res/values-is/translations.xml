@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">"Aðrar tíðnir (AF)"</string>
+    <string name="af_hint">"Skipta sjálfkrafa yfir á sterkari FM-tíðni sömu stöðvar."</string>
+    <string name="af_factory">"Opnaðu upprunalega útvarpsforritið til að stilla AF."</string>
+    <string name="af_failed">"Útvarpið staðfesti ekki AF-stillinguna."</string>
+    <string name="backend_feature_unverified">"Þessi eiginleiki hefur ekki verið staðfest fyrir upprunalega útvarp app."</string>
+    <string name="backend_unrecognized">"Radio+ styður ekki enn núverandi fastbúnað útvarpsins. Þú getur sent gerð tækisins og útgáfu fastbúnaðarins á GitHub."</string>
+    <string name="backend_awaiting">"Bíð eftir tengingu við upprunalega útvarpsforritið"</string>
+    <string name="backend_control_prefix">"Stjórnun útvarps: "</string>
+    <string name="backend_band_failed">"Get ekki valið útvarpstíðniband"</string>
+    <string name="settings_toggle_on">"Á"</string>
+    <string name="settings_toggle_off">"Af"</string>
+    <string name="settings_more_info">"Nánari upplýsingar"</string>
+    <string name="settings_sensitivity_requirement">"Aðeins er hægt að breyta leitarnæmi þegar tengt útvarp styður LOCAL/DX. Annars eru stillingarnar óbreyttar."</string>
+    <string name="settings_steering">"Hnappar á stýri"</string>
+    <string name="settings_steering_hint">"Valfrjáls hnappastýring þegar Radio+ er sýnilegt."</string>
+    <string name="steering_service_name">"Radio+ · Hnappar á stýri"</string>
+    <string name="steering_open_settings">"Opna Android-stillingar"</string>
+    <string name="steering_settings_unavailable">"Opnaðu Aðgengi í Android stillingum."</string>
+    <string name="steering_permission_description">"Ef upprunalega útvarpsforritið bregst við stýrishnappunum skaltu virkja Radio+ þjónustuna í Android aðgengisstillingunum. Þessi valfrjálsa þjónusta meðhöndlar aðeins næsta, fyrri, slökkva og spila hnappa þegar Radio+ er sýnilegt. Það les ekki skjáinn eða textann sem þú slærð inn. Það stjórnar ekki öðrum forritum eða hljóðstyrkshnappunum. Það getur ekki beina hnappa sem eru stöðvaðir af vélbúnaði bílsins. Á Android 13 gætirðu fyrst þurft að leyfa takmarkaðar stillingar í valmyndinni um forritaupplýsingar. Virkjaðu þjónustuna aðeins þegar bílnum hefur verið lagt."</string>
+    <string name="settings_close">"Loka"</string>
+    <string name="settings_radio">"Útvarp"</string>
+    <string name="settings_general">"Almennt"</string>
+    <string name="settings_playback">"Spilun og stilling"</string>
+    <string name="settings_playback_hint">"Veldu hvernig útvarpið byrjar og leitar að stöðvum."</string>
+    <string name="settings_auto_start_hint">"Ræsa Radio+ þegar kveikt er á tækinu eða það vaknar."</string>
+    <string name="settings_radio_text">"Sýna RDS-útvarpstexta"</string>
+    <string name="settings_radio_text_hint">"Textinn birtist ef útvarpið styður það og stöðin sendir það."</string>
+    <string name="settings_general_hint">"Sérsníddu forritið."</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"Sjálfvirk ræsing"</string>
+    <string name="settings_language">"Tungumál"</string>
+    <string name="settings_sensitivity">"Leitarnæmi"</string>
+    <string name="settings_local">"Aðeins sterkar stöðvar"</string>
+    <string name="settings_dx">"Einnig veikar stöðvar"</string>
+    <string name="settings_unknown">"Ekki tiltækt"</string>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"Engar stöðvar hafa fundist\nStilling → Sjálfvirk leit"</string>
+    <string name="favorites_empty">"Ekkert í uppáhaldi enn\nHaltu inni stöð í listanum og veldu valkostinn til að bæta henni við eftirlæti."</string>
+    <string name="content_edit">"Endurnefna stöð"</string>
+    <string name="content_delete">"Fjarlægja úr uppáhaldi"</string>
+    <string name="content_add_favorite">"Bæta í uppáhald"</string>
+    <string name="content_remove_favorite">"Fjarlægja úr uppáhaldi"</string>
+    <string name="content_seek_down">"Leita að næstu útvarpsstöð á lægri tíðni"</string>
+    <string name="content_seek_up">"Leita að næstu útvarpsstöð á hærri tíðni"</string>
+    <string name="content_more">"Sýna útvarpsstillingar"</string>
+    <string name="content_previous_favorite">"Fyrri uppáhaldsstöð"</string>
+    <string name="content_next_favorite">"Næsta uppáhaldsstöð"</string>
+    <string name="station_waiting">"Veldu stöð"</string>
+    <string name="service_ready">"Stöð og lag upplýsingar birtast hér"</string>
+    <string name="action_auto_store">"Stilling"</string>
+    <string name="content_tuning">"Veldu sjálfvirka leit eða handvirka stillingu"</string>
+    <string name="tuning_automatic">"Sjálfvirk leit"</string>
+    <string name="tuning_manual">"Handvirk stilling"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"Skipta um tíðnisvið · %1$s"</string>
+    <string name="action_stations">"Stöðvar"</string>
+    <string name="action_saved">"Uppáhald"</string>
+    <string name="action_setup">"Stillingar"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"Stöðvar · %1$d/%2$d"</string>
+    <string name="widget_name">"Radio+ · Stöðvar"</string>
+    <string name="widget_description">"Veldu uppáhalds stöð eða stöð úr listanum á heimaskjánum."</string>
+    <string name="widget_configure_title">"Veldu efni græju"</string>
+    <string name="widget_configure_description">"Hægt er að velja mismunandi efni fyrir hverja Radio+ græju."</string>
+    <string name="widget_favorites">"Uppáhald"</string>
+    <string name="widget_station_list">"Stöðvalisti"</string>
+    <string name="widget_cancel">"Hætta við"</string>
+    <string name="content_previous_station">"Fyrri stöð"</string>
+    <string name="content_next_station">"Næsta stöð"</string>
+    <string name="settings_back">"← Til baka"</string>
+    <string name="settings_navigate_back">"Til baka"</string>
+    <string name="settings_about">"Um forritið"</string>
+    <string name="about_title">"Um Radio+"</string>
+    <string name="about_version">"Útgáfa %1$s"</string>
+    <string name="about_open_github">"Opna GitHub"</string>
+    <string name="about_free">"Radio+ er ókeypis."</string>
+    <string name="about_support">"Líkar þér Radio+? Ef þú vilt styðja þróunina geturðu boðið forritaranum upp á kaffi á Ko-fi."</string>
+    <string name="about_open_kofi">"Opna Ko-fi"</string>
+    <string name="about_browser_unavailable">"Get ekki opnað tengilinn. Athugaðu að vafri sé uppsettur."</string>
+    <string name="wheel_field_start">"Byrjaðu upptöku á útvarpsskjánum (60 s)"</string>
+    <string name="wheel_field_stop">"Hætta við upptöku á útvarpsskjánum"</string>
+    <string name="wheel_field_help">"Leggðu bílnum fyrst. Ýttu á næstu eða fyrri stöð í uppáhaldi eða stöðvalistanum. Upptakan sem varir í 60 sekúndur helst í minni þar til ný prófun kemur í stað hennar. Áður en þú lokar Radio+ skaltu vista hana undir\nStillingar → Almennt → Úrræðaleit → Flytja út þjónustuskrá"</string>
+    <string name="help_title">"Úrræðaleit"</string>
+    <string name="help_hint">"Hnappapróf og útvarpsupplýsingar."</string>
+    <string name="help_device">"Upplýsingar um útvarp"</string>
+    <string name="help_unknown_radio">"Upprunalega útvarpsforritið var ekki viðurkennt."</string>
+    <string name="help_restore">"Biddu aftur um stjórnun ef hnappar á stýrinu stjórna öðrum spilara."</string>
+    <string name="steering_restore_route">"Endurheimta stjórn með stýrishnöppum"</string>
+    <string name="steering_restore_requested">"Óskað var eftir stjórnun. Prófaðu hnappinn fyrir næstu stöð á stýrinu."</string>
+    <string name="steering_restore_unavailable">"Byrjaðu útvarpsspilun og reyndu síðan aftur."</string>
+    <string name="steering_automatic_hint">"Stýrihnappar virka venjulega sjálfkrafa með Android fjölmiðlastýringum. Á prófuðu Junsun V7 vinna þeir án þessarar aðgengisþjónustu. Virkjaðu þessa valfrjálsa þjónustu aðeins ef hnapparnir virka ekki á tækinu þínu."</string>
+    <string name="steering_test_buttons">"Prófa hnappana"</string>
+    <string name="steering_test_title">"Prófun á stýrishnöppum"</string>
+    <string name="steering_test_instructions">"Leggðu bílnum fyrst. Ræstu 30 sekúndna prófun og ýttu á hnappana fyrir næstu og fyrri stöð á stýrinu. Aðeins hnappakóðar og tæknileg staða sjást. Engar skrár eru vistaðar eða sendar. Taktu mynd af niðurstöðunni."</string>
+    <string name="steering_test_start">"Hefja próf (30 s)"</string>
+    <string name="steering_test_previous">"Prófa fyrri hnappinn"</string>
+    <string name="steering_test_next">"Prófa næsta hnapp"</string>
+    <string name="steering_test_recording">"Upptaka í minni"</string>
+    <string name="steering_test_stopped">"Upptöku stöðvuð"</string>
+    <string name="steering_test_unknown_target">"Kerfismiðlunarhnappur er óþekktur. Virk setu tryggir ekki stjórn."</string>
+    <string name="reglink_wheel_seek">"Upprunalega útvarpsstöð leit (sjálfgefið)"</string>
+    <string name="reglink_wheel_list">"Nota valinn Radio+ lista (tilrauna)"</string>
+    <string name="message_000" formatted="false">"Mín stöð"</string>
+    <string name="message_001" formatted="false">"Endurnefna "</string>
+    <string name="message_002" formatted="false">"Tómt"</string>
+    <string name="message_003" formatted="false">", Uppáhalds stöð."</string>
+    <string name="message_004" formatted="false">", Ekki í uppáhaldi."</string>
+    <string name="message_005" formatted="false">" Pikkaðu til að hlusta og nefna stöðina."</string>
+    <string name="message_006" formatted="false">" Ýttu á og haltu til að breyta."</string>
+    <string name="message_007" formatted="false">"Sérsniðið merki vistað"</string>
+    <string name="message_008" formatted="false">"Get ekki notað þessa mynd sem merki"</string>
+    <string name="message_009" formatted="false">"Ekkert í uppáhaldi enn"</string>
+    <string name="message_010" formatted="false">"LOCAL · Aðeins sterkar stöðvar"</string>
+    <string name="message_011" formatted="false">"DX · Einnig veikar stöðvar"</string>
+    <string name="message_012" formatted="false">"Leitarnæmi"</string>
+    <string name="message_013" formatted="false">"Loka"</string>
+    <string name="settings_auto_start_enabled">"Sjálfvirk ræsing · Á"</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"Sjálfvirk ræsing · Á\nSkildu reitinn fyrir ræsiforrit eftir auðan í stillingum Junsun. (Empty)"</string>
+    <string name="settings_auto_start_disabled" formatted="false">"Sjálfvirk ræsing · Af"</string>
+    <string name="message_016" formatted="false">"Tungumál"</string>
+    <string name="message_017" formatted="false">"Hætta við"</string>
+    <string name="message_018" formatted="false">"Útvarpstöðvarlisti…"</string>
+    <string name="message_019" formatted="false">"Stöðva sjálfvirka leit…"</string>
+    <string name="message_020" formatted="false">"Stöðva sjálfvirka leit"</string>
+    <string name="message_021" formatted="false">"Stöðva nafngjöf"</string>
+    <string name="message_022" formatted="false">"Stilltar stöðvar eru vistaðar í stöðvalistanum."</string>
+    <string name="message_023" formatted="false">"LOCAL · Aðeins sterkar stöðvar"</string>
+    <string name="message_024" formatted="false">"◀  Leita að lægri tíðnum"</string>
+    <string name="message_025" formatted="false">"Leita hærri tíðni  ▶"</string>
+    <string name="message_026" formatted="false">"Leita á lægri tíðni…"</string>
+    <string name="message_027" formatted="false">"Leita á hærri tíðni…"</string>
+    <string name="message_028" formatted="false">"Handvirk stilling"</string>
+    <string name="message_029" formatted="false">"Stilla"</string>
+    <string name="message_030" formatted="false">"Bíddu eftir að útvarpsupplýsingar hlaðist inn"</string>
+    <string name="message_031" formatted="false">"Stilling "</string>
+    <string name="message_032" formatted="false">"Að leita að útvarpsstöð…"</string>
+    <string name="message_033" formatted="false">"Stillt • "</string>
+    <string name="message_034" formatted="false">"Ekkert RDS-heiti. Hlustaðu til að meta móttöku."</string>
+    <string name="message_035" formatted="false">"Bætt við stöðvalistann"</string>
+    <string name="message_036" formatted="false">"Stöðvalisti uppfærður"</string>
+    <string name="message_037" formatted="false">"FM · 87.5–108.0 MHz · 100 kHz"</string>
+    <string name="message_038" formatted="false">"AM · 522–1620 kHz · 9 kHz"</string>
+    <string name="message_039" formatted="false">"Útvarpið svarar ekki. Tíðninni var ekki breytt."</string>
+    <string name="message_040" formatted="false">"Útvarpinu bregst ekki."</string>
+    <string name="message_041" formatted="false">"Útvarpið svarar ekki. Sjálfvirka leitin hófst ekki."</string>
+    <string name="message_042" formatted="false">"Gat ekki ræst sjálfvirka leit"</string>
+    <string name="message_043" formatted="false">"Leita í allt tíðnisvið…"</string>
+    <string name="message_044" formatted="false">"Sjálfvirkri leit var hætt áður en hún hófst"</string>
+    <string name="message_045" formatted="false">"Leit stöðvuð • Vistaðar: %d • Nýjar: %d"</string>
+    <string name="message_046" formatted="false">"Stöðvum gefin nöfn %d/%d…"</string>
+    <string name="message_047" formatted="false">"Nafngjöf stöðvuð"</string>
+    <string name="message_048" formatted="false">"Nafngjöf stöðvuð. Stöðvarnar sem fundust voru vistaðar."</string>
+    <string name="message_049" formatted="false">"Leit lokið • Stöðvar: %d • Nýjar: %d"</string>
+    <string name="message_050" formatted="false">"Leit lokið. Gat ekki lesið stöðvalistann."</string>
+    <string name="message_051" formatted="false">"Leit lokið • Engar stöðvar hafa fundist"</string>
+    <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Dæmi: 101.7)"</string>
+    <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
+    <string name="message_054" formatted="false">"Stöðvalisti"</string>
+    <string name="message_055" formatted="false">"Engar stöðvar vistaðar. Byrjaðu sjálfvirka leit fyrst."</string>
+    <string name="message_056" formatted="false">"Tíðni vistuðu stöðvarinnar er ógild"</string>
+    <string name="message_057" formatted="false">"Endurnefna stöð"</string>
+    <string name="message_058" formatted="false">"Fjarlægja úr uppáhaldi"</string>
+    <string name="message_059" formatted="false">"Bæta í uppáhald"</string>
+    <string name="message_060" formatted="false">"Endurnefna"</string>
+    <string name="message_061" formatted="false">"Breyta merki"</string>
+    <string name="message_062" formatted="false">"Endurraða uppáhaldsstöðvum"</string>
+    <string name="message_063" formatted="false">"Endurraða útvarpsstöðvum"</string>
+    <string name="message_064" formatted="false">"Bætt í uppáhald"</string>
+    <string name="message_065" formatted="false">"Fjarlægt úr uppáhaldi"</string>
+    <string name="message_066" formatted="false">"Stöðvarmerki"</string>
+    <string name="message_067" formatted="false">"Veldu sérsniðið merki úr tækinu…"</string>
+    <string name="message_068" formatted="false">"Fjarlægja merki"</string>
+    <string name="message_069" formatted="false">"Sjálfvirk merki byggt á nafni stöðvarinnar"</string>
+    <string name="message_070" formatted="false">"Merki fjarlægt"</string>
+    <string name="message_071" formatted="false">"Virkja sjálfvirkt merki"</string>
+    <string name="message_072" formatted="false">"Merki breytt"</string>
+    <string name="message_073" formatted="false">"Enginn myndvalstól fannst á tækinu"</string>
+    <string name="message_074" formatted="false">"Fjarlægja þessa stöð úr uppáhalds?"</string>
+    <string name="message_075" formatted="false">"Eyða"</string>
+    <string name="message_076" formatted="false">"Dæmi: Radio Nova"</string>
+    <string name="message_077" formatted="false">"Vista"</string>
+    <string name="message_078" formatted="false">"Sláðu inn heiti útvarpsstöðvar"</string>
+    <string name="message_079" formatted="false">"Sjálfvirkri leit var hætt vegna þess að tenging við útvarpið tapaðist"</string>
+    <string name="message_080" formatted="false">"Veldu stöð"</string>
+    <string name="message_081" formatted="false">"Tilbúið"</string>
+    <string name="message_082" formatted="false">"Tilbúinn fyrir sjálfvirka leit"</string>
+    <string name="message_083" formatted="false">"Sjálfvirk leit"</string>
+    <string name="message_084" formatted="false">"Leita að stöðvum"</string>
+    <string name="message_085" formatted="false">"Leita að tíðni"</string>
+    <string name="message_086" formatted="false">"Í spilun"</string>
+    <string name="message_087" formatted="false">"Leita að stöðvum…"</string>
+    <string name="message_088" formatted="false">"Dragðu til að breyta röð stöðva"</string>
+    <string name="message_089" formatted="false">"Stöðvarröð vistuð"</string>
+    <string name="message_090" formatted="false">"Forskoðunarhamur"</string>
+    <string name="message_091" formatted="false">"Uppáhald"</string>
+    <string name="message_092" formatted="false">"Uppáhaldsstöðvar vistaðar í Radio+"</string>
+    <string name="message_093" formatted="false">"Allar stöðvar fundust"</string>
+    <string name="message_094" formatted="false">"Útvarp spilun í bakgrunni"</string>
+    <string name="message_095" formatted="false">"Útvarpið heldur áfram að spila þegar forritið er í bakgrunni"</string>
+    <string name="message_096" formatted="false">"Fyrri stöð"</string>
+    <string name="message_097" formatted="false">"Gera hlé"</string>
+    <string name="message_098" formatted="false">"Spila"</string>
+    <string name="message_099" formatted="false">"Næsta stöð"</string>
+    <string name="message_100" formatted="false">"Stöðva"</string>
+    <string name="message_101" formatted="false">"Útvarp er að spila í bakgrunni"</string>
+    <string name="message_102" formatted="false">"Útvarp er í bið"</string>
+    <string name="message_103" formatted="false">"Útvarp tengt"</string>
+    <string name="message_104" formatted="false">"Tenging við útvarpið rofnaði"</string>
+    <string name="message_105" formatted="false">"Útvarpið er að endurræsa"</string>
+    <string name="message_106" formatted="false">"Útvarpið gaf ekki upp stjórnborð"</string>
+    <string name="message_107" formatted="false">"Upprunalega útvarpstækið fannst ekki"</string>
+    <string name="message_108" formatted="false">"Fastbúnaðurinn lokaði aðgangi að útvarpinu"</string>
+    <string name="message_109" formatted="false">"Útvarpið er ekki í boði"</string>
+    <string name="message_110" formatted="false">"Útvarpið er ekki tengt"</string>
+    <string name="message_111" formatted="false">"Get ekki stjórnað útvarpinu"</string>
+    <string name="message_112" formatted="false">"Ógild útvarpstíðni"</string>
+    <string name="message_113" formatted="false">"Get ekki opnað valið útvarpsband"</string>
+    <string name="message_114" formatted="false">"Get ekki lesið stöðu útvarpsins"</string>
+    <string name="message_115" formatted="false">"STÖÐVALISTI"</string>
+    <string name="message_116" formatted="false">"UPPÁHALD"</string>
+    <string name="message_117" formatted="false">"Engar stöðvar hafa fundist"</string>
+    <string name="message_118" formatted="false">"Ekkert í uppáhaldi enn"</string>
+    <string name="station_logo_library">"Innbyggt lógó (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG, WebP · Dæmi: 400 × 240 px"</string>
+    <string name="support_log_saved">"Stuðningsannálnum var vistað. Þú getur sent skrána til forritara."</string>
+    <string name="support_log_save_failed">"Get ekki vistað stuðningsannál"</string>
+    <string name="support_log_export">"Flytja út þjónustuskrá"</string>
+    <string name="support_log_title">"Þjónustuskrá"</string>
+    <string name="support_log_description">"Skráin inniheldur útgáfu, útvarpssnið, stillingarskipanir, tæknilega stöðu og upplýsingar um hvar forritið hrundi. Það inniheldur engin nöfn, staðsetningargögn eða fulla Android log. Þú ákveður hvar á að vista skrána og hver á að senda hana til."</string>
+    <string name="support_log_picker_unavailable">"Skjalaval er ekki í boði"</string>
+    <string name="reglink_pause_stock">"Notaðu upprunalegu útvarpsstýringuna til að gera hlé á spilun."</string>
+    <string name="reglink_pause_unavailable">"Hlé er ekki í boði í þessari Reglink prófun. Notaðu upprunalegu útvarpsstýringuna."</string>
+    <string name="reglink_start_stock">"Byrjaðu upprunalega útvarpsforritið fyrst og láttu það keyra í bakgrunni."</string>
+    <string name="language_automatic">"Sjálfvirkt"</string>
+</resources>

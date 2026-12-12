@@ -15,7 +15,7 @@
     <string name="message_012" formatted="false">"Keresési érzékenység"</string>
     <string name="message_013" formatted="false">"Bezárás"</string>
     <string name="settings_auto_start_enabled">"Automatikus indítás bekapcsolva"</string>
-    <string name="settings_auto_start_enabled_junsun" formatted="false">"Automatikus indítás bekapcsolva. A Junsun indítási alkalmazását állítsd Üres értékre."</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"Automatikus indítás bekapcsolva. A Junsun indítási alkalmazását állítsd Üres értékre. (Empty)"</string>
     <string name="settings_auto_start_disabled" formatted="false">"Automatikus indítás kikapcsolva"</string>
     <string name="message_016" formatted="false">"Nyelv"</string>
     <string name="message_017" formatted="false">"Mégse"</string>
@@ -131,4 +131,5 @@
     <string name="reglink_pause_stock">"A szüneteltetéshez használd a gyári rádió kezelőszerveit."</string>
     <string name="reglink_pause_unavailable">"Ebben a Reglink-tesztben nem érhető el a szüneteltetés. Használd a gyári rádió kezelőszerveit."</string>
     <string name="reglink_start_stock">"Először indítsd el a gyári rádiót, majd hagyd futni a háttérben."</string>
+    <string name="language_automatic">Automatikus</string>
 </resources>

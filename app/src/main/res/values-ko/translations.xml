@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">"대체 주파수 (AF)"</string>
+    <string name="af_hint">"같은 방송국에서 신호가 더 강한 FM 주파수로 자동 전환합니다."</string>
+    <string name="af_factory">"기본 라디오 앱을 열어 AF를 설정하세요."</string>
+    <string name="af_failed">"라디오에서 AF 설정을 확인하지 못했습니다."</string>
+    <string name="backend_feature_unverified">"이 기능은 원래 라디오 앱에 대해 확인되지 않았습니다."</string>
+    <string name="backend_unrecognized">"Radio+는 현재 라디오 펌웨어를 아직 지원하지 않습니다. 기기 모델과 펌웨어 버전을 GitHub에 알려 주세요."</string>
+    <string name="backend_awaiting">"원래 라디오 앱에 연결을 기다리는 중"</string>
+    <string name="backend_control_prefix">"라디오 제어: "</string>
+    <string name="backend_band_failed">"무선 주파수 대역을 선택할 수 없습니다"</string>
+    <string name="settings_toggle_on">"켜짐"</string>
+    <string name="settings_toggle_off">"꺼짐"</string>
+    <string name="settings_more_info">"자세한 정보"</string>
+    <string name="settings_sensitivity_requirement">"연결된 라디오가 LOCAL/DX를 지원할 때만 검색 감도를 변경할 수 있습니다. 그 외에는 설정을 유지합니다."</string>
+    <string name="settings_steering">"핸들 버튼"</string>
+    <string name="settings_steering_hint">"Radio+가 표시될 때만 버튼 입력을 처리하는 선택 기능입니다."</string>
+    <string name="steering_service_name">"Radio+ · 핸들 버튼"</string>
+    <string name="steering_open_settings">"Android 설정 열기"</string>
+    <string name="steering_settings_unavailable">"Android 설정에서 접근성을 엽니다."</string>
+    <string name="steering_permission_description">"원래 라디오 앱이 스티어링 휠 버튼에 반응하는 경우 Android 접근성 설정에서 Radio+ 서비스를 사용하도록 설정합니다. 이 옵션 서비스는 Radio+가 보일 때 다음, 이전, 음소거 및 재생 버튼만 처리합니다. 화면이나 입력한 텍스트를 읽지 않습니다. 다른 앱이나 볼륨 버튼을 제어하지 않습니다. 자동차 펌웨어에 의해 가로채진 버튼을 리디렉션할 수 없습니다. Android 13에서는 먼저 앱 정보 메뉴에서 제한된 설정을 허용해야 할 수 있습니다. 반드시 주차한 상태에서만 이 서비스를 켜세요."</string>
+    <string name="settings_close">"닫기"</string>
+    <string name="settings_radio">"라디오"</string>
+    <string name="settings_general">"일반"</string>
+    <string name="settings_playback">"재생 및 주파수 조정"</string>
+    <string name="settings_playback_hint">"라디오 시작 방식과 방송국 검색 방법을 설정합니다."</string>
+    <string name="settings_auto_start_hint">"기기를 켜거나 절전 모드를 해제할 때 Radio+를 시작합니다."</string>
+    <string name="settings_radio_text">"RDS 라디오 텍스트 표시"</string>
+    <string name="settings_radio_text_hint">"튜너가 지원하고 방송국에서 텍스트를 전송하는 경우에 표시됩니다."</string>
+    <string name="settings_general_hint">"앱을 원하는 대로 설정하세요."</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"자동 시작"</string>
+    <string name="settings_language">"언어"</string>
+    <string name="settings_sensitivity">"검색 감도"</string>
+    <string name="settings_local">"강한 신호만"</string>
+    <string name="settings_dx">"약한 신호도 포함"</string>
+    <string name="settings_unknown">"사용 불가"</string>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"아직 방송국을 찾지 못했습니다\n주파수 조정 → 자동 검색"</string>
+    <string name="favorites_empty">"아직 즐겨찾기가 없습니다\n목록에서 방송국을 길게 누르고 즐겨찾기에 추가할 옵션을 선택합니다."</string>
+    <string name="content_edit">"방송국 이름 변경"</string>
+    <string name="content_delete">"즐겨찾기에서 삭제"</string>
+    <string name="content_add_favorite">"즐겨찾기에 추가"</string>
+    <string name="content_remove_favorite">"즐겨찾기에서 삭제"</string>
+    <string name="content_seek_down">"낮은 주파수로 다음 라디오 방송국 검색"</string>
+    <string name="content_seek_up">"더 높은 주파수로 다음 라디오 방송국 검색"</string>
+    <string name="content_more">"라디오 설정 보이기"</string>
+    <string name="content_previous_favorite">"이전 좋아하는 방송국"</string>
+    <string name="content_next_favorite">"다음 좋아하는 방송국"</string>
+    <string name="station_waiting">"방송국 선택"</string>
+    <string name="service_ready">"방송국 및 노래 정보가 여기에 나타납니다."</string>
+    <string name="action_auto_store">"주파수 조정"</string>
+    <string name="content_tuning">"자동 검색 또는 수동 튜닝 선택"</string>
+    <string name="tuning_automatic">"자동 검색"</string>
+    <string name="tuning_manual">"수동 조정"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"대역 변경 · %1$s"</string>
+    <string name="action_stations">"방송국"</string>
+    <string name="action_saved">"즐겨찾기"</string>
+    <string name="action_setup">"설정"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"방송국 · %1$d/%2$d"</string>
+    <string name="widget_name">"Radio+ · 방송국"</string>
+    <string name="widget_description">"홈 화면의 목록에서 좋아하는 방송국 또는 방송국을 선택합니다."</string>
+    <string name="widget_configure_title">"위젯 콘텐츠 선택"</string>
+    <string name="widget_configure_description">"각 Radio+ 위젯에 대해 다른 콘텐츠를 선택할 수 있습니다."</string>
+    <string name="widget_favorites">"즐겨찾기"</string>
+    <string name="widget_station_list">"방송국 목록"</string>
+    <string name="widget_cancel">"취소"</string>
+    <string name="content_previous_station">"이전 방송국"</string>
+    <string name="content_next_station">"다음 방송국"</string>
+    <string name="settings_back">"← 뒤로"</string>
+    <string name="settings_navigate_back">"뒤로"</string>
+    <string name="settings_about">"앱 정보"</string>
+    <string name="about_title">"Radio+ 정보"</string>
+    <string name="about_version">"버전 %1$s"</string>
+    <string name="about_open_github">"GitHub 열기"</string>
+    <string name="about_free">"Radio+는 무료입니다."</string>
+    <string name="about_support">"Radio+가 마음에 드시나요? 개발을 응원하고 싶다면 Ko-fi에서 개발자에게 커피 한 잔을 선물할 수 있습니다."</string>
+    <string name="about_open_kofi">"Ko-fi 열기"</string>
+    <string name="about_browser_unavailable">"링크를 열 수 없습니다. 브라우저가 설치되어 있는지 확인합니다."</string>
+    <string name="wheel_field_start">"라디오 화면에서 버튼 기록 시작 (60초)"</string>
+    <string name="wheel_field_stop">"라디오 화면에서 버튼 기록 중지"</string>
+    <string name="wheel_field_help">"먼저 주차하세요. 즐겨찾기 또는 방송국에서 다음이나 이전 버튼을 누르세요. 60초간의 기록은 메모리에 남아 있다가 다음 테스트 때 덮어씁니다. Radio+를 닫기 전에 다음 메뉴에서 저장하세요.\n설정 → 일반 → 문제 해결 → 지원 로그 내보내기"</string>
+    <string name="help_title">"문제 해결"</string>
+    <string name="help_hint">"버튼 테스트 및 라디오 정보."</string>
+    <string name="help_device">"라디오 정보"</string>
+    <string name="help_unknown_radio">"원래 라디오 앱이 인식되지 않았습니다."</string>
+    <string name="help_restore">"핸들 버튼이 다른 플레이어를 제어하면 제어 권한을 다시 요청하세요."</string>
+    <string name="steering_restore_route">"스티어링 휠 버튼 제어 복원"</string>
+    <string name="steering_restore_requested">"제어를 요청했습니다. 스티어링 휠의 다음 버튼을 눌러 보세요."</string>
+    <string name="steering_restore_unavailable">"라디오 재생을 시작한 다음 다시 시도하십시오."</string>
+    <string name="steering_automatic_hint">"스티어링 휠 버튼은 일반적으로 Android 미디어 제어 기능으로 자동 작동합니다. 테스트한 Junsun V7에서는 이 접근성 서비스 없이도 작동했습니다. 기기에서 버튼이 작동하지 않을 때만 이 서비스를 켜세요."</string>
+    <string name="steering_test_buttons">"버튼을 테스트"</string>
+    <string name="steering_test_title">"스티어링 휠 버튼 테스트"</string>
+    <string name="steering_test_instructions">"먼저 주차하세요. 30초 테스트를 시작한 다음 핸들의 다음 및 이전 버튼을 누르세요. 버튼 코드와 기술 상태만 표시되며 파일은 저장되거나 업로드되지 않습니다. 결과를 촬영하세요."</string>
+    <string name="steering_test_start">"테스트 시작 (30 s)"</string>
+    <string name="steering_test_previous">"이전 단추 테스트"</string>
+    <string name="steering_test_next">"다음 단추 테스트"</string>
+    <string name="steering_test_recording">"메모리에 기록 중"</string>
+    <string name="steering_test_stopped">"기록 중지됨"</string>
+    <string name="steering_test_unknown_target">"시스템 미디어 버튼 대상은 알 수 없습니다. 활성 세션은 제어를 보장하지 않습니다."</string>
+    <string name="reglink_wheel_seek">"기본 라디오로 방송국 검색(기본값)"</string>
+    <string name="reglink_wheel_list">"선택한 Radio+ 목록 사용 (실험)"</string>
+    <string name="message_000" formatted="false">"내 방송국"</string>
+    <string name="message_001" formatted="false">"이름 변경 "</string>
+    <string name="message_002" formatted="false">"비어 있음"</string>
+    <string name="message_003" formatted="false">", 좋아하는 방송국."</string>
+    <string name="message_004" formatted="false">", 즐겨찾기에 없음."</string>
+    <string name="message_005" formatted="false">" 살짝 눌러 듣고 방송국 이름을 지정하십시오."</string>
+    <string name="message_006" formatted="false">" 편집하려면 길게 누르십시오."</string>
+    <string name="message_007" formatted="false">"사용자 정의 로고 저장됨"</string>
+    <string name="message_008" formatted="false">"이 이미지를 로고로 사용할 수 없습니다"</string>
+    <string name="message_009" formatted="false">"아직 즐겨찾기가 없습니다"</string>
+    <string name="message_010" formatted="false">"LOCAL · 강한 신호만"</string>
+    <string name="message_011" formatted="false">"DX · 약한 신호도 포함"</string>
+    <string name="message_012" formatted="false">"검색 감도"</string>
+    <string name="message_013" formatted="false">"닫기"</string>
+    <string name="settings_auto_start_enabled">"자동 시작 · 켜짐"</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"자동 시작 · 켜짐\nJunsun 설정에서 시작 앱을 비워 두세요. (Empty)"</string>
+    <string name="settings_auto_start_disabled" formatted="false">"자동 시작 · 꺼짐"</string>
+    <string name="message_016" formatted="false">"언어"</string>
+    <string name="message_017" formatted="false">"취소"</string>
+    <string name="message_018" formatted="false">"라디오 방송국 목록 마무리하기…"</string>
+    <string name="message_019" formatted="false">"자동 검색 중지…"</string>
+    <string name="message_020" formatted="false">"자동 검색 중지"</string>
+    <string name="message_021" formatted="false">"방송국 이름 할당 중지"</string>
+    <string name="message_022" formatted="false">"조정된 방송국은 방송국 목록에 저장됩니다."</string>
+    <string name="message_023" formatted="false">"LOCAL · 강한 신호만"</string>
+    <string name="message_024" formatted="false">"◀  낮은 주파수 검색"</string>
+    <string name="message_025" formatted="false">"더 높은 주파수 검색  ▶"</string>
+    <string name="message_026" formatted="false">"낮은 주파수에서 검색…"</string>
+    <string name="message_027" formatted="false">"더 높은 주파수에서 검색…"</string>
+    <string name="message_028" formatted="false">"수동 조정"</string>
+    <string name="message_029" formatted="false">"조정"</string>
+    <string name="message_030" formatted="false">"라디오 정보가 로드될 때까지 기다립니다"</string>
+    <string name="message_031" formatted="false">"주파수 조정 "</string>
+    <string name="message_032" formatted="false">"라디오 방송국 검색하기…"</string>
+    <string name="message_033" formatted="false">"조정됨 • "</string>
+    <string name="message_034" formatted="false">"RDS 이름이 없습니다. 소리를 듣고 수신 상태를 확인하세요."</string>
+    <string name="message_035" formatted="false">"방송국 목록에 추가됨"</string>
+    <string name="message_036" formatted="false">"방송국 목록 업데이트"</string>
+    <string name="message_037" formatted="false">"FM · 87.5–108.0 MHz · 100 kHz"</string>
+    <string name="message_038" formatted="false">"AM · 522–1620 kHz · 9 kHz"</string>
+    <string name="message_039" formatted="false">"무선이 응답하지 않아요 주파수가 바뀌지 않았어요"</string>
+    <string name="message_040" formatted="false">"무선이 응답하지 않아요 다시 시도해 주세요"</string>
+    <string name="message_041" formatted="false">"라디오가 응답하지 않습니다. 자동 검색이 시작되지 않았습니다."</string>
+    <string name="message_042" formatted="false">"자동 검색을 시작할 수 없습니다"</string>
+    <string name="message_043" formatted="false">"전체 주파수 범위 검색…"</string>
+    <string name="message_044" formatted="false">"자동 검색이 시작되기 전에 취소되었습니다."</string>
+    <string name="message_045" formatted="false">"검색 중단됨 • 저장됨: %d • 신규: %d"</string>
+    <string name="message_046" formatted="false">"방송국 이름 지정 중 %d/%d…"</string>
+    <string name="message_047" formatted="false">"방송국 이름 지정 중단됨"</string>
+    <string name="message_048" formatted="false">"방송국 이름 지정이 중단되었습니다. 찾은 방송국이 저장되었습니다."</string>
+    <string name="message_049" formatted="false">"검색 완료됨 • 방송국: %d • 신규: %d"</string>
+    <string name="message_050" formatted="false">"검색이 완료되었습니다. 방송국 목록을 읽을 수 없습니다."</string>
+    <string name="message_051" formatted="false">"검색 완료됨 • 아직 방송국을 찾지 못했습니다"</string>
+    <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (예제: 101.7)"</string>
+    <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
+    <string name="message_054" formatted="false">"방송국 목록"</string>
+    <string name="message_055" formatted="false">"방송국이 저장되지 않았습니다. 먼저 자동 검색을 시작하십시오."</string>
+    <string name="message_056" formatted="false">"저장된 방송국 주파수가 잘못되었습니다"</string>
+    <string name="message_057" formatted="false">"방송국 이름 변경"</string>
+    <string name="message_058" formatted="false">"즐겨찾기에서 삭제"</string>
+    <string name="message_059" formatted="false">"즐겨찾기에 추가"</string>
+    <string name="message_060" formatted="false">"이름 변경"</string>
+    <string name="message_061" formatted="false">"로고 변경"</string>
+    <string name="message_062" formatted="false">"즐겨찾기 방송국 재정렬하기"</string>
+    <string name="message_063" formatted="false">"라디오 방송국 재정렬"</string>
+    <string name="message_064" formatted="false">"즐겨찾기에 추가됨"</string>
+    <string name="message_065" formatted="false">"즐겨찾기에서 제거됨"</string>
+    <string name="message_066" formatted="false">"방송국 로고"</string>
+    <string name="message_067" formatted="false">"장치에서 사용자 지정 로고 선택…"</string>
+    <string name="message_068" formatted="false">"로고 제거"</string>
+    <string name="message_069" formatted="false">"방송국 이름을 기반으로 자동 로고"</string>
+    <string name="message_070" formatted="false">"로고 제거됨"</string>
+    <string name="message_071" formatted="false">"자동 로고 사용됨"</string>
+    <string name="message_072" formatted="false">"로고 변경됨"</string>
+    <string name="message_073" formatted="false">"장치에서 이미지 선택기를 찾을 수 없음"</string>
+    <string name="message_074" formatted="false">"즐겨찾기에서 이 방송국을 제거하시겠습니까?"</string>
+    <string name="message_075" formatted="false">"삭제"</string>
+    <string name="message_076" formatted="false">"예제: Radio Nova"</string>
+    <string name="message_077" formatted="false">"저장"</string>
+    <string name="message_078" formatted="false">"라디오 방송국 이름 입력"</string>
+    <string name="message_079" formatted="false">"라디오 연결이 끊기면서 자동 검색이 중단되었습니다."</string>
+    <string name="message_080" formatted="false">"방송국 선택"</string>
+    <string name="message_081" formatted="false">"준비 완료"</string>
+    <string name="message_082" formatted="false">"자동 검색을 위한 준비"</string>
+    <string name="message_083" formatted="false">"자동 검색"</string>
+    <string name="message_084" formatted="false">"방송국 검색"</string>
+    <string name="message_085" formatted="false">"주파수 검색"</string>
+    <string name="message_086" formatted="false">"재생 중"</string>
+    <string name="message_087" formatted="false">"방송국 검색…"</string>
+    <string name="message_088" formatted="false">"방송국을 재정렬하려면 드래그하십시오."</string>
+    <string name="message_089" formatted="false">"방송국 순서 저장됨"</string>
+    <string name="message_090" formatted="false">"미리 보기 모드"</string>
+    <string name="message_091" formatted="false">"즐겨찾기"</string>
+    <string name="message_092" formatted="false">"Radio+에 저장된 좋아하는 방송국"</string>
+    <string name="message_093" formatted="false">"모든 방송국 찾음"</string>
+    <string name="message_094" formatted="false">"백그라운드에서 라디오 재생"</string>
+    <string name="message_095" formatted="false">"앱이 백그라운드에 있을 때도 라디오가 계속 재생됩니다."</string>
+    <string name="message_096" formatted="false">"이전 방송국"</string>
+    <string name="message_097" formatted="false">"일시 정지"</string>
+    <string name="message_098" formatted="false">"재생"</string>
+    <string name="message_099" formatted="false">"다음 방송국"</string>
+    <string name="message_100" formatted="false">"정지"</string>
+    <string name="message_101" formatted="false">"백그라운드에서 라디오 재생 중"</string>
+    <string name="message_102" formatted="false">"라디오가 일시 정지됨"</string>
+    <string name="message_103" formatted="false">"라디오가 연결되었습니다"</string>
+    <string name="message_104" formatted="false">"라디오에 대한 연결이 끊겼습니다"</string>
+    <string name="message_105" formatted="false">"라디오가 다시 시작되고 있습니다"</string>
+    <string name="message_106" formatted="false">"라디오는 제어 인터페이스를 제공하지 않았습니다."</string>
+    <string name="message_107" formatted="false">"원래 라디오 튜너 서비스를 찾을 수 없습니다."</string>
+    <string name="message_108" formatted="false">"펌웨어가 라디오에 대한 액세스를 차단했습니다."</string>
+    <string name="message_109" formatted="false">"라디오를 사용할 수 없습니다"</string>
+    <string name="message_110" formatted="false">"라디오가 연결되지 않았습니다"</string>
+    <string name="message_111" formatted="false">"라디오를 제어할 수 없습니다"</string>
+    <string name="message_112" formatted="false">"잘못된 라디오 주파수입니다"</string>
+    <string name="message_113" formatted="false">"선택한 라디오 대역을 열 수 없습니다"</string>
+    <string name="message_114" formatted="false">"라디오 상태를 읽을 수 없음"</string>
+    <string name="message_115" formatted="false">"방송국 목록"</string>
+    <string name="message_116" formatted="false">"즐겨찾기"</string>
+    <string name="message_117" formatted="false">"아직 방송국을 찾지 못했습니다"</string>
+    <string name="message_118" formatted="false">"아직 즐겨찾기가 없습니다"</string>
+    <string name="station_logo_library">"내장된 로고 (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG, WebP · 예제: 400 × 240 px"</string>
+    <string name="support_log_saved">"지원 로그가 저장되었습니다. 파일을 개발자에게 보낼 수 있습니다."</string>
+    <string name="support_log_save_failed">"지원 로그를 저장할 수 없습니다"</string>
+    <string name="support_log_export">"지원 로그 내보내기"</string>
+    <string name="support_log_title">"지원 로그"</string>
+    <string name="support_log_description">"파일에는 버전, 라디오 프로필, 튜닝 명령, 기술 상태 및 앱이 충돌한 위치에 대한 세부 정보가 포함됩니다. 이름, 위치 데이터 또는 전체 Android 로그가 포함되어 있지 않습니다. 파일을 저장할 위치와 보낼 대상을 결정할 수 있습니다."</string>
+    <string name="support_log_picker_unavailable">"문서 선택기를 사용할 수 없습니다"</string>
+    <string name="reglink_pause_stock">"원래 라디오 제어기를 사용하여 재생을 일시 중지합니다."</string>
+    <string name="reglink_pause_unavailable">"일시 정지는 이 Reglink 테스트에서 사용할 수 없습니다. 원래의 라디오 제어기를 사용하십시오."</string>
+    <string name="reglink_start_stock">"먼저 원래 라디오 앱을 시작하고 백그라운드에서 실행하도록 두십시오."</string>
+    <string name="language_automatic">"자동"</string>
+</resources>

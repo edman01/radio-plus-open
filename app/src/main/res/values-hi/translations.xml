@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">"वैकल्पिक फ़्रीक्वेंसी (AF)"</string>
+    <string name="af_hint">"उसी स्टेशन की ज़्यादा मज़बूत FM फ़्रीक्वेंसी पर अपने आप जाएँ।"</string>
+    <string name="af_factory">"AF सेट करने के लिए मूल रेडियो ऐप खोलें।"</string>
+    <string name="af_failed">"रेडियो ने AF सेटिंग की पुष्टि नहीं की।"</string>
+    <string name="backend_feature_unverified">"इस प्रकार के रेडियो का उपयोग पहले से ही किया जा रहा था।"</string>
+    <string name="backend_unrecognized">"Radio+ अभी आपके रेडियो के मौजूदा फ़र्मवेयर का समर्थन नहीं करता। आप डिवाइस का मॉडल और फ़र्मवेयर वर्शन GitHub पर बता सकते हैं।"</string>
+    <string name="backend_awaiting">"मूल रेडियो अनुप्रयोग के लिए कनेक्शन की प्रतीक्षा कर रहा है"</string>
+    <string name="backend_control_prefix">"रेडियो नियंत्रण: "</string>
+    <string name="backend_band_failed">"रेडियो आवृत्ति बैंड चुनने में अक्षम"</string>
+    <string name="settings_toggle_on">"चालू"</string>
+    <string name="settings_toggle_off">"बंद"</string>
+    <string name="settings_more_info">"ज़्यादा जानकारी"</string>
+    <string name="settings_sensitivity_requirement">"खोज की संवेदनशीलता तभी बदल सकती है जब जुड़ा हुआ रेडियो LOCAL/DX का समर्थन करता हो। वरना सेटिंग नहीं बदलेगी।"</string>
+    <string name="settings_steering">"स्टीयरिंग के बटन"</string>
+    <string name="settings_steering_hint">"Radio+ स्क्रीन पर हो तो स्टीयरिंग व्हील के बटन इस्तेमाल करने का विकल्प।"</string>
+    <string name="steering_service_name">"Radio+ · स्टीयरिंग के बटन"</string>
+    <string name="steering_open_settings">"Android सेटिंग खोलें"</string>
+    <string name="steering_settings_unavailable">"Android की सेटिंग में सुलभता खोलें।"</string>
+    <string name="steering_permission_description">"अगर गाड़ी का मूल रेडियो स्टीयरिंग व्हील के बटनों पर प्रतिक्रिया देता है, तो Android की सुलभता सेटिंग में Radio+ की सेवा चालू करें। यह वैकल्पिक सेवा सिर्फ़ तभी अगला, पिछला, म्यूट और प्ले बटन संभालती है जब Radio+ स्क्रीन पर हो। यह स्क्रीन या टाइप किया गया टेक्स्ट नहीं पढ़ती और दूसरे ऐप्लिकेशन या वॉल्यूम के बटन नियंत्रित नहीं करती। गाड़ी के फ़र्मवेयर द्वारा रोके गए बटनों के सिग्नल इस तरह नहीं भेजे जा सकते। Android 13 में पहले ऐप्लिकेशन की जानकारी वाले मेन्यू से प्रतिबंधित सेटिंग की अनुमति देनी पड़ सकती है। यह सेवा गाड़ी पार्क करने के बाद ही चालू करें।"</string>
+    <string name="settings_close">"बंद करें"</string>
+    <string name="settings_radio">"रेडियो"</string>
+    <string name="settings_general">"सामान्य"</string>
+    <string name="settings_playback">"प्लेबैक और ट्यूनिंग"</string>
+    <string name="settings_playback_hint">"रेडियो कैसे शुरू होगा और स्टेशन कैसे ढूँढेगा, यह चुनें।"</string>
+    <string name="settings_auto_start_hint">"डिवाइस चालू होने या स्लीप मोड से बाहर आने पर Radio+ शुरू करें।"</string>
+    <string name="settings_radio_text">"RDS रेडियो टेक्स्ट दिखाएँ"</string>
+    <string name="settings_radio_text_hint">"रेडियो में यह सुविधा होने पर स्टेशन से भेजा गया टेक्स्ट दिखाई देगा।"</string>
+    <string name="settings_general_hint">"ऐप को अपने हिसाब से सेट करें।"</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"अपने आप शुरू करें"</string>
+    <string name="settings_language">"भाषा"</string>
+    <string name="settings_sensitivity">"खोज की संवेदनशीलता"</string>
+    <string name="settings_local">"सिर्फ़ तेज़ सिग्नल"</string>
+    <string name="settings_dx">"कमज़ोर सिग्नल भी"</string>
+    <string name="settings_unknown">"उपलब्ध नहीं"</string>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"अभी कोई स्टेशन नहीं मिला\nट्यूनिंग → अपने आप खोजें"</string>
+    <string name="favorites_empty">"अभी कोई पसंदीदा स्टेशन नहीं है\nसूची में एक स्टेशन को दबाकर रखें और इसे अपने पसंदीदा में जोड़ने के लिए विकल्प चुनें."</string>
+    <string name="content_edit">"स्टेशन का नाम बदलें"</string>
+    <string name="content_delete">"पसंदीदा से हटाएँ"</string>
+    <string name="content_add_favorite">"पसंदीदा में जोड़ें"</string>
+    <string name="content_remove_favorite">"पसंदीदा से हटाएँ"</string>
+    <string name="content_seek_down">"निम्न आवृत्ति पर अगले रेडियो स्टेशन के लिए ढूंढें"</string>
+    <string name="content_seek_up">"उच्च आवृत्ति पर अगले रेडियो स्टेशन के लिए ढूंढें"</string>
+    <string name="content_more">"रेडियो विन्यास दिखाएँ"</string>
+    <string name="content_previous_favorite">"पिछला पसंदीदा स्टेशन"</string>
+    <string name="content_next_favorite">"अगला पसंदीदा स्टेशन"</string>
+    <string name="station_waiting">"स्टेशन चुनें"</string>
+    <string name="service_ready">"स्टेशन तथा गीत जानकारी यहाँ दिखाई देगी"</string>
+    <string name="action_auto_store">"ट्यूनिंग"</string>
+    <string name="content_tuning">"स्वचालित खोज या मेनुअल ट्यूनिंग चुनें"</string>
+    <string name="tuning_automatic">"अपने आप खोजें"</string>
+    <string name="tuning_manual">"मैन्युअल ट्यूनिंग"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"बैंड बदलें · %1$s"</string>
+    <string name="action_stations">"स्टेशन"</string>
+    <string name="action_saved">"पसंदीदा"</string>
+    <string name="action_setup">"सेटिंग"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"स्टेशन · %1$d/%2$d"</string>
+    <string name="widget_name">"Radio+ · स्टेशन"</string>
+    <string name="widget_description">"पसंदीदा स्टेशन या होम स्क्रीन पर सूची में से एक स्टेशन चुनें."</string>
+    <string name="widget_configure_title">"विजेट की सामग्री चुनें"</string>
+    <string name="widget_configure_description">"आप प्रत्येक Radio+ विजेट के लिए अलग सामग्री चुन सकते हैं."</string>
+    <string name="widget_favorites">"पसंदीदा"</string>
+    <string name="widget_station_list">"स्टेशन सूची"</string>
+    <string name="widget_cancel">"रद्द करें"</string>
+    <string name="content_previous_station">"पिछला स्टेशन"</string>
+    <string name="content_next_station">"अगला स्टेशन"</string>
+    <string name="settings_back">"← वापस"</string>
+    <string name="settings_navigate_back">"वापस"</string>
+    <string name="settings_about">"ऐप की जानकारी"</string>
+    <string name="about_title">"Radio+ के बारे में"</string>
+    <string name="about_version">"वर्शन %1$s"</string>
+    <string name="about_open_github">"GitHub खोलें"</string>
+    <string name="about_free">"Radio+ मुफ़्त है।"</string>
+    <string name="about_support">"क्या आपको Radio+ पसंद है? अगर आप इसके विकास में मदद करना चाहें, तो Ko-fi पर डेवलपर को एक कॉफ़ी दे सकते हैं।"</string>
+    <string name="about_open_kofi">"Ko-fi खोलें"</string>
+    <string name="about_browser_unavailable">"लिंक खोलने में अक्षम. जाँचें कि ब्राउज़र संस्थापित है."</string>
+    <string name="wheel_field_start">"रेडियो स्क्रीन पर रिकॉर्डिंग प्रारंभ करें (60 s)"</string>
+    <string name="wheel_field_stop">"रेडियो स्क्रीन पर रिकॉर्डिंग रोकें"</string>
+    <string name="wheel_field_help">"पहले गाड़ी पार्क करें। पसंदीदा या स्टेशन सूची में अगला या पिछला बटन दबाएँ। 60 सेकंड की रिकॉर्डिंग अगले परीक्षण तक मेमोरी में रहती है। Radio+ बंद करने से पहले इस मेन्यू से इसे सेव करें।\nसेटिंग → सामान्य → समस्या निवारण → सहायता लॉग एक्सपोर्ट करें"</string>
+    <string name="help_title">"समस्या निवारण"</string>
+    <string name="help_hint">"बटनों की जाँच और रेडियो की जानकारी।"</string>
+    <string name="help_device">"रेडियो जानकारी"</string>
+    <string name="help_unknown_radio">"मूल रेडियो अनुप्रयोग पहचाना नहीं गया था."</string>
+    <string name="help_restore">"अगर स्टीयरिंग के बटन किसी और प्लेयर को चलाते हैं, तो दोबारा नियंत्रण माँगें।"</string>
+    <string name="steering_restore_route">"स्टीयरिंग व्हील के बटनों का नियंत्रण बहाल करें"</string>
+    <string name="steering_restore_requested">"नियंत्रण का अनुरोध भेजा गया। स्टीयरिंग व्हील पर अगला बटन आज़माएँ।"</string>
+    <string name="steering_restore_unavailable">"रेडियो प्लेबैक प्रारंभ करें, फिर फिर से कोशिश करें."</string>
+    <string name="steering_automatic_hint">"स्टीयरिंग व्हील के बटन आम तौर पर Android के मीडिया कंट्रोल से अपने आप काम करते हैं। परीक्षण में Junsun V7 पर इन बटनों ने इस सुलभता सेवा के बिना भी काम किया। इस वैकल्पिक सेवा को तभी चालू करें जब आपके डिवाइस पर बटन काम न करें।"</string>
+    <string name="steering_test_buttons">"बटनों की जाँच करें"</string>
+    <string name="steering_test_title">"स्टीयरिंग व्हील बटन जाँच"</string>
+    <string name="steering_test_instructions">"पहले गाड़ी पार्क करें। 30 सेकंड का परीक्षण शुरू करें और स्टीयरिंग पर अगला और पिछला बटन दबाएँ। सिर्फ़ बटन कोड और तकनीकी स्थिति दिखाई जाती है। कोई फ़ाइल सेव या अपलोड नहीं होती। नतीजे की फ़ोटो लें।"</string>
+    <string name="steering_test_start">"जाँच प्रारंभ करें (30 s)"</string>
+    <string name="steering_test_previous">"पिछला बटन जाँचें"</string>
+    <string name="steering_test_next">"अगला बटन जाँचें"</string>
+    <string name="steering_test_recording">"मेमोरी में रिकॉर्डिंग"</string>
+    <string name="steering_test_stopped">"रिकॉर्डिंग रोक दिया गया"</string>
+    <string name="steering_test_unknown_target">"तंत्र मीडिया बटन लक्ष्य अज्ञात है. एक सक्रिय सत्र नियंत्रण की गारंटी नहीं देता है।"</string>
+    <string name="reglink_wheel_seek">"मूल रेडियो से स्टेशन खोजना (डिफ़ॉल्ट)"</string>
+    <string name="reglink_wheel_list">"चयनित Radio+ सूची इस्तेमाल करें (प्रयोगिक)"</string>
+    <string name="message_000" formatted="false">"मेरा स्टेशन"</string>
+    <string name="message_001" formatted="false">"नाम बदलें "</string>
+    <string name="message_002" formatted="false">"खाली"</string>
+    <string name="message_003" formatted="false">", पसंदीदा स्टेशन."</string>
+    <string name="message_004" formatted="false">", पसंदीदा में नहीं."</string>
+    <string name="message_005" formatted="false">" इसका नामकरण और नामकरण के लिए एक समिति बनाई गई।"</string>
+    <string name="message_006" formatted="false">" संपादन के लिए दबाएँ और पकड़ें."</string>
+    <string name="message_007" formatted="false">"मनपसंद लोगो सहेजा गया"</string>
+    <string name="message_008" formatted="false">"इस छवि को लोगो के रूप में प्रयोग नहीं कर सकता"</string>
+    <string name="message_009" formatted="false">"अभी कोई पसंदीदा स्टेशन नहीं है"</string>
+    <string name="message_010" formatted="false">"LOCAL · सिर्फ़ तेज़ सिग्नल"</string>
+    <string name="message_011" formatted="false">"DX · कमज़ोर सिग्नल भी"</string>
+    <string name="message_012" formatted="false">"खोज की संवेदनशीलता"</string>
+    <string name="message_013" formatted="false">"बंद करें"</string>
+    <string name="settings_auto_start_enabled">"अपने आप शुरू करें · चालू"</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"अपने आप शुरू करें · चालू\nJunsun सेटिंग में स्टार्टअप ऐप का विकल्प खाली छोड़ें। (Empty)"</string>
+    <string name="settings_auto_start_disabled" formatted="false">"अपने आप शुरू करें · बंद"</string>
+    <string name="message_016" formatted="false">"भाषा"</string>
+    <string name="message_017" formatted="false">"रद्द करें"</string>
+    <string name="message_018" formatted="false">"रेडियो स्टेशन सूची समाप्त कर रहा है…"</string>
+    <string name="message_019" formatted="false">"स्वचालित खोज रोक रहा है…"</string>
+    <string name="message_020" formatted="false">"स्वचालित खोज रोकें"</string>
+    <string name="message_021" formatted="false">"स्टेशनों को नाम देना रोकें"</string>
+    <string name="message_022" formatted="false">"ट्यून किए गए स्टेशनों को स्टेशन सूची में सहेजा जाता है।"</string>
+    <string name="message_023" formatted="false">"LOCAL · सिर्फ़ तेज़ सिग्नल"</string>
+    <string name="message_024" formatted="false">"◀  निम्न आवृत्ति ढूंढें"</string>
+    <string name="message_025" formatted="false">"उच्च आवृत्ति ढूंढें  ▶"</string>
+    <string name="message_026" formatted="false">"निम्न आवृत्ति पर खोज रहा है…"</string>
+    <string name="message_027" formatted="false">"उच्च आवृत्ति पर खोज रहा है…"</string>
+    <string name="message_028" formatted="false">"मैन्युअल ट्यूनिंग"</string>
+    <string name="message_029" formatted="false">"ट्यून करें"</string>
+    <string name="message_030" formatted="false">"रेडियो जानकारी लोड होने के लिए इंतजार करें"</string>
+    <string name="message_031" formatted="false">"ट्यूनिंग "</string>
+    <string name="message_032" formatted="false">"रेडियो स्टेशन के लिए खोज रहा है…"</string>
+    <string name="message_033" formatted="false">"ट्यून किया गया • "</string>
+    <string name="message_034" formatted="false">"RDS नाम नहीं मिला। सिग्नल जाँचने के लिए सुनें।"</string>
+    <string name="message_035" formatted="false">"स्टेशन सूची में जोड़ा गया"</string>
+    <string name="message_036" formatted="false">"स्टेशन सूची अद्यतन"</string>
+    <string name="message_037" formatted="false">"FM · 87.5–108.0 MHz · 100 kHz"</string>
+    <string name="message_038" formatted="false">"AM · 522–1620 kHz · 9 kHz"</string>
+    <string name="message_039" formatted="false">"रेडियो जवाब नहीं दे रहा है. आवृत्ति बदली नहीं गई है."</string>
+    <string name="message_040" formatted="false">"रेडियो जवाब नहीं दे रहा है. फिर कोशिश करें."</string>
+    <string name="message_041" formatted="false">"रेडियो जवाब नहीं दे रहा है. स्वचालित खोज प्रारंभ नहीं हुई."</string>
+    <string name="message_042" formatted="false">"स्वचालित खोज प्रारंभ नहीं कर सका"</string>
+    <string name="message_043" formatted="false">"पूरे आवृत्ति सीमा में ढूंढ रहा है…"</string>
+    <string name="message_044" formatted="false">"स्वचालित खोज प्रारंभ होने से पहले रद्द कर दिया गया था"</string>
+    <string name="message_045" formatted="false">"खोज रोक दिया गया • सेव किए गए: %d • नए: %d"</string>
+    <string name="message_046" formatted="false">"स्टेशनों को नाम दिए जा रहे हैं %d/%d…"</string>
+    <string name="message_047" formatted="false">"स्टेशनों को नाम देना रोक दिया गया"</string>
+    <string name="message_048" formatted="false">"नाम देना रोक दिया गया। मिले हुए स्टेशन सहेज लिए गए हैं।"</string>
+    <string name="message_049" formatted="false">"खोज पूरा • स्टेशन: %d • नए: %d"</string>
+    <string name="message_050" formatted="false">"खोज पूर्ण. स्टेशन सूची पढ़ी नहीं जा सकी."</string>
+    <string name="message_051" formatted="false">"खोज पूरा • अभी कोई स्टेशन नहीं मिला"</string>
+    <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (उदाहरण: 101.7)"</string>
+    <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
+    <string name="message_054" formatted="false">"स्टेशन सूची"</string>
+    <string name="message_055" formatted="false">"कोई सहेजा गया स्टेशन नहीं. पहले स्वचालित खोज प्रारंभ करें."</string>
+    <string name="message_056" formatted="false">"सहेजा गया स्टेशन आवृत्ति अवैध है"</string>
+    <string name="message_057" formatted="false">"स्टेशन का नाम बदलें"</string>
+    <string name="message_058" formatted="false">"पसंदीदा से हटाएँ"</string>
+    <string name="message_059" formatted="false">"पसंदीदा में जोड़ें"</string>
+    <string name="message_060" formatted="false">"नाम बदलें"</string>
+    <string name="message_061" formatted="false">"लोगो बदलें"</string>
+    <string name="message_062" formatted="false">"पसंदीदा स्टेशनों को फिर से अनुक्रमित करें"</string>
+    <string name="message_063" formatted="false">"रेडियो स्टेशनों को फिर से अनुक्रमित करें"</string>
+    <string name="message_064" formatted="false">"पसंदीदा में जोड़ा गया"</string>
+    <string name="message_065" formatted="false">"पसंदीदा से हटाया गया"</string>
+    <string name="message_066" formatted="false">"स्टेशन का लोगो"</string>
+    <string name="message_067" formatted="false">"उपकरण से मनपसंद लोगो चुनें…"</string>
+    <string name="message_068" formatted="false">"लोगो हटाएँ"</string>
+    <string name="message_069" formatted="false">"स्टेशन नाम के आधार पर स्वचालित लोगो"</string>
+    <string name="message_070" formatted="false">"लोगो हटाया गया"</string>
+    <string name="message_071" formatted="false">"स्वचालित लोगो सक्षम करें"</string>
+    <string name="message_072" formatted="false">"लोगो बदल गया"</string>
+    <string name="message_073" formatted="false">"उपकरण पर कोई छवि चयनक नहीं मिला"</string>
+    <string name="message_074" formatted="false">"पसंदीदा से इस स्टेशन को मिटाएं?"</string>
+    <string name="message_075" formatted="false">"मिटाएँ"</string>
+    <string name="message_076" formatted="false">"उदाहरण: Radio Nova"</string>
+    <string name="message_077" formatted="false">"सेव करें"</string>
+    <string name="message_078" formatted="false">"रेडियो स्टेशन नाम भरें"</string>
+    <string name="message_079" formatted="false">"रेडियो से कनेक्शन टूटने के कारण स्वचालित खोज रोक दिया गया"</string>
+    <string name="message_080" formatted="false">"स्टेशन चुनें"</string>
+    <string name="message_081" formatted="false">"तैयार"</string>
+    <string name="message_082" formatted="false">"स्वचालित खोज के लिए तैयार"</string>
+    <string name="message_083" formatted="false">"अपने आप खोजें"</string>
+    <string name="message_084" formatted="false">"स्टेशनों के लिए खोज रहा है"</string>
+    <string name="message_085" formatted="false">"आवृत्ति के लिए खोज"</string>
+    <string name="message_086" formatted="false">"चल रहा है"</string>
+    <string name="message_087" formatted="false">"स्टेशनों के लिए खोज रहा है…"</string>
+    <string name="message_088" formatted="false">"स्टेशनों को फिर से अनुक्रमित करने के लिए खींचें"</string>
+    <string name="message_089" formatted="false">"स्टेशनों का क्रम सहेजा गया"</string>
+    <string name="message_090" formatted="false">"पूर्वावलोकन मोड"</string>
+    <string name="message_091" formatted="false">"पसंदीदा"</string>
+    <string name="message_092" formatted="false">"पसंदीदा स्टेशन Radio+ में सहेजे गए"</string>
+    <string name="message_093" formatted="false">"सभी स्टेशन मिले"</string>
+    <string name="message_094" formatted="false">"पृष्ठभूमि में रेडियो प्लेबैक"</string>
+    <string name="message_095" formatted="false">"जब अनुप्रयोग पृष्ठभूमि में हो तो रेडियो बजाना जारी रखता है"</string>
+    <string name="message_096" formatted="false">"पिछला स्टेशन"</string>
+    <string name="message_097" formatted="false">"रोकें"</string>
+    <string name="message_098" formatted="false">"चलाएँ"</string>
+    <string name="message_099" formatted="false">"अगला स्टेशन"</string>
+    <string name="message_100" formatted="false">"बंद करें"</string>
+    <string name="message_101" formatted="false">"रेडियो बैकग्राउंड में चल रहा है"</string>
+    <string name="message_102" formatted="false">"रेडियो का प्लेबैक रोका गया है"</string>
+    <string name="message_103" formatted="false">"रेडियो उपकरण जुड़ा है"</string>
+    <string name="message_104" formatted="false">"रेडियो से कनेक्शन टूटा"</string>
+    <string name="message_105" formatted="false">"रेडियो फिर से प्रारंभ हो रहा है"</string>
+    <string name="message_106" formatted="false">"रेडियो ने नियंत्रण इंटरफेस प्रदान नहीं किया"</string>
+    <string name="message_107" formatted="false">"मूल रेडियो ट्यूनर सेवा नहीं मिली"</string>
+    <string name="message_108" formatted="false">"फर्मवेयर ने रेडियो तक पहुँच को अवरुद्ध किया"</string>
+    <string name="message_109" formatted="false">"रेडियो उपलब्ध नहीं है"</string>
+    <string name="message_110" formatted="false">"रेडियो कनेक्ट नहीं है"</string>
+    <string name="message_111" formatted="false">"रेडियो को नियंत्रित करने में अक्षम"</string>
+    <string name="message_112" formatted="false">"अवैध रेडियो आवृत्ति"</string>
+    <string name="message_113" formatted="false">"चयनित रेडियो बैंड खोलने में अक्षम"</string>
+    <string name="message_114" formatted="false">"रेडियो स्थिति पढ़ने में अक्षम"</string>
+    <string name="message_115" formatted="false">"स्टेशन सूची"</string>
+    <string name="message_116" formatted="false">"पसंदीदा"</string>
+    <string name="message_117" formatted="false">"अभी कोई स्टेशन नहीं मिला"</string>
+    <string name="message_118" formatted="false">"अभी कोई पसंदीदा स्टेशन नहीं है"</string>
+    <string name="station_logo_library">"अंतर्निर्मित लोगो (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG, WebP · उदाहरण: 400 × 240 px"</string>
+    <string name="support_log_saved">"समर्थन लॉग सहेजा गया है. आप फ़ाइल को डेवलपर को भेज सकते हैं."</string>
+    <string name="support_log_save_failed">"समर्थन लॉग को सहेजने में अक्षम"</string>
+    <string name="support_log_export">"सहायता लॉग एक्सपोर्ट करें"</string>
+    <string name="support_log_title">"सहायता लॉग"</string>
+    <string name="support_log_description">"फ़ाइल में संस्करण, रेडियो प्रोफ़ाइल, ट्यूनिंग आज्ञाएं, तकनीकी स्थिति और ऐप क्रैश होने की जगह के विवरण शामिल हैं। इसमें कोई नाम, स्थान डेटा या पूर्ण एंड्रॉइड लॉग नहीं है। आप फ़ाइल को कहाँ सहेजना है और इसे किसको भेजना है इसका निर्णय लेते हैं."</string>
+    <string name="support_log_picker_unavailable">"दस्तावेज़ चुनने का विकल्प उपलब्ध नहीं है"</string>
+    <string name="reglink_pause_stock">"प्लेबैक ठहराने के लिए मूल रेडियो नियंत्रण का उपयोग करें."</string>
+    <string name="reglink_pause_unavailable">"इस Reglink परीक्षण में पॉज़ की सुविधा उपलब्ध नहीं है। मूल रेडियो के कंट्रोल इस्तेमाल करें।"</string>
+    <string name="reglink_start_stock">"मूल रेडियो अनुप्रयोग को पहले प्रारंभ करें और इसे पृष्ठभूमि में चलने दें."</string>
+    <string name="language_automatic">"स्वचालित"</string>
+</resources>

@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">"Mga alternatibong frequency (AF)"</string>
+    <string name="af_hint">"Awtomatikong lumipat sa mas malakas na FM frequency ng parehong istasyon."</string>
+    <string name="af_factory">"Buksan ang orihinal na radyo para ayusin ang AF."</string>
+    <string name="af_failed">"Hindi nakumpirma ng radyo ang setting ng AF."</string>
+    <string name="backend_feature_unverified">"Ang tampok na ito ay hindi na-verify para sa orihinal na radio app."</string>
+    <string name="backend_unrecognized">"Hindi pa sinusuportahan ng Radio+ ang kasalukuyang firmware ng radyo. Maaari mong iulat sa GitHub ang modelo ng device at bersyon ng firmware."</string>
+    <string name="backend_awaiting">"Hinihintay ang koneksyon sa orihinal na app ng radyo"</string>
+    <string name="backend_control_prefix">"Kontrol ng radyo: "</string>
+    <string name="backend_band_failed">"Hindi mapili ang banda ng radyo"</string>
+    <string name="settings_toggle_on">"Bukas"</string>
+    <string name="settings_toggle_off">"Patay"</string>
+    <string name="settings_more_info">"Higit pang impormasyon"</string>
+    <string name="settings_sensitivity_requirement">"Mababago lang ang sensitibidad ng paghahanap kung sinusuportahan ng nakakonektang radyo ang LOCAL/DX. Kung hindi, hindi magbabago ang mga setting."</string>
+    <string name="settings_steering">"Mga pindutan sa manibela"</string>
+    <string name="settings_steering_hint">"Opsyonal na kontrol gamit ang mga pindutan habang nakikita ang Radio+."</string>
+    <string name="steering_service_name">"Radio+ · Mga pindutan sa manibela"</string>
+    <string name="steering_open_settings">"Buksan ang mga setting ng Android"</string>
+    <string name="steering_settings_unavailable">"Buksan ang Accessibility sa mga setting ng Android."</string>
+    <string name="steering_permission_description">"Kung ang orihinal na radyo ang tumutugon sa mga pindutan sa manibela, i-on ang serbisyo ng Radio+ sa mga setting ng Accessibility ng Android. Opsyonal ang serbisyong ito. Susunod, nakaraan, mute at play lang ang pinoproseso nito habang nakikita ang Radio+ sa screen. Hindi nito binabasa ang screen o ang tina-type mo. Hindi nito kinokontrol ang ibang app o ang mga pindutan ng volume. Hindi nito maililipat ang mga utos na hinaharang ng firmware ng sasakyan. Sa Android 13, maaaring kailanganin munang payagan ang mga pinaghihigpitang setting sa menu ng impormasyon ng app. I-on lang ang serbisyong ito kapag nakaparada ang sasakyan."</string>
+    <string name="settings_close">"Isara"</string>
+    <string name="settings_radio">"Radyo"</string>
+    <string name="settings_general">"Pangkalahatan"</string>
+    <string name="settings_playback">"Pag-play at pagtono"</string>
+    <string name="settings_playback_hint">"Piliin kung paano sisimulan ang radyo at hahanapin ang mga istasyon."</string>
+    <string name="settings_auto_start_hint">"Simulan ang Radio+ kapag binuksan o ginising ang device."</string>
+    <string name="settings_radio_text">"Ipakita ang RDS RadioText"</string>
+    <string name="settings_radio_text_hint">"Lalabas ang teksto kung sinusuportahan ito ng radyo at ipinapadala ito ng istasyon."</string>
+    <string name="settings_general_hint">"Iangkop ang app sa gusto mo."</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"Awtomatikong simula"</string>
+    <string name="settings_language">"Wika"</string>
+    <string name="settings_sensitivity">"Sensitibidad sa paghahanap"</string>
+    <string name="settings_local">"Malakas na signal lang"</string>
+    <string name="settings_dx">"Pati mahinang signal"</string>
+    <string name="settings_unknown">"Hindi magagamit"</string>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"Wala pang nakitang istasyon\nPagtono → Awtomatikong paghahanap"</string>
+    <string name="favorites_empty">"Wala pang paborito\nPindutin nang matagal ang isang istasyon sa listahan at piliin ang Idagdag sa mga paborito."</string>
+    <string name="content_edit">"Palitan ang pangalan ng istasyon"</string>
+    <string name="content_delete">"Alisin sa mga paborito"</string>
+    <string name="content_add_favorite">"Idagdag sa mga paborito"</string>
+    <string name="content_remove_favorite">"Alisin sa mga paborito"</string>
+    <string name="content_seek_down">"Hanapin ang susunod na istasyon sa mas mababang frequency"</string>
+    <string name="content_seek_up">"Hanapin ang susunod na istasyon sa mas mataas na frequency"</string>
+    <string name="content_more">"Ipakita ang mga setting ng radyo"</string>
+    <string name="content_previous_favorite">"Nakaraang paboritong istasyon"</string>
+    <string name="content_next_favorite">"Susunod na paboritong istasyon"</string>
+    <string name="station_waiting">"Pumili ng istasyon"</string>
+    <string name="service_ready">"Dito lalabas ang impormasyon tungkol sa istasyon at kanta"</string>
+    <string name="action_auto_store">"Pagtono"</string>
+    <string name="content_tuning">"Piliin ang awtomatikong paghahanap o manu-manong pagtono"</string>
+    <string name="tuning_automatic">"Awtomatikong paghahanap"</string>
+    <string name="tuning_manual">"Manu-manong pagtono"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"Palitan ang banda · %1$s"</string>
+    <string name="action_stations">"Mga istasyon"</string>
+    <string name="action_saved">"Paborito"</string>
+    <string name="action_setup">"Mga setting"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"Mga istasyon · %1$d/%2$d"</string>
+    <string name="widget_name">"Radio+ · Mga istasyon"</string>
+    <string name="widget_description">"Pumili ng paborito o istasyon mula sa listahan sa home screen."</string>
+    <string name="widget_configure_title">"Piliin ang nilalaman ng widget"</string>
+    <string name="widget_configure_description">"Maaari kang pumili ng iba’t ibang nilalaman para sa bawat Radio+ widget."</string>
+    <string name="widget_favorites">"Paborito"</string>
+    <string name="widget_station_list">"Listahan ng istasyon"</string>
+    <string name="widget_cancel">"Kanselahin"</string>
+    <string name="content_previous_station">"Nakaraang istasyon"</string>
+    <string name="content_next_station">"Susunod na istasyon"</string>
+    <string name="settings_back">"← Bumalik"</string>
+    <string name="settings_navigate_back">"Bumalik"</string>
+    <string name="settings_about">"Tungkol sa app"</string>
+    <string name="about_title">"Tungkol sa Radio+"</string>
+    <string name="about_version">"Bersyon %1$s"</string>
+    <string name="about_open_github">"Buksan ang GitHub"</string>
+    <string name="about_free">"Libre ang Radio+."</string>
+    <string name="about_support">"Gusto mo ba ang Radio+? Kung nais mong suportahan ang pagbuo nito, maaari mong ilibre ng kape ang developer sa Ko-fi."</string>
+    <string name="about_open_kofi">"Buksan ang Ko-fi"</string>
+    <string name="about_browser_unavailable">"Hindi ma-access ang link. Tingnan kung naka-install ang isang browser."</string>
+    <string name="wheel_field_start">"Mag-record sa screen ng radyo (60 s)"</string>
+    <string name="wheel_field_stop">"Ihinto ang pag-record sa screen ng radyo"</string>
+    <string name="wheel_field_help">"Iparada muna ang sasakyan. Pindutin ang Susunod o Nakaraan sa mga paborito o listahan ng istasyon. Mananatili sa memorya ang 60 segundong tala hanggang sa susunod na pagsubok. Bago isara ang Radio+, i-save ito sa\nMga setting → Pangkalahatan → Paglutas ng problema → I-export ang log ng suporta"</string>
+    <string name="help_title">"Paglutas ng problema"</string>
+    <string name="help_hint">"Pagsubok ng mga pindutan at impormasyon tungkol sa radyo."</string>
+    <string name="help_device">"Impormasyon sa radyo"</string>
+    <string name="help_unknown_radio">"Hindi nakilala ang orihinal na app ng radyo."</string>
+    <string name="help_restore">"Hilingin muli ang kontrol kung ibang player ang tumutugon sa mga pindutan sa manibela."</string>
+    <string name="steering_restore_route">"Ibalik ang mga kontrol sa manibela"</string>
+    <string name="steering_restore_requested">"Hiniling ang kontrol. Subukan ang pindutang Susunod sa manibela."</string>
+    <string name="steering_restore_unavailable">"Paandarin ang radyo at subukang muli."</string>
+    <string name="steering_automatic_hint">"Karaniwang gumagana ang mga pindutan sa manibela sa pamamagitan ng mga kontrol ng media ng Android. Sa Junsun V7 na sinubukan, gumana ang mga ito kahit walang serbisyo ng Accessibility. I-on lang ang opsyonal na serbisyong ito kung hindi gumagana ang mga pindutan sa iyong radyo."</string>
+    <string name="steering_test_buttons">"Subukan ang mga pindutan"</string>
+    <string name="steering_test_title">"Pagsubok ng mga pindutan sa manibela"</string>
+    <string name="steering_test_instructions">"Iparada muna ang sasakyan. Simulan ang 30 segundong pagsubok, saka pindutin ang Susunod at Nakaraan sa manibela. Mga code ng pindutan at teknikal na kalagayan lang ang makikita. Walang file na ise-save o ia-upload. Kunan ng litrato ang resulta."</string>
+    <string name="steering_test_start">"Simulan ang pagsubok (30 s)"</string>
+    <string name="steering_test_previous">"Subukan ang nakaraang button"</string>
+    <string name="steering_test_next">"Subukan ang susunod na button"</string>
+    <string name="steering_test_recording">"Pag-record sa memorya"</string>
+    <string name="steering_test_stopped">"Itinigil ang pag-record"</string>
+    <string name="steering_test_unknown_target">"Hindi alam kung aling app ang tatanggap ng mga utos sa media. Maaaring walang kontrol kahit aktibo ang session."</string>
+    <string name="reglink_wheel_seek">"Orihinal na paghahanap ng istasyon ng radyo (default)"</string>
+    <string name="reglink_wheel_list">"Gamitin ang napiling listahan sa Radio+ (eksperimental)"</string>
+    <string name="message_000" formatted="false">"Aking istasyon"</string>
+    <string name="message_001" formatted="false">"Pangalanan "</string>
+    <string name="message_002" formatted="false">"Walang laman"</string>
+    <string name="message_003" formatted="false">", paborito."</string>
+    <string name="message_004" formatted="false">", wala sa mga paborito."</string>
+    <string name="message_005" formatted="false">" I-tap upang makinig at pangalanan ang istasyon."</string>
+    <string name="message_006" formatted="false">" Pindutin nang matagal para i-edit."</string>
+    <string name="message_007" formatted="false">"Na-save ang pasadyang logo"</string>
+    <string name="message_008" formatted="false">"Hindi maaaring gamitin ang imahe na ito bilang isang logo"</string>
+    <string name="message_009" formatted="false">"Wala pang paborito"</string>
+    <string name="message_010" formatted="false">"LOCAL · Malakas na signal lang"</string>
+    <string name="message_011" formatted="false">"DX · Pati mahinang signal"</string>
+    <string name="message_012" formatted="false">"Sensitibidad sa paghahanap"</string>
+    <string name="message_013" formatted="false">"Isara"</string>
+    <string name="settings_auto_start_enabled">"Awtomatikong simula · Bukas"</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"Awtomatikong simula · Bukas\nIwanang blangko ang startup app sa mga setting ng Junsun. (Empty)"</string>
+    <string name="settings_auto_start_disabled" formatted="false">"Awtomatikong simula · Patay"</string>
+    <string name="message_016" formatted="false">"Wika"</string>
+    <string name="message_017" formatted="false">"Kanselahin"</string>
+    <string name="message_018" formatted="false">"Pagtatapos ng listahan ng istasyon ng radyo…"</string>
+    <string name="message_019" formatted="false">"Pag-stop ng awtomatikong paghahanap…"</string>
+    <string name="message_020" formatted="false">"I-stop ang awtomatikong paghahanap"</string>
+    <string name="message_021" formatted="false">"Itigil ang pagpapangalan"</string>
+    <string name="message_022" formatted="false">"Ang mga istasyon na na-tune ay nai-save sa listahan ng istasyon."</string>
+    <string name="message_023" formatted="false">"LOCAL · Malakas na signal lang"</string>
+    <string name="message_024" formatted="false">"◀  Mas mababa"</string>
+    <string name="message_025" formatted="false">"Mas mataas  ▶"</string>
+    <string name="message_026" formatted="false">"Naghahanap sa mas mababang frequency…"</string>
+    <string name="message_027" formatted="false">"Naghahanap sa mas mataas na frequency…"</string>
+    <string name="message_028" formatted="false">"Manu-manong pagtono"</string>
+    <string name="message_029" formatted="false">"Itutok"</string>
+    <string name="message_030" formatted="false">"Hintaying lumabas ang impormasyon ng radyo"</string>
+    <string name="message_031" formatted="false">"Pagtono "</string>
+    <string name="message_032" formatted="false">"Naghahanap ng istasyon…"</string>
+    <string name="message_033" formatted="false">"Nakatono • "</string>
+    <string name="message_034" formatted="false">"Walang pangalan sa RDS. Makinig para suriin ang signal."</string>
+    <string name="message_035" formatted="false">"Idinagdag sa listahan ng istasyon"</string>
+    <string name="message_036" formatted="false">"Na-update ang listahan ng istasyon"</string>
+    <string name="message_037" formatted="false">"FM · 87.5–108.0 MHz · 100 kHz"</string>
+    <string name="message_038" formatted="false">"AM · 522–1620 kHz · 9 kHz"</string>
+    <string name="message_039" formatted="false">"Hindi tumutugon ang radyo. Hindi nagbago ang frequency."</string>
+    <string name="message_040" formatted="false">"Hindi tumutugon ang radyo. Subukan muli."</string>
+    <string name="message_041" formatted="false">"Hindi tumutugon ang radyo. Hindi nagsimula ang awtomatikong paghahanap."</string>
+    <string name="message_042" formatted="false">"Hindi nagsimula ang awtomatikong paghahanap"</string>
+    <string name="message_043" formatted="false">"Sinusuri ang buong saklaw ng frequency…"</string>
+    <string name="message_044" formatted="false">"Itinigil ang awtomatikong paghahanap bago ito nagsimula"</string>
+    <string name="message_045" formatted="false">"Itinigil ang paghahanap • Na-save: %d • Bago: %d"</string>
+    <string name="message_046" formatted="false">"Pinapangalanan ang mga istasyon %d/%d…"</string>
+    <string name="message_047" formatted="false">"Itinigil ang pagpapangalan sa mga istasyon"</string>
+    <string name="message_048" formatted="false">"Itinigil ang pagpapangalan. Na-save ang mga nahanap na istasyon."</string>
+    <string name="message_049" formatted="false">"Tapos na ang paghahanap • Mga istasyon: %d • Bago: %d"</string>
+    <string name="message_050" formatted="false">"Tapos na ang paghahanap. Hindi mabasa ang listahan ng istasyon."</string>
+    <string name="message_051" formatted="false">"Tapos na ang paghahanap • Walang nakitang istasyon"</string>
+    <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Halimbawa: 101.7)"</string>
+    <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
+    <string name="message_054" formatted="false">"Listahan ng istasyon"</string>
+    <string name="message_055" formatted="false">"Walang naka-save na istasyon. Magsimula muna ng awtomatikong paghahanap."</string>
+    <string name="message_056" formatted="false">"Hindi wasto ang naka-save na frequency ng istasyon"</string>
+    <string name="message_057" formatted="false">"Palitan ang pangalan ng istasyon"</string>
+    <string name="message_058" formatted="false">"Alisin sa mga paborito"</string>
+    <string name="message_059" formatted="false">"Idagdag sa mga paborito"</string>
+    <string name="message_060" formatted="false">"Palitan ang pangalan"</string>
+    <string name="message_061" formatted="false">"Baguhin ang logo"</string>
+    <string name="message_062" formatted="false">"Ayusin ang pagkakasunod ng mga paborito"</string>
+    <string name="message_063" formatted="false">"Ayusin ang pagkakasunod ng mga istasyon"</string>
+    <string name="message_064" formatted="false">"Naidagdag sa mga paborito"</string>
+    <string name="message_065" formatted="false">"Inalis sa mga paborito"</string>
+    <string name="message_066" formatted="false">"Logo ng istasyon"</string>
+    <string name="message_067" formatted="false">"Pumili ng isang pasadyang logo mula sa device…"</string>
+    <string name="message_068" formatted="false">"Alisin ang logo"</string>
+    <string name="message_069" formatted="false">"Awtomatikong logo batay sa pangalan ng istasyon"</string>
+    <string name="message_070" formatted="false">"Inalis ang logo"</string>
+    <string name="message_071" formatted="false">"Naka-on ang awtomatikong logo"</string>
+    <string name="message_072" formatted="false">"Napalitan ang logo"</string>
+    <string name="message_073" formatted="false">"Walang app para pumili ng larawan sa device"</string>
+    <string name="message_074" formatted="false">"Alisin ang istasyong ito sa mga paborito?"</string>
+    <string name="message_075" formatted="false">"Burahin"</string>
+    <string name="message_076" formatted="false">"Halimbawa: Radio Nova"</string>
+    <string name="message_077" formatted="false">"I-save"</string>
+    <string name="message_078" formatted="false">"Ilagay ang pangalan ng istasyon"</string>
+    <string name="message_079" formatted="false">"Tumigil ang awtomatikong paghahanap nang maputol ang koneksyon sa radyo"</string>
+    <string name="message_080" formatted="false">"Pumili ng istasyon"</string>
+    <string name="message_081" formatted="false">"Handa"</string>
+    <string name="message_082" formatted="false">"Handa para sa awtomatikong paghahanap"</string>
+    <string name="message_083" formatted="false">"Awtomatikong paghahanap"</string>
+    <string name="message_084" formatted="false">"Nagsa-scan"</string>
+    <string name="message_085" formatted="false">"Naghahanap"</string>
+    <string name="message_086" formatted="false">"Pinapatugtog"</string>
+    <string name="message_087" formatted="false">"Naghahanap ng mga istasyon…"</string>
+    <string name="message_088" formatted="false">"I-drag upang muling ayusin ang mga istasyon"</string>
+    <string name="message_089" formatted="false">"Na-save ang pagkakasunod ng mga istasyon"</string>
+    <string name="message_090" formatted="false">"Mode ng preview"</string>
+    <string name="message_091" formatted="false">"Paborito"</string>
+    <string name="message_092" formatted="false">"Mga paboritong istasyon na nai-save sa Radio+"</string>
+    <string name="message_093" formatted="false">"Lahat ng nahanap na istasyon"</string>
+    <string name="message_094" formatted="false">"Pagpapatugtog ng radyo sa background"</string>
+    <string name="message_095" formatted="false">"Patuloy na tumutugtog ang radyo kapag nasa background ang app"</string>
+    <string name="message_096" formatted="false">"Nakaraang istasyon"</string>
+    <string name="message_097" formatted="false">"I-pause"</string>
+    <string name="message_098" formatted="false">"I-play"</string>
+    <string name="message_099" formatted="false">"Susunod na istasyon"</string>
+    <string name="message_100" formatted="false">"Ihinto"</string>
+    <string name="message_101" formatted="false">"Tumutugtog ang radyo sa background"</string>
+    <string name="message_102" formatted="false">"Naka-pause ang radyo"</string>
+    <string name="message_103" formatted="false">"Nakakonekta ang radyo"</string>
+    <string name="message_104" formatted="false">"Naputol ang koneksyon sa radyo"</string>
+    <string name="message_105" formatted="false">"Nagre-restart ang radyo"</string>
+    <string name="message_106" formatted="false">"Walang ibinigay na interface para kontrolin ang radyo"</string>
+    <string name="message_107" formatted="false">"Hindi nakita ang orihinal na serbisyo ng tuner ng radyo"</string>
+    <string name="message_108" formatted="false">"Hinarang ng firmware ang access sa radyo"</string>
+    <string name="message_109" formatted="false">"Hindi magamit ang radyo"</string>
+    <string name="message_110" formatted="false">"Hindi nakakonekta ang radyo"</string>
+    <string name="message_111" formatted="false">"Hindi makontrol ang radyo"</string>
+    <string name="message_112" formatted="false">"Hindi wastong radio frequency"</string>
+    <string name="message_113" formatted="false">"Hindi mabuksan ang napiling banda ng radyo"</string>
+    <string name="message_114" formatted="false">"Hindi mabasa ang katayuan ng radyo"</string>
+    <string name="message_115" formatted="false">"LISTAHAN NG ISTASYON"</string>
+    <string name="message_116" formatted="false">"PABORITO"</string>
+    <string name="message_117" formatted="false">"Wala pang nakitang istasyon"</string>
+    <string name="message_118" formatted="false">"Wala pang paborito"</string>
+    <string name="station_logo_library">"Mga kasamang logo (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG, WebP · Halimbawa: 400 × 240 px"</string>
+    <string name="support_log_saved">"Na-save ang log ng suporta. Maaari mo itong ipadala sa developer."</string>
+    <string name="support_log_save_failed">"Hindi mai-save ang log ng suporta"</string>
+    <string name="support_log_export">"I-export ang log ng suporta"</string>
+    <string name="support_log_title">"Log ng suporta"</string>
+    <string name="support_log_description">"Kasama sa file ang bersyon, profile ng radyo, mga utos sa pagtono, teknikal na katayuan at mga bahagi ng code kung saan nag-crash ang app. Walang pangalan, lokasyon o buong log ng Android. Ikaw ang pipili kung saan ito ise-save at kung kanino ipapadala."</string>
+    <string name="support_log_picker_unavailable">"Hindi magagamit ang tagapili ng dokumento"</string>
+    <string name="reglink_pause_stock">"Gumamit ng orihinal na radio controls upang i-pause ang playback."</string>
+    <string name="reglink_pause_unavailable">"Walang pause sa pagsubok na ito ng Reglink. Gamitin ang mga kontrol ng orihinal na radyo."</string>
+    <string name="reglink_start_stock">"Buksan muna ang orihinal na app ng radyo at hayaan itong gumana sa background."</string>
+    <string name="language_automatic">"Awtomatiko"</string>
+</resources>

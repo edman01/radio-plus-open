@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">"Алтернативни честоти (AF)"</string>
+    <string name="af_hint">"Автоматично преминаване на по-силна FM честота на същата станция."</string>
+    <string name="af_factory">"Отворете фабричното радио, за да настроите AF."</string>
+    <string name="af_failed">"Радиото не потвърди настройката за AF."</string>
+    <string name="backend_feature_unverified">"Тази функция не е проверена за оригиналното приложение радио."</string>
+    <string name="backend_unrecognized">"Radio+ все още не поддържа този фърмуер. Можете да изпратите модела на устройството и версията на фърмуера в GitHub."</string>
+    <string name="backend_awaiting">"Чакане за връзка с оригиналното радио приложение"</string>
+    <string name="backend_control_prefix">"Управление на радиото: "</string>
+    <string name="backend_band_failed">"Не е възможно да изберете радиочестотната лента"</string>
+    <string name="settings_toggle_on">"Вкл."</string>
+    <string name="settings_toggle_off">"Изкл."</string>
+    <string name="settings_more_info">"Повече информация"</string>
+    <string name="settings_sensitivity_requirement">"Ако радиото не поддържа LOCAL/DX или не е свързано, чувствителността на търсенето не може да се променя."</string>
+    <string name="settings_steering">"Бутони на волана"</string>
+    <string name="settings_steering_hint">"Опционално управление на бутоните, когато се вижда Radio+."</string>
+    <string name="steering_service_name">"Radio+ · Бутони на волана"</string>
+    <string name="steering_open_settings">"Отвори настройките на Android"</string>
+    <string name="steering_settings_unavailable">"Отворете Достъпност в настройките на Android."</string>
+    <string name="steering_permission_description">"Ако фабричното радио реагира на бутоните на волана, включете услугата на Radio+ в настройките за достъпност на Android. Тя е по избор и обработва само бутоните за следваща и предишна станция и за заглушаване или пускане на звука, докато Radio+ е на екрана. Не чете екрана или въведения текст и не управлява други приложения или силата на звука. Не може да пренасочва бутони, прихванати от фърмуера на автомобила. При Android 13 може първо да се наложи да разрешите ограничените настройки от менюто с информация за приложението. Включвайте услугата само когато автомобилът е паркиран."</string>
+    <string name="settings_close">"Затвори"</string>
+    <string name="settings_radio">"Радио"</string>
+    <string name="settings_general">"Общи"</string>
+    <string name="settings_playback">"Възпроизвеждане и настройка"</string>
+    <string name="settings_playback_hint">"Изберете как радиото да стартира и търси станции."</string>
+    <string name="settings_auto_start_hint">"Стартирай Radio+ при включване или събуждане на устройството."</string>
+    <string name="settings_radio_text">"Показвай RDS RadioText"</string>
+    <string name="settings_radio_text_hint">"Текстът се появява, ако радиото го поддържа и станцията го излъчва."</string>
+    <string name="settings_general_hint">"Персонализирайте приложението."</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"Автостарт"</string>
+    <string name="settings_language">"Език"</string>
+    <string name="settings_sensitivity">"Чувствителност"</string>
+    <string name="settings_local">"Само силни станции"</string>
+    <string name="settings_dx">"И слаби станции"</string>
+    <string name="settings_unknown">"Недостъпно"</string>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"Няма намерени станции\nНастройка → Автоматично търсене"</string>
+    <string name="favorites_empty">"Все още няма любими\nНатиснете и задръжте станция в списъка и изберете опцията да я добавите към предпочитаните."</string>
+    <string name="content_edit">"Преименувай станцията"</string>
+    <string name="content_delete">"Премахни от любими"</string>
+    <string name="content_add_favorite">"Добави в любими"</string>
+    <string name="content_remove_favorite">"Премахни от любими"</string>
+    <string name="content_seek_down">"Търсене на следващата радиостанция с по-ниска честота"</string>
+    <string name="content_seek_up">"Търсене на следващата радиостанция с по-висока честота"</string>
+    <string name="content_more">"Показване на настройките на радиото"</string>
+    <string name="content_previous_favorite">"Предишна любима станция"</string>
+    <string name="content_next_favorite">"Следваща любима станция"</string>
+    <string name="station_waiting">"Изберете станция"</string>
+    <string name="service_ready">"Тук ще се появи информация за станцията и песента"</string>
+    <string name="action_auto_store">"Настройка"</string>
+    <string name="content_tuning">"Изберете автоматично търсене или ръчна настройка"</string>
+    <string name="tuning_automatic">"Автоматично търсене"</string>
+    <string name="tuning_manual">"Ръчна настройка"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"Смяна на обхвата · %1$s"</string>
+    <string name="action_stations">"Станции"</string>
+    <string name="action_saved">"Любими"</string>
+    <string name="action_setup">"Настройки"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"Станции · %1$d/%2$d"</string>
+    <string name="widget_name">"Radio+ · Станции"</string>
+    <string name="widget_description">"Изберете любима станция или станция от списъка на началния екран."</string>
+    <string name="widget_configure_title">"Избор на съдържание за уиджета"</string>
+    <string name="widget_configure_description">"Можете да изберете различно съдържание за всяка джаджа на Radio+."</string>
+    <string name="widget_favorites">"Любими"</string>
+    <string name="widget_station_list">"Списък със станции"</string>
+    <string name="widget_cancel">"Отказ"</string>
+    <string name="content_previous_station">"Предишна станция"</string>
+    <string name="content_next_station">"Следваща станция"</string>
+    <string name="settings_back">"← Назад"</string>
+    <string name="settings_navigate_back">"Назад"</string>
+    <string name="settings_about">"За приложението"</string>
+    <string name="about_title">"За Radio+"</string>
+    <string name="about_version">"Версия %1$s"</string>
+    <string name="about_open_github">"Отвори GitHub"</string>
+    <string name="about_free">"Radio+ е безплатно приложение."</string>
+    <string name="about_support">"Харесвате ли Radio+? Ако желаете да подкрепите разработката, можете да почерпите разработчика с кафе чрез Ko-fi."</string>
+    <string name="about_open_kofi">"Отвори Ko-fi"</string>
+    <string name="about_browser_unavailable">"Не може да отворите връзката. Проверете дали е инсталиран браузър."</string>
+    <string name="wheel_field_start">"Започнете записа на екрана на радиото (60 s)"</string>
+    <string name="wheel_field_stop">"Спиране на записа на екрана на радиото"</string>
+    <string name="wheel_field_help">"За да започнете теста, първо паркирайте. В „Любими“ или „Станции“ натиснете бутона за следваща или предишна станция. 60-секундният запис остава в паметта до нов тест. Преди да затворите Radio+, го запазете от\nНастройки → Общи → Отстраняване на проблеми → Експортирай дневника"</string>
+    <string name="help_title">"Отстраняване на проблеми"</string>
+    <string name="help_hint">"Тест на бутоните и информация за радиото."</string>
+    <string name="help_device">"Радио информация и съобщения"</string>
+    <string name="help_unknown_radio">"Оригиналното радио приложение не е разпознато."</string>
+    <string name="help_restore">"Помолете отново за управление, ако бутоните на волана управляват друг плейър."</string>
+    <string name="steering_restore_route">"Възстанови управлението с бутоните на волана"</string>
+    <string name="steering_restore_requested">"Поискан е контрол. Опитайте бутона „Следваща“ на волана."</string>
+    <string name="steering_restore_unavailable">"Стартирайте възпроизвеждането на радиото и опитайте отново."</string>
+    <string name="steering_automatic_hint">"Бутоните на волана обикновено работят автоматично чрез управлението на мултимедията в Android. При тествания Junsun V7 работят без тази услуга за достъпност. Активирайте я само ако бутоните не работят."</string>
+    <string name="steering_test_buttons">"Тествайте бутоните"</string>
+    <string name="steering_test_title">"Тест на бутоните на волана"</string>
+    <string name="steering_test_instructions">"За да започнете теста, първо паркирайте. Стартирайте 30-секундния тест и натиснете двата бутона на волана за смяна на станцията. Показват се само кодовете на бутоните и техническото състояние. Не се записват или изпращат файлове. Снимайте резултата."</string>
+    <string name="steering_test_start">"Стартиране на теста (30 s)"</string>
+    <string name="steering_test_previous">"Тестване на предишния бутон"</string>
+    <string name="steering_test_next">"Тестване на следващия бутон"</string>
+    <string name="steering_test_recording">"Запис в паметта"</string>
+    <string name="steering_test_stopped">"Записването е спряно"</string>
+    <string name="steering_test_unknown_target">"Целта на системния бутон за мултимедия е неизвестна. Активната сесия не гарантира контрол."</string>
+    <string name="reglink_wheel_seek">"Оригинално търсене на радиостанция (по подразбиране)"</string>
+    <string name="reglink_wheel_list">"Използвайте избрания списък с Radio+ (експериментален)"</string>
+    <string name="message_000" formatted="false">"Моята станция"</string>
+    <string name="message_001" formatted="false">"Преименувай "</string>
+    <string name="message_002" formatted="false">"Празна"</string>
+    <string name="message_003" formatted="false">", Любима станция."</string>
+    <string name="message_004" formatted="false">", Не е в любими."</string>
+    <string name="message_005" formatted="false">" Докоснете, за да слушате и да дадете име на станцията."</string>
+    <string name="message_006" formatted="false">" Натиснете и задръжте, за да редактирате."</string>
+    <string name="message_007" formatted="false">"Персонализирано лого запазено"</string>
+    <string name="message_008" formatted="false">"Не може да използвате това изображение като лого"</string>
+    <string name="message_009" formatted="false">"Все още няма любими"</string>
+    <string name="message_010" formatted="false">"LOCAL · Само силни станции"</string>
+    <string name="message_011" formatted="false">"DX · И слаби станции"</string>
+    <string name="message_012" formatted="false">"Чувствителност"</string>
+    <string name="message_013" formatted="false">"Затвори"</string>
+    <string name="settings_auto_start_enabled">"Автостарт · Вкл."</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"Автостарт · Вкл.\nВ настройките на Junsun задайте „Празно“ за приложението при стартиране. (Empty)"</string>
+    <string name="settings_auto_start_disabled" formatted="false">"Автостарт · Изкл."</string>
+    <string name="message_016" formatted="false">"Език"</string>
+    <string name="message_017" formatted="false">"Отказ"</string>
+    <string name="message_018" formatted="false">"Завършване на списъка с радиостанции…"</string>
+    <string name="message_019" formatted="false">"Спиране на автоматичното търсене…"</string>
+    <string name="message_020" formatted="false">"Спиране на автоматичното търсене"</string>
+    <string name="message_021" formatted="false">"Спри задаването на имена"</string>
+    <string name="message_022" formatted="false">"Настроените станции се записват в списъка с станции."</string>
+    <string name="message_023" formatted="false">"LOCAL · Само силни станции"</string>
+    <string name="message_024" formatted="false">"◀  Търсене на по-ниски честоти"</string>
+    <string name="message_025" formatted="false">"Търсене на по-високи честоти  ▶"</string>
+    <string name="message_026" formatted="false">"Търсене на по-ниска честота…"</string>
+    <string name="message_027" formatted="false">"Търсене на по-висока честота…"</string>
+    <string name="message_028" formatted="false">"Ръчна настройка"</string>
+    <string name="message_029" formatted="false">"Настрой"</string>
+    <string name="message_030" formatted="false">"Изчакайте да се зареди информацията за радиото"</string>
+    <string name="message_031" formatted="false">"Настройка "</string>
+    <string name="message_032" formatted="false">"Търсене на радиостанция…"</string>
+    <string name="message_033" formatted="false">"Настроено • "</string>
+    <string name="message_034" formatted="false">"Няма RDS име. Проверете приема на слух."</string>
+    <string name="message_035" formatted="false">"Добавено към списъка със станции"</string>
+    <string name="message_036" formatted="false">"Списък на станциите актуализиран"</string>
+    <string name="message_037" formatted="false">"FM · 87.5–108.0 MHz · 100 kHz"</string>
+    <string name="message_038" formatted="false">"AM · 522–1620 kHz · 9 kHz"</string>
+    <string name="message_039" formatted="false">"Радиото не отговаря, честотата не е променена."</string>
+    <string name="message_040" formatted="false">"Радиото не отговаря, опитайте отново."</string>
+    <string name="message_041" formatted="false">"Радиото не отговаря. Автоматичното търсене не започна."</string>
+    <string name="message_042" formatted="false">"Не можа да стартира автоматичното търсене"</string>
+    <string name="message_043" formatted="false">"Търсене в целия честотен диапазон…"</string>
+    <string name="message_044" formatted="false">"Автоматичното търсене беше отменено преди да започне"</string>
+    <string name="message_045" formatted="false">"Търсенето е спряно • Запазени: %d • Нови: %d"</string>
+    <string name="message_046" formatted="false">"Задаване на имена на станции %d/%d…"</string>
+    <string name="message_047" formatted="false">"Именуването на станциите е спряно"</string>
+    <string name="message_048" formatted="false">"Задаването на имена спря. Намерените станции са запазени."</string>
+    <string name="message_049" formatted="false">"Търсенето е завършено • Станции: %d • Нови: %d"</string>
+    <string name="message_050" formatted="false">"Търсенето завърши. Списъкът със станции не може да бъде прочетен."</string>
+    <string name="message_051" formatted="false">"Търсенето е завършено • Няма намерени станции"</string>
+    <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Пример: 101.7)"</string>
+    <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
+    <string name="message_054" formatted="false">"Списък със станции"</string>
+    <string name="message_055" formatted="false">"Няма запазени станции. Стартирайте първо автоматично търсене."</string>
+    <string name="message_056" formatted="false">"Запазената честота на станцията е невалидна"</string>
+    <string name="message_057" formatted="false">"Преименувай станцията"</string>
+    <string name="message_058" formatted="false">"Премахни от любими"</string>
+    <string name="message_059" formatted="false">"Добави в любими"</string>
+    <string name="message_060" formatted="false">"Преименувай"</string>
+    <string name="message_061" formatted="false">"Промяна на лого"</string>
+    <string name="message_062" formatted="false">"Пренареждане на любимите станции"</string>
+    <string name="message_063" formatted="false">"Пренареждане на радиостанции"</string>
+    <string name="message_064" formatted="false">"Добавен към любими"</string>
+    <string name="message_065" formatted="false">"Премахнат от любими"</string>
+    <string name="message_066" formatted="false">"Лого на станцията"</string>
+    <string name="message_067" formatted="false">"Изберете персонализирано лого от устройството…"</string>
+    <string name="message_068" formatted="false">"Премахване на лого"</string>
+    <string name="message_069" formatted="false">"Автоматично лого на базата на името на станцията"</string>
+    <string name="message_070" formatted="false">"Логото е премахнато"</string>
+    <string name="message_071" formatted="false">"Автоматично лого разрешено"</string>
+    <string name="message_072" formatted="false">"Логото е променено"</string>
+    <string name="message_073" formatted="false">"Не е намерен селектор на изображения на устройството"</string>
+    <string name="message_074" formatted="false">"Премахване на тази станция от любими?"</string>
+    <string name="message_075" formatted="false">"Изтрий"</string>
+    <string name="message_076" formatted="false">"Пример: Radio Nova"</string>
+    <string name="message_077" formatted="false">"Запази"</string>
+    <string name="message_078" formatted="false">"Въвеждане на име на радиостанция"</string>
+    <string name="message_079" formatted="false">"Автоматичното търсене е спряно поради загуба на връзка с радиото"</string>
+    <string name="message_080" formatted="false">"Изберете станция"</string>
+    <string name="message_081" formatted="false">"Готово"</string>
+    <string name="message_082" formatted="false">"Готов за автоматично търсене"</string>
+    <string name="message_083" formatted="false">"Автоматично търсене"</string>
+    <string name="message_084" formatted="false">"Търсене на станции"</string>
+    <string name="message_085" formatted="false">"Търсене на честота"</string>
+    <string name="message_086" formatted="false">"Възпроизвеждане"</string>
+    <string name="message_087" formatted="false">"Търсене на станции…"</string>
+    <string name="message_088" formatted="false">"Плъзнете, за да пренаредите станциите"</string>
+    <string name="message_089" formatted="false">"Редът на станциите е запазен"</string>
+    <string name="message_090" formatted="false">"Режим на преглед"</string>
+    <string name="message_091" formatted="false">"Любими"</string>
+    <string name="message_092" formatted="false">"Любими станции, запазени в Radio+"</string>
+    <string name="message_093" formatted="false">"Всички станции намерени"</string>
+    <string name="message_094" formatted="false">"Възпроизвеждане на радио във фонов режим"</string>
+    <string name="message_095" formatted="false">"Радиото продължава да играе, когато приложението е във фонов режим"</string>
+    <string name="message_096" formatted="false">"Предишна станция"</string>
+    <string name="message_097" formatted="false">"Пауза"</string>
+    <string name="message_098" formatted="false">"Пусни"</string>
+    <string name="message_099" formatted="false">"Следваща станция"</string>
+    <string name="message_100" formatted="false">"Спри"</string>
+    <string name="message_101" formatted="false">"Радиото свири във фонов режим"</string>
+    <string name="message_102" formatted="false">"Радиото е на пауза"</string>
+    <string name="message_103" formatted="false">"Свързано радио устройство"</string>
+    <string name="message_104" formatted="false">"Връзката с радиото е загубена"</string>
+    <string name="message_105" formatted="false">"Радиото се рестартира"</string>
+    <string name="message_106" formatted="false">"Радиото не предоставя интерфейс за управление"</string>
+    <string name="message_107" formatted="false">"Оригиналната услуга за радио тунер не е намерена"</string>
+    <string name="message_108" formatted="false">"Фърмуерът блокира достъпа до радиото"</string>
+    <string name="message_109" formatted="false">"Радиото е недостъпно"</string>
+    <string name="message_110" formatted="false">"Няма връзка с радиото"</string>
+    <string name="message_111" formatted="false">"Не мога да управлявам радиото"</string>
+    <string name="message_112" formatted="false">"Невалидна радиочестота"</string>
+    <string name="message_113" formatted="false">"Не може да се отвори избраната радиочестотна лента"</string>
+    <string name="message_114" formatted="false">"Не мога да прочета състоянието на радиото"</string>
+    <string name="message_115" formatted="false">"СПИСЪК СЪС СТАНЦИИ"</string>
+    <string name="message_116" formatted="false">"ЛЮБИМИ"</string>
+    <string name="message_117" formatted="false">"Няма намерени станции"</string>
+    <string name="message_118" formatted="false">"Все още няма любими"</string>
+    <string name="station_logo_library">"Вградени лога (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG, WebP · Пример: 400 × 240 px"</string>
+    <string name="support_log_saved">"Регистрационният файл за поддръжка е запазен. Можете да изпратите файла на разработчика."</string>
+    <string name="support_log_save_failed">"Не може да се запише регистрационния файл за поддръжка"</string>
+    <string name="support_log_export">"Експортирай дневника"</string>
+    <string name="support_log_title">"Дневник за поддръжка"</string>
+    <string name="support_log_description">"Файлът съдържа версията, профила на радиото, командите за настройка, техническите състояния и данни за мястото на срива в приложението. Не съдържа имена, местоположение или пълния дневник на Android. Вие избирате къде да го запазите и изпратите."</string>
+    <string name="support_log_picker_unavailable">"Няма достъпен инструмент за избор на документи"</string>
+    <string name="reglink_pause_stock">"Използвайте оригиналните радио контроли, за да спрете възпроизвеждането."</string>
+    <string name="reglink_pause_unavailable">"В този тест на Reglink няма пауза. Използвайте бутоните на фабричното радио."</string>
+    <string name="reglink_start_stock">"Стартирайте първо оригиналното приложение за радио и го оставете да работи във фонов режим."</string>
+    <string name="language_automatic">"Автоматично"</string>
+</resources>

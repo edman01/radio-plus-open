@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">"الترددات البديلة (AF)"</string>
+    <string name="af_hint">"التبديل تلقائيًا إلى تردد FM أقوى للمحطة نفسها."</string>
+    <string name="af_factory">"افتح تطبيق الراديو الأصلي لضبط AF."</string>
+    <string name="af_failed">"لم يؤكد الراديو إعداد AF."</string>
+    <string name="backend_feature_unverified">"لم يتم التحقق من هذه الخاصية بالنسبة للتطبيق الإذاعي الأصلي."</string>
+    <string name="backend_unrecognized">"لا يدعم Radio+\u200E إصدار البرنامج الثابت الحالي للراديو بعد. يمكنك إرسال طراز الجهاز وإصدار البرنامج الثابت عبر GitHub."</string>
+    <string name="backend_awaiting">"في انتظار الاتصال بتطبيق الراديو الأصلي"</string>
+    <string name="backend_control_prefix">"التحكم في الراديو: "</string>
+    <string name="backend_band_failed">"تعذّر اختيار نطاق تردد الراديو"</string>
+    <string name="settings_toggle_on">"تشغيل"</string>
+    <string name="settings_toggle_off">"إيقاف"</string>
+    <string name="settings_more_info">"مزيد من المعلومات"</string>
+    <string name="settings_sensitivity_requirement">"لا يمكن تغيير حساسية البحث إلا عند الاتصال براديو يدعم LOCAL/DX. وإلا تبقى الإعدادات كما هي."</string>
+    <string name="settings_steering">"أزرار المقود"</string>
+    <string name="settings_steering_hint">"تحكم اختياري بالأزرار عند ظهور Radio+\u200E."</string>
+    <string name="steering_service_name">"Radio+\u200E · أزرار المقود"</string>
+    <string name="steering_open_settings">"فتح إعدادات Android"</string>
+    <string name="steering_settings_unavailable">"افتح إمكانية الوصول في إعدادات أندرويد."</string>
+    <string name="steering_permission_description">"إذا استجاب الراديو الأصلي لأزرار المقود، فعّل خدمة أزرار المقود الخاصة بتطبيق Radio+\u200E من إعدادات تسهيل الاستخدام في Android. تعالج هذه الخدمة الاختيارية أزرار التالي والسابق وكتم الصوت والتشغيل فقط عندما يكون Radio+\u200E ظاهرًا. لا تقرأ محتوى الشاشة أو النص المكتوب، ولا تتحكم في التطبيقات الأخرى أو مستوى الصوت. لا يمكن إعادة توجيه الأزرار التي يعترضها البرنامج الثابت للسيارة. في Android 13 قد تحتاج أولًا إلى السماح بالإعدادات المقيّدة من صفحة معلومات التطبيق. لا تفعّل الخدمة إلا عندما تكون السيارة متوقفة في مكان آمن."</string>
+    <string name="settings_close">"إغلاق"</string>
+    <string name="settings_radio">"الراديو"</string>
+    <string name="settings_general">"عام"</string>
+    <string name="settings_playback">"التشغيل والتوليف"</string>
+    <string name="settings_playback_hint">"اختار كيف يبدأ الراديو ويبحث عن المحطات."</string>
+    <string name="settings_auto_start_hint">"تشغيل Radio+\u200E عند بدء تشغيل الجهاز أو تنشيطه."</string>
+    <string name="settings_radio_text">"عرض النص الإذاعي RDS"</string>
+    <string name="settings_radio_text_hint">"يظهر النص إذا كان الموالف يدعمه وكانت المحطة تبثه."</string>
+    <string name="settings_general_hint">"خصّص التطبيق حسب تفضيلاتك."</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"التشغيل التلقائي"</string>
+    <string name="settings_language">"اللغة"</string>
+    <string name="settings_sensitivity">"حساسية البحث"</string>
+    <string name="settings_local">"المحطات القوية فقط"</string>
+    <string name="settings_dx">"يشمل المحطات الضعيفة"</string>
+    <string name="settings_unknown">"غير متاح"</string>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"لم يتم العثور على محطات بعد\nالتوليف ← بحث تلقائي"</string>
+    <string name="favorites_empty">"لا توجد محطات مفضلة بعد\nاضغط على محطة في القائمة وابق عليها واختر خيار إضافة هذه المحطة إلى المفضلة."</string>
+    <string name="content_edit">"تغيير اسم المحطة"</string>
+    <string name="content_delete">"إزالة من المفضلة"</string>
+    <string name="content_add_favorite">"إضافة إلى المفضلة"</string>
+    <string name="content_remove_favorite">"إزالة من المفضلة"</string>
+    <string name="content_seek_down">"البحث عن المحطة الإذاعية التالية على تردد أدنى"</string>
+    <string name="content_seek_up">"البحث عن المحطة الإذاعية التالية على تردد أعلى"</string>
+    <string name="content_more">"أظهر إعدادات الراديو"</string>
+    <string name="content_previous_favorite">"المحطة المفضلة السابقة"</string>
+    <string name="content_next_favorite">"المحطة المفضلة التالية"</string>
+    <string name="station_waiting">"اختر محطة"</string>
+    <string name="service_ready">"ستظهر معلومات المحطة والأغنية هنا"</string>
+    <string name="action_auto_store">"التوليف"</string>
+    <string name="content_tuning">"اختار البحث الآلي أو التنسيق اليدوي"</string>
+    <string name="tuning_automatic">"بحث تلقائي"</string>
+    <string name="tuning_manual">"توليف يدوي"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"تغيير النطاق · %1$s"</string>
+    <string name="action_stations">"المحطات"</string>
+    <string name="action_saved">"المفضلة"</string>
+    <string name="action_setup">"الإعدادات"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"المحطات · %1$d/%2$d"</string>
+    <string name="widget_name">"Radio+\u200E · المحطات"</string>
+    <string name="widget_description">"انقر على محطة مفضلة أو محطة من القائمة على الشاشة الرئيسية."</string>
+    <string name="widget_configure_title">"اختر محتوى الأداة"</string>
+    <string name="widget_configure_description">"يمكنك اختيار محتوى مختلف لكل وحدة من وحدات Radio+\u200E."</string>
+    <string name="widget_favorites">"المفضلة"</string>
+    <string name="widget_station_list">"قائمة المحطات"</string>
+    <string name="widget_cancel">"إلغاء"</string>
+    <string name="content_previous_station">"المحطة السابقة"</string>
+    <string name="content_next_station">"المحطة التالية"</string>
+    <string name="settings_back">"→ رجوع"</string>
+    <string name="settings_navigate_back">"رجوع"</string>
+    <string name="settings_about">"حول التطبيق"</string>
+    <string name="about_title">"حول Radio+\u200E"</string>
+    <string name="about_version">"الإصدار \u200E%1$s\u200E"</string>
+    <string name="about_open_github">"فتح GitHub"</string>
+    <string name="about_free">"تطبيق Radio+\u200E مجاني."</string>
+    <string name="about_support">"هل يعجبك Radio+\u200E؟ يمكنك دعم تطويره إن رغبت بشراء فنجان قهوة للمطوّر عبر Ko-fi."</string>
+    <string name="about_open_kofi">"فتح Ko-fi"</string>
+    <string name="about_browser_unavailable">"لا يمكن فتح الرابط. تحقق من أن المتصفح مركّب."</string>
+    <string name="wheel_field_start">"بدء التسجيل على شاشة الراديو (60 ثانية)"</string>
+    <string name="wheel_field_stop">"إيقاف التسجيل على شاشة الراديو"</string>
+    <string name="wheel_field_help">"اركن السيارة أولًا. اضغط على زر التالي أو السابق في المفضلة أو المحطات. يبقى تسجيل الاختبار البالغ 60 ثانية في الذاكرة إلى أن يستبدله اختبار جديد. قبل إغلاق Radio+\u200E احفظه من\nالإعدادات ← عام ← استكشاف الأخطاء وإصلاحها ← تصدير سجل الدعم"</string>
+    <string name="help_title">"استكشاف الأخطاء وإصلاحها"</string>
+    <string name="help_hint">"اختبار الأزرار ومعلومات الراديو."</string>
+    <string name="help_device">"معلومات إذاعية"</string>
+    <string name="help_unknown_radio">"لم يتم التعرف على تطبيق الراديو الأصلي."</string>
+    <string name="help_restore">"اطلب التحكم مجددًا إذا كانت أزرار المقود تتحكم في مشغّل آخر."</string>
+    <string name="steering_restore_route">"استعادة التحكم بأزرار المقود"</string>
+    <string name="steering_restore_requested">"تم طلب التحكم. جرّب زر «التالي» على المقود."</string>
+    <string name="steering_restore_unavailable">"شغّل الراديو ثم حاول مرة أخرى."</string>
+    <string name="steering_automatic_hint">"تعمل أزرار المقود عادةً تلقائيًا عبر عناصر التحكم في الوسائط في Android. في جهاز Junsun V7 الذي اختبرناه تعمل دون خدمة تسهيل الاستخدام هذه. فعّلها فقط إذا لم تعمل الأزرار على جهازك."</string>
+    <string name="steering_test_buttons">"اختبار الأزرار"</string>
+    <string name="steering_test_title">"اختبار أزرار المقود"</string>
+    <string name="steering_test_instructions">"اركن السيارة أولًا. ابدأ الاختبار لمدة 30 ثانية، ثم اضغط على زرّي التالي والسابق على المقود. لا تظهر سوى رموز الأزرار والحالة التقنية، ولا تُحفظ أو تُرفع أي ملفات. التقط صورة للنتيجة."</string>
+    <string name="steering_test_start">"اختبار البدء (30 s)"</string>
+    <string name="steering_test_previous">"اختبار الزر السابق"</string>
+    <string name="steering_test_next">"اختبار الزر التالي"</string>
+    <string name="steering_test_recording">"التسجيل في الذاكرة"</string>
+    <string name="steering_test_stopped">"توقف التسجيل"</string>
+    <string name="steering_test_unknown_target">"لا يُعرف أي تطبيق يستقبل أوامر الوسائط. وجود جلسة نشطة لا يضمن التحكم."</string>
+    <string name="reglink_wheel_seek">"البحث باستخدام الراديو الأصلي (افتراضي)"</string>
+    <string name="reglink_wheel_list">"استخدام قائمة Radio+\u200E المختارة (تجريبي)"</string>
+    <string name="message_000" formatted="false">"محطتي"</string>
+    <string name="message_001" formatted="false">"تغيير الاسم "</string>
+    <string name="message_002" formatted="false">"فارغ"</string>
+    <string name="message_003" formatted="false">", المحطة المفضلة."</string>
+    <string name="message_004" formatted="false">", غير مفضل."</string>
+    <string name="message_005" formatted="false">" انقر للاستماع واسم المحطة."</string>
+    <string name="message_006" formatted="false">" اضغط وابق عليه لتحرير."</string>
+    <string name="message_007" formatted="false">"الشعار المخصص الذي تم حفظه"</string>
+    <string name="message_008" formatted="false">"لا يمكن استخدام هذه الصورة كرمز"</string>
+    <string name="message_009" formatted="false">"لا توجد محطات مفضلة بعد"</string>
+    <string name="message_010" formatted="false">"LOCAL · المحطات القوية فقط"</string>
+    <string name="message_011" formatted="false">"DX · يشمل المحطات الضعيفة"</string>
+    <string name="message_012" formatted="false">"حساسية البحث"</string>
+    <string name="message_013" formatted="false">"إغلاق"</string>
+    <string name="settings_auto_start_enabled">"التشغيل التلقائي · تشغيل"</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"التشغيل التلقائي · تشغيل\nاترك حقل تطبيق بدء التشغيل فارغًا في إعدادات Junsun. (Empty)"</string>
+    <string name="settings_auto_start_disabled" formatted="false">"التشغيل التلقائي · إيقاف"</string>
+    <string name="message_016" formatted="false">"اللغة"</string>
+    <string name="message_017" formatted="false">"إلغاء"</string>
+    <string name="message_018" formatted="false">"جارٍ إكمال قائمة المحطات…"</string>
+    <string name="message_019" formatted="false">"إيقاف البحث التلقائي…"</string>
+    <string name="message_020" formatted="false">"إيقاف البحث التلقائي"</string>
+    <string name="message_021" formatted="false">"إيقاف تسمية المحطات"</string>
+    <string name="message_022" formatted="false">"المحطات المحددة مسبقا تخزن في قائمة المحطات."</string>
+    <string name="message_023" formatted="false">"LOCAL · المحطات القوية فقط"</string>
+    <string name="message_024" formatted="false">"▶  البحث عن الترددات المنخفضة"</string>
+    <string name="message_025" formatted="false">"البحث عن ترددات أعلى  ◀"</string>
+    <string name="message_026" formatted="false">"البحث على تردد أقل…"</string>
+    <string name="message_027" formatted="false">"البحث على تردد أعلى…"</string>
+    <string name="message_028" formatted="false">"توليف يدوي"</string>
+    <string name="message_029" formatted="false">"توليف"</string>
+    <string name="message_030" formatted="false">"انتظر حتى تحمل المعلومات الإذاعية"</string>
+    <string name="message_031" formatted="false">"التوليف "</string>
+    <string name="message_032" formatted="false">"البحث عن محطة إذاعية…"</string>
+    <string name="message_033" formatted="false">"تم التوليف • "</string>
+    <string name="message_034" formatted="false">"لا يوجد اسم عبر RDS. استمع للتحقق من الاستقبال."</string>
+    <string name="message_035" formatted="false">"أضيفت إلى قائمة المحطات"</string>
+    <string name="message_036" formatted="false">"قائمة المحطات المستكملة"</string>
+    <string name="message_037" formatted="false">"FM · 87.5–108.0 MHz · 100 kHz"</string>
+    <string name="message_038" formatted="false">"AM · 522–1620 kHz · 9 kHz"</string>
+    <string name="message_039" formatted="false">"الراديو لا يستجيب. لم يتغير التردد."</string>
+    <string name="message_040" formatted="false">"الراديو لا يستجيب. حاول مرة أخرى."</string>
+    <string name="message_041" formatted="false">"الراديو لا يستجيب. لم يبدأ البحث التلقائي."</string>
+    <string name="message_042" formatted="false">"لم يكن بالإمكان بدء البحث الآلي"</string>
+    <string name="message_043" formatted="false">"البحث في كامل نطاق الترددات…"</string>
+    <string name="message_044" formatted="false">"ألغي البحث التلقائي قبل أن يبدأ"</string>
+    <string name="message_045" formatted="false">"توقفت عملية البحث • محفوظة: %d • جديدة: %d"</string>
+    <string name="message_046" formatted="false">"تعيين أسماء المحطات %d/%d…"</string>
+    <string name="message_047" formatted="false">"توقفت تسمية المحطات"</string>
+    <string name="message_048" formatted="false">"توقفت تسمية المحطات، وتم حفظ المحطات التي تم العثور عليها."</string>
+    <string name="message_049" formatted="false">"تم إنجاز البحث • المحطات: %d • جديدة: %d"</string>
+    <string name="message_050" formatted="false">"تم إنجاز البحث، لم يكن من الممكن قراءة قائمة المحطات."</string>
+    <string name="message_051" formatted="false">"تم إنجاز البحث • لم يتم العثور على محطات بعد"</string>
+    <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (مثال: 101.7)"</string>
+    <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
+    <string name="message_054" formatted="false">"قائمة المحطات"</string>
+    <string name="message_055" formatted="false">"لا توجد محطات محفوظة."</string>
+    <string name="message_056" formatted="false">"التردد المحفوظ غير صحيح"</string>
+    <string name="message_057" formatted="false">"تغيير اسم المحطة"</string>
+    <string name="message_058" formatted="false">"إزالة من المفضلة"</string>
+    <string name="message_059" formatted="false">"إضافة إلى المفضلة"</string>
+    <string name="message_060" formatted="false">"تغيير الاسم"</string>
+    <string name="message_061" formatted="false">"تغيير الشعار"</string>
+    <string name="message_062" formatted="false">"إعادة ترتيب المحطات المفضلة"</string>
+    <string name="message_063" formatted="false">"إعادة ترتيب المحطات الإذاعية"</string>
+    <string name="message_064" formatted="false">"تمت الإضافة إلى المفضلة"</string>
+    <string name="message_065" formatted="false">"تمت الإزالة من المفضلة"</string>
+    <string name="message_066" formatted="false">"شعار المحطة"</string>
+    <string name="message_067" formatted="false">"اختار شعاراً مخصصاً من الجهاز…"</string>
+    <string name="message_068" formatted="false">"إزالة الشعار"</string>
+    <string name="message_069" formatted="false">"الشعار الآلي استنادا إلى اسم المحطة"</string>
+    <string name="message_070" formatted="false">"تمت إزالة الشعار"</string>
+    <string name="message_071" formatted="false">"تمكين الشعار التلقائي"</string>
+    <string name="message_072" formatted="false">"تغيير الشعار"</string>
+    <string name="message_073" formatted="false">"لا يوجد تطبيق لاختيار الصور على الجهاز"</string>
+    <string name="message_074" formatted="false">"هل تريد إزالة هذه المحطة من المفضلة؟"</string>
+    <string name="message_075" formatted="false">"حذف"</string>
+    <string name="message_076" formatted="false">"مثال: Radio Nova"</string>
+    <string name="message_077" formatted="false">"حفظ"</string>
+    <string name="message_078" formatted="false">"أدخل اسم محطة إذاعية"</string>
+    <string name="message_079" formatted="false">"توقف البحث التلقائي بسبب فقدان الاتصال بالراديو"</string>
+    <string name="message_080" formatted="false">"اختر محطة"</string>
+    <string name="message_081" formatted="false">"جاهز"</string>
+    <string name="message_082" formatted="false">"جاهز للبحث الآلي"</string>
+    <string name="message_083" formatted="false">"بحث تلقائي"</string>
+    <string name="message_084" formatted="false">"البحث عن المحطات"</string>
+    <string name="message_085" formatted="false">"البحث عن تردد"</string>
+    <string name="message_086" formatted="false">"قيد التشغيل"</string>
+    <string name="message_087" formatted="false">"البحث عن المحطات…"</string>
+    <string name="message_088" formatted="false">"اسحب لإعادة ترتيب المحطات"</string>
+    <string name="message_089" formatted="false">"تم حفظ ترتيب المحطات"</string>
+    <string name="message_090" formatted="false">"طريقة العرض المسبق"</string>
+    <string name="message_091" formatted="false">"المفضلة"</string>
+    <string name="message_092" formatted="false">"المحطات المفضلة التي تم حفظها في برنامج Radio+\u200E"</string>
+    <string name="message_093" formatted="false">"جميع المحطات التي عُثر عليها"</string>
+    <string name="message_094" formatted="false">"تشغيل الإذاعة في الخلفية"</string>
+    <string name="message_095" formatted="false">"يستمر الراديو في التشغيل عندما يكون التطبيق في الخلفية"</string>
+    <string name="message_096" formatted="false">"المحطة السابقة"</string>
+    <string name="message_097" formatted="false">"إيقاف مؤقت"</string>
+    <string name="message_098" formatted="false">"تشغيل"</string>
+    <string name="message_099" formatted="false">"المحطة التالية"</string>
+    <string name="message_100" formatted="false">"إيقاف"</string>
+    <string name="message_101" formatted="false">"يعمل الراديو في الخلفية"</string>
+    <string name="message_102" formatted="false">"تم إيقاف الراديو مؤقتًا"</string>
+    <string name="message_103" formatted="false">"تم الاتصال بجهاز الراديو"</string>
+    <string name="message_104" formatted="false">"انقطع الاتصال بالراديو"</string>
+    <string name="message_105" formatted="false">"جارٍ إعادة تشغيل الراديو"</string>
+    <string name="message_106" formatted="false">"لم يوفر الراديو واجهة للتحكم"</string>
+    <string name="message_107" formatted="false">"تعذّر العثور على خدمة موالف الراديو الأصلي"</string>
+    <string name="message_108" formatted="false">"منع البرنامج الثابت الوصول إلى الراديو"</string>
+    <string name="message_109" formatted="false">"الراديو غير متاح"</string>
+    <string name="message_110" formatted="false">"الراديو غير متصل"</string>
+    <string name="message_111" formatted="false">"لا يمكن التحكم في الراديو"</string>
+    <string name="message_112" formatted="false">"تردد الراديو غير صالح"</string>
+    <string name="message_113" formatted="false">"تعذّر فتح نطاق الراديو المحدد"</string>
+    <string name="message_114" formatted="false">"لا يمكن قراءة حالة الراديو"</string>
+    <string name="message_115" formatted="false">"قائمة المحطات"</string>
+    <string name="message_116" formatted="false">"المفضلة"</string>
+    <string name="message_117" formatted="false">"لم يتم العثور على محطات بعد"</string>
+    <string name="message_118" formatted="false">"لا توجد محطات مفضلة بعد"</string>
+    <string name="station_logo_library">"الشعارات المدمجة (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG, WebP · مثال: 400 × 240 px"</string>
+    <string name="support_log_saved">"تم حفظ سجل الدعم. يمكنك إرسال الملف إلى المطور."</string>
+    <string name="support_log_save_failed">"تعذر حفظ سجل الدعم"</string>
+    <string name="support_log_export">"تصدير سجل الدعم"</string>
+    <string name="support_log_title">"سجل الدعم"</string>
+    <string name="support_log_description">"يحتوي الملف على الإصدار وملف تعريف الراديو وأوامر التوليف والحالات التقنية ومواضع الأعطال في التطبيق. لا يتضمن أسماء أو بيانات موقع أو سجل Android الكامل. تختار بنفسك مكان حفظه والجهة التي ترسله إليها."</string>
+    <string name="support_log_picker_unavailable">"أداة اختيار المستندات غير متاحة"</string>
+    <string name="reglink_pause_stock">"استخدم التحكمات الإذاعية الأصلية لتعليق التشغيل."</string>
+    <string name="reglink_pause_unavailable">"التوقف غير متاح في هذا اختبار Reglink. استخدم التحكمات الراديو الأصلية."</string>
+    <string name="reglink_start_stock">"إبدأ تطبيق الراديو الأصلي أولاً ودعيه يعمل في الخلفية."</string>
+    <string name="language_automatic">"تلقائي"</string>
+</resources>

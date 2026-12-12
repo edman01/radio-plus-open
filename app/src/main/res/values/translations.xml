@@ -131,4 +131,5 @@
     <string name="reglink_pause_stock">Use the stock radio controls to pause.</string>
     <string name="reglink_pause_unavailable">Pause is unavailable in this Reglink test. Use the stock radio controls.</string>
     <string name="reglink_start_stock">Start the stock radio first and leave it running in the background.</string>
+    <string name="language_automatic">Automatic</string>
 </resources>

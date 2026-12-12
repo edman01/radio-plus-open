@@ -70,7 +70,11 @@ final class SteeringDiagnosticsDialog extends Dialog {
         previous = button(activity.getString(R.string.steering_test_previous), () -> testSkip(false));
         next = button(activity.getString(R.string.steering_test_next), () -> testSkip(true));
         for (Button button : new Button[]{start, stop, previous, next}) {
-            actions.addView(button, new LinearLayout.LayoutParams(0, dp(56), 1));
+            // Keep the entire row as tall as its longest translated label.
+            button.setMinHeight(dp(56));
+            button.setPaddingRelative(dp(8), dp(6), dp(8), dp(6));
+            actions.addView(button, new LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.MATCH_PARENT, 1));
         }
         root.addView(actions);
         state = text("", 15);

@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">"Балама жиіліктер (AF)"</string>
+    <string name="af_hint">"Сол станцияның сигналы күштірек FM жиілігіне автоматты түрде ауысу."</string>
+    <string name="af_factory">"AF параметрін өзгерту үшін зауыттық радио қолданбасын ашыңыз."</string>
+    <string name="af_failed">"Радио AF параметрін растамады."</string>
+    <string name="backend_feature_unverified">"Бұл мүмкіндік бастапқы радио қолданба үшін тексерілмеген."</string>
+    <string name="backend_unrecognized">"Radio+ әзірге радионың қазіргі микробағдарламасын қолдамайды. Құрылғы үлгісі мен микробағдарлама нұсқасын GitHub арқылы хабарлай аласыз."</string>
+    <string name="backend_awaiting">"Бастапқы радио қолданбасымен байланыс күтуде"</string>
+    <string name="backend_control_prefix">"Радионы басқару: "</string>
+    <string name="backend_band_failed">"Радио диапазонын таңдау мүмкін болмады"</string>
+    <string name="settings_toggle_on">"Қосулы"</string>
+    <string name="settings_toggle_off">"Өшірулі"</string>
+    <string name="settings_more_info">"Қосымша ақпарат"</string>
+    <string name="settings_sensitivity_requirement">"Іздеу сезімталдығын тек қосылған радио LOCAL/DX режимін қолдаса өзгертуге болады. Әйтпесе параметрлер өзгермейді."</string>
+    <string name="settings_steering">"Рульдегі түймелер"</string>
+    <string name="settings_steering_hint">"Radio+ ашық кезде түймелерді қосымша басқару."</string>
+    <string name="steering_service_name">"Radio+ · Рульдегі түймелер"</string>
+    <string name="steering_open_settings">"Android параметрлерін ашу"</string>
+    <string name="steering_settings_unavailable">"Android параметрлерінде қолжетімділікті ашу."</string>
+    <string name="steering_permission_description">"Рульдегі түймелерді зауыттық радио қабылдаса, Android жүйесінің арнайы мүмкіндіктер параметрлерінен Radio+ руль түймелері қызметін қосыңыз. Бұл міндетті емес қызмет Radio+ экранда болғанда ғана келесі және алдыңғы станция, дыбысты өшіру және ойнату түймелерін өңдейді. Экран мазмұнын немесе терілген мәтінді оқымайды, басқа қолданбалар мен дыбыс деңгейін басқармайды. Көліктің микробағдарламасы қабылдап қойған түйме пәрмендерін қайта бағыттау мүмкін емес. Android 13 жүйесінде алдымен қолданба туралы ақпарат мәзірінде шектеулі параметрлерге рұқсат беру қажет болуы мүмкін. Қызметті көлік тұраққа қойылғанда ғана қосыңыз."</string>
+    <string name="settings_close">"Жабу"</string>
+    <string name="settings_radio">"Радио"</string>
+    <string name="settings_general">"Жалпы"</string>
+    <string name="settings_playback">"Ойнату және баптау"</string>
+    <string name="settings_playback_hint">"Радионы іске қосу және станцияларды іздеу жолын таңдаңыз."</string>
+    <string name="settings_auto_start_hint">"Құрылғы іске қосылғанда немесе ұйқы режимінен шыққанда Radio+ қолданбасын ашу."</string>
+    <string name="settings_radio_text">"RDS радиомәтінін көрсету"</string>
+    <string name="settings_radio_text_hint">"Радио RDS мәтінін қолдаса және станция оны жіберсе, мәтін көрсетіледі."</string>
+    <string name="settings_general_hint">"Қолданбаны өзіңізге ыңғайлаңыз."</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"Автоматты іске қосу"</string>
+    <string name="settings_language">"Тіл"</string>
+    <string name="settings_sensitivity">"Іздеу сезімталдығы"</string>
+    <string name="settings_local">"Тек күшті сигнал"</string>
+    <string name="settings_dx">"Әлсіз сигнал да"</string>
+    <string name="settings_unknown">"Қолжетімсіз"</string>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"Станциялар әлі табылмады\nБаптау → Автоматты іздеу"</string>
+    <string name="favorites_empty">"Таңдаулы станциялар әзірге жоқ\nТізімдегі станцияны басып тұрып, «Таңдаулыға қосу» тармағын таңдаңыз."</string>
+    <string name="content_edit">"Станция атауын өзгерту"</string>
+    <string name="content_delete">"Таңдаулыдан алып тастау"</string>
+    <string name="content_add_favorite">"Таңдаулыға қосу"</string>
+    <string name="content_remove_favorite">"Таңдаулыдан алып тастау"</string>
+    <string name="content_seek_down">"Келесі радиостанцияны төмен жиілікпен іздеу"</string>
+    <string name="content_seek_up">"Келесі радиостанцияны жоғары жиілікпен іздеу"</string>
+    <string name="content_more">"Радио параметрлерін көрсету"</string>
+    <string name="content_previous_favorite">"Алдыңғы сүйікті радиостанция"</string>
+    <string name="content_next_favorite">"Келесі ұнаған арна"</string>
+    <string name="station_waiting">"Станцияны таңдаңыз"</string>
+    <string name="service_ready">"Мұнда радиостанция мен әннің мәліметі көрсетіледі"</string>
+    <string name="action_auto_store">"Баптау"</string>
+    <string name="content_tuning">"Автоматты іздеу не қолмен баптау"</string>
+    <string name="tuning_automatic">"Автоматты іздеу"</string>
+    <string name="tuning_manual">"Қолмен баптау"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"Диапазонды ауыстыру · %1$s"</string>
+    <string name="action_stations">"Станциялар"</string>
+    <string name="action_saved">"Таңдаулы"</string>
+    <string name="action_setup">"Баптаулар"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"Станциялар · %1$d/%2$d"</string>
+    <string name="widget_name">"Radio+ · Станциялар"</string>
+    <string name="widget_description">"Мейірімді радиостанцияны немесе мекен экранындағы тізімнен радиостанцияны таңдау."</string>
+    <string name="widget_configure_title">"Виджет мазмұнын таңдаңыз"</string>
+    <string name="widget_configure_description">"Әр Radio+ виджетінің мазмұнын бөлек таңдауға болады."</string>
+    <string name="widget_favorites">"Таңдаулы"</string>
+    <string name="widget_station_list">"Станциялар тізімі"</string>
+    <string name="widget_cancel">"Бас тарту"</string>
+    <string name="content_previous_station">"Алдыңғы станция"</string>
+    <string name="content_next_station">"Келесі станция"</string>
+    <string name="settings_back">"← Артқа"</string>
+    <string name="settings_navigate_back">"Артқа"</string>
+    <string name="settings_about">"Қолданба туралы"</string>
+    <string name="about_title">"Radio+ туралы"</string>
+    <string name="about_version">"Нұсқа %1$s"</string>
+    <string name="about_open_github">"GitHub ашу"</string>
+    <string name="about_free">"Radio+ тегін."</string>
+    <string name="about_support">"Radio+ ұнай ма? Әзірлеуді қолдағыңыз келсе, Ko-fi арқылы әзірлеушіге кофе алып бере аласыз."</string>
+    <string name="about_open_kofi">"Ko-fi ашу"</string>
+    <string name="about_browser_unavailable">"Сілтеме ашылмады. Браузер орнатылғанын тексеріңіз."</string>
+    <string name="wheel_field_start">"Радио экранында жазуды бастау (60 s)"</string>
+    <string name="wheel_field_stop">"Радио экранында жазуды тоқтату"</string>
+    <string name="wheel_field_help">"Алдымен көлікті тұраққа қойыңыз. Таңдаулы немесе станциялар тізімінде келесі не алдыңғы станция түймесін басыңыз. 60 секундтық жазба келесі сынаққа дейін жадта қалады. Radio+ қолданбасын жаппас бұрын жазбаны мына мәзірден сақтаңыз.\nБаптаулар → Жалпы → Ақауларды жою → Қолдау журналын экспорттау"</string>
+    <string name="help_title">"Ақауларды жою"</string>
+    <string name="help_hint">"Түймелерді тексеру және радио туралы ақпарат."</string>
+    <string name="help_device">"Радио мәліметі"</string>
+    <string name="help_unknown_radio">"Бастапқы радио қолданбасы танылмады."</string>
+    <string name="help_restore">"Рульдегі түймелер басқа ойнатқышты басқарса, басқаруды қайта сұраңыз."</string>
+    <string name="steering_restore_route">"Рульдегі түймелермен басқаруды қалпына келтіру"</string>
+    <string name="steering_restore_requested">"Басқару сұралды. Рульдегі «Келесі» түймесін басып көріңіз."</string>
+    <string name="steering_restore_unavailable">"Радионы ойнатуды бастап, қайталап көріңіз."</string>
+    <string name="steering_automatic_hint">"Рульдегі түймелер әдетте Android медиа басқару құралдары арқылы автоматты түрде жұмыс істейді. Сынақтан өткен Junsun V7 құрылғысында бұл қызмет қажет болмады. Қызметті түймелер істемесе ғана қосыңыз."</string>
+    <string name="steering_test_buttons">"Батырмаларды сынау"</string>
+    <string name="steering_test_title">"Рульдің батырмаларын сынау"</string>
+    <string name="steering_test_instructions">"Алдымен көлікті тұраққа қойыңыз. 30 секундтық сынақты бастаңыз да, рульдегі келесі және алдыңғы станция түймелерін басыңыз. Тек түйме кодтары мен техникалық күй көрсетіледі. Файлдар сақталмайды және жіберілмейді. Нәтижені суретке түсіріңіз."</string>
+    <string name="steering_test_start">"Сынақты бастау (30 s)"</string>
+    <string name="steering_test_previous">"Алдыңғы батырманы сынау"</string>
+    <string name="steering_test_next">"Келесі батырманы сынау"</string>
+    <string name="steering_test_recording">"Жадқа жазу"</string>
+    <string name="steering_test_stopped">"Жазба тоқтатылды"</string>
+    <string name="steering_test_unknown_target">"Жүйелік медиа батырманың мақсаты беймәлім. Белсенді сеанс басқаруды қамтамасыз етпейді."</string>
+    <string name="reglink_wheel_seek">"Бастапқы радиостанцияны іздеу (әдетті)"</string>
+    <string name="reglink_wheel_list">"Radio+ қолданбасында таңдалған тізімді пайдалану (сынақ)"</string>
+    <string name="message_000" formatted="false">"Менің станциям"</string>
+    <string name="message_001" formatted="false">"Атауын өзгерту "</string>
+    <string name="message_002" formatted="false">"Бос"</string>
+    <string name="message_003" formatted="false">", Артық көретін арна."</string>
+    <string name="message_004" formatted="false">", Бетбелгілерде жоқ."</string>
+    <string name="message_005" formatted="false">" Радионы тыңдау үшін басыңыз да, радионы атаңыз."</string>
+    <string name="message_006" formatted="false">" Түзеу үшін басып тұрыңыз."</string>
+    <string name="message_007" formatted="false">"Өзінің логотипі сақталды"</string>
+    <string name="message_008" formatted="false">"Бұл сурет логотип ретінде қолданылмайды"</string>
+    <string name="message_009" formatted="false">"Таңдаулы станциялар әзірге жоқ"</string>
+    <string name="message_010" formatted="false">"LOCAL · Тек күшті сигнал"</string>
+    <string name="message_011" formatted="false">"DX · Әлсіз сигнал да"</string>
+    <string name="message_012" formatted="false">"Іздеу сезімталдығы"</string>
+    <string name="message_013" formatted="false">"Жабу"</string>
+    <string name="settings_auto_start_enabled">"Автоматты іске қосу · Қосулы"</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"Автоматты іске қосу · Қосулы\nJunsun параметрлерінде іске қосылатын қолданба өрісін бос қалдырыңыз. (Empty)"</string>
+    <string name="settings_auto_start_disabled" formatted="false">"Автоматты іске қосу · Өшірулі"</string>
+    <string name="message_016" formatted="false">"Тіл"</string>
+    <string name="message_017" formatted="false">"Бас тарту"</string>
+    <string name="message_018" formatted="false">"Радиостанциялар тізімі аяқталуда…"</string>
+    <string name="message_019" formatted="false">"Автоіздеуді тоқтату…"</string>
+    <string name="message_020" formatted="false">"Автоіздеуді тоқтату"</string>
+    <string name="message_021" formatted="false">"Станция атауларын тағайындауды тоқтату"</string>
+    <string name="message_022" formatted="false">"Бапталған станциялар тізімге сақталады."</string>
+    <string name="message_023" formatted="false">"LOCAL · Тек күшті сигнал"</string>
+    <string name="message_024" formatted="false">"◀  Төменгі жиіліктерді іздеу"</string>
+    <string name="message_025" formatted="false">"Жоғары жиіліктерді іздеу  ▶"</string>
+    <string name="message_026" formatted="false">"Төмен жиілікте іздеу…"</string>
+    <string name="message_027" formatted="false">"Жоғары жиілікте іздеу…"</string>
+    <string name="message_028" formatted="false">"Қолмен баптау"</string>
+    <string name="message_029" formatted="false">"Баптау"</string>
+    <string name="message_030" formatted="false">"Радио мәліметін жүктеуді күту"</string>
+    <string name="message_031" formatted="false">"Баптау "</string>
+    <string name="message_032" formatted="false">"Радиостанцияны іздеу…"</string>
+    <string name="message_033" formatted="false">"Бапталды • "</string>
+    <string name="message_034" formatted="false">"RDS атауы жоқ. Қабылдау сапасын тыңдап тексеріңіз."</string>
+    <string name="message_035" formatted="false">"Станциялар тізіміне қосылды"</string>
+    <string name="message_036" formatted="false">"Станциялар тізімі жаңартылды"</string>
+    <string name="message_037" formatted="false">"FM · 87.5–108.0 MHz · 100 kHz"</string>
+    <string name="message_038" formatted="false">"AM · 522–1620 kHz · 9 kHz"</string>
+    <string name="message_039" formatted="false">"Радио жауап бермейді. Жиілігі өзгертілмеген."</string>
+    <string name="message_040" formatted="false">"Радио жауап бермейді. Қайталап көріңіз."</string>
+    <string name="message_041" formatted="false">"Радио жауап бермейді. Автоіздеу басталмады."</string>
+    <string name="message_042" formatted="false">"Автоіздеу басталмады"</string>
+    <string name="message_043" formatted="false">"Бүкіл жиілік ауқымын іздеу…"</string>
+    <string name="message_044" formatted="false">"Автоіздеу басталу алдында доғарылды"</string>
+    <string name="message_045" formatted="false">"Іздеу доғарылды • Сақталған: %d • Жаңа: %d"</string>
+    <string name="message_046" formatted="false">"Станция атауларын тағайындау %d/%d…"</string>
+    <string name="message_047" formatted="false">"Станцияның атауын беру тоқтатылған"</string>
+    <string name="message_048" formatted="false">"Атау беру тоқтатылды. Табылған станциялар сақталды."</string>
+    <string name="message_049" formatted="false">"Іздеу аяқталды • Станциялар: %d • Жаңа: %d"</string>
+    <string name="message_050" formatted="false">"Іздеу аяқталды. Станциялар тізімі оқылмады."</string>
+    <string name="message_051" formatted="false">"Іздеу аяқталды • Станциялар әлі табылмады"</string>
+    <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Мысал: 101.7)"</string>
+    <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
+    <string name="message_054" formatted="false">"Станциялар тізімі"</string>
+    <string name="message_055" formatted="false">"Сақталған станциялар жоқ. Алдымен автоматты іздеуді бастаңыз."</string>
+    <string name="message_056" formatted="false">"Сақталған станция жиілігі дұрыс емес"</string>
+    <string name="message_057" formatted="false">"Станция атауын өзгерту"</string>
+    <string name="message_058" formatted="false">"Таңдаулыдан алып тастау"</string>
+    <string name="message_059" formatted="false">"Таңдаулыға қосу"</string>
+    <string name="message_060" formatted="false">"Атауын өзгерту"</string>
+    <string name="message_061" formatted="false">"Логотипті өзгерту"</string>
+    <string name="message_062" formatted="false">"Артық көретін арналардың ретін өзгерту"</string>
+    <string name="message_063" formatted="false">"Радиостанцияларды қайта реттеп көрсету"</string>
+    <string name="message_064" formatted="false">"Таңдаулыға қосылды"</string>
+    <string name="message_065" formatted="false">"Таңдаулыдан алып тасталды"</string>
+    <string name="message_066" formatted="false">"Станцияның логотипі"</string>
+    <string name="message_067" formatted="false">"Құрылғыдан өзіңіздің логотипі таңдалсын…"</string>
+    <string name="message_068" formatted="false">"Логотипті өшіру"</string>
+    <string name="message_069" formatted="false">"Станцияның атауынан автоматты түрде логотипі"</string>
+    <string name="message_070" formatted="false">"Логотип өшірілген"</string>
+    <string name="message_071" formatted="false">"Авто логотипі рұқсат етілген"</string>
+    <string name="message_072" formatted="false">"Логотип өзгертілді"</string>
+    <string name="message_073" formatted="false">"Құрылғыда кескін таңдаушысы табылмады"</string>
+    <string name="message_074" formatted="false">"Бұл станцияны таңдаулыдан алып тастайсыз ба?"</string>
+    <string name="message_075" formatted="false">"Жою"</string>
+    <string name="message_076" formatted="false">"Мысал: Radio Nova"</string>
+    <string name="message_077" formatted="false">"Сақтау"</string>
+    <string name="message_078" formatted="false">"Радиостанцияның атауын келтіріңіз"</string>
+    <string name="message_079" formatted="false">"Автоматты іздеу радиомен байланыс үзілгені үшін тоқтатылған"</string>
+    <string name="message_080" formatted="false">"Станцияны таңдаңыз"</string>
+    <string name="message_081" formatted="false">"Дайын"</string>
+    <string name="message_082" formatted="false">"Автоіздеуге дайын"</string>
+    <string name="message_083" formatted="false">"Автоматты іздеу"</string>
+    <string name="message_084" formatted="false">"Станцияларды іздеу"</string>
+    <string name="message_085" formatted="false">"Жиілігін іздеу"</string>
+    <string name="message_086" formatted="false">"Ойнатылуда"</string>
+    <string name="message_087" formatted="false">"Станцияларды іздеу…"</string>
+    <string name="message_088" formatted="false">"Станцияларды ретімен ауыстыру үшін сүйреңіз"</string>
+    <string name="message_089" formatted="false">"Станциялар реті сақталды"</string>
+    <string name="message_090" formatted="false">"Нобайлау режімі"</string>
+    <string name="message_091" formatted="false">"Таңдаулы"</string>
+    <string name="message_092" formatted="false">"Radio+ қолданбасында сақталған таңдаулы станциялар"</string>
+    <string name="message_093" formatted="false">"Барлық табылған станциялар"</string>
+    <string name="message_094" formatted="false">"Радионы аяда ойнату"</string>
+    <string name="message_095" formatted="false">"Қолданба аясында жұмыс істеп тұрғанда радио ойнатылсын"</string>
+    <string name="message_096" formatted="false">"Алдыңғы станция"</string>
+    <string name="message_097" formatted="false">"Кідірту"</string>
+    <string name="message_098" formatted="false">"Ойнату"</string>
+    <string name="message_099" formatted="false">"Келесі станция"</string>
+    <string name="message_100" formatted="false">"Тоқтату"</string>
+    <string name="message_101" formatted="false">"Радио фондық режимде ойнап тұр"</string>
+    <string name="message_102" formatted="false">"Радио аялдатылған"</string>
+    <string name="message_103" formatted="false">"Радио құрылғысы қосылды"</string>
+    <string name="message_104" formatted="false">"Радиомен байланыс үзілді"</string>
+    <string name="message_105" formatted="false">"Радио қайта басталуда"</string>
+    <string name="message_106" formatted="false">"Радио басқару интерфейсін ұсынбады"</string>
+    <string name="message_107" formatted="false">"Бастапқы радиотүйіндіру қызметі табылмады"</string>
+    <string name="message_108" formatted="false">"Микробағдарлама радиоға қол жеткізуді бұғаттады"</string>
+    <string name="message_109" formatted="false">"Радио қолжетімсіз"</string>
+    <string name="message_110" formatted="false">"Радио қосылмаған"</string>
+    <string name="message_111" formatted="false">"Радионы басқару мүмкін емес"</string>
+    <string name="message_112" formatted="false">"Жарамсыз радио жиілігі"</string>
+    <string name="message_113" formatted="false">"Таңдалған радио жиілігі ашылмады"</string>
+    <string name="message_114" formatted="false">"Радио күй- жайы оқылмады"</string>
+    <string name="message_115" formatted="false">"СТАНЦИЯЛАР ТІЗІМІ"</string>
+    <string name="message_116" formatted="false">"ТАҢДАУЛЫ"</string>
+    <string name="message_117" formatted="false">"Станциялар әлі табылмады"</string>
+    <string name="message_118" formatted="false">"Таңдаулы станциялар әзірге жоқ"</string>
+    <string name="station_logo_library">"Құрамындағы логотипов (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG, WebP · Мысал: 400 × 240 px"</string>
+    <string name="support_log_saved">"Қолдау журналы сақталды. Файлды жасаушыға жібере аласыз."</string>
+    <string name="support_log_save_failed">"Қолдау журналы сақталмады"</string>
+    <string name="support_log_export">"Қолдау журналын экспорттау"</string>
+    <string name="support_log_title">"Қолдау журналы"</string>
+    <string name="support_log_description">"Файлда нұсқа, радио профилі, баптау пәрмендері, техникалық күйлер және қолданбадағы қате орындары көрсетіледі. Онда адам аттары, орналасқан жер деректері және Android жүйесінің толық журналы жоқ. Файлды қайда сақтап, кімге жіберуді өзіңіз таңдайсыз."</string>
+    <string name="support_log_picker_unavailable">"Құжат таңдау мүмкін емес"</string>
+    <string name="reglink_pause_stock">"Ойнату аялдамасын бастапқы радио басқаруымен орнату."</string>
+    <string name="reglink_pause_unavailable">"Бұл Reglink сынауында Аялдату мүмкін емес. Бастапқы радио басқаруы қолданылады."</string>
+    <string name="reglink_start_stock">"Алдымен бастапқы радио қолданбаны жегіп, оны аясында жұмыс істеп тұрсын."</string>
+    <string name="language_automatic">"Автоматты"</string>
+</resources>

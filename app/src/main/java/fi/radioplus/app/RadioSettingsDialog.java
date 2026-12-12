@@ -114,7 +114,7 @@ final class RadioSettingsDialog extends Dialog {
         for (int i = 0; i < labels.length; i++) {
             final int page = i;
             TextView tab = text(labels[i], landscape ? 23 : 20, MUTED);
-            tab.setPadding(dp(16), 0, dp(12), 0);
+            tab.setPaddingRelative(dp(16), 0, dp(12), 0);
             tab.setBackground(categoryBackground());
             tab.setFocusable(true);
             tab.setOnClickListener(v -> showCategory(page));
@@ -135,7 +135,7 @@ final class RadioSettingsDialog extends Dialog {
         }
         ScrollView scroll = new ScrollView(activity);
         scroll.setClipToPadding(false);
-        scroll.setPadding(landscape ? dp(24) : 0, 0, 0, dp(4));
+        scroll.setPaddingRelative(landscape ? dp(24) : 0, 0, 0, dp(4));
         content = column();
         scroll.addView(content);
         body.addView(scroll, landscape ? new LinearLayout.LayoutParams(0, -1, 1)
@@ -305,7 +305,7 @@ final class RadioSettingsDialog extends Dialog {
                 compact ? 16 : 18, WHITE);
         if (id == R.id.settings_auto_start) state.setId(R.id.settings_auto_start_state);
         state.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        state.setPadding(dp(4), 0, dp(6), 0);
+        state.setPaddingRelative(dp(4), 0, dp(6), 0);
         row.addView(state, new LinearLayout.LayoutParams(-2, -2));
         Switch toggle = new Switch(activity);
         toggle.setId(id);

@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">"Alternativne frekvencije (AF)"</string>
+    <string name="af_hint">"Automatski pređi na jaču FM frekvenciju iste stanice."</string>
+    <string name="af_factory">"Otvorite fabrički radio da podesite AF."</string>
+    <string name="af_failed">"Radio nije potvrdio postavku AF."</string>
+    <string name="backend_feature_unverified">"Ova funkcija nije bila proverena za originalnu radio aplikaciju."</string>
+    <string name="backend_unrecognized">"Radio+ još ne podržava trenutni firmver radija. Model uređaja i verziju firmvera možete prijaviti na GitHubu."</string>
+    <string name="backend_awaiting">"Čekam na povezanost sa originalnom radio aplikacijom"</string>
+    <string name="backend_control_prefix">"Upravljanje radiom: "</string>
+    <string name="backend_band_failed">"Ne mogu da izaberem radio frekvenciju"</string>
+    <string name="settings_toggle_on">"Uklj."</string>
+    <string name="settings_toggle_off">"Iskl."</string>
+    <string name="settings_more_info">"Više informacija"</string>
+    <string name="settings_sensitivity_requirement">"Osetljivost pretrage možete menjati samo ako povezani radio podržava LOCAL/DX. U suprotnom se postavke ne menjaju."</string>
+    <string name="settings_steering">"Dugmad na volanu"</string>
+    <string name="settings_steering_hint">"Dodatno upravljanje dugmadima dok je Radio+ na ekranu."</string>
+    <string name="steering_service_name">"Radio+ · Dugmad na volanu"</string>
+    <string name="steering_open_settings">"Otvori Android podešavanja"</string>
+    <string name="steering_settings_unavailable">"U podešavanjima Androida otvorite Pristupačnost."</string>
+    <string name="steering_permission_description">"Ako fabrički radio reaguje na dugmad na volanu, uključite uslugu Radio+ u podešavanjima pristupačnosti za Android. Ova opciona usluga obrađuje samo komande za sledeću i prethodnu stanicu, isključivanje zvuka i reprodukciju dok je Radio+ vidljiv. Ne čita ekran ni uneti tekst i ne upravlja drugim aplikacijama ni jačinom zvuka. Ne može preusmeriti tastere koje presreće firmver vozila. Na sistemu Android 13 možda prvo treba dozvoliti ograničena podešavanja u informacijama o aplikaciji. Uključite uslugu samo dok je vozilo parkirano."</string>
+    <string name="settings_close">"Zatvori"</string>
+    <string name="settings_radio">"Radio"</string>
+    <string name="settings_general">"Opšte"</string>
+    <string name="settings_playback">"Reprodukcija i podešavanje"</string>
+    <string name="settings_playback_hint">"Odaberite kako se radio pokreće i traži stanice."</string>
+    <string name="settings_auto_start_hint">"Pokreni Radio+ kada se uređaj pokrene ili probudi."</string>
+    <string name="settings_radio_text">"Prikaži RDS RadioText"</string>
+    <string name="settings_radio_text_hint">"Tekst se pojavljuje ako radio podrži i stanica ga emituje."</string>
+    <string name="settings_general_hint">"Prilagodite aplikaciju."</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"Automatsko pokretanje"</string>
+    <string name="settings_language">"Jezik"</string>
+    <string name="settings_sensitivity">"Osetljivost pretrage"</string>
+    <string name="settings_local">"Samo jake stanice"</string>
+    <string name="settings_dx">"I slabe stanice"</string>
+    <string name="settings_unknown">"Nedostupno"</string>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"Još nema pronađenih stanica\nPodešavanje → Automatska pretraga"</string>
+    <string name="favorites_empty">"Još nema omiljenih stanica\nPritisnite i držite stanicu u listi i odaberite opciju da je dodate svojim favoritima."</string>
+    <string name="content_edit">"Preimenuj stanicu"</string>
+    <string name="content_delete">"Ukloni iz omiljenih"</string>
+    <string name="content_add_favorite">"Dodaj u omiljene"</string>
+    <string name="content_remove_favorite">"Ukloni iz omiljenih"</string>
+    <string name="content_seek_down">"Pretraži sledeću radio- stanicu na nižoj frekvenciji"</string>
+    <string name="content_seek_up">"Pretraži sledeću radio- stanicu na višoj frekvenciji"</string>
+    <string name="content_more">"Postavi radio"</string>
+    <string name="content_previous_favorite">"Prethodna omiljena stanica"</string>
+    <string name="content_next_favorite">"Sledeća omiljena stanica"</string>
+    <string name="station_waiting">"Izaberite stanicu"</string>
+    <string name="service_ready">"Ovde će se pojaviti informacije o stanici i pesmi"</string>
+    <string name="action_auto_store">"Podešavanje"</string>
+    <string name="content_tuning">"Izaberite automatsko pretraživanje ili ručno podešavanje"</string>
+    <string name="tuning_automatic">"Automatska pretraga"</string>
+    <string name="tuning_manual">"Ručno podešavanje"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"Promeni opseg · %1$s"</string>
+    <string name="action_stations">"Stanice"</string>
+    <string name="action_saved">"Omiljene"</string>
+    <string name="action_setup">"Postavke"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"Stanice · %1$d/%2$d"</string>
+    <string name="widget_name">"Radio+ · Stanice"</string>
+    <string name="widget_description">"Izaberite omiljenu stanicu ili stanicu sa liste na početnom ekranu."</string>
+    <string name="widget_configure_title">"Izaberite sadržaj vidžeta"</string>
+    <string name="widget_configure_description">"Možete izabrati različit sadržaj za svaki Radio+ vidžet."</string>
+    <string name="widget_favorites">"Omiljene"</string>
+    <string name="widget_station_list">"Lista stanica"</string>
+    <string name="widget_cancel">"Otkaži"</string>
+    <string name="content_previous_station">"Prethodna stanica"</string>
+    <string name="content_next_station">"Sledeća stanica"</string>
+    <string name="settings_back">"← Nazad"</string>
+    <string name="settings_navigate_back">"Nazad"</string>
+    <string name="settings_about">"O aplikaciji"</string>
+    <string name="about_title">"O aplikaciji Radio+"</string>
+    <string name="about_version">"Verzija %1$s"</string>
+    <string name="about_open_github">"Otvori GitHub"</string>
+    <string name="about_free">"Radio+ je besplatan."</string>
+    <string name="about_support">"Sviđa vam se Radio+? Ako želite da podržite razvoj, možete častiti programera kafom preko platforme Ko-fi."</string>
+    <string name="about_open_kofi">"Otvori Ko-fi"</string>
+    <string name="about_browser_unavailable">"Ne mogu da otvorim link. Proverite da li je instaliran pregledač."</string>
+    <string name="wheel_field_start">"Početi snimanje na ekranu radio-prijemnika (60 s)"</string>
+    <string name="wheel_field_stop">"Zaustavi snimanje na ekranu radija"</string>
+    <string name="wheel_field_help">"Prvo parkirajte vozilo. U omiljenim stanicama ili na listi stanica pritisnite dugme za sledeću ili prethodnu stanicu. Snimak od 60 sekundi ostaje u memoriji do novog testa. Pre zatvaranja aplikacije Radio+ sačuvajte ga u meniju\nPostavke → Opšte → Rešavanje problema → Izvezi dnevnik za podršku"</string>
+    <string name="help_title">"Rešavanje problema"</string>
+    <string name="help_hint">"Provera dugmadi i informacije o radiju."</string>
+    <string name="help_device">"Radio-televizija"</string>
+    <string name="help_unknown_radio">"Originalna radio aplikacija nije prepoznata."</string>
+    <string name="help_restore">"Ako dugmad na volanu kontrolišu drugi plejer, ponovo zatražite kontrolu."</string>
+    <string name="steering_restore_route">"Vrati upravljanje dugmadima na volanu"</string>
+    <string name="steering_restore_requested">"Zatraženo je upravljanje. Probajte dugme „Sledeća“ na volanu."</string>
+    <string name="steering_restore_unavailable">"Počinjemo sa radio reprodukcijom, a onda ponovo pokušajmo."</string>
+    <string name="steering_automatic_hint">"Dugmad na volanu obično rade automatski preko Android medijskih kontrola. Na testiranom uređaju Junsun V7 rade bez ove usluge pristupačnosti. Uključite je samo ako dugmad ne rade."</string>
+    <string name="steering_test_buttons">"Testiraj dugmada"</string>
+    <string name="steering_test_title">"Provera dugmadi na volanu"</string>
+    <string name="steering_test_instructions">"Prvo parkirajte vozilo. Pokrenite test od 30 sekundi i pritisnite dugmad za sledeću i prethodnu stanicu na volanu. Vide se samo kodovi dugmadi i tehničko stanje. Datoteke se ne čuvaju niti šalju. Fotografišite rezultat."</string>
+    <string name="steering_test_start">"Početak testa (30 s)"</string>
+    <string name="steering_test_previous">"Testiraj prethodno dugme"</string>
+    <string name="steering_test_next">"Testiraj sledeće dugme"</string>
+    <string name="steering_test_recording">"Snimanje u memoriju"</string>
+    <string name="steering_test_stopped">"Snimanje je zaustavljeno"</string>
+    <string name="steering_test_unknown_target">"Mesto nastanka medijskog sistema je nepoznato. Aktivna sesija ne garantuje kontrolu."</string>
+    <string name="reglink_wheel_seek">"Originalna pretraga radio stanica (podrazumevana)"</string>
+    <string name="reglink_wheel_list">"Koristi izabranu listu Radio+ (eksperimentalno)"</string>
+    <string name="message_000" formatted="false">"Moja stanica"</string>
+    <string name="message_001" formatted="false">"Preimenuj "</string>
+    <string name="message_002" formatted="false">"Prazna"</string>
+    <string name="message_003" formatted="false">", Omiljena stanica."</string>
+    <string name="message_004" formatted="false">", Nema u favoritima."</string>
+    <string name="message_005" formatted="false">" Dodirni da slušaš i da imenuješ stanicu."</string>
+    <string name="message_006" formatted="false">" Pritisni i drži za uređivanje."</string>
+    <string name="message_007" formatted="false">"Prilagođen logo sačuvan"</string>
+    <string name="message_008" formatted="false">"Ne mogu da koristim ovu sliku kao logo"</string>
+    <string name="message_009" formatted="false">"Još nema omiljenih stanica"</string>
+    <string name="message_010" formatted="false">"LOCAL · Samo jake stanice"</string>
+    <string name="message_011" formatted="false">"DX · I slabe stanice"</string>
+    <string name="message_012" formatted="false">"Osetljivost pretrage"</string>
+    <string name="message_013" formatted="false">"Zatvori"</string>
+    <string name="settings_auto_start_enabled">"Automatsko pokretanje · Uklj."</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"Automatsko pokretanje · Uklj.\nU podešavanjima uređaja Junsun ostavite prazno polje za aplikaciju pri pokretanju. (Empty)"</string>
+    <string name="settings_auto_start_disabled" formatted="false">"Automatsko pokretanje · Iskl."</string>
+    <string name="message_016" formatted="false">"Jezik"</string>
+    <string name="message_017" formatted="false">"Otkaži"</string>
+    <string name="message_018" formatted="false">"Završavanje liste radio stanica…"</string>
+    <string name="message_019" formatted="false">"Zaustavljam automatsko pretraživanje…"</string>
+    <string name="message_020" formatted="false">"Zaustavi automatsko pretraživanje"</string>
+    <string name="message_021" formatted="false">"Zaustavi imenovanje stanica"</string>
+    <string name="message_022" formatted="false">"Stanovništvo se bavi poljoprivredom na stanici."</string>
+    <string name="message_023" formatted="false">"LOCAL · Samo jake stanice"</string>
+    <string name="message_024" formatted="false">"◀  Pretraži niže frekvencije"</string>
+    <string name="message_025" formatted="false">"Pretraži više frekvencije  ▶"</string>
+    <string name="message_026" formatted="false">"Pretraga na nižoj frekvenciji…"</string>
+    <string name="message_027" formatted="false">"Pretraga na višim frekvencijama…"</string>
+    <string name="message_028" formatted="false">"Ručno podešavanje"</string>
+    <string name="message_029" formatted="false">"Podesi"</string>
+    <string name="message_030" formatted="false">"Sačekaj da se učitaju informacije o radio- stanici"</string>
+    <string name="message_031" formatted="false">"Podešavanje "</string>
+    <string name="message_032" formatted="false">"Pretraga radio-stanice…"</string>
+    <string name="message_033" formatted="false">"Podešeno • "</string>
+    <string name="message_034" formatted="false">"Nema RDS naziva. Poslušajte kakav je prijem."</string>
+    <string name="message_035" formatted="false">"Dodao na listu stanica"</string>
+    <string name="message_036" formatted="false">"Spisak stanica je ažuriran"</string>
+    <string name="message_037" formatted="false">"FM · 87.5–108.0 MHz · 100 kHz"</string>
+    <string name="message_038" formatted="false">"AM · 522–1620 kHz · 9 kHz"</string>
+    <string name="message_039" formatted="false">"Radio ne odgovara."</string>
+    <string name="message_040" formatted="false">"Radio ne odgovara."</string>
+    <string name="message_041" formatted="false">"Radio ne odgovara. Automatsko pretraživanje nije pokrenuto."</string>
+    <string name="message_042" formatted="false">"Nije mogao da pokrene automatsku pretragu"</string>
+    <string name="message_043" formatted="false">"Pretraživam ceo frekventni opseg…"</string>
+    <string name="message_044" formatted="false">"Automatska pretraga je otkazana pre nego što je počelaQShortcut"</string>
+    <string name="message_045" formatted="false">"Pretraga je zaustavljenaQShortcut • Sačuvane: %d • Nove: %d"</string>
+    <string name="message_046" formatted="false">"Imenovanje stanica %d/%d…"</string>
+    <string name="message_047" formatted="false">"Imenovanje stanica je zaustavljeno"</string>
+    <string name="message_048" formatted="false">"Imenovanje stanica je zaustavljeno. Nađene stanice su sačuvane."</string>
+    <string name="message_049" formatted="false">"Pretraga završena • Stanice: %d • Nove: %d"</string>
+    <string name="message_050" formatted="false">"Pretraga završena. Ne mogu da pročitam listu stanica."</string>
+    <string name="message_051" formatted="false">"Pretraga završena • Još nema pronađenih stanica"</string>
+    <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Primer: 101.7)"</string>
+    <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
+    <string name="message_054" formatted="false">"Lista stanica"</string>
+    <string name="message_055" formatted="false">"Nema sačuvanih stanica. Prvo pokrenite automatsko pretraživanje."</string>
+    <string name="message_056" formatted="false">"Sačuvana frekvencija stanice nije validna"</string>
+    <string name="message_057" formatted="false">"Preimenuj stanicu"</string>
+    <string name="message_058" formatted="false">"Ukloni iz omiljenih"</string>
+    <string name="message_059" formatted="false">"Dodaj u omiljene"</string>
+    <string name="message_060" formatted="false">"Preimenuj"</string>
+    <string name="message_061" formatted="false">"Promeni logo"</string>
+    <string name="message_062" formatted="false">"Redaktiraj redosled omiljenih stanica"</string>
+    <string name="message_063" formatted="false">"Redaktiraj radio stanice"</string>
+    <string name="message_064" formatted="false">"Dodato u omiljene"</string>
+    <string name="message_065" formatted="false">"Uklonjeno iz omiljenih"</string>
+    <string name="message_066" formatted="false">"Logo stanice"</string>
+    <string name="message_067" formatted="false">"Izaberite sopstveni logo sa uređaja…"</string>
+    <string name="message_068" formatted="false">"Ukloni logo"</string>
+    <string name="message_069" formatted="false">"Automatski logo zasnovan na imenu stanice"</string>
+    <string name="message_070" formatted="false">"Logo je uklonjeno"</string>
+    <string name="message_071" formatted="false">"Automatski logo je uključen"</string>
+    <string name="message_072" formatted="false">"Logo je promenjeno"</string>
+    <string name="message_073" formatted="false">"Ne pronađen je birač slika na uređaju"</string>
+    <string name="message_074" formatted="false">"Ukloniti ovu stanicu iz omiljenih?"</string>
+    <string name="message_075" formatted="false">"Izbriši"</string>
+    <string name="message_076" formatted="false">"Primer: Radio Nova"</string>
+    <string name="message_077" formatted="false">"Sačuvaj"</string>
+    <string name="message_078" formatted="false">"Unesete ime radio- stanice"</string>
+    <string name="message_079" formatted="false">"Automatsko pretraživanje je zaustavljeno zbog gubitka veze sa radiom"</string>
+    <string name="message_080" formatted="false">"Izaberite stanicu"</string>
+    <string name="message_081" formatted="false">"Spremno"</string>
+    <string name="message_082" formatted="false">"Spreman za automatsko pretraživanje"</string>
+    <string name="message_083" formatted="false">"Automatska pretraga"</string>
+    <string name="message_084" formatted="false">"Pretraga stanica"</string>
+    <string name="message_085" formatted="false">"Pretraga frekvencije"</string>
+    <string name="message_086" formatted="false">"Reprodukcija"</string>
+    <string name="message_087" formatted="false">"Pretraga stanica…"</string>
+    <string name="message_088" formatted="false">"Povucite da biste preuredili stanice"</string>
+    <string name="message_089" formatted="false">"Redosled stanica sačuvan"</string>
+    <string name="message_090" formatted="false">"Pregled"</string>
+    <string name="message_091" formatted="false">"Omiljene"</string>
+    <string name="message_092" formatted="false">"Omiljene stanice sačuvane u Radio+"</string>
+    <string name="message_093" formatted="false">"Pronađene su sve stanice"</string>
+    <string name="message_094" formatted="false">"Reprodukcija radio-stanice u pozadini"</string>
+    <string name="message_095" formatted="false">"Radio nastavlja da se svira kada je aplikacija u pozadini"</string>
+    <string name="message_096" formatted="false">"Prethodna stanica"</string>
+    <string name="message_097" formatted="false">"Pauza"</string>
+    <string name="message_098" formatted="false">"Pusti"</string>
+    <string name="message_099" formatted="false">"Sledeća stanica"</string>
+    <string name="message_100" formatted="false">"Zaustavi"</string>
+    <string name="message_101" formatted="false">"Radio svira u pozadini"</string>
+    <string name="message_102" formatted="false">"Radio je pauziran"</string>
+    <string name="message_103" formatted="false">"Radio uređaj povezan"</string>
+    <string name="message_104" formatted="false">"Povezivanje sa radiom je izgubljeno"</string>
+    <string name="message_105" formatted="false">"Radio se ponovno pokreće."</string>
+    <string name="message_106" formatted="false">"Radio nije pružao kontrolni interfejs"</string>
+    <string name="message_107" formatted="false">"Originalni servis radio- prijemnika nije pronađen"</string>
+    <string name="message_108" formatted="false">"Firmver je blokirao pristup radiju."</string>
+    <string name="message_109" formatted="false">"Radio nije dostupan"</string>
+    <string name="message_110" formatted="false">"Nema veze sa radiom"</string>
+    <string name="message_111" formatted="false">"Ne mogu da upravljam radiom"</string>
+    <string name="message_112" formatted="false">"Nevalidna radio frekvencija"</string>
+    <string name="message_113" formatted="false">"Ne mogu da otvorim izabrani radio pojas"</string>
+    <string name="message_114" formatted="false">"Ne mogu da pročitam status radio-prijemnika"</string>
+    <string name="message_115" formatted="false">"LISTA STANICA"</string>
+    <string name="message_116" formatted="false">"OMILJENE"</string>
+    <string name="message_117" formatted="false">"Još nema pronađenih stanica"</string>
+    <string name="message_118" formatted="false">"Još nema omiljenih stanica"</string>
+    <string name="station_logo_library">"Ugrađeni logoovi (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG, WebP · Primer: 400 × 240 px"</string>
+    <string name="support_log_saved">"Dnevnik podrške je sačuvan. Možete da pošaljete fajl programeru."</string>
+    <string name="support_log_save_failed">"Ne mogu da sačuvam dnevnik podrške"</string>
+    <string name="support_log_export">"Izvezi dnevnik za podršku"</string>
+    <string name="support_log_title">"Dnevnik za podršku"</string>
+    <string name="support_log_description">"Datoteka sadrži verziju, profil radija, komande za podešavanje, tehničke podatke i mesta pada u aplikaciji. Ne sadrži imena, lokaciju niti ceo Android dnevnik. Sami birate gde ćete je sačuvati i kome ćete je poslati."</string>
+    <string name="support_log_picker_unavailable">"Birač dokumenata nije dostupan"</string>
+    <string name="reglink_pause_stock">"Koristi originalne radio kontrole za pauziranje reprodukcije."</string>
+    <string name="reglink_pause_unavailable">"Pauza nije dostupna u ovom testu Reglinka. Koristi originalne radio kontrole."</string>
+    <string name="reglink_start_stock">"Prvo pokrenite originalnu radio aplikaciju i ostavljajte je da radi u pozadini."</string>
+    <string name="language_automatic">"Automatski"</string>
+</resources>

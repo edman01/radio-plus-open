@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="af_title">"Alternative frekvenser (AF)"</string>
+    <string name="af_hint">"Skift automatisk til en stærkere FM-frekvens for samme station."</string>
+    <string name="af_factory">"Åbn fabriksradioen for at indstille AF."</string>
+    <string name="af_failed">"Radioen bekræftede ikke AF-indstillingen."</string>
+    <string name="backend_feature_unverified">"Denne funktion er ikke blevet verificeret for den oprindelige radio app."</string>
+    <string name="backend_unrecognized">"Radio+ understøtter endnu ikke radioens nuværende firmware. Du kan oplyse enhedens model og firmwareversion på GitHub."</string>
+    <string name="backend_awaiting">"Venter på en forbindelse til den oprindelige radio-app"</string>
+    <string name="backend_control_prefix">"Radiostyring: "</string>
+    <string name="backend_band_failed">"Kan ikke vælge radiofrekvensbåndet"</string>
+    <string name="settings_toggle_on">"Til"</string>
+    <string name="settings_toggle_off">"Fra"</string>
+    <string name="settings_more_info">"Flere oplysninger"</string>
+    <string name="settings_sensitivity_requirement">"Du kan kun ændre søgefølsomheden, når den tilsluttede radio understøtter LOCAL/DX. Ellers ændres indstillingerne ikke."</string>
+    <string name="settings_steering">"Ratknapper"</string>
+    <string name="settings_steering_hint">"Valgfri knapbetjening, når Radio+ er synlig."</string>
+    <string name="steering_service_name">"Radio+ · Ratknapper"</string>
+    <string name="steering_open_settings">"Åbn Android-indstillinger"</string>
+    <string name="steering_settings_unavailable">"Åbn Tilgængelighed i Android-indstillingerne."</string>
+    <string name="steering_permission_description">"Hvis den oprindelige radio-app reagerer på ratknapperne, skal du aktivere Radio+-tjenesten i Androids tilgængelighedsindstillinger. Denne valgfrie tjeneste håndterer kun knapperne Næste, Forrige, Mute og Afspil, når Radio+ er synlig. Det læser ikke skærmen eller den tekst, du skriver. Det styrer ikke andre apps eller lydstyrkeknapperne. Det kan ikke omdirigere knapper, der er opfanget af bilens firmware. På Android 13 skal du muligvis først tillade begrænsede indstillinger i menuen med appinformation. Aktivér kun tjenesten, når bilen er parkeret."</string>
+    <string name="settings_close">"Luk"</string>
+    <string name="settings_radio">"Radio"</string>
+    <string name="settings_general">"Generelt"</string>
+    <string name="settings_playback">"Afspilning og indstilling"</string>
+    <string name="settings_playback_hint">"Vælg, hvordan radioen starter og søger efter stationer."</string>
+    <string name="settings_auto_start_hint">"Start Radio+, når enheden starter eller vækkes."</string>
+    <string name="settings_radio_text">"Vis RDS-radiotekst"</string>
+    <string name="settings_radio_text_hint">"Teksten vises, hvis radioen understøtter det, og stationen sender det."</string>
+    <string name="settings_general_hint">"Tilpas appen."</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"Automatisk start"</string>
+    <string name="settings_language">"Sprog"</string>
+    <string name="settings_sensitivity">"Søgefølsomhed"</string>
+    <string name="settings_local">"Kun stærke stationer"</string>
+    <string name="settings_dx">"Også svage stationer"</string>
+    <string name="settings_unknown">"Ikke tilgængelig"</string>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"Ingen stationer fundet endnu\nIndstilling → Automatisk søgning"</string>
+    <string name="favorites_empty">"Ingen favoritter endnu\nTryk på og hold en station i listen nede, og vælg indstillingen for at tilføje den til dine favoritter."</string>
+    <string name="content_edit">"Omdøb station"</string>
+    <string name="content_delete">"Fjern fra favoritter"</string>
+    <string name="content_add_favorite">"Føj til favoritter"</string>
+    <string name="content_remove_favorite">"Fjern fra favoritter"</string>
+    <string name="content_seek_down">"Søg efter den næste radiostation ved en lavere frekvens"</string>
+    <string name="content_seek_up">"Søg efter den næste radiostation ved en højere frekvens"</string>
+    <string name="content_more">"Vis radioindstillinger"</string>
+    <string name="content_previous_favorite">"Forrige foretrukne station"</string>
+    <string name="content_next_favorite">"Næste yndlingsstation"</string>
+    <string name="station_waiting">"Vælg en station"</string>
+    <string name="service_ready">"Stations- og sangoplysninger vises her"</string>
+    <string name="action_auto_store">"Indstilling"</string>
+    <string name="content_tuning">"Vælg automatisk søgning eller manuel indstilling"</string>
+    <string name="tuning_automatic">"Automatisk søgning"</string>
+    <string name="tuning_manual">"Manuel indstilling"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"Skift bånd · %1$s"</string>
+    <string name="action_stations">"Stationer"</string>
+    <string name="action_saved">"Favoritter"</string>
+    <string name="action_setup">"Indstillinger"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"Stationer · %1$d/%2$d"</string>
+    <string name="widget_name">"Radio+ · Stationer"</string>
+    <string name="widget_description">"Vælg en favoritstation eller en station fra listen på startskærmen."</string>
+    <string name="widget_configure_title">"Vælg widgetindhold"</string>
+    <string name="widget_configure_description">"Du kan vælge forskelligt indhold til hver Radio+-widget."</string>
+    <string name="widget_favorites">"Favoritter"</string>
+    <string name="widget_station_list">"Stationsliste"</string>
+    <string name="widget_cancel">"Annuller"</string>
+    <string name="content_previous_station">"Forrige station"</string>
+    <string name="content_next_station">"Næste station"</string>
+    <string name="settings_back">"← Tilbage"</string>
+    <string name="settings_navigate_back">"Tilbage"</string>
+    <string name="settings_about">"Om appen"</string>
+    <string name="about_title">"Om Radio+"</string>
+    <string name="about_version">"Version %1$s"</string>
+    <string name="about_open_github">"Åbn GitHub"</string>
+    <string name="about_free">"Radio+ er gratis."</string>
+    <string name="about_support">"Kan du lide Radio+? Hvis du vil støtte udviklingen, kan du give udvikleren en kop kaffe via Ko-fi."</string>
+    <string name="about_open_kofi">"Åbn Ko-fi"</string>
+    <string name="about_browser_unavailable">"Kan ikke åbne linket. Kontroller, at en browser er installeret."</string>
+    <string name="wheel_field_start">"Start optagelse på radioskærmen (60 s)"</string>
+    <string name="wheel_field_stop">"Stop optagelse på radioskærmen"</string>
+    <string name="wheel_field_help">"Parkér bilen først. Tryk på Næste eller Forrige i Favoritter eller Stationer. Optagelsen på 60 sekunder bliver i hukommelsen, indtil en ny test erstatter den. Gem den, før du lukker Radio+, under\nIndstillinger → Generelt → Fejlfinding → Eksportér supportlog"</string>
+    <string name="help_title">"Fejlfinding"</string>
+    <string name="help_hint">"Knaptest og radiooplysninger."</string>
+    <string name="help_device">"Radioinformation"</string>
+    <string name="help_unknown_radio">"Den oprindelige radio-app blev ikke genkendt."</string>
+    <string name="help_restore">"Anmod om kontrol igen, hvis ratknapperne styrer en anden afspiller."</string>
+    <string name="steering_restore_route">"Gendan betjening med ratknapper"</string>
+    <string name="steering_restore_requested">"Der er anmodet om kontrol. Prøv knappen Næste på rattet."</string>
+    <string name="steering_restore_unavailable">"Start radioafspilning, og prøv derefter igen."</string>
+    <string name="steering_automatic_hint">"Ratknapperne fungerer normalt automatisk med Android-mediekontrolelementer. På den testede Junsun V7 arbejder de uden denne tilgængelighedstjeneste. Aktiver kun denne valgfrie tjeneste, hvis knapperne ikke fungerer på din enhed."</string>
+    <string name="steering_test_buttons">"Test knapperne"</string>
+    <string name="steering_test_title">"Test af ratknapper"</string>
+    <string name="steering_test_instructions">"Parkér bilen først. Start testen på 30 sekunder, og tryk på Næste og Forrige på rattet. Kun knapkoder og teknisk status vises. Ingen filer gemmes eller uploades. Tag et billede af resultatet."</string>
+    <string name="steering_test_start">"Start test (30 s)"</string>
+    <string name="steering_test_previous">"Test den forrige knap"</string>
+    <string name="steering_test_next">"Test næste knap"</string>
+    <string name="steering_test_recording">"Optagelse i hukommelsen"</string>
+    <string name="steering_test_stopped">"Optagelse stoppet"</string>
+    <string name="steering_test_unknown_target">"Målet for systemets medieknap er ukendt. En aktiv session garanterer ikke kontrol."</string>
+    <string name="reglink_wheel_seek">"Oprindelig radiostation søgning (standard)"</string>
+    <string name="reglink_wheel_list">"Brug den valgte Radio+ liste (eksperimentel)"</string>
+    <string name="message_000" formatted="false">"Min station"</string>
+    <string name="message_001" formatted="false">"Omdøb "</string>
+    <string name="message_002" formatted="false">"Tom"</string>
+    <string name="message_003" formatted="false">", Favorit station."</string>
+    <string name="message_004" formatted="false">", Ikke i favoritter."</string>
+    <string name="message_005" formatted="false">" Tryk for at lytte og navngive stationen."</string>
+    <string name="message_006" formatted="false">" Tryk og hold for at redigere."</string>
+    <string name="message_007" formatted="false">"Brugerdefineret logo gemt"</string>
+    <string name="message_008" formatted="false">"Kan ikke bruge dette billede som logo"</string>
+    <string name="message_009" formatted="false">"Ingen favoritter endnu"</string>
+    <string name="message_010" formatted="false">"LOCAL · Kun stærke stationer"</string>
+    <string name="message_011" formatted="false">"DX · Også svage stationer"</string>
+    <string name="message_012" formatted="false">"Søgefølsomhed"</string>
+    <string name="message_013" formatted="false">"Luk"</string>
+    <string name="settings_auto_start_enabled">"Automatisk start · Til"</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"Automatisk start · Til\nLad feltet for startappen stå tomt i Junsuns indstillinger. (Empty)"</string>
+    <string name="settings_auto_start_disabled" formatted="false">"Automatisk start · Fra"</string>
+    <string name="message_016" formatted="false">"Sprog"</string>
+    <string name="message_017" formatted="false">"Annuller"</string>
+    <string name="message_018" formatted="false">"Afslutning af radiostationens liste…"</string>
+    <string name="message_019" formatted="false">"Stop af automatisk søgning…"</string>
+    <string name="message_020" formatted="false">"Stop automatisk søgning"</string>
+    <string name="message_021" formatted="false">"Stop navngivning"</string>
+    <string name="message_022" formatted="false">"De indstillede stationer gemmes i stationslisten."</string>
+    <string name="message_023" formatted="false">"LOCAL · Kun stærke stationer"</string>
+    <string name="message_024" formatted="false">"◀  Søg lavere frekvenser"</string>
+    <string name="message_025" formatted="false">"Søg højere frekvenser  ▶"</string>
+    <string name="message_026" formatted="false">"Søgning på en lavere frekvens…"</string>
+    <string name="message_027" formatted="false">"Søg på en højere frekvens…"</string>
+    <string name="message_028" formatted="false">"Manuel indstilling"</string>
+    <string name="message_029" formatted="false">"Indstil"</string>
+    <string name="message_030" formatted="false">"Vent på, at radiooplysningerne indlæses"</string>
+    <string name="message_031" formatted="false">"Indstilling "</string>
+    <string name="message_032" formatted="false">"Søgning efter en radiostation…"</string>
+    <string name="message_033" formatted="false">"Indstillet • "</string>
+    <string name="message_034" formatted="false">"Intet RDS-navn. Lyt for at vurdere modtagelsen."</string>
+    <string name="message_035" formatted="false">"Tilføjet til stationens liste"</string>
+    <string name="message_036" formatted="false">"Stationsliste opdateret"</string>
+    <string name="message_037" formatted="false">"FM · 87.5–108.0 MHz · 100 kHz"</string>
+    <string name="message_038" formatted="false">"AM · 522–1620 kHz · 9 kHz"</string>
+    <string name="message_039" formatted="false">"Radioen reagerer ikke."</string>
+    <string name="message_040" formatted="false">"Radioen reagerer ikke, prøv igen."</string>
+    <string name="message_041" formatted="false">"Radioen reagerer ikke. Den automatiske søgning blev ikke startet."</string>
+    <string name="message_042" formatted="false">"Kunne ikke starte den automatiske søgning"</string>
+    <string name="message_043" formatted="false">"Søger hele frekvensområdet…"</string>
+    <string name="message_044" formatted="false">"Den automatiske søgning blev annulleret, før den startede"</string>
+    <string name="message_045" formatted="false">"Søgningen er stoppet • Gemt: %d • Nye: %d"</string>
+    <string name="message_046" formatted="false">"Navngiver stationer %d/%d…"</string>
+    <string name="message_047" formatted="false">"Stationsnavngivning stoppet"</string>
+    <string name="message_048" formatted="false">"Stationsnavngivningen blev stoppet. De fundne stationer blev gemt."</string>
+    <string name="message_049" formatted="false">"Søgningen er afsluttet • Stationer: %d • Nye: %d"</string>
+    <string name="message_050" formatted="false">"Søgningen er fuldført. Stationslisten kunne ikke læses."</string>
+    <string name="message_051" formatted="false">"Søgningen er afsluttet • Ingen stationer fundet endnu"</string>
+    <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Eksempel: 101.7)"</string>
+    <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
+    <string name="message_054" formatted="false">"Stationsliste"</string>
+    <string name="message_055" formatted="false">"Ingen gemte stationer. Start en automatisk søgning først."</string>
+    <string name="message_056" formatted="false">"Den gemte stationfrekvens er ugyldig"</string>
+    <string name="message_057" formatted="false">"Omdøb station"</string>
+    <string name="message_058" formatted="false">"Fjern fra favoritter"</string>
+    <string name="message_059" formatted="false">"Føj til favoritter"</string>
+    <string name="message_060" formatted="false">"Omdøb"</string>
+    <string name="message_061" formatted="false">"Skift logo"</string>
+    <string name="message_062" formatted="false">"Ændring af rækkefølgen af foretrukne stationer"</string>
+    <string name="message_063" formatted="false">"Ændring af radiostationernes rækkefølge"</string>
+    <string name="message_064" formatted="false">"Tilføjet til favoritter"</string>
+    <string name="message_065" formatted="false">"Fjernet fra favoritter"</string>
+    <string name="message_066" formatted="false">"Stationslogo"</string>
+    <string name="message_067" formatted="false">"Vælg et brugerdefineret logo fra enheden…"</string>
+    <string name="message_068" formatted="false">"Fjern logo"</string>
+    <string name="message_069" formatted="false">"Automatisk logo baseret på stationens navn"</string>
+    <string name="message_070" formatted="false">"Logoet er fjernet"</string>
+    <string name="message_071" formatted="false">"Automatisk logo aktiveret"</string>
+    <string name="message_072" formatted="false">"Logoet er ændret"</string>
+    <string name="message_073" formatted="false">"Der blev ikke fundet nogen billedvælger på enheden"</string>
+    <string name="message_074" formatted="false">"Fjern denne station fra favoritter?"</string>
+    <string name="message_075" formatted="false">"Slet"</string>
+    <string name="message_076" formatted="false">"Eksempel: Radio Nova"</string>
+    <string name="message_077" formatted="false">"Gem"</string>
+    <string name="message_078" formatted="false">"Indtast et radiostationsnavn"</string>
+    <string name="message_079" formatted="false">"Automatisk søgning stoppet på grund af tab af forbindelse til radioen"</string>
+    <string name="message_080" formatted="false">"Vælg en station"</string>
+    <string name="message_081" formatted="false">"Klar"</string>
+    <string name="message_082" formatted="false">"Klar til automatisk søgning"</string>
+    <string name="message_083" formatted="false">"Automatisk søgning"</string>
+    <string name="message_084" formatted="false">"Søger efter stationer"</string>
+    <string name="message_085" formatted="false">"Søger efter frekvens"</string>
+    <string name="message_086" formatted="false">"Afspiller"</string>
+    <string name="message_087" formatted="false">"Søg efter stationer…"</string>
+    <string name="message_088" formatted="false">"Træk for at ændre rækkefølgen af stationer"</string>
+    <string name="message_089" formatted="false">"Stationsrækkefølge gemt"</string>
+    <string name="message_090" formatted="false">"Eksempelvisning"</string>
+    <string name="message_091" formatted="false">"Favoritter"</string>
+    <string name="message_092" formatted="false">"Foretrukne stationer gemt i Radio+"</string>
+    <string name="message_093" formatted="false">"Alle stationer fundet"</string>
+    <string name="message_094" formatted="false">"Radioafspilning i baggrunden"</string>
+    <string name="message_095" formatted="false">"Radioen fortsætter med at spille, når appen er i baggrunden"</string>
+    <string name="message_096" formatted="false">"Forrige station"</string>
+    <string name="message_097" formatted="false">"Pause"</string>
+    <string name="message_098" formatted="false">"Afspil"</string>
+    <string name="message_099" formatted="false">"Næste station"</string>
+    <string name="message_100" formatted="false">"Stop"</string>
+    <string name="message_101" formatted="false">"Radioen spiller i baggrunden"</string>
+    <string name="message_102" formatted="false">"Radioen er sat på pause"</string>
+    <string name="message_103" formatted="false">"Radioenhed tilsluttet"</string>
+    <string name="message_104" formatted="false">"Forbindelsen til radioen er tabt"</string>
+    <string name="message_105" formatted="false">"Radioen genstarter"</string>
+    <string name="message_106" formatted="false">"Radioen havde ikke en kontrolgrænseflade"</string>
+    <string name="message_107" formatted="false">"Den oprindelige radiotunertjeneste blev ikke fundet"</string>
+    <string name="message_108" formatted="false">"Firmwaren blokerede adgangen til radioen"</string>
+    <string name="message_109" formatted="false">"Radioen er ikke tilgængelig"</string>
+    <string name="message_110" formatted="false">"Ingen forbindelse til radioen"</string>
+    <string name="message_111" formatted="false">"Kan ikke styre radioen"</string>
+    <string name="message_112" formatted="false">"Ugyldig radiofrekvens"</string>
+    <string name="message_113" formatted="false">"Kan ikke åbne det valgte radiobånd"</string>
+    <string name="message_114" formatted="false">"Kan ikke læse radiostatus"</string>
+    <string name="message_115" formatted="false">"STATIONSLISTE"</string>
+    <string name="message_116" formatted="false">"FAVORITTER"</string>
+    <string name="message_117" formatted="false">"Ingen stationer fundet endnu"</string>
+    <string name="message_118" formatted="false">"Ingen favoritter endnu"</string>
+    <string name="station_logo_library">"Indbyggede logoer (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG, WebP · Eksempel: 400 × 240 px"</string>
+    <string name="support_log_saved">"Supportloggen er gemt, og du kan sende filen til udvikleren."</string>
+    <string name="support_log_save_failed">"Kunne ikke gemme supportloggen"</string>
+    <string name="support_log_export">"Eksportér supportlog"</string>
+    <string name="support_log_title">"Supportlog"</string>
+    <string name="support_log_description">"Filen indeholder version, radioprofil, tuningkommandoer, teknisk status og detaljer om, hvor appen gik ned. Den indeholder ingen navne, placeringsdata eller fuld Android log. Du bestemmer, hvor du vil gemme filen, og hvem du vil sende den til."</string>
+    <string name="support_log_picker_unavailable">"Dokumentvælgeren er ikke tilgængelig"</string>
+    <string name="reglink_pause_stock">"Brug de oprindelige radioknapper til at sætte afspilningen på pause."</string>
+    <string name="reglink_pause_unavailable">"Pause er ikke tilgængelig i denne Reglink test. Brug de originale radio kontrolelementer."</string>
+    <string name="reglink_start_stock">"Start den oprindelige radio app først og lad det køre i baggrunden."</string>
+    <string name="language_automatic">"Automatisk"</string>
+</resources>

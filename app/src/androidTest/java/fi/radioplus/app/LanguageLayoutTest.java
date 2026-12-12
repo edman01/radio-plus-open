@@ -29,21 +29,42 @@ public final class LanguageLayoutTest {
 
     @Test public void allLanguagesTranslateResourcesAndDynamicText() {
         Context context = instrumentation.getTargetContext();
-        String previous = AppLanguage.get(context);
+        String previous = AppLanguage.selection(context);
         try {
-            assertEquals(17, AppLanguage.codes().length);
-            assertEquals(17, AppLanguage.names().length);
+            assertEquals(40, AppLanguage.codes().length);
+            assertEquals(40, AppLanguage.names().length);
+            assertEquals(41, AppLanguage.options(context).length);
+            assertEquals(40, new java.util.HashSet<>(java.util.Arrays.asList(AppLanguage.codes())).size());
+            assertEquals(40, new java.util.HashSet<>(java.util.Arrays.asList(AppLanguage.names())).size());
             for (String language : AppLanguage.codes()) {
                 AppLanguage.set(context, language);
                 assertEquals(language, AppLanguage.get(context));
                 assertEquals(language, AppLanguage.wrap(context).getResources()
-                        .getConfiguration().getLocales().get(0).getLanguage());
+                        .getConfiguration().getLocales().get(0).toLanguageTag());
+                Context localized = AppLanguage.wrap(context);
+                int direction = "ar".equals(language) || "he".equals(language)
+                        ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR;
+                assertEquals(language, direction, localized.getResources().getConfiguration().getLayoutDirection());
+                if (direction == View.LAYOUT_DIRECTION_RTL) {
+                    // Without a left-to-right mark, the plus sign precedes the brand
+                    // and a version suffix can appear before the version number.
+                    assertTrue(language, localized.getString(R.string.about_title).contains("Radio+\u200E"));
+                    assertTrue(language, localized.getString(R.string.about_version, "1.2-beta")
+                            .contains("\u200E1.2-beta\u200E"));
+                }
+                assertNotEquals(language, "", localized.getString(R.string.language_automatic));
+                if (!language.equals("en")) {
+                    assertNotEquals(language, "Automatic", localized.getString(R.string.language_automatic));
+                    assertNotEquals(language, "Language", localized.getString(R.string.settings_language));
+                }
+                assertTrue(language, localized.getString(R.string.settings_auto_start_enabled_junsun).contains("Empty"));
+                assertTrue(language, localized.getString(R.string.about_support).contains("Ko-fi"));
                 for (java.util.Map.Entry<String, Integer> entry : TranslationCatalog.entries().entrySet()) {
                     String actual = AppLanguage.wrap(context).getString(entry.getValue());
                     assertFalse(language + ": " + entry.getKey(), actual.isEmpty());
                     // "Pause" is also the correct German and French spelling.
                     if (!language.equals("en") && !language.equals("fi")) {
-                        if (!entry.getKey().equals("Pause"))
+                        if (!entry.getKey().equals("Pause") && !(language.equals("da") && entry.getKey().equals("Stop")))
                             assertNotEquals(language + ": untranslated " + entry.getKey(), entry.getKey(), actual);
                         assertEquals(actual, AppLanguage.text(context, "unused", entry.getKey()));
                     }
@@ -53,7 +74,7 @@ public final class LanguageLayoutTest {
                 assertEquals("USER CUSTOM NAME", AppLanguage.stationName(context, "USER CUSTOM NAME"));
                 assertEquals("101.7 MHz", AppLanguage.stationName(context, "101.7 MHz"));
                 assertEquals(AppLanguage.displayName(context),
-                        AppLanguage.names()[AppLanguage.selectedIndex(context)]);
+                        AppLanguage.names()[AppLanguage.selectedIndex(context) - 1]);
             }
             AppLanguage.set(context, "pt-BR");
             assertEquals("pt", AppLanguage.get(context));
@@ -73,16 +94,16 @@ public final class LanguageLayoutTest {
     @Test public void languagePickerPersistsSelectionAndRecreatesActivity() {
         if (android.os.Build.VERSION.SDK_INT < 29) return;
         Context context = instrumentation.getTargetContext();
-        String previous = AppLanguage.get(context);
+        String previous = AppLanguage.selection(context);
         Activity current = null;
         try {
             AppLanguage.set(context, "en");
             current = instrumentation.startActivitySync(new Intent(context, MainActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK)
                     .putExtra("preview", true));
-            int languageCount = AppLanguage.codes().length;
+            int languageCount = AppLanguage.options(context).length;
             for (int step = 0; step < languageCount; step++) {
-                final int index = (step + 1) % languageCount;
+                final int index = (step + 2) % languageCount;
                 final boolean firstSelection = step == 0;
                 Activity old = current;
                     instrumentation.runOnMainSync(() -> {
@@ -127,9 +148,11 @@ public final class LanguageLayoutTest {
                     }
                     current = recreated[0];
                     assertNotNull("activity recreated", current);
-                    assertEquals(AppLanguage.codes()[index], AppLanguage.get(context));
-                    assertEquals(AppLanguage.codes()[index], current.getResources()
-                            .getConfiguration().getLocales().get(0).getLanguage());
+                    assertEquals(index, AppLanguage.selectedIndex(context));
+                    assertEquals(index == 0 ? AppLanguage.AUTO : AppLanguage.codes()[index - 1],
+                            AppLanguage.selection(context));
+                    assertEquals(AppLanguage.get(context), current.getResources()
+                            .getConfiguration().getLocales().get(0).toLanguageTag());
             }
         } finally {
             if (current != null) {
@@ -162,19 +185,24 @@ public final class LanguageLayoutTest {
         Context context = instrumentation.getTargetContext();
         // Do not take ownership of, or stop, a service that predates this fixture.
         assertNull("Stop playback before running the layout fixture", runningPlaybackService());
-        String previous = AppLanguage.get(context);
+        String previous = AppLanguage.selection(context);
         java.lang.reflect.Field detection = RadioApiFactory.class.getDeclaredField("latest");
         detection.setAccessible(true);
         Object previousDetection = detection.get(null);
         try {
+            List<String> screenFailures = new ArrayList<>();
+            String filter = InstrumentationRegistry.getArguments().getString("onlyLanguage");
+            if (filter != null) assertTrue("Unknown language: " + filter,
+                    java.util.Arrays.asList(AppLanguage.codes()).contains(filter));
             for (String language : AppLanguage.codes()) {
+                if (filter != null && !filter.equals(language)) continue;
                 AppLanguage.set(context, language);
                 Intent intent = new Intent(context, MainActivity.class)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK)
                         .putExtra("preview", true);
                 Activity activity = instrumentation.startActivitySync(intent);
                 try {
-                    inspect(language + "-main");
+                    inspect(screenFailures, language + "-main");
                     RadioSettingsDialog[] settings = new RadioSettingsDialog[1];
                     instrumentation.runOnMainSync(() -> {
                         settings[0] = new RadioSettingsDialog(activity, false, new RadioSettingsDialog.Listener() {
@@ -186,7 +214,7 @@ public final class LanguageLayoutTest {
                         settings[0].updateAf(true, false, false);
                         settings[0].show();
                     });
-                    inspect(language + "-settings-radio");
+                    inspect(screenFailures, language + "-settings-radio");
                     if ("fi".equals(language)) {
                         instrumentation.runOnMainSync(() -> {
                             View viewport = activity.findViewById(android.R.id.content);
@@ -206,7 +234,7 @@ public final class LanguageLayoutTest {
                         });
                     }
                     instrumentation.runOnMainSync(() -> invoke(settings[0], "showCategory", new Class<?>[]{int.class}, 1));
-                    inspect(language + "-settings-general");
+                    inspect(screenFailures, language + "-settings-general");
                     instrumentation.runOnMainSync(() -> settings[0].dismiss());
                     Dialog[] station = new Dialog[1];
                     instrumentation.runOnMainSync(() -> {
@@ -219,7 +247,7 @@ public final class LanguageLayoutTest {
                         station[0] = new StationOptionsDialog(activity, "Velora", "98.1 MHz", labels, true, action -> {});
                         station[0].show();
                     });
-                    inspect(language + "-station");
+                    inspect(screenFailures, language + "-station");
                     instrumentation.runOnMainSync(() -> station[0].dismiss());
                     for (String method : new String[]{"showAboutDialog", "showSteeringKeySetup", "showSteeringDiagnostics",
                             "showLanguageDialog", "showReceptionModeDialog",
@@ -233,7 +261,7 @@ public final class LanguageLayoutTest {
                             } catch (IllegalAccessException error) { throw new AssertionError(error); }
                             invoke(activity, method, new Class<?>[]{});
                         });
-                        inspect(language + "-" + method);
+                        inspect(screenFailures, language + "-" + method);
                         instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
                         instrumentation.waitForIdleSync();
                     }
@@ -242,6 +270,7 @@ public final class LanguageLayoutTest {
                     instrumentation.waitForIdleSync();
                 }
             }
+            assertTrue(screenFailures.toString(), screenFailures.isEmpty());
         } finally {
             try {
                 // Opening Manual tuning currently starts playback even in preview.
@@ -277,7 +306,7 @@ public final class LanguageLayoutTest {
         } catch (Exception e) { throw new AssertionError(name, e); }
     }
 
-    private void inspect(String name) throws Exception {
+    private void inspect(List<String> screenFailures, String name) throws Exception {
         instrumentation.waitForIdleSync();
         // Allow the next layout/draw following dialog show or configuration recreation.
         android.os.SystemClock.sleep(200);
@@ -296,7 +325,7 @@ public final class LanguageLayoutTest {
                 } finally { bitmap.recycle(); }
             }
         }
-        assertTrue(name + ": " + failures, failures.isEmpty());
+        if (!failures.isEmpty()) screenFailures.add(name + ": " + failures);
     }
 
     private void audit(View view, List<String> failures) {

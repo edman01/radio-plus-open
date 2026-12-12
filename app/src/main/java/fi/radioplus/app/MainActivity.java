@@ -1030,13 +1030,13 @@ public final class MainActivity extends Activity implements
     }
 
     private void showLanguageDialog() {
-        String[] languages = AppLanguage.names();
+        String[] languages = AppLanguage.options(this);
         String[] codes = AppLanguage.codes();
         int selected = AppLanguage.selectedIndex(this);
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle(tr("Kieli", "Language"))
                 .setSingleChoiceItems(languages, selected, (choiceDialog, which) -> {
-                    String language = codes[which];
+                    String language = which == 0 ? AppLanguage.AUTO : codes[which - 1];
                     boolean changed = AppLanguage.set(this, language);
                     choiceDialog.dismiss();
                     if (changed) {
@@ -1256,6 +1256,7 @@ public final class MainActivity extends Activity implements
         EditText input = new EditText(this);
         input.setGravity(Gravity.CENTER);
         input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        input.setTextDirection(View.TEXT_DIRECTION_LTR);
         input.setSingleLine(true);
         input.setTextSize(24f);
         input.setMinHeight(dp(52));

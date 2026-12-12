@@ -188,4 +188,5 @@
     <string name="reglink_pause_stock">Usa i comandi della radio di serie per mettere in pausa.</string>
     <string name="reglink_pause_unavailable">La pausa non è disponibile in questo test Reglink. Usa i comandi della radio di serie.</string>
     <string name="reglink_start_stock">Avvia prima l’app radio di serie e lasciala in esecuzione in background.</string>
+    <string name="language_automatic">Automatica</string>
 </resources>

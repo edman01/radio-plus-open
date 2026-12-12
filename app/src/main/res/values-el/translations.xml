@@ -15,7 +15,7 @@
     <string name="message_012" formatted="false">"Ευαισθησία αναζήτησης"</string>
     <string name="message_013" formatted="false">"Κλείσιμο"</string>
     <string name="settings_auto_start_enabled">"Η αυτόματη εκκίνηση ενεργοποιήθηκε"</string>
-    <string name="settings_auto_start_enabled_junsun" formatted="false">"Η αυτόματη εκκίνηση ενεργοποιήθηκε. Στο Junsun ορίστε την εφαρμογή εκκίνησης σε «Κενό»."</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"Η αυτόματη εκκίνηση ενεργοποιήθηκε. Στο Junsun ορίστε την εφαρμογή εκκίνησης σε «Κενό». (Empty)"</string>
     <string name="settings_auto_start_disabled" formatted="false">"Η αυτόματη εκκίνηση απενεργοποιήθηκε"</string>
     <string name="message_016" formatted="false">"Γλώσσα"</string>
     <string name="message_017" formatted="false">"Ακύρωση"</string>
@@ -131,4 +131,5 @@
     <string name="reglink_pause_stock">"Για παύση χρησιμοποιήστε τα χειριστήρια του εργοστασιακού ραδιοφώνου."</string>
     <string name="reglink_pause_unavailable">"Η παύση δεν είναι διαθέσιμη σε αυτή τη δοκιμή Reglink. Χρησιμοποιήστε τα χειριστήρια του εργοστασιακού ραδιοφώνου."</string>
     <string name="reglink_start_stock">"Ανοίξτε πρώτα το εργοστασιακό ραδιόφωνο και αφήστε το να λειτουργεί στο παρασκήνιο."</string>
+    <string name="language_automatic">Αυτόματα</string>
 </resources>

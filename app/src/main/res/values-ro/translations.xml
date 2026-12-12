@@ -15,7 +15,7 @@
     <string name="message_012" formatted="false">"Sensibilitatea căutării"</string>
     <string name="message_013" formatted="false">"Închide"</string>
     <string name="settings_auto_start_enabled">"Pornire automată activată"</string>
-    <string name="settings_auto_start_enabled_junsun" formatted="false">"Pornire automată activată. La Junsun, setează aplicația de pornire la „Gol”."</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"Pornire automată activată. La Junsun, setează aplicația de pornire la „Gol”. (Empty)"</string>
     <string name="settings_auto_start_disabled" formatted="false">"Pornire automată dezactivată"</string>
     <string name="message_016" formatted="false">"Limbă"</string>
     <string name="message_017" formatted="false">"Anulează"</string>
@@ -131,4 +131,5 @@
     <string name="reglink_pause_stock">"Pentru pauză, folosește comenzile radioului din fabrică."</string>
     <string name="reglink_pause_unavailable">"Pauza nu este disponibilă în acest test Reglink. Folosește comenzile radioului din fabrică."</string>
     <string name="reglink_start_stock">"Pornește mai întâi radioul din fabrică și lasă-l să ruleze în fundal."</string>
+    <string name="language_automatic">Automat</string>
 </resources>
