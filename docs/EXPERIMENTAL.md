@@ -9,8 +9,8 @@ Keep the original radio app and its services installed and enabled.
 [Download Community Beta 7](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta7).
 Beta 7 adds the [HIZPO/ASSURET QS8 type 0 profile](COMPATIBILITY.md#hizpoassuret-qs8-issue-3)
 and retains the HCN, TS, Reglink, K4811, G5 and SPD profiles.
-Earlier builds have device reports for V7 and Reglink S6.02; S6.18 and the
-September 2024 V1 PRO.C still need on-device verification.
+See [physical test results](COMPATIBILITY.md#tested-and-working) for the V7,
+Reglink S6.02/S6.18 and September 2024 V1 PRO.C. These are not Beta 7 retests.
 
 - APK: `RadioPlus-0.16.1-community-beta7.apk`, without bundled station logos.
 - Installed version `0.16.1-community-beta7` (version code `129`).
@@ -29,7 +29,8 @@ mixed versions, the onboard tuner and an unverified audio route remain blocked.
 It uses the same inspected external 4754 tuning and stock-owned audio contract as S6.02.
 Start FM in the factory app, press Home, then open Radio+. Check audible FM tuning,
 scan, and recall from Favorites before trying AM/FM while parked at low volume.
-S6.18 reception and call recovery still need confirmation on the head unit.
+The [S6.18 owner](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7370474360)
+confirmed radio playback and station switching; recovery after a call was not confirmed.
 
 To reproduce the tester: `gradle -I tools/reglink-s618.gradle -PreglinkStockAssisted=true :app:assemblePlayRelease`.
 

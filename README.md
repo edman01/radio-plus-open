@@ -34,8 +34,8 @@ Radio+ may also work on other Chinese Android head units that use the same facto
 <details>
 <summary>Check exact firmware versions and feature limits</summary>
 
-- **Reglink** — S5.74, S6.02 and S6.18; requires matching factory radio apps and an external MCU tuner. A [tester reported](https://github.com/edman01/radio-plus-open/issues/4) FM audio and favorites on an earlier S6.02 build, but presets stopped responding after switching to AM and back. S6.18 reception is not yet confirmed.
-- **Junsun V1 Pro C / MT8163** — AJ `2023.12.18.16_3` or AJ `2024.09.28.12_3_2424`. On the [September 2024 version](https://github.com/edman01/radio-plus-open/issues/6), reception and station discovery still need a car test.
+- **Reglink** — S5.74, S6.02 and S6.18; requires matching factory radio apps and an external MCU tuner. Owners reported FM and favorites on S6.02 and working station switching on S6.18. [Reports and limits](docs/COMPATIBILITY.md#owner-reports-on-other-units).
+- **Junsun V1 Pro C / MT8163** — AJ `2023.12.18.16_3` or AJ `2024.09.28.12_3_2424`. On the September 2024 firmware the [owner confirmed that stations worked](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612), but did not confirm AF.
 - **Junsun V1 Pro / AC8259** — UI02 V115 `20240307`.
 - **Junsun 825X Pro (8257p)** — UI02 V27 `20211201`.
 - **Junsun / 8667Q** — UI02 V23 `20221121`.

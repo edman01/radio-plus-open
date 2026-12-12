@@ -23,12 +23,11 @@ under **Settings → General → About app** and report your model and firmware 
 **Junsun V7 / Android 13 (API 33)** — radio playback and next/previous
 steering-wheel controls confirmed on the original tested firmware
 `MQ001_2025.12.29.16.58_6_6826_G`.
-That earlier result does not cover every build: on one V7, steering-wheel
-Next still skipped stations in `0.16.1-af-test7`, even after manual restore.
+The [original V7 test](https://github.com/edman01/radio-plus-open/issues/2) is not a Beta 7 retest.
 
 Community Beta 5 added support for Junsun V7 firmware `MQ001_2026.09.18.19.50`
 with factory radio `com.hcn.autoradio` version `V.1.0.202609181544-mt8768-beta`.
-See [known issues and the steering-button retest](TESTING.md#known-issues).
+If the wheel skips a station, [compare it with the on-screen arrow](TESTING.md#junsun-v7-steering-wheel-next-skips-stations).
 
 <details>
 <summary>Maintainer’s original Junsun V7: hardware and firmware</summary>
@@ -42,6 +41,17 @@ See [known issues and the steering-button retest](TESTING.md#known-issues).
 | Android | Android 13 / API 33 in diagnostics; the OEM settings display Android 15. |
 
 </details>
+
+### Owner reports on other units
+
+| Head unit and firmware | What the owner confirmed |
+| --- | --- |
+| Reglink S6.02 | [FM, tuning and favorites worked](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7066907001). On that build, presets stopped responding after switching to AM and back. |
+| Reglink S6.18 | [Radio playback and station switching worked again](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7370474360) with the issue #4 test build. |
+| Junsun V1 PRO.C / MT8163, AJ `2024.09.28.12_3_2424` | [The owner confirmed that stations worked](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612); automatic scanning and AF were not separately confirmed. |
+| Unbranded MT8163, 2 GB / 32 GB | [Automatic scanning worked after a firmware update](https://github.com/edman01/radio-plus-open/issues/1#issuecomment-6001729683) to `AJ_2026.07.15.20_3_2224`. Radio+ version not specified. |
+
+These are reports for individual features, not Beta 7 retests or confirmation of every function.
 
 ### Identify your stock radio
 
@@ -73,10 +83,9 @@ Read the [profile limitations and installation notes](EXPERIMENTAL.md) before tr
 | SPD / Junsun V9 Plus profile | `19449.2730.4FBC6B6.5CC38CB.20260130.191936`, matching stock app and system framework | `com.spd.radio` |
 
 Support currently covers the inspected stock radio apps from these firmware versions.
-Beta 6 recognizes the V1 PRO.C / MT8163 stock radio
+Radio+ recognizes the V1 PRO.C / MT8163 stock radio
 `V.1.0.2409121625` (AJ `2024.09.28.12_3_2424`, [issue #6](https://github.com/edman01/radio-plus-open/issues/6)).
-It uses the legacy 25-method HCN profile; reception and station discovery still
-need confirmation in the car.
+It uses the legacy 25-method HCN profile; see the [owner's test results](#owner-reports-on-other-units).
 Other versions may not be recognized. A matching model or package name alone
 does not guarantee compatibility.
 
@@ -163,9 +172,8 @@ APKs, firmware, or device dumps to a public issue.
 
 [Report compatibility](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml)
 with your head unit model, firmware, Radio+ version, stock radio package/version,
-and what works or does not. Development builds show the detected radio under
-**Settings → General → Help & troubleshooting → Radio information** in AF-test9,
-or **Settings → General → About app** in earlier builds.
+and what works or does not. In Beta 7 the detected radio is shown under
+**Settings → General → Troubleshooting → Radio information**.
 Do not include device identifiers or account information.
 
 [Back to Radio+](../README.md)
