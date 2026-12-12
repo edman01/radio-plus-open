@@ -10,7 +10,7 @@ I’ve also added [experimental support for other Android head units](#compatibi
 
 Android 8.1+ · Tested on Junsun V7 · [Check compatibility](#compatibility)
 
-[Install or update](docs/INSTALL.md) · [Release notes](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta6) · [Support & contribute](#support-radio)
+[Install or update](docs/INSTALL.md) · [Release notes](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta7) · [Support & contribute](#support-radio)
 
 ## Compatibility
 
@@ -22,11 +22,11 @@ You can scan for stations automatically on supported tuners. Check the [feature 
 
 Community Beta 5 added support for Junsun V7 firmware `MQ001_2026.09.18.19.50`. [V7 hardware and test details](docs/COMPATIBILITY.md#tested-and-working).
 
-**Experimental support in Community Beta 6** covers selected firmware versions on these head units and platforms.
+**Experimental support in Community Beta 7** covers selected firmware versions on these head units and platforms.
 
 - Junsun V1 Pro C (MT8163), V1 Pro (AC8259), 825X Pro (8257p), and 8667Q
 - Reglink S5.74, S6.02, and S6.18 with a supported external tuner
-- K4811 and G5 with an MCU type 0 tuner
+- K4811, G5 and HIZPO/ASSURET QS8 with an MCU type 0 tuner
 - SPD / Junsun V9 Plus
 
 Radio+ may also work on other Chinese Android head units that use the same factory radio software and a compatible tuner. Even units sold under the same model name can use different radio hardware or firmware.
@@ -40,6 +40,7 @@ Radio+ may also work on other Chinese Android head units that use the same facto
 - **Junsun 825X Pro (8257p)** — UI02 V27 `20211201`.
 - **Junsun / 8667Q** — UI02 V23 `20221121`.
 - **K4811** — `K4811_NWD_S212851.20260507.044024`; MCU tuner type 0 only.
+- **[HIZPO/ASSURET QS8](docs/COMPATIBILITY.md#hizpoassuret-qs8-issue-3)** — RadioService 2.3.5 and KernelService 2.5.5 with an MCU type 0 tuner. Manual tuning only.
 - **G5** — `G5_NWD_S212851.20260916.201422`; MCU tuner type 0 only.
 - **SPD / Junsun V9 Plus** — `19449.2730.4FBC6B6.5CC38CB.20260130.191936`; requires the matching factory radio app and system framework.
 
@@ -48,10 +49,6 @@ See [which features are available on each profile](docs/EXPERIMENTAL.md). Do not
 </details>
 
 ### Request support for another head unit
-
-Testing a **HIZPO/ASSURET QS8**? The [new experimental QS8 profile](docs/COMPATIBILITY.md#hizpoassuret-qs8-issue-3)
-targets RadioService 2.3.5 + KernelService 2.5.5 with an MCU type 0 tuner.
-It is not in the Beta 6 download yet.
 
 Tell me your head unit’s make, model, and firmware build number. The most useful starting point is an official download link for the exact firmware installed on your unit. If you can’t get the firmware, start with the factory radio app’s APK and, if your unit has a separate radio service, its APK too. On some units I may also need the tuner or audio service APK from the same firmware.
 
@@ -75,7 +72,7 @@ An optional tip helps maintain Radio+. The app is free to use.
 
 [Custom logo guide](docs/LOGOS.md) · [Known issues](docs/TESTING.md#known-issues) · [How the tuner works](docs/HOW_IT_WORKS.md) · [Build from source](docs/BUILD.md)
 
-[![Download Community Beta 6 APK](docs/images/download-apk.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta6/RadioPlus-0.16.1-community-beta6.apk)
+[![Download Community Beta 7 APK](docs/images/download-apk.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta7/RadioPlus-0.16.1-community-beta7.apk)
 
 ---
 

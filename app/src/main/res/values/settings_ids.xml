@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <item name="settings_af" type="id" />
+    <item name="settings_radio_text" type="id" />
     <item name="settings_steering" type="id" />
     <item name="settings_help" type="id" />
     <item name="settings_close" type="id" />

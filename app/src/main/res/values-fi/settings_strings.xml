@@ -12,6 +12,8 @@
     <string name="settings_playback">Toisto ja viritys</string>
     <string name="settings_playback_hint">Valitse, miten radio käynnistyy ja hakee asemat.</string>
     <string name="settings_auto_start_hint">Avaa Radio+ laitteen käynnistyessä tai herätessä.</string>
+    <string name="settings_radio_text">Näytä RDS-radioteksti</string>
+    <string name="settings_radio_text_hint">Näkyy, jos soitin tukee radiotekstiä ja asema lähettää sitä.</string>
     <string name="settings_general_hint">Muokkaa sovellus itsellesi sopivaksi.</string>
     <string name="settings_finnish">Suomi</string>
     <string name="settings_english">English</string>

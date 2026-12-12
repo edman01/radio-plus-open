@@ -7,6 +7,33 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
 public final class RdsEventCacheTest {
+    @Test public void placeholdersAreNotStationNamesOrTrackTitles() {
+        for (String value : new String[]{"-", " -- ", "–", "—", "−", "\u0000- \u00a0– —\t"}) {
+            RadioMetadataReader.Metadata metadata =
+                    new RadioMetadataReader.Metadata(95_500, value, value, "", false);
+            assertEquals(value, "", metadata.stationName);
+            assertEquals(value, "", metadata.radioText);
+            assertFalse(metadata.rdsAvailable);
+        }
+        assertEquals("BEHM — Frida", RadioMetadataReader.clean(" BEHM — Frida "));
+        assertEquals("A-HA - Take On Me", RadioMetadataReader.clean("A-HA - Take On Me"));
+    }
+
+    @Test public void explicitDashesRetireOldTextWithoutErasingStationOrBlockingNewText() {
+        RdsEventCache cache = new RdsEventCache();
+        int f = 95_500;
+        cache.recordSnapshot(f, "YleX", "Artist - Song", "4");
+        cache.record(RdsEventCache.EVENT_RT_MESSAGE, " — ", f);
+        assertEquals("", cache.radioText(f));
+        assertEquals("YleX", cache.stationName(f));
+        assertTrue(cache.rdsAvailable(f));
+        cache.record(RdsEventCache.EVENT_RT_MESSAGE, "Following track", f);
+        assertEquals("Following track", cache.radioText(f));
+        cache.recordSnapshot(f, "", "-", "4");
+        assertEquals("", cache.radioText(f));
+        assertEquals("YleX", cache.stationName(f));
+    }
+
     @Test public void movingHcnWindowsNeverGlueTextAcrossMissingGroups() {
         RdsEventCache cache = new RdsEventCache();
         int f = 102_400;

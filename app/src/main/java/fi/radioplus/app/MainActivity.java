@@ -752,6 +752,10 @@ public final class MainActivity extends Activity implements
                     @Override public void onAutoStartChanged(boolean enabled) {
                         setAutoStartEnabled(enabled);
                     }
+                    @Override public void onRadioTextChanged(boolean enabled) {
+                        RadioTextPreferences.setEnabled(MainActivity.this, enabled);
+                        renderRadioText(currentState);
+                    }
                     @Override public void onAfChanged(boolean enabled) { refreshAf(enabled); }
                     @Override public void onFactoryRadio() {
                         Intent intent = afFactoryIntent(radioClient.afKind());
@@ -2741,6 +2745,13 @@ public final class MainActivity extends Activity implements
         );
     }
 
+    private void renderRadioText(RadioServiceClient.RadioState state) {
+        boolean visible = state != null && !state.radioText.isEmpty()
+                && RadioTextPreferences.isEnabled(this);
+        radioText.setText(visible ? state.radioText : "");
+        radioText.setVisibility(visible ? View.VISIBLE : View.GONE);
+    }
+
     private void renderState(RadioServiceClient.RadioState state) {
         boolean fm = state.band < 3;
         bandText.setText(fm ? "FM" + (state.band + 1) : "AM");
@@ -2768,13 +2779,7 @@ public final class MainActivity extends Activity implements
                 : formatFrequency(state.band, state.frequency)));
         stationText.setText(displayName.toUpperCase(Locale.getDefault()));
 
-        if (!state.radioText.isEmpty()) {
-            radioText.setText(state.radioText);
-            radioText.setVisibility(View.VISIBLE);
-        } else {
-            radioText.setText("");
-            radioText.setVisibility(View.GONE);
-        }
+        renderRadioText(state);
 
         if (state.rdsAvailable) {
             rdsStatusText.setText("RDS LIVE");

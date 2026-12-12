@@ -12,6 +12,8 @@
     <string name="settings_playback">"Redare și acordare"</string>
     <string name="settings_playback_hint">"Alege cum pornește radioul și cum caută posturi."</string>
     <string name="settings_auto_start_hint">"Pornește Radio+ la pornirea sau la reactivarea unității."</string>
+    <string name="settings_radio_text">"Afișează radiotextul RDS"</string>
+    <string name="settings_radio_text_hint">"Textul apare dacă radioul îl acceptă și postul îl transmite."</string>
     <string name="settings_general_hint">"Personalizează aplicația după preferințe."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>

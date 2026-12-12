@@ -164,6 +164,8 @@
     <string name="settings_playback">"Lecture et réglage"</string>
     <string name="settings_playback_hint">"Choisissez comment la radio démarre et recherche les stations."</string>
     <string name="settings_auto_start_hint">"Ouvrir Radio+ au démarrage ou au réveil de l’appareil."</string>
+    <string name="settings_radio_text">"Afficher le radiotexte RDS"</string>
+    <string name="settings_radio_text_hint">"Le texte s’affiche si l’autoradio le prend en charge et si la station le diffuse."</string>
     <string name="settings_general_hint">"Personnalisez l’application."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>

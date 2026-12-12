@@ -12,6 +12,8 @@
     <string name="settings_playback">"Lejátszás és hangolás"</string>
     <string name="settings_playback_hint">"Állítsd be a rádió indítását és az állomások keresését."</string>
     <string name="settings_auto_start_hint">"A Radio+ indítása a készülék bekapcsolásakor vagy ébresztésekor."</string>
+    <string name="settings_radio_text">"RDS-rádiószöveg megjelenítése"</string>
+    <string name="settings_radio_text_hint">"A szöveg akkor látható, ha a rádió támogatja, és az állomás sugározza."</string>
     <string name="settings_general_hint">"Szabd személyre az alkalmazást."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>

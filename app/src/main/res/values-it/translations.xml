@@ -164,6 +164,8 @@
     <string name="settings_playback">"Riproduzione e sintonia"</string>
     <string name="settings_playback_hint">"Scegli come avviare la radio e cercare le stazioni."</string>
     <string name="settings_auto_start_hint">"Apri Radio+ all’avvio o al risveglio del dispositivo."</string>
+    <string name="settings_radio_text">"Mostra il radiotesto RDS"</string>
+    <string name="settings_radio_text_hint">"Il testo appare se la radio lo supporta e la stazione lo trasmette."</string>
     <string name="settings_general_hint">"Personalizza l’app."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>

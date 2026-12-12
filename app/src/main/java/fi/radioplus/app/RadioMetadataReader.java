@@ -24,6 +24,8 @@ final class RadioMetadataReader {
     private static final int MAX_METADATA_CODE_POINTS = 512;
     private static final Pattern CONTROL_PATTERN = Pattern.compile("\\p{Cntrl}");
     private static final Pattern WHITESPACE_PATTERN = Pattern.compile("\\s+");
+    private static final Pattern DASH_PLACEHOLDER = Pattern.compile(
+            "[\\s\\p{Z}\\x00]*[\\p{Pd}\\x{2212}][\\s\\p{Z}\\x00\\p{Pd}\\x{2212}]*");
 
     static final class Metadata {
         final int frequency;
@@ -91,9 +93,7 @@ final class RadioMetadataReader {
                     eventStationName.isEmpty()
                             ? snapshotStationName
                             : eventStationName,
-                    eventRadioText.isEmpty()
-                            ? HcnRadioText.contiguous(snapshotRadioText)
-                            : eventRadioText,
+                    HcnRadioText.displayCandidate(eventRadioText, snapshotRadioText),
                     stringValue(programTypeField.get(info)),
                     rdsEnabled(rdsState) || eventCache.rdsAvailable(frequency)
             );
@@ -311,6 +311,10 @@ final class RadioMetadataReader {
         }
     }
 
+    static boolean isDashPlaceholder(String value) {
+        return value != null && DASH_PLACEHOLDER.matcher(value).matches();
+    }
+
     static String clean(String value) {
         if (value == null) {
             return "";
@@ -322,7 +326,7 @@ final class RadioMetadataReader {
                 .trim();
         if ("none".equalsIgnoreCase(normalized)
                 || "null".equalsIgnoreCase(normalized)
-                || "--".equals(normalized)) {
+                || isDashPlaceholder(normalized)) {
             return "";
         }
         int count = normalized.codePointCount(0, normalized.length());

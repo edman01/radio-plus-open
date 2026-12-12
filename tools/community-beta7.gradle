@@ -1,0 +1,15 @@
+// Use with -PafTest=true for the Community Beta 7 build only.
+beforeProject { project ->
+    if (project.path == ':app') {
+        project.plugins.withId('com.android.application') {
+            if (project.findProperty('afTest') != 'true') {
+                throw new GradleException('Community Beta 7 requires -PafTest=true')
+            }
+            project.extensions.getByName('androidComponents').finalizeDsl { dsl ->
+                dsl.defaultConfig.versionCode = 129
+                dsl.defaultConfig.versionName = '0.16.1-community-beta7'
+                dsl.productFlavors.getByName('play').versionNameSuffix = ''
+            }
+        }
+    }
+}

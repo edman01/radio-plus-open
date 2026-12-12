@@ -183,9 +183,28 @@ public final class LanguageLayoutTest {
                             public void onAbout() {}
                             public void onAutoStartChanged(boolean enabled) {}
                         });
+                        settings[0].updateAf(true, false, false);
                         settings[0].show();
                     });
                     inspect(language + "-settings-radio");
+                    if ("fi".equals(language)) {
+                        instrumentation.runOnMainSync(() -> {
+                            View viewport = activity.findViewById(android.R.id.content);
+                            float density = activity.getResources().getDisplayMetrics().density;
+                            Rect frame = new Rect();
+                            viewport.getWindowVisibleDisplayFrame(frame);
+                            if (Math.min(frame.height(), viewport.getHeight()) < 636 * density
+                                    || Math.min(frame.width(), viewport.getWidth()) < 1152 * density
+                                    || activity.getResources().getConfiguration().fontScale > 1.15f) return;
+                            for (int id : new int[]{R.id.settings_auto_start, R.id.settings_af,
+                                    R.id.settings_radio_text}) {
+                                View toggle = settings[0].findViewById(id);
+                                Rect visible = new Rect();
+                                assertTrue(toggle.getGlobalVisibleRect(visible));
+                                assertEquals("Switch should fit without scrolling", toggle.getHeight(), visible.height());
+                            }
+                        });
+                    }
                     instrumentation.runOnMainSync(() -> invoke(settings[0], "showCategory", new Class<?>[]{int.class}, 1));
                     inspect(language + "-settings-general");
                     instrumentation.runOnMainSync(() -> settings[0].dismiss());

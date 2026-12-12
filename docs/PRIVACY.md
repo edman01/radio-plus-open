@@ -2,7 +2,7 @@
 
 ## Opt-in Reglink device-test log
 
-Community Beta 6 uses the Reglink device-test configuration. It keeps a bounded technical log in
+Community Beta 7 uses the Reglink device-test configuration. It keeps a bounded technical log in
 app-private storage (two files, about 128 KiB total). It records the app version,
 inspected radio-APK fingerprints, runtime tuner/source states, numeric tuning
 commands, results and error categories. App crash records omit exception messages
@@ -12,14 +12,13 @@ proof of a diagnosis or audible reception.
 No device identifiers, location, contact details, station names, typed text,
 logos, document URIs or full Android logcat are collected by this logger. It does
 not transmit anything. Export requires **Export support log** (under **General → About app**
-in Beta 6, or **General → Help & troubleshooting** in AF-test9), an
+in Beta 6, or **General → Help & troubleshooting** in Beta 7), an
 explanation/confirmation and a save location chosen through Android's document
 picker. You decide whether and where to send that exported text file. Uninstalling
 or clearing app data removes the private log; separately exported copies remain
 where you saved them. This logging is disabled in normal builds.
 
-Updated 2 December 2026. The distributed Beta 6 APK includes this local logger;
-source builds without the Reglink test option do not.
+Community Beta 7 includes this local logger. Default source builds disable it.
 
 ## Local data
 

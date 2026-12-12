@@ -1,21 +1,21 @@
 # Experimental APK builds
 
-Test profiles for additional radio implementations, included in Community Beta 6.
+Test profiles for additional radio implementations, included in Community Beta 7.
 Hardware reports and remaining limitations are specific to each firmware.
 Keep the original radio app and its services installed and enabled.
 
-## Current download — Community Beta 6
+## Current download — Community Beta 7
 
-[Download Community Beta 6](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta6).
-It includes the matched Reglink stock-assisted profiles, the V1 PRO.C September
-2024 HCN profile, and the earlier HCN, TS, K4811 MCU, G5 MCU and SPD profiles.
+[Download Community Beta 7](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta7).
+Beta 7 adds the [HIZPO/ASSURET QS8 type 0 profile](COMPATIBILITY.md#hizpoassuret-qs8-issue-3)
+and retains the HCN, TS, Reglink, K4811, G5 and SPD profiles.
 Earlier builds have device reports for V7 and Reglink S6.02; S6.18 and the
 September 2024 V1 PRO.C still need on-device verification.
 
-- APK: `RadioPlus-0.16.1-community-beta6.apk`, without bundled station logos.
-- Installed version: `0.16.1-reglink-s618-test1-play` · version code: `115`.
+- APK: `RadioPlus-0.16.1-community-beta7.apk`, without bundled station logos.
+- Installed version `0.16.1-community-beta7` (version code `129`).
 - Package: `fi.radioplus.app.play`; Android 8.1+ and a recognized stock backend required.
-- This is the same signed APK as S6.18 test1; no reinstall is needed for those testers.
+- Install directly over Community Beta 6 without uninstalling.
 
 See the [release notes](RELEASE.md) for changes to individual profiles.
 The older Experimental 3 download is retained [below](#download) for reference;
@@ -33,7 +33,7 @@ S6.18 reception and call recovery still need confirmation on the head unit.
 
 To reproduce the tester: `gradle -I tools/reglink-s618.gradle -PreglinkStockAssisted=true :app:assemblePlayRelease`.
 
-**Included in Community Beta 6. Disabled in default source builds.** See the opt-in build command in
+**Included in Community Beta 7. Disabled in default source builds.** See the opt-in build command in
 [BUILD.md](BUILD.md#reglink-device-test-build).
 
 For **Experimental Test Build 6** use `-PexperimentalTestBuild6=true`. Its
@@ -296,7 +296,7 @@ Other G5 tuner types, FYT, Xtrons and ATOTO are not enabled by this work.
 [Download older Experimental 3](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-experimental3)
 
 This is an older build. For current V7 support and all enabled experimental
-profiles, use [Community Beta 6](#current-download--community-beta-6).
+profiles, use [Community Beta 7](#current-download--community-beta-7).
 Experimental 3 includes older HCN, TS and K4811 MCU profiles, but not G5 or SPD.
 
 - `RadioPlus-0.16.1-experimental3.apk`: signed APK without bundled station logos.
@@ -306,8 +306,8 @@ Installed version: `0.16.1-dev31-play` · version code: `93`.
 Package: `fi.radioplus.app.play`. Requires Android 8.1+ and a recognized stock backend.
 
 All these builds update the same community app rather than installing alongside
-it. Beta 6 has version code 115; the older Experimental 3 APK cannot normally be
-installed over it. Do not uninstall merely to downgrade: uninstalling removes
+it. Beta 7 has version code 129. Android normally blocks installation of
+the older Experimental 3 APK over it. Do not uninstall merely to downgrade: uninstalling removes
 saved stations, logos and settings.
 
 ## Earlier changes

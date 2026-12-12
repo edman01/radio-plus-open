@@ -12,6 +12,8 @@
     <string name="settings_playback">"Çalma ve frekans ayarı"</string>
     <string name="settings_playback_hint">"Radyonun nasıl başlatılacağını ve istasyonları nasıl bulacağını seçin."</string>
     <string name="settings_auto_start_hint">"Cihaz açıldığında veya uyandığında Radio+ uygulamasını başlat."</string>
+    <string name="settings_radio_text">"RDS radyo metnini göster"</string>
+    <string name="settings_radio_text_hint">"Radyo destekliyorsa ve istasyon yayınlıyorsa metin gösterilir."</string>
     <string name="settings_general_hint">"Uygulamayı tercihlerinize göre özelleştirin."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>

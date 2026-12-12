@@ -56,7 +56,7 @@ check for the HCN package. Leave the factory app installed and enabled.
 ## Experimental support
 
 **Experimental support — hardware results vary by firmware and tuner.**
-Included in [Community Beta 6](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta6).
+Included in [Community Beta 7](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta7).
 Read the [profile limitations and installation notes](EXPERIMENTAL.md) before trying them.
 
 | Head unit / platform | Firmware version | Stock radio package |
@@ -68,6 +68,7 @@ Read the [profile limitations and installation notes](EXPERIMENTAL.md) before tr
 | Junsun 825X Pro (reported as 8257p) | UI02 V27 `20211201` | `com.ts.MainUI` |
 | Junsun / 8667Q | UI02 V23 `20221121` | `com.ts.MainUI` |
 | K4811, MCU tuner type 0 only | `K4811_NWD_S212851.20260507.044024`, RadioService 2.3.0 + KernelService 2.5.0 | `com.nwd.radio.service` + `com.nwd.kernel` |
+| HIZPO/ASSURET QS8, MCU tuner type 0 only | [RadioService 2.3.5 + KernelService 2.5.5](#hizpoassuret-qs8-issue-3) | `com.nwd.radio.service` + `com.nwd.kernel` |
 | G5, MCU tuner type 0 only | `G5_NWD_S212851.20260916.201422`, RadioService 2.4.2 + KernelService 2.6.2 | `com.nwd.radio.service` + `com.nwd.kernel` |
 | SPD / Junsun V9 Plus profile | `19449.2730.4FBC6B6.5CC38CB.20260130.191936`, matching stock app and system framework | `com.spd.radio` |
 
@@ -116,7 +117,7 @@ See [functions, limits and OpenRadioFM source credit](EXPERIMENTAL.md#developmen
 
 ### HIZPO/ASSURET QS8 (issue #3)
 
-**New experimental profile; not included in Community Beta 6.** The
+**New experimental profile in Community Beta 7.** The
 [QS8 report](https://github.com/edman01/radio-plus-open/issues/3) identifies
 `K4811_NWD_S212851.20260507.044024`, but the reporter's installed services
 are **RadioService 2.3.5 + KernelService 2.5.5**, not the earlier K4811 pair.

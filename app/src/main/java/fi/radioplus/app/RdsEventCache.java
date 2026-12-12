@@ -84,9 +84,8 @@ final class RdsEventCache {
             rdsAvailable = true;
         }
 
-        String cleanRadioText = RadioMetadataReader.clean(radioTextValue);
-        if (!cleanRadioText.isEmpty()) {
-            radioText.accept(radioTextValue);
+        radioText.accept(radioTextValue);
+        if (!radioText.value().isEmpty()) {
             rdsAvailable = true;
         }
     }

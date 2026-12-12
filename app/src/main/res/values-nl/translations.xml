@@ -12,6 +12,8 @@
     <string name="settings_playback">"Afspelen en afstemmen"</string>
     <string name="settings_playback_hint">"Kies hoe de radio start en zenders zoekt."</string>
     <string name="settings_auto_start_hint">"Start Radio+ wanneer het apparaat opstart of ontwaakt."</string>
+    <string name="settings_radio_text">"RDS-radiotekst tonen"</string>
+    <string name="settings_radio_text_hint">"De tekst verschijnt als de radio die ondersteunt en de zender die uitzendt."</string>
     <string name="settings_general_hint">"Pas de app aan je voorkeuren aan."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>

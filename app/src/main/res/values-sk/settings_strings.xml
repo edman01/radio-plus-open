@@ -12,6 +12,8 @@
     <string name="settings_playback">"Prehrávanie a ladenie"</string>
     <string name="settings_playback_hint">"Nastavte, ako sa rádio spúšťa a vyhľadáva stanice."</string>
     <string name="settings_auto_start_hint">"Spustiť Radio+ pri zapnutí alebo prebudení zariadenia."</string>
+    <string name="settings_radio_text">"Zobrazovať rádiotext RDS"</string>
+    <string name="settings_radio_text_hint">"Text sa zobrazí, ak ho rádio podporuje a stanica vysiela."</string>
     <string name="settings_general_hint">"Prispôsobte si aplikáciu podľa seba."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>

@@ -12,6 +12,8 @@
     <string name="settings_playback">"Αναπαραγωγή και συντονισμός"</string>
     <string name="settings_playback_hint">"Ρυθμίστε την εκκίνηση και την αναζήτηση σταθμών."</string>
     <string name="settings_auto_start_hint">"Εκκίνηση του Radio+ κατά την εκκίνηση ή την αφύπνιση της συσκευής."</string>
+    <string name="settings_radio_text">"Εμφάνιση ραδιοκειμένου RDS"</string>
+    <string name="settings_radio_text_hint">"Το κείμενο εμφανίζεται αν το υποστηρίζει το ραδιόφωνο και το μεταδίδει ο σταθμός."</string>
     <string name="settings_general_hint">"Προσαρμόστε την εφαρμογή στις προτιμήσεις σας."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>

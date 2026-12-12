@@ -12,6 +12,8 @@
     <string name="settings_playback">Playback and tuning</string>
     <string name="settings_playback_hint">Set how your radio starts and finds stations.</string>
     <string name="settings_auto_start_hint">Start Radio+ when the device starts or wakes.</string>
+    <string name="settings_radio_text">Show RDS RadioText</string>
+    <string name="settings_radio_text_hint">Text appears if the tuner supports it and the station sends it.</string>
     <string name="settings_general_hint">Personalize the app to suit you.</string>
     <string name="settings_finnish">Suomi</string>
     <string name="settings_english">English</string>

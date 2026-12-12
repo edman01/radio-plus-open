@@ -789,6 +789,52 @@ public final class AboutAppUiTest {
         assertNoPlayback();
     }
 
+    @Test public void radioTextTogglePersistsAndOnlyHidesTheSecondLine() {
+        instrumentation.runOnMainSync(() -> {
+            TextView subtitle = activity.findViewById(R.id.radio_text);
+            TextView title = activity.findViewById(R.id.station_text);
+            String station = title.getText().toString();
+            assertFalse(station.isEmpty());
+            assertEquals(View.VISIBLE, subtitle.getVisibility());
+            assertEquals("BEHM — Frida", subtitle.getText().toString());
+            activity.findViewById(R.id.more_button).performClick();
+            RadioSettingsDialog settings = (RadioSettingsDialog) field(
+                    MainActivity.class, "settingsDialog", activity);
+            settings.updateAf(true, false, false);
+            Switch toggle = settings.findViewById(R.id.settings_radio_text);
+            assertTrue(toggle.isChecked());
+            toggle.performClick();
+            assertFalse(RadioTextPreferences.isEnabled(context));
+            assertEquals(View.GONE, subtitle.getVisibility());
+            assertEquals(station, title.getText().toString());
+            assertTrue(((Switch) settings.findViewById(R.id.settings_af)).isChecked());
+            settings.dismiss();
+            activity.finish();
+        });
+        instrumentation.waitForIdleSync();
+        startPreview();
+        instrumentation.runOnMainSync(() -> {
+            TextView subtitle = activity.findViewById(R.id.radio_text);
+            assertEquals(View.GONE, subtitle.getVisibility());
+            activity.findViewById(R.id.more_button).performClick();
+            RadioSettingsDialog settings = (RadioSettingsDialog) field(
+                    MainActivity.class, "settingsDialog", activity);
+            Switch toggle = settings.findViewById(R.id.settings_radio_text);
+            assertFalse(toggle.isChecked());
+            toggle.performClick();
+            assertEquals(View.VISIBLE, subtitle.getVisibility());
+            assertEquals("BEHM — Frida", subtitle.getText().toString());
+            settings.dismiss();
+            activity.onStateChanged(new RadioServiceClient.RadioState(
+                    0, 98_100, "Radio Suomipop", "—", "Pop", true, true,
+                    false, false, false, false, true));
+            assertEquals(View.GONE, subtitle.getVisibility());
+            assertEquals("", subtitle.getText().toString());
+            assertFalse(((TextView) activity.findViewById(R.id.station_text)).getText().toString().isEmpty());
+        });
+        assertNoPlayback();
+    }
+
     @Test public void autoStartLabelAndSwitchStayInSyncForRowAndDirectTaps() {
         boolean initial = AutoStartPreferences.isEnabled(context);
         try {

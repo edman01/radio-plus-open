@@ -12,6 +12,8 @@
     <string name="settings_playback">"Odtwarzanie i strojenie"</string>
     <string name="settings_playback_hint">"Wybierz sposób uruchamiania radia i wyszukiwania stacji."</string>
     <string name="settings_auto_start_hint">"Uruchamiaj Radio+ po włączeniu lub wybudzeniu urządzenia."</string>
+    <string name="settings_radio_text">"Pokaż tekst radiowy RDS"</string>
+    <string name="settings_radio_text_hint">"Tekst jest widoczny, gdy radio go obsługuje, a stacja nadaje."</string>
     <string name="settings_general_hint">"Dostosuj aplikację do swoich potrzeb."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>

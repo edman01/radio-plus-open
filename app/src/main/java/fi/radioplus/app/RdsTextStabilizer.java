@@ -9,8 +9,17 @@ final class RdsTextStabilizer {
     private String stableText = "";
     private String candidateText = "";
     private int candidateCount;
+    private long candidateSince;
 
     synchronized String observe(long observedStationKey, String rawText) {
+        return observe(observedStationKey, rawText, 0L, 0L);
+    }
+
+    synchronized String observeHcn(long observedStationKey, String text, long elapsedMillis) {
+        return observe(observedStationKey, text, elapsedMillis, HcnRadioText.settleMillis(text));
+    }
+
+    private String observe(long observedStationKey, String rawText, long now, long settleMillis) {
         if (stationKey != observedStationKey) {
             reset();
             stationKey = observedStationKey;
@@ -30,6 +39,7 @@ final class RdsTextStabilizer {
         } else {
             candidateText = cleanText;
             candidateCount = 1;
+            candidateSince = now;
         }
         // Early RT blocks arrive in fours. Two adjacent polls can sample
         // the very same unfinished block, even with no new tuner event.
@@ -38,7 +48,7 @@ final class RdsTextStabilizer {
         int confirmations = !shortBlock && (stableText.isEmpty() || extended)
                 ? INITIAL_CONFIRMATIONS
                 : CHANGE_CONFIRMATIONS;
-        if (candidateCount >= confirmations) {
+        if (candidateCount >= confirmations && now - candidateSince >= settleMillis) {
             stableText = RdsTextQuality.preferMoreComplete(stableText, candidateText);
             clearCandidate();
         }
@@ -54,5 +64,6 @@ final class RdsTextStabilizer {
     private void clearCandidate() {
         candidateText = "";
         candidateCount = 0;
+        candidateSince = 0L;
     }
 }

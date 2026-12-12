@@ -12,6 +12,8 @@
     <string name="settings_playback">"Uppspelning och stationssökning"</string>
     <string name="settings_playback_hint">"Välj hur radion startar och söker stationer."</string>
     <string name="settings_auto_start_hint">"Starta Radio+ när enheten startar eller vaknar."</string>
+    <string name="settings_radio_text">"Visa RDS-radiotext"</string>
+    <string name="settings_radio_text_hint">"Texten visas om radion har stöd för den och stationen sänder den."</string>
     <string name="settings_general_hint">"Anpassa appen efter dina önskemål."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>

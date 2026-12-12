@@ -29,6 +29,16 @@ Preview station names and radio text are fixtures, not live reception. Release
 builds do not enable preview mode. The public build has no bundled station logos.
 See [testing](TESTING.md) for instrumentation commands and hardware limitations.
 
+## Community Beta 7
+
+To build the Community Beta 7 configuration from this release, run the following command at the project root.
+
+```sh
+gradle -I tools/community-beta7.gradle -PafTest=true :app:assemblePlayRelease
+```
+
+This selects `0.16.1-community-beta7` (version code `129`) with experimental AF and supported Reglink profiles enabled. The APK contains no station logos. See [release signing](#release-signing) for signing options.
+
 ## Reglink device-test build
 
 The published Community Beta 6 APK is the unchanged S6.18 test1 build. To

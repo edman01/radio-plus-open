@@ -714,8 +714,8 @@ final class RadioServiceClient {
             String serviceRdsName = RadioMetadataReader.clean(reglink != null ? ((ReglinkRadioApi) current).cachedStationName(band, frequency)
                     : spdFrequency != null ? spdFrequency.ps
                     : nwdFrequency == null ? current.getCurrentFreqRdsPs() : nwdFrequency.name);
-            RadioMetadataReader.Metadata metadata = RadioApiFactory.usesHcnFramework(current)
-                    ? metadataReader.read() : null;
+            boolean hcn = RadioApiFactory.usesHcnFramework(current);
+            RadioMetadataReader.Metadata metadata = hcn ? metadataReader.read() : null;
             if (nwdFrequency != null) {
                 String text = ((NwdRadioApi) current).radioText();
                 NwdRadioApi.Frequency after = ((NwdRadioApi) current).frequency();
@@ -743,10 +743,10 @@ final class RadioServiceClient {
                 }
                 if (!metadata.radioText.isEmpty()
                         && !metadata.radioText.equalsIgnoreCase(cachedRdsName)) {
-                    String stableRadioText = radioTextStabilizer.observe(
-                            stationKey(band, frequency),
-                            metadata.radioText
-                    );
+                    long key = stationKey(band, frequency);
+                    String stableRadioText = hcn
+                            ? radioTextStabilizer.observeHcn(key, metadata.radioText, SystemClock.elapsedRealtime())
+                            : radioTextStabilizer.observe(key, metadata.radioText);
                     if (!stableRadioText.isEmpty() && stableRadioText.equals(metadata.radioText)) {
                         cachedRadioText = stableRadioText;
                         cachedRadioTextAt = SystemClock.elapsedRealtime();

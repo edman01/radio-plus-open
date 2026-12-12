@@ -164,6 +164,8 @@
     <string name="settings_playback">"Wiedergabe und Abstimmung"</string>
     <string name="settings_playback_hint">"Startverhalten und Sendersuche festlegen."</string>
     <string name="settings_auto_start_hint">"Radio+ beim Starten oder Aufwachen des Geräts öffnen."</string>
+    <string name="settings_radio_text">"RDS-Radiotext anzeigen"</string>
+    <string name="settings_radio_text_hint">"Radiotext erscheint, wenn das Radio ihn unterstützt und der Sender ihn ausstrahlt."</string>
     <string name="settings_general_hint">"App an Ihre Wünsche anpassen."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>

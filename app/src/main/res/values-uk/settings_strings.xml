@@ -12,6 +12,8 @@
     <string name="settings_playback">"Відтворення та налаштування станцій"</string>
     <string name="settings_playback_hint">"Виберіть, як радіо запускається та шукає станції."</string>
     <string name="settings_auto_start_hint">"Запускати Radio+ під час увімкнення пристрою або виходу зі сну."</string>
+    <string name="settings_radio_text">"Показувати радіотекст RDS"</string>
+    <string name="settings_radio_text_hint">"Текст з’являється, якщо приймач підтримує радіотекст, а станція його передає."</string>
     <string name="settings_general_hint">"Налаштуйте застосунок на свій смак."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>

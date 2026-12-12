@@ -140,6 +140,11 @@ background and updates its interface when that state changes.
 Station names and track information depend on the broadcast, reception and
 firmware. Missing information cannot always be supplied by the app.
 
+**Settings → Radio → Show RDS RadioText** controls the line below the station
+name. It is on by default. When the station sends no text or only dashes,
+Radio+ centers the station name. Hiding this line leaves station names,
+alternative frequencies (AF) and Android media information unchanged.
+
 See [RadioServiceClient](../app/src/main/java/fi/radioplus/app/RadioServiceClient.java)
 and [RadioMetadataReader](../app/src/main/java/fi/radioplus/app/RadioMetadataReader.java).
 

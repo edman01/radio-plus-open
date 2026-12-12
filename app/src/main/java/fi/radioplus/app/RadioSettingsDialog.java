@@ -31,6 +31,7 @@ final class RadioSettingsDialog extends Dialog {
         void onAbout();
         default void onHelp() { }
         void onAutoStartChanged(boolean enabled);
+        default void onRadioTextChanged(boolean enabled) { }
         default void onAfChanged(boolean enabled) { }
         default void onFactoryRadio() { }
     }
@@ -71,7 +72,8 @@ final class RadioSettingsDialog extends Dialog {
             availableHeight = Math.min(availableHeight, visible.height());
         }
         int width = Math.max(1, Math.min(dp(1120), availableWidth - dp(32)));
-        int height = Math.max(1, Math.min(dp(520), availableHeight - dp(32)));
+        // Leave room for both AF and RadioText on 720p head units.
+        int height = Math.max(1, Math.min(dp(624), availableHeight - dp(24)));
         compact = height < dp(460);
         boolean landscape = width >= dp(620);
         LinearLayout root = column();
@@ -173,6 +175,9 @@ final class RadioSettingsDialog extends Dialog {
             } else if (af != null) {
                 addToggle(R.id.settings_af, R.string.af_title, R.string.af_hint, af, listener::onAfChanged);
             }
+            addToggle(R.id.settings_radio_text, R.string.settings_radio_text,
+                    R.string.settings_radio_text_hint, RadioTextPreferences.isEnabled(activity),
+                    listener::onRadioTextChanged);
         } else {
             section(R.string.settings_general, 0);
             addAction(R.id.settings_language, R.string.settings_language,
@@ -213,7 +218,7 @@ final class RadioSettingsDialog extends Dialog {
         content.addView(name);
         if (subtitle == 0) return;
         TextView hint = text(subtitle, compact ? 16 : 18, MUTED);
-        hint.setPadding(0, dp(6), 0, dp(compact ? 12 : 18));
+        hint.setPadding(0, dp(6), 0, dp(12));
         content.addView(hint);
     }
 
@@ -232,7 +237,10 @@ final class RadioSettingsDialog extends Dialog {
         row.setMinimumHeight(dp(compact ? 80 : 96));
         row.setBackground(interactive());
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
-        params.bottomMargin = dp(compact ? 10 : 12);
+        // Keep the gap between cards without extra scrolling after the last row.
+        if (content.getChildAt(content.getChildCount() - 1) instanceof LinearLayout) {
+            params.topMargin = dp(10);
+        }
         content.addView(row, params);
         return row;
     }
