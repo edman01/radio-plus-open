@@ -33,8 +33,8 @@ body:
     id: app-version
     attributes:
       label: Radio+ version
-      description: Copy the full version number from Settings → General → About app.
-      placeholder: "For example: 0.16.1-beta22-play or 0.16.1-dev29-play"
+      description: Copy the full version from Settings → General → About app. For a Community beta, include the beta number.
+      placeholder: "For example: 0.16.1-community-beta7"
     validations:
       required: true
   - type: input
