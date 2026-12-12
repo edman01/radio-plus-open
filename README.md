@@ -74,6 +74,8 @@ An optional tip helps maintain Radio+. The app is free to use.
 
 [![Download Community Beta 7 APK](docs/images/download-apk.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta7/RadioPlus-0.16.1-community-beta7.apk)
 
+**Known issue: Google Play Protect may block installation.** Leave Play Protect on and let it scan the APK first. If it flags Radio+ as harmful, don’t install it. Only if it can’t verify the APK and still blocks it, check the file against the release’s `SHA256SUMS.txt`. If it matches, you can turn scanning off for one installation attempt. Turn it back on immediately, even if installation fails. [Step-by-step instructions](docs/TESTING.md#google-play-protect-blocks-the-apk-during-installation).
+
 ---
 
 Independent project, not affiliated with Junsun or Škoda. [MIT license](LICENSE) · [Privacy](docs/PRIVACY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
