@@ -2981,16 +2981,6 @@ public final class MainActivity extends Activity implements
     }
 
     private void updateCatalogNavigation() {
-        stationsButton.setBackgroundResource(
-                showingFavorites
-                        ? R.drawable.bg_skoda_nav_item
-                        : R.drawable.bg_skoda_nav_selected
-        );
-        savedButton.setBackgroundResource(
-                showingFavorites
-                        ? R.drawable.bg_skoda_nav_selected
-                        : R.drawable.bg_skoda_nav_item
-        );
         stationsButton.setSelected(!showingFavorites);
         savedButton.setSelected(showingFavorites);
         findViewById(R.id.seek_down_button).setContentDescription(getString(

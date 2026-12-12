@@ -169,11 +169,10 @@
 
             <Button
                 android:id="@+id/saved_button"
-                style="@style/RadioButton.SkodaNav.Selected"
+                style="@style/RadioButton.SkodaNav"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:drawablePadding="-28dp"
                 android:drawableTop="@drawable/ic_star_skoda"
                 android:text="@string/action_saved" />
 
