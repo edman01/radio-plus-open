@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_000" formatted="false">"Ο σταθμός μου"</string>
+    <string name="message_001" formatted="false">"Όνομα "</string>
+    <string name="message_002" formatted="false">"Κενό"</string>
+    <string name="message_003" formatted="false">", αγαπημένος."</string>
+    <string name="message_004" formatted="false">", εκτός αγαπημένων."</string>
+    <string name="message_005" formatted="false">" Πατήστε για ακρόαση και ονομασία του σταθμού."</string>
+    <string name="message_006" formatted="false">" Πατήστε παρατεταμένα για επεξεργασία."</string>
+    <string name="message_007" formatted="false">"Το προσαρμοσμένο λογότυπο αποθηκεύτηκε"</string>
+    <string name="message_008" formatted="false">"Η εικόνα δεν ήταν δυνατό να χρησιμοποιηθεί ως λογότυπο"</string>
+    <string name="message_009" formatted="false">"Χωρίς αγαπημένα"</string>
+    <string name="message_010" formatted="false">"LOCAL μόνο ισχυρό σήμα"</string>
+    <string name="message_011" formatted="false">"DX και ασθενές σήμα"</string>
+    <string name="message_012" formatted="false">"Ευαισθησία αναζήτησης"</string>
+    <string name="message_013" formatted="false">"Κλείσιμο"</string>
+    <string name="settings_auto_start_enabled">"Η αυτόματη εκκίνηση ενεργοποιήθηκε"</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"Η αυτόματη εκκίνηση ενεργοποιήθηκε. Στο Junsun ορίστε την εφαρμογή εκκίνησης σε «Κενό»."</string>
+    <string name="settings_auto_start_disabled" formatted="false">"Η αυτόματη εκκίνηση απενεργοποιήθηκε"</string>
+    <string name="message_016" formatted="false">"Γλώσσα"</string>
+    <string name="message_017" formatted="false">"Ακύρωση"</string>
+    <string name="message_018" formatted="false">"Ολοκλήρωση λίστας σταθμών…"</string>
+    <string name="message_019" formatted="false">"Διακοπή αυτόματης αναζήτησης…"</string>
+    <string name="message_020" formatted="false">"Διακοπή αυτόματης αναζήτησης"</string>
+    <string name="message_021" formatted="false">"Διακοπή ονομασίας σταθμών"</string>
+    <string name="message_022" formatted="false">"Οι συντονισμένοι σταθμοί αποθηκεύονται στη λίστα σταθμών."</string>
+    <string name="message_023" formatted="false">"LOCAL ισχυρό σήμα"</string>
+    <string name="message_024" formatted="false">"◀  Χαμηλότερα"</string>
+    <string name="message_025" formatted="false">"Υψηλότερα  ▶"</string>
+    <string name="message_026" formatted="false">"Αναζήτηση σε χαμηλότερη συχνότητα…"</string>
+    <string name="message_027" formatted="false">"Αναζήτηση σε υψηλότερη συχνότητα…"</string>
+    <string name="message_028" formatted="false">"Χειροκίνητος συντονισμός"</string>
+    <string name="message_029" formatted="false">"Συντονισμός"</string>
+    <string name="message_030" formatted="false">"Περιμένετε να φορτωθούν τα στοιχεία ραδιοφώνου"</string>
+    <string name="message_031" formatted="false">"Συντονισμός "</string>
+    <string name="message_032" formatted="false">"Αναζήτηση σταθμού…"</string>
+    <string name="message_033" formatted="false">"Συντονίστηκε • "</string>
+    <string name="message_034" formatted="false">"Χωρίς όνομα RDS. Ακούστε για να ελέγξετε τη λήψη."</string>
+    <string name="message_035" formatted="false">"Προστέθηκε στη λίστα σταθμών"</string>
+    <string name="message_036" formatted="false">"Η λίστα σταθμών ενημερώθηκε"</string>
+    <string name="message_037" formatted="false">"Δώστε συχνότητα από 87,5 έως 108,0 με βήμα 100 kHz"</string>
+    <string name="message_038" formatted="false">"Δώστε συχνότητα από 522 έως 1620 με βήμα 9 kHz"</string>
+    <string name="message_039" formatted="false">"Το ραδιόφωνο δεν αποκρίνεται. Δεν έγινε συντονισμός."</string>
+    <string name="message_040" formatted="false">"Το ραδιόφωνο δεν αποκρίνεται. Δοκιμάστε ξανά."</string>
+    <string name="message_041" formatted="false">"Το ραδιόφωνο δεν αποκρίνεται. Η αυτόματη αναζήτηση δεν ξεκίνησε."</string>
+    <string name="message_042" formatted="false">"Αδυναμία έναρξης αυτόματης αναζήτησης"</string>
+    <string name="message_043" formatted="false">"Σάρωση όλου του εύρους συχνοτήτων…"</string>
+    <string name="message_044" formatted="false">"Η αυτόματη αναζήτηση διακόπηκε πριν ξεκινήσει"</string>
+    <string name="message_045" formatted="false">"Η σάρωση σταμάτησε • σταθμοί που διατηρήθηκαν: %d • νέοι: %d"</string>
+    <string name="message_046" formatted="false">"Ονομασία σταθμών %d/%d…"</string>
+    <string name="message_047" formatted="false">"Η ονομασία σταθμών σταμάτησε"</string>
+    <string name="message_048" formatted="false">"Η ονομασία σταμάτησε • οι σταθμοί που βρέθηκαν διατηρήθηκαν"</string>
+    <string name="message_049" formatted="false">"Η σάρωση ολοκληρώθηκε • %d σταθμοί • %d νέοι"</string>
+    <string name="message_050" formatted="false">"Η σάρωση ολοκληρώθηκε • αδυναμία ανάγνωσης λίστας"</string>
+    <string name="message_051" formatted="false">"Η σάρωση ολοκληρώθηκε • δεν βρέθηκαν σταθμοί"</string>
+    <string name="message_052" formatted="false">"Δώστε συχνότητα FM από 87,5 έως 108,0, π.χ. 101,7"</string>
+    <string name="message_053" formatted="false">"Δώστε συχνότητα AM από 522 έως 1620 kHz"</string>
+    <string name="message_054" formatted="false">"Λίστα σταθμών"</string>
+    <string name="message_055" formatted="false">"Δεν υπάρχουν αποθηκευμένοι σταθμοί. Κάντε πρώτα αυτόματη αναζήτηση."</string>
+    <string name="message_056" formatted="false">"Η αποθηκευμένη συχνότητα του σταθμού δεν είναι έγκυρη"</string>
+    <string name="message_057" formatted="false">"Μετονομασία σταθμού"</string>
+    <string name="message_058" formatted="false">"Αφαίρεση από τα αγαπημένα"</string>
+    <string name="message_059" formatted="false">"Προσθήκη στα αγαπημένα"</string>
+    <string name="message_060" formatted="false">"Μετονομασία"</string>
+    <string name="message_061" formatted="false">"Αλλαγή λογότυπου"</string>
+    <string name="message_062" formatted="false">"Αναδιάταξη αγαπημένων"</string>
+    <string name="message_063" formatted="false">"Αναδιάταξη σταθμών"</string>
+    <string name="message_064" formatted="false">"Προστέθηκε στα αγαπημένα"</string>
+    <string name="message_065" formatted="false">"Αφαιρέθηκε από τα αγαπημένα"</string>
+    <string name="message_066" formatted="false">"Λογότυπο σταθμού"</string>
+    <string name="message_067" formatted="false">"Προσθήκη λογότυπου από τη συσκευή…"</string>
+    <string name="message_068" formatted="false">"Αφαίρεση λογότυπου"</string>
+    <string name="message_069" formatted="false">"Αυτόματο λογότυπο βάσει ονόματος σταθμού"</string>
+    <string name="message_070" formatted="false">"Το λογότυπο αφαιρέθηκε"</string>
+    <string name="message_071" formatted="false">"Ενεργοποιήθηκε το αυτόματο λογότυπο"</string>
+    <string name="message_072" formatted="false">"Το λογότυπο άλλαξε"</string>
+    <string name="message_073" formatted="false">"Δεν βρέθηκε εφαρμογή επιλογής εικόνων στη συσκευή"</string>
+    <string name="message_074" formatted="false">"Να αφαιρεθεί από τα αγαπημένα;"</string>
+    <string name="message_075" formatted="false">"Διαγραφή"</string>
+    <string name="message_076" formatted="false">"Για παράδειγμα, Radio Nova"</string>
+    <string name="message_077" formatted="false">"Αποθήκευση"</string>
+    <string name="message_078" formatted="false">"Εισαγάγετε όνομα σταθμού"</string>
+    <string name="message_079" formatted="false">"Η αυτόματη αναζήτηση σταμάτησε επειδή χάθηκε η σύνδεση με το ραδιόφωνο"</string>
+    <string name="message_080" formatted="false">"Επιλέξτε σταθμό"</string>
+    <string name="message_081" formatted="false">"ΕΤΟΙΜΟ"</string>
+    <string name="message_082" formatted="false">"Έτοιμο για αυτόματη αναζήτηση"</string>
+    <string name="message_083" formatted="false">"Αυτόματη σάρωση"</string>
+    <string name="message_084" formatted="false">"Σάρωση"</string>
+    <string name="message_085" formatted="false">"Αναζήτηση"</string>
+    <string name="message_086" formatted="false">"Αναπαραγωγή σε εξέλιξη"</string>
+    <string name="message_087" formatted="false">"Αναζήτηση σταθμών…"</string>
+    <string name="message_088" formatted="false">"Σύρετε για αναδιάταξη σταθμών"</string>
+    <string name="message_089" formatted="false">"Η σειρά των σταθμών αποθηκεύτηκε"</string>
+    <string name="message_090" formatted="false">"Λειτουργία προεπισκόπησης"</string>
+    <string name="message_091" formatted="false">"Αγαπημένα"</string>
+    <string name="message_092" formatted="false">"Αγαπημένα αποθηκευμένα στο Radio+"</string>
+    <string name="message_093" formatted="false">"Όλοι οι σταθμοί που βρέθηκαν"</string>
+    <string name="message_094" formatted="false">"Αναπαραγωγή ραδιοφώνου στο παρασκήνιο"</string>
+    <string name="message_095" formatted="false">"Το ραδιόφωνο συνεχίζει να παίζει όταν η εφαρμογή είναι στο παρασκήνιο"</string>
+    <string name="message_096" formatted="false">"Προηγούμενος σταθμός"</string>
+    <string name="message_097" formatted="false">"Παύση"</string>
+    <string name="message_098" formatted="false">"Αναπαραγωγή"</string>
+    <string name="message_099" formatted="false">"Επόμενος σταθμός"</string>
+    <string name="message_100" formatted="false">"Διακοπή"</string>
+    <string name="message_101" formatted="false">"Το ραδιόφωνο παίζει στο παρασκήνιο"</string>
+    <string name="message_102" formatted="false">"Η αναπαραγωγή είναι σε παύση"</string>
+    <string name="message_103" formatted="false">"Το ραδιόφωνο συνδέθηκε"</string>
+    <string name="message_104" formatted="false">"Η σύνδεση με το ραδιόφωνο χάθηκε"</string>
+    <string name="message_105" formatted="false">"Γίνεται επανεκκίνηση του ραδιοφώνου"</string>
+    <string name="message_106" formatted="false">"Το ραδιόφωνο δεν παρείχε διεπαφή ελέγχου"</string>
+    <string name="message_107" formatted="false">"Δεν βρέθηκε η υπηρεσία συντονισμού του εργοστασιακού ραδιοφώνου"</string>
+    <string name="message_108" formatted="false">"Το σύστημα απέκλεισε την πρόσβαση στο ραδιόφωνο"</string>
+    <string name="message_109" formatted="false">"Το ραδιόφωνο δεν είναι διαθέσιμο"</string>
+    <string name="message_110" formatted="false">"Το ραδιόφωνο δεν είναι συνδεδεμένο"</string>
+    <string name="message_111" formatted="false">"Αποτυχία ελέγχου ραδιοφώνου"</string>
+    <string name="message_112" formatted="false">"Η συχνότητα συντονισμού δεν είναι έγκυρη"</string>
+    <string name="message_113" formatted="false">"Δεν ήταν δυνατή η ενεργοποίηση της επιλεγμένης ζώνης"</string>
+    <string name="message_114" formatted="false">"Αποτυχία ανάγνωσης της κατάστασης του ραδιοφώνου"</string>
+    <string name="message_115" formatted="false">"ΛΙΣΤΑ ΣΤΑΘΜΩΝ"</string>
+    <string name="message_116" formatted="false">"ΑΓΑΠΗΜΕΝΑ"</string>
+    <string name="message_117" formatted="false">"Δεν βρέθηκαν ακόμη σταθμοί"</string>
+    <string name="message_118" formatted="false">"Δεν υπάρχουν ακόμη αγαπημένα"</string>
+    <string name="station_logo_library">"Ενσωματωμένα λογότυπα (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG ή WebP · π.χ. 400 × 240 px"</string>
+    <string name="support_log_saved">"Το αρχείο καταγραφής αποθηκεύτηκε. Μπορείτε να το στείλετε στον προγραμματιστή."</string>
+    <string name="support_log_save_failed">"Δεν ήταν δυνατή η αποθήκευση του αρχείου καταγραφής"</string>
+    <string name="support_log_export">"Εξαγωγή αρχείου καταγραφής"</string>
+    <string name="support_log_title">"Αρχείο καταγραφής"</string>
+    <string name="support_log_description">"Το αρχείο περιέχει την έκδοση, το προφίλ ραδιοφώνου, τις εντολές συντονισμού, τεχνικές καταστάσεις και τα σημεία του κώδικα όπου παρουσιάστηκαν σφάλματα. Δεν περιλαμβάνει ονόματα, τοποθεσία ή ολόκληρο το αρχείο καταγραφής Android. Επιλέγετε πού θα το αποθηκεύσετε και πού θα το στείλετε."</string>
+    <string name="support_log_picker_unavailable">"Η επιλογή εγγράφων δεν είναι διαθέσιμη"</string>
+    <string name="reglink_pause_stock">"Για παύση χρησιμοποιήστε τα χειριστήρια του εργοστασιακού ραδιοφώνου."</string>
+    <string name="reglink_pause_unavailable">"Η παύση δεν είναι διαθέσιμη σε αυτή τη δοκιμή Reglink. Χρησιμοποιήστε τα χειριστήρια του εργοστασιακού ραδιοφώνου."</string>
+    <string name="reglink_start_stock">"Ανοίξτε πρώτα το εργοστασιακό ραδιόφωνο και αφήστε το να λειτουργεί στο παρασκήνιο."</string>
+</resources>

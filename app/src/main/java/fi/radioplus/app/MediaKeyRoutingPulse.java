@@ -57,6 +57,19 @@ final class MediaKeyRoutingPulse {
      * 350 ms deadline bounds our own work/waits, not a malfunctioning vendor audio implementation.
      */
     static Result run(BooleanSupplier cancelled) {
+        return run(cancelled, false);
+    }
+
+    // On V7, starting a MUSIC track switches the physical input from RADIO to
+    // MUSIC even for a silent buffer. Use the UI sound stream for key routing.
+    static AudioAttributes routingAttributes(boolean v7) {
+        return new AudioAttributes.Builder()
+                .setUsage(v7 ? AudioAttributes.USAGE_ASSISTANCE_SONIFICATION : AudioAttributes.USAGE_MEDIA)
+                .setContentType(v7 ? AudioAttributes.CONTENT_TYPE_SONIFICATION : AudioAttributes.CONTENT_TYPE_MUSIC)
+                .build();
+    }
+
+    static Result run(BooleanSupplier cancelled, boolean v7) {
         long startedAt = SystemClock.elapsedRealtime();
         if (Looper.myLooper() == Looper.getMainLooper()) {
             return result(Status.MAIN_THREAD_REJECTED, startedAt, false, false);
@@ -74,10 +87,7 @@ final class MediaKeyRoutingPulse {
                 status = stop;
             } else {
                 track = new AudioTrack.Builder()
-                        .setAudioAttributes(new AudioAttributes.Builder()
-                                .setUsage(AudioAttributes.USAGE_MEDIA)
-                                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                                .build())
+                        .setAudioAttributes(routingAttributes(v7))
                         .setAudioFormat(new AudioFormat.Builder()
                                 .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
                                 .setSampleRate(SAMPLE_RATE)

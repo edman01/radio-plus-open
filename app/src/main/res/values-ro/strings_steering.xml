@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wheel_field_start">"Înregistrează pe ecranul radioului (60 s)"</string>
+    <string name="wheel_field_stop">"Oprește înregistrarea pe ecranul radioului"</string>
+    <string name="wheel_field_help">"Cu mașina parcată, apasă Următor sau Anterior în Favorite sau Posturi. Înregistrarea de 60 de secunde rămâne în memorie până la următorul test. Înainte de a închide Radio+, salveaz-o din Setări → General → Depanare → Exportă jurnalul de asistență."</string>
+    <string name="help_title">"Depanare"</string>
+    <string name="help_hint">"Testarea butoanelor și informații despre radio."</string>
+    <string name="help_device">"Informații despre radio"</string>
+    <string name="help_unknown_radio">"Radioul din fabrică nu a fost recunoscut."</string>
+    <string name="help_restore">"Cere din nou controlul dacă butoanele de pe volan comandă alt player."</string>
+    <string name="steering_restore_route">"Restabilește comenzile de pe volan"</string>
+    <string name="steering_restore_requested">"S-a cerut controlul. Încearcă butonul Următor de pe volan."</string>
+    <string name="steering_restore_unavailable">"Pornește redarea radioului și încearcă din nou."</string>
+    <string name="steering_automatic_hint">"De regulă, butoanele de pe volan funcționează automat prin comenzile media Android. Pe modelul Junsun V7 testat funcționează fără acest serviciu de accesibilitate. Activează serviciul opțional doar dacă butoanele nu funcționează pe unitatea ta."</string>
+    <string name="steering_test_buttons">"Testează butoanele"</string>
+    <string name="steering_test_title">"Testul butoanelor de pe volan"</string>
+    <string name="steering_test_instructions">"Parchează mai întâi. Pornește testul de 30 s, apoi apasă Următor și Anterior pe volan. Aici apar doar codurile butoanelor și starea tehnică. Nu se salvează și nu se trimit fișiere. Fotografiază rezultatul."</string>
+    <string name="steering_test_start">"Start 30 s"</string>
+    <string name="steering_test_previous">"Test Anterior"</string>
+    <string name="steering_test_next">"Test Următor"</string>
+    <string name="steering_test_recording">"Captură în RAM"</string>
+    <string name="steering_test_stopped">"Captură oprită"</string>
+    <string name="steering_test_unknown_target">"Nu se știe ce aplicație primește comenzile media. O sesiune activă nu confirmă controlul."</string>
+    <string name="reglink_wheel_seek">"Căutarea radioului din fabrică (implicit)"</string>
+    <string name="reglink_wheel_list">"Urmează lista selectată în Radio+ (experimental)"</string>
+</resources>

@@ -161,7 +161,7 @@ Documentation images are [illustrations](images/README.md), not hardware test ev
 ## Languages and layout
 
 English is the default; Finnish, German, French, Spanish, Portuguese, Italian,
-Swedish, Polish, Dutch, Turkish and Czech are selectable. All 12 languages are
+Swedish, Polish, Dutch, Turkish, Czech, Romanian, Greek and Hungarian are selectable. All 15 languages are
 packaged for offline switching. Station names supplied by users or RDS are not
 translated. Translations may contain mistakes; native-speaker corrections are
 welcome. See [languages and translations](LOCALIZATION.md).

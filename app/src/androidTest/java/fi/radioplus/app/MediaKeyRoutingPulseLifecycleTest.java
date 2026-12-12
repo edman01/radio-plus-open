@@ -1,6 +1,7 @@
 package fi.radioplus.app;
 
 import android.app.Instrumentation;
+import android.media.AudioAttributes;
 
 import androidx.test.platform.app.InstrumentationRegistry;
 
@@ -15,6 +16,16 @@ import static org.junit.Assume.assumeFalse;
 /** Resource/precondition checks; actual system routing is tested separately. */
 public final class MediaKeyRoutingPulseLifecycleTest {
     private final Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
+
+    @Test
+    public void v7MarkerAvoidsTheMusicInputWhileOtherProfilesKeepMediaAttributes() {
+        AudioAttributes v7 = MediaKeyRoutingPulse.routingAttributes(true);
+        assertEquals(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION, v7.getUsage());
+        assertEquals(AudioAttributes.CONTENT_TYPE_SONIFICATION, v7.getContentType());
+        AudioAttributes other = MediaKeyRoutingPulse.routingAttributes(false);
+        assertEquals(AudioAttributes.USAGE_MEDIA, other.getUsage());
+        assertEquals(AudioAttributes.CONTENT_TYPE_MUSIC, other.getContentType());
+    }
 
     @Test
     public void mainThreadIsRejectedBeforeAllocatingAudioTrack() {

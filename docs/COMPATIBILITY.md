@@ -4,6 +4,20 @@ Radio+ has been tested on the **Junsun V7**.
 Compatibility with other head units depends on their stock radio software and firmware.
 Keep the original radio app installed and enabled; no firmware changes are needed.
 
+## After a firmware update
+
+Open Radio+ once while your current firmware is supported. Radio+ stores the
+signing certificate fingerprint and a digest of the installed radio code and
+assets locally. It can reuse a known profile after a resource-only update if
+the package, signer and payload still match. The September 2026 Junsun V7
+fingerprint is also included for fresh installs. NWD and Reglink still require
+matching companion packages, and SPD still requires its verified framework.
+
+Changes to radio code, system services or the tuner can still require a new
+compatibility check. If Radio+ cannot recognize the radio, it shows a notice
+once per installation. Close it with **×**. You can find the information again
+under **Settings → General → About app** and report your model and firmware on GitHub.
+
 ## Tested and working
 
 **Junsun V7 / Android 13 (API 33)** — radio playback and next/previous

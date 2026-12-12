@@ -36,6 +36,8 @@ final class RadioServiceClient {
         void onStateChanged(RadioState state);
 
         void onRadioError(String message);
+
+        default void onUnsupportedRadio(String message) { onRadioError(message); }
     }
 
     interface RemoteAction {
@@ -160,9 +162,7 @@ final class RadioServiceClient {
                 if (closed || !shouldBeBound || !bound || generation != connectionGeneration) return;
                 if (api == null) {
                     service = null;
-                    String message = RadioApiFactory.unsupportedMessage(context);
-                    notifyConnection(false, message);
-                    notifyError(message);
+                    notifyUnsupported(generation);
                     return;
                 }
                 service = api;
@@ -229,9 +229,7 @@ final class RadioServiceClient {
             inspecting = false;
             if (closed || !shouldBeBound) return;
             if (detection.profile == RadioBackendProfile.UNKNOWN) {
-                String message = RadioApiFactory.unsupportedMessage(context);
-                notifyConnection(false, message);
-                notifyError(message);
+                notifyUnsupported(generation);
                 return;
             }
             bindRecognizedRadio(detection);
@@ -749,10 +747,12 @@ final class RadioServiceClient {
                             stationKey(band, frequency),
                             metadata.radioText
                     );
-                    if (!stableRadioText.isEmpty()) {
+                    if (!stableRadioText.isEmpty() && stableRadioText.equals(metadata.radioText)) {
                         cachedRadioText = stableRadioText;
                         cachedRadioTextAt = SystemClock.elapsedRealtime();
                     }
+                } else {
+                    radioTextStabilizer.observe(stationKey(band, frequency), "");
                 }
                 if (!metadata.programType.isEmpty()) {
                     cachedProgramType = metadata.programType;
@@ -825,6 +825,15 @@ final class RadioServiceClient {
                 }
             });
         }
+    }
+
+    private void notifyUnsupported(int generation) {
+        String message = RadioApiFactory.unsupportedMessage(context);
+        mainHandler.post(() -> {
+            if (closed || !shouldBeBound || generation != connectionGeneration) return;
+            listener.onConnectionChanged(false, message);
+            listener.onUnsupportedRadio(message);
+        });
     }
 
     private void notifyError(String message) {

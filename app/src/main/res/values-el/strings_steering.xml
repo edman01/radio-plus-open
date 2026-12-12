@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wheel_field_start">"Καταγραφή στην οθόνη ραδιοφώνου (60 δ.)"</string>
+    <string name="wheel_field_stop">"Διακοπή καταγραφής στην οθόνη ραδιοφώνου"</string>
+    <string name="wheel_field_help">"Με το όχημα σταθμευμένο, πατήστε Επόμενο ή Προηγούμενο στα Αγαπημένα ή στους Σταθμούς. Η καταγραφή 60 δευτερολέπτων μένει στη μνήμη μέχρι την επόμενη δοκιμή. Πριν κλείσετε το Radio+, αποθηκεύστε τη από τις Ρυθμίσεις → Γενικά → Αντιμετώπιση προβλημάτων → Εξαγωγή αρχείου καταγραφής."</string>
+    <string name="help_title">"Αντιμετώπιση προβλημάτων"</string>
+    <string name="help_hint">"Δοκιμή κουμπιών και στοιχεία ραδιοφώνου."</string>
+    <string name="help_device">"Στοιχεία ραδιοφώνου"</string>
+    <string name="help_unknown_radio">"Το εργοστασιακό ραδιόφωνο δεν αναγνωρίστηκε."</string>
+    <string name="help_restore">"Ζητήστε ξανά τον έλεγχο αν τα κουμπιά τιμονιού ελέγχουν άλλη συσκευή αναπαραγωγής."</string>
+    <string name="steering_restore_route">"Επαναφορά χειριστηρίων τιμονιού"</string>
+    <string name="steering_restore_requested">"Ζητήθηκε ο έλεγχος. Δοκιμάστε το κουμπί Επόμενο στο τιμόνι."</string>
+    <string name="steering_restore_unavailable">"Ξεκινήστε την αναπαραγωγή ραδιοφώνου και δοκιμάστε ξανά."</string>
+    <string name="steering_automatic_hint">"Τα κουμπιά τιμονιού συνήθως λειτουργούν αυτόματα μέσω των χειριστηρίων πολυμέσων του Android. Στο Junsun V7 που δοκιμάστηκε λειτουργούν χωρίς αυτή την υπηρεσία προσβασιμότητας. Ενεργοποιήστε την προαιρετική υπηρεσία μόνο αν τα κουμπιά δεν λειτουργούν στη συσκευή σας."</string>
+    <string name="steering_test_buttons">"Δοκιμή κουμπιών"</string>
+    <string name="steering_test_title">"Δοκιμή κουμπιών τιμονιού"</string>
+    <string name="steering_test_instructions">"Σταθμεύστε πρώτα. Ξεκινήστε τη δοκιμή 30 δευτερολέπτων και πατήστε Επόμενο και Προηγούμενο στο τιμόνι. Εμφανίζονται μόνο κωδικοί κουμπιών και τεχνικές πληροφορίες. Δεν αποθηκεύονται ούτε αποστέλλονται αρχεία. Φωτογραφίστε το αποτέλεσμα."</string>
+    <string name="steering_test_start">"Έναρξη 30 δ."</string>
+    <string name="steering_test_previous">"Δοκιμή προηγούμενου"</string>
+    <string name="steering_test_next">"Δοκιμή επόμενου"</string>
+    <string name="steering_test_recording">"Καταγραφή στη RAM"</string>
+    <string name="steering_test_stopped">"Η καταγραφή σταμάτησε"</string>
+    <string name="steering_test_unknown_target">"Άγνωστος παραλήπτης των πλήκτρων πολυμέσων. Μια ενεργή περίοδος σύνδεσης δεν αποδεικνύει ποια εφαρμογή τα λαμβάνει."</string>
+    <string name="reglink_wheel_seek">"Αναζήτηση εργοστασιακού ραδιοφώνου (προεπιλογή)"</string>
+    <string name="reglink_wheel_list">"Χρήση της επιλεγμένης λίστας Radio+ (πειραματικό)"</string>
+</resources>

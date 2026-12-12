@@ -7,6 +7,31 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
 public final class RdsEventCacheTest {
+    @Test public void movingHcnWindowsNeverGlueTextAcrossMissingGroups() {
+        RdsEventCache cache = new RdsEventCache();
+        int f = 102_400;
+        String gap = "                    ";
+        cache.record(RdsEventCache.EVENT_RT_MESSAGE, "Gym Class He" + gap + "Feat. Adam", f);
+        assertEquals("Gym Class He", cache.radioText(f));
+        cache.recordSnapshot(f, "LOOP", "Gym Class Heroes" + gap + "t. Adam Levi", "5");
+        for (String part : new String[]{"Clas", "Class He", "Class Heroes", "s He", "s Heroes",
+                "s Heroes - S", "roes", "roes - Stere", "- Stereo He", "tereo Hearts"})
+            cache.record(RdsEventCache.EVENT_RT_MESSAGE, part, f);
+        assertEquals("Gym Class Heroes - Stereo Hearts", cache.radioText(f));
+        cache.record(RdsEventCache.EVENT_RT_MESSAGE, "Gym", f);
+        assertEquals("Gym Class Heroes - Stereo Hearts", cache.radioText(f));
+        cache.record(RdsEventCache.EVENT_RT_MESSAGE, "New Artist - Next Title", f);
+        assertEquals("New Artist - Next Title", cache.radioText(f));
+        cache.record(RdsEventCache.EVENT_RT_MESSAGE, "Next Title on another station", 97_100);
+        assertEquals("Next Title on another station", cache.radioText(97_100));
+        assertEquals("", cache.radioText(f));
+    }
+
+    @Test public void fullSnapshotDoesNotCollapseWideHoles() {
+        assertEquals("Artist", HcnRadioText.contiguous("Artist                    song"));
+        assertEquals("Artist - Song", HcnRadioText.contiguous("  Artist  -  Song     "));
+    }
+
     @Test
     public void capturesPsAndRadioTextStringEvents() {
         RdsEventCache cache = new RdsEventCache();

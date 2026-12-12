@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_000" formatted="false">"Saját állomás"</string>
+    <string name="message_001" formatted="false">"Név "</string>
+    <string name="message_002" formatted="false">"Üres"</string>
+    <string name="message_003" formatted="false">", kedvenc."</string>
+    <string name="message_004" formatted="false">", nincs a kedvencek között."</string>
+    <string name="message_005" formatted="false">" Koppints a hallgatáshoz és az állomás elnevezéséhez."</string>
+    <string name="message_006" formatted="false">" A szerkesztéshez tartsd lenyomva."</string>
+    <string name="message_007" formatted="false">"Egyéni logó mentve"</string>
+    <string name="message_008" formatted="false">"A kép nem használható logóként"</string>
+    <string name="message_009" formatted="false">"Nincsenek kedvencek"</string>
+    <string name="message_010" formatted="false">"LOCAL csak erős adók"</string>
+    <string name="message_011" formatted="false">"DX gyenge adók is"</string>
+    <string name="message_012" formatted="false">"Keresési érzékenység"</string>
+    <string name="message_013" formatted="false">"Bezárás"</string>
+    <string name="settings_auto_start_enabled">"Automatikus indítás bekapcsolva"</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"Automatikus indítás bekapcsolva. A Junsun indítási alkalmazását állítsd Üres értékre."</string>
+    <string name="settings_auto_start_disabled" formatted="false">"Automatikus indítás kikapcsolva"</string>
+    <string name="message_016" formatted="false">"Nyelv"</string>
+    <string name="message_017" formatted="false">"Mégse"</string>
+    <string name="message_018" formatted="false">"Állomáslista véglegesítése…"</string>
+    <string name="message_019" formatted="false">"Automatikus keresés leállítása…"</string>
+    <string name="message_020" formatted="false">"Automatikus keresés leállítása"</string>
+    <string name="message_021" formatted="false">"Elnevezés leállítása"</string>
+    <string name="message_022" formatted="false">"A behangolt állomások az állomáslistára kerülnek."</string>
+    <string name="message_023" formatted="false">"LOCAL erős adók"</string>
+    <string name="message_024" formatted="false">"◀  Lefelé"</string>
+    <string name="message_025" formatted="false">"Felfelé  ▶"</string>
+    <string name="message_026" formatted="false">"Keresés alacsonyabb frekvencián…"</string>
+    <string name="message_027" formatted="false">"Keresés magasabb frekvencián…"</string>
+    <string name="message_028" formatted="false">"Kézi hangolás"</string>
+    <string name="message_029" formatted="false">"Hangolás"</string>
+    <string name="message_030" formatted="false">"Várd meg a rádióadatok betöltését"</string>
+    <string name="message_031" formatted="false">"Hangolás "</string>
+    <string name="message_032" formatted="false">"Állomás keresése…"</string>
+    <string name="message_033" formatted="false">"Behangolva • "</string>
+    <string name="message_034" formatted="false">"Nincs RDS-név. Hallgasd meg a vétel minőségét."</string>
+    <string name="message_035" formatted="false">"Hozzáadva az állomáslistához"</string>
+    <string name="message_036" formatted="false">"Állomáslista frissítve"</string>
+    <string name="message_037" formatted="false">"Adj meg 87,5 és 108,0 közötti értéket 100 kHz-es lépésekben"</string>
+    <string name="message_038" formatted="false">"Adj meg 522 és 1620 közötti értéket 9 kHz-es lépésekben"</string>
+    <string name="message_039" formatted="false">"A rádió nem válaszol. A hangolás elmaradt."</string>
+    <string name="message_040" formatted="false">"A rádió nem válaszol. Próbáld újra."</string>
+    <string name="message_041" formatted="false">"A rádió nem válaszol. Az automatikus keresés nem indult el."</string>
+    <string name="message_042" formatted="false">"Nem sikerült elindítani az automatikus keresést"</string>
+    <string name="message_043" formatted="false">"A teljes frekvenciasáv keresése…"</string>
+    <string name="message_044" formatted="false">"Az automatikus keresés indítás előtt leállt"</string>
+    <string name="message_045" formatted="false">"Keresés leállítva • %d állomás megőrizve • %d új"</string>
+    <string name="message_046" formatted="false">"Állomások elnevezése %d/%d…"</string>
+    <string name="message_047" formatted="false">"Az állomások elnevezése leállt"</string>
+    <string name="message_048" formatted="false">"Elnevezés leállítva • a talált állomások megmaradtak"</string>
+    <string name="message_049" formatted="false">"Keresés kész • %d állomás • %d új"</string>
+    <string name="message_050" formatted="false">"Keresés kész • az állomáslista nem olvasható"</string>
+    <string name="message_051" formatted="false">"Keresés kész • nincs találat"</string>
+    <string name="message_052" formatted="false">"Adj meg egy 87,5 és 108,0 közötti FM-frekvenciát, például 101,7"</string>
+    <string name="message_053" formatted="false">"Adj meg egy 522 és 1620 kHz közötti AM-frekvenciát"</string>
+    <string name="message_054" formatted="false">"Állomáslista"</string>
+    <string name="message_055" formatted="false">"Nincs mentett állomás. Először indíts automatikus keresést."</string>
+    <string name="message_056" formatted="false">"A mentett állomás frekvenciája érvénytelen"</string>
+    <string name="message_057" formatted="false">"Állomás átnevezése"</string>
+    <string name="message_058" formatted="false">"Eltávolítás a kedvencek közül"</string>
+    <string name="message_059" formatted="false">"Hozzáadás a kedvencekhez"</string>
+    <string name="message_060" formatted="false">"Átnevezés"</string>
+    <string name="message_061" formatted="false">"Logó módosítása"</string>
+    <string name="message_062" formatted="false">"Kedvencek átrendezése"</string>
+    <string name="message_063" formatted="false">"Állomások átrendezése"</string>
+    <string name="message_064" formatted="false">"Hozzáadva a kedvencekhez"</string>
+    <string name="message_065" formatted="false">"Eltávolítva a kedvencek közül"</string>
+    <string name="message_066" formatted="false">"Állomáslogó"</string>
+    <string name="message_067" formatted="false">"Saját logó hozzáadása az eszközről…"</string>
+    <string name="message_068" formatted="false">"Logó eltávolítása"</string>
+    <string name="message_069" formatted="false">"Automatikus logó az állomás neve alapján"</string>
+    <string name="message_070" formatted="false">"Logó eltávolítva"</string>
+    <string name="message_071" formatted="false">"Automatikus logó bekapcsolva"</string>
+    <string name="message_072" formatted="false">"Logó módosítva"</string>
+    <string name="message_073" formatted="false">"Nem található képválasztó az eszközön"</string>
+    <string name="message_074" formatted="false">"Eltávolítod a kedvencek közül?"</string>
+    <string name="message_075" formatted="false">"Törlés"</string>
+    <string name="message_076" formatted="false">"Például Radio Nova"</string>
+    <string name="message_077" formatted="false">"Mentés"</string>
+    <string name="message_078" formatted="false">"Add meg az állomás nevét"</string>
+    <string name="message_079" formatted="false">"Az automatikus keresés leállt, mert megszakadt a kapcsolat a rádióval"</string>
+    <string name="message_080" formatted="false">"Válassz állomást"</string>
+    <string name="message_081" formatted="false">"KÉSZ"</string>
+    <string name="message_082" formatted="false">"Automatikus keresésre kész"</string>
+    <string name="message_083" formatted="false">"Automatikus keresés"</string>
+    <string name="message_084" formatted="false">"Pásztázás"</string>
+    <string name="message_085" formatted="false">"Keresés"</string>
+    <string name="message_086" formatted="false">"Lejátszás folyamatban"</string>
+    <string name="message_087" formatted="false">"Állomások keresése…"</string>
+    <string name="message_088" formatted="false">"Húzással rendezheted át az állomásokat"</string>
+    <string name="message_089" formatted="false">"Állomássorrend mentve"</string>
+    <string name="message_090" formatted="false">"Előnézeti mód"</string>
+    <string name="message_091" formatted="false">"Kedvencek"</string>
+    <string name="message_092" formatted="false">"A Radio+ mentett kedvencei"</string>
+    <string name="message_093" formatted="false">"Minden talált állomás"</string>
+    <string name="message_094" formatted="false">"Rádiólejátszás a háttérben"</string>
+    <string name="message_095" formatted="false">"A rádió akkor is szól, amikor az alkalmazás a háttérben van"</string>
+    <string name="message_096" formatted="false">"Előző állomás"</string>
+    <string name="message_097" formatted="false">"Szünet"</string>
+    <string name="message_098" formatted="false">"Lejátszás"</string>
+    <string name="message_099" formatted="false">"Következő állomás"</string>
+    <string name="message_100" formatted="false">"Leállítás"</string>
+    <string name="message_101" formatted="false">"A rádió a háttérben szól"</string>
+    <string name="message_102" formatted="false">"A rádió lejátszása szünetel"</string>
+    <string name="message_103" formatted="false">"A rádió csatlakoztatva"</string>
+    <string name="message_104" formatted="false">"Megszakadt a kapcsolat a rádióval"</string>
+    <string name="message_105" formatted="false">"A rádió újraindul"</string>
+    <string name="message_106" formatted="false">"A rádió nem biztosított vezérlőfelületet"</string>
+    <string name="message_107" formatted="false">"Nem található a gyári rádió hangolási szolgáltatása"</string>
+    <string name="message_108" formatted="false">"A rendszer letiltotta a hozzáférést a rádióhoz"</string>
+    <string name="message_109" formatted="false">"A rádió nem érhető el"</string>
+    <string name="message_110" formatted="false">"A rádió nincs csatlakoztatva"</string>
+    <string name="message_111" formatted="false">"A rádió vezérlése sikertelen"</string>
+    <string name="message_112" formatted="false">"Érvénytelen hangolási frekvencia"</string>
+    <string name="message_113" formatted="false">"A kiválasztott hullámsáv nem érhető el"</string>
+    <string name="message_114" formatted="false">"Nem sikerült lekérdezni a rádió állapotát"</string>
+    <string name="message_115" formatted="false">"ÁLLOMÁSLISTA"</string>
+    <string name="message_116" formatted="false">"KEDVENCEK"</string>
+    <string name="message_117" formatted="false">"Még nincs találat"</string>
+    <string name="message_118" formatted="false">"Még nincsenek kedvencek"</string>
+    <string name="station_logo_library">"Beépített logók (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG vagy WebP · pl. 400 × 240 px"</string>
+    <string name="support_log_saved">"A napló mentve. A fájlt elküldheted a fejlesztőnek."</string>
+    <string name="support_log_save_failed">"Nem sikerült menteni a naplót"</string>
+    <string name="support_log_export">"Napló exportálása"</string>
+    <string name="support_log_title">"Támogatási napló"</string>
+    <string name="support_log_description">"A fájl tartalmazza a verziót, a rádióprofilt, a hangolási parancsokat, a műszaki állapotokat és az összeomlások helyét a kódban. Neveket, helyadatokat és teljes Android-naplót nem tartalmaz. Te döntöd el, hová mented és kinek küldöd el."</string>
+    <string name="support_log_picker_unavailable">"A dokumentumválasztó nem érhető el"</string>
+    <string name="reglink_pause_stock">"A szüneteltetéshez használd a gyári rádió kezelőszerveit."</string>
+    <string name="reglink_pause_unavailable">"Ebben a Reglink-tesztben nem érhető el a szüneteltetés. Használd a gyári rádió kezelőszerveit."</string>
+    <string name="reglink_start_stock">"Először indítsd el a gyári rádiót, majd hagyd futni a háttérben."</string>
+</resources>

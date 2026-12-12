@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backend_feature_unverified">"Funcția nu a fost încă verificată pe acest radio din fabrică."</string>
+    <string name="backend_unrecognized">"Radio+ nu acceptă încă versiunea actuală de firmware a radioului. Poți raporta pe GitHub modelul unității și versiunea de firmware."</string>
+    <string name="backend_awaiting">"Detectarea radioului din fabrică: se așteaptă conectarea"</string>
+    <string name="backend_control_prefix">"Control radio: "</string>
+    <string name="backend_band_failed">"Nu s-a putut selecta banda radio."</string>
+</resources>

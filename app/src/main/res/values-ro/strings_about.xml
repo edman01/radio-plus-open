@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_back">"← Înapoi"</string>
+    <string name="settings_navigate_back">"Înapoi"</string>
+    <string name="settings_about">"Despre aplicație"</string>
+    <string name="about_title">"Despre Radio+"</string>
+    <string name="about_version">"Versiunea %1$s"</string>
+    <string name="about_open_github">"Deschide GitHub"</string>
+    <string name="about_free">"Radio+ este gratuit."</string>
+    <string name="about_support">Îți place Radio+? Dacă vrei să susții dezvoltarea aplicației, îi poți oferi dezvoltatorului o cafea pe Ko-fi.</string>
+    <string name="about_open_kofi">"Deschide Ko-fi"</string>
+    <string name="about_browser_unavailable">"Linkul nu a putut fi deschis. Verifică dacă este instalat un browser."</string>
+</resources>

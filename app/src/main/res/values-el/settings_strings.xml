@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_steering">"Κουμπιά τιμονιού"</string>
+    <string name="settings_steering_hint">"Προαιρετική ανακατεύθυνση πλήκτρων όταν εμφανίζεται το Radio+."</string>
+    <string name="steering_service_name">"Κουμπιά τιμονιού για το Radio+"</string>
+    <string name="steering_open_settings">"Άνοιγμα ρυθμίσεων Android"</string>
+    <string name="steering_settings_unavailable">"Ανοίξτε την Προσβασιμότητα στις ρυθμίσεις Android."</string>
+    <string name="steering_permission_description">"Αν τα κουμπιά ελέγχουν το εργοστασιακό ραδιόφωνο, ενεργοποιήστε τα «Κουμπιά τιμονιού για το Radio+» στην Προσβασιμότητα του Android. Η προαιρετική υπηρεσία χειρίζεται μόνο τα πλήκτρα επόμενου, προηγούμενου και σίγασης/αναπαραγωγής όσο εμφανίζεται το Radio+. Δεν διαβάζει την οθόνη ή το κείμενο που πληκτρολογείτε και δεν ελέγχει άλλες εφαρμογές ή τα πλήκτρα έντασης. Δεν μπορεί να ανακατευθύνει πλήκτρα που δεσμεύει το υλικολογισμικό του αυτοκινήτου. Στο Android 13 ίσως χρειαστεί να επιτρέψετε πρώτα τις περιορισμένες ρυθμίσεις στις πληροφορίες της εφαρμογής. Ενεργοποιήστε την υπηρεσία μόνο όταν έχετε σταθμεύσει."</string>
+    <string name="settings_close">"Κλείσιμο"</string>
+    <string name="settings_radio">"Ραδιόφωνο"</string>
+    <string name="settings_general">"Γενικά"</string>
+    <string name="settings_playback">"Αναπαραγωγή και συντονισμός"</string>
+    <string name="settings_playback_hint">"Ρυθμίστε την εκκίνηση και την αναζήτηση σταθμών."</string>
+    <string name="settings_auto_start_hint">"Εκκίνηση του Radio+ κατά την εκκίνηση ή την αφύπνιση της συσκευής."</string>
+    <string name="settings_general_hint">"Προσαρμόστε την εφαρμογή στις προτιμήσεις σας."</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"Αυτόματη εκκίνηση"</string>
+    <string name="settings_language">"Γλώσσα"</string>
+    <string name="settings_sensitivity">"Ευαισθησία αναζήτησης"</string>
+    <string name="settings_local">"Μόνο ισχυρό σήμα"</string>
+    <string name="settings_dx">"Και ασθενές σήμα"</string>
+    <string name="settings_unknown">"Μη διαθέσιμο"</string>
+</resources>

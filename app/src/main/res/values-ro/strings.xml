@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"Nu s-au găsit încă posturi.\nPornește căutarea automată din meniul Acordare."</string>
+    <string name="favorites_empty">"Nu ai încă favorite.\nȚine apăsat un post din listă și alege Adaugă la favorite."</string>
+    <string name="content_edit">"Redenumește postul"</string>
+    <string name="content_delete">"Elimină favoritul"</string>
+    <string name="content_add_favorite">"Adaugă la favorite"</string>
+    <string name="content_remove_favorite">"Elimină din favorite"</string>
+    <string name="content_seek_down">"Caută următorul post pe o frecvență mai joasă"</string>
+    <string name="content_seek_up">"Caută următorul post pe o frecvență mai înaltă"</string>
+    <string name="content_more">"Arată setările radioului"</string>
+    <string name="content_previous_favorite">"Favoritul anterior"</string>
+    <string name="content_next_favorite">"Favoritul următor"</string>
+    <string name="station_waiting">"Alege un post"</string>
+    <string name="service_ready">"Aici apar informațiile despre post și piesă"</string>
+    <string name="action_auto_store">"Acordare"</string>
+    <string name="content_tuning">"Alege căutare automată sau acordare manuală"</string>
+    <string name="tuning_automatic">"Căutare automată"</string>
+    <string name="tuning_manual">"Acordare manuală"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"Schimbă banda. Banda activă: %1$s"</string>
+    <string name="action_stations">"Posturi"</string>
+    <string name="action_saved">"Favorite"</string>
+    <string name="action_setup">"Setări"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"Pagina de posturi %1$d din %2$d"</string>
+    <string name="widget_name">"Posturi Radio+"</string>
+    <string name="widget_description">"Vezi și selectează favoritele sau posturile din lista Radio+ direct pe ecranul principal."</string>
+    <string name="widget_configure_title">"Alege conținutul widgetului"</string>
+    <string name="widget_configure_description">"Poți alege separat pentru fiecare widget Radio+."</string>
+    <string name="widget_favorites">"Favorite"</string>
+    <string name="widget_station_list">"Lista posturilor"</string>
+    <string name="widget_cancel">"Anulează"</string>
+    <string name="content_previous_station">"Postul anterior"</string>
+    <string name="content_next_station">"Postul următor"</string>
+</resources>

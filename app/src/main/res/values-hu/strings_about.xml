@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_back">"← Vissza"</string>
+    <string name="settings_navigate_back">"Vissza"</string>
+    <string name="settings_about">"Az alkalmazásról"</string>
+    <string name="about_title">"A Radio+ névjegye"</string>
+    <string name="about_version">"Verzió: %1$s"</string>
+    <string name="about_open_github">"GitHub megnyitása"</string>
+    <string name="about_free">"A Radio+ ingyenes."</string>
+    <string name="about_support">Tetszik a Radio+? Ha szeretnéd támogatni a fejlesztést, meghívhatod a fejlesztőt egy kávéra a Ko-fi oldalán.</string>
+    <string name="about_open_kofi">"Ko-fi megnyitása"</string>
+    <string name="about_browser_unavailable">"Nem sikerült megnyitni a hivatkozást. Ellenőrizd, hogy van-e telepített böngésző."</string>
+</resources>

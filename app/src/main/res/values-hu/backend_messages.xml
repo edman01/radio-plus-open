@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backend_feature_unverified">"Ezt a funkciót még nem ellenőriztük ezen a gyári rádión."</string>
+    <string name="backend_unrecognized">"A Radio+ még nem támogatja a rádió jelenlegi firmware-ét. A GitHubon megadhatod a fejegység típusát és a firmware verzióját."</string>
+    <string name="backend_awaiting">"Gyári rádió felismerése: várakozás a kapcsolatra"</string>
+    <string name="backend_control_prefix">"Rádióvezérlés: "</string>
+    <string name="backend_band_failed">"Nem sikerült kiválasztani a hullámsávot."</string>
+</resources>

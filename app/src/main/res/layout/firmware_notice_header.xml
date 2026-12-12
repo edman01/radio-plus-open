@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:paddingStart="24dp"
+    android:paddingEnd="8dp"
+    android:paddingTop="8dp">
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="@string/app_name"
+        android:textSize="26sp"
+        android:textColor="@color/text_primary" />
+    <Button
+        android:id="@+id/firmware_close"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/settings_close"
+        android:text="@string/firmware_close_symbol"
+        android:textColor="@color/text_primary"
+        android:textSize="32sp" />
+</LinearLayout>

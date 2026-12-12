@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"Még nincs találat.\nIndíts automatikus keresést a Hangolás menüben."</string>
+    <string name="favorites_empty">"Még nincsenek kedvencek.\nTarts lenyomva egy állomást a listán, majd válaszd a Hozzáadás a kedvencekhez lehetőséget."</string>
+    <string name="content_edit">"Állomás átnevezése"</string>
+    <string name="content_delete">"Kedvenc eltávolítása"</string>
+    <string name="content_add_favorite">"Hozzáadás a kedvencekhez"</string>
+    <string name="content_remove_favorite">"Eltávolítás a kedvencek közül"</string>
+    <string name="content_seek_down">"Következő állomás keresése alacsonyabb frekvencián"</string>
+    <string name="content_seek_up">"Következő állomás keresése magasabb frekvencián"</string>
+    <string name="content_more">"Rádióbeállítások megjelenítése"</string>
+    <string name="content_previous_favorite">"Előző kedvenc"</string>
+    <string name="content_next_favorite">"Következő kedvenc"</string>
+    <string name="station_waiting">"Válassz állomást"</string>
+    <string name="service_ready">"Itt jelennek meg az állomás és a szám adatai"</string>
+    <string name="action_auto_store">"Hangolás"</string>
+    <string name="content_tuning">"Válassz automatikus keresést vagy kézi hangolást"</string>
+    <string name="tuning_automatic">"Automatikus keresés"</string>
+    <string name="tuning_manual">"Kézi hangolás"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"Sávváltás. Aktív sáv: %1$s"</string>
+    <string name="action_stations">"Állomások"</string>
+    <string name="action_saved">"Kedvencek"</string>
+    <string name="action_setup">"Beállítások"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"Állomások, %1$d/%2$d. oldal"</string>
+    <string name="widget_name">"Radio+ állomások"</string>
+    <string name="widget_description">"A kezdőképernyőről elérheted a Radio+ kedvenceit vagy állomáslistáját, és kiválaszthatod az adót."</string>
+    <string name="widget_configure_title">"Modul tartalmának kiválasztása"</string>
+    <string name="widget_configure_description">"Minden Radio+ modulhoz külön választhatsz."</string>
+    <string name="widget_favorites">"Kedvencek"</string>
+    <string name="widget_station_list">"Állomáslista"</string>
+    <string name="widget_cancel">"Mégse"</string>
+    <string name="content_previous_station">"Előző állomás"</string>
+    <string name="content_next_station">"Következő állomás"</string>
+</resources>

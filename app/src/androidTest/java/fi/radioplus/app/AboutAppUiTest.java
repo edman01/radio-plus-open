@@ -9,6 +9,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;
 import android.content.SharedPreferences;
+import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -36,6 +37,7 @@ import java.lang.reflect.Method;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -98,22 +100,24 @@ public final class AboutAppUiTest {
             AppLanguage.set(context, language);
             Context localized = AppLanguage.wrap(context);
             for (int id : new int[]{R.string.settings_about, R.string.about_title,
-                    R.string.about_open_github, R.string.about_browser_unavailable,
+                    R.string.about_open_github, R.string.about_browser_unavailable, R.string.about_free,
+                    R.string.about_support, R.string.about_open_kofi,
                     R.string.settings_back}) {
                 assertFalse(language + ": empty About label", localized.getString(id).trim().isEmpty());
             }
             assertTrue(localized.getString(R.string.about_version, BuildConfig.VERSION_NAME)
                     .contains(BuildConfig.VERSION_NAME));
         }
+        boolean support = MainActivity.showSupportFor(Resources.getSystem().getConfiguration().getLocales().get(0));
         String englishTitle = null;
-        for (String language : new String[]{"en", "fi"}) {
+        for (String language : AppLanguage.codes()) {
             instrumentation.runOnMainSync(activity::finish);
             instrumentation.waitForIdleSync();
             AppLanguage.set(context, language);
             startPreview();
             openAboutThroughSettings();
             if (englishTitle == null) englishTitle = activity.getString(R.string.about_title);
-            else assertNotEquals("Finnish title must be translated", englishTitle,
+            else assertNotEquals(language + " title must be translated", englishTitle,
                     activity.getString(R.string.about_title));
             instrumentation.runOnMainSync(() -> {
                 assertEquals(language, activity.getResources().getConfiguration()
@@ -123,10 +127,17 @@ public final class AboutAppUiTest {
                 assertNotNull("Localized About title", title);
                 TextView message = about.findViewById(android.R.id.message);
                 assertEquals(activity.getString(R.string.about_version, BuildConfig.VERSION_NAME)
-                        + "\n\n" + PROJECT_URL + (RadioApiFactory.selectedIsUnknown()
-                        ? "\n\n" + activity.getString(R.string.help_unknown_radio) : ""),
+                        + "\n\n" + PROJECT_URL + "\n\n" + activity.getString(R.string.about_free)
+                        + (support ? "\n" + activity.getString(R.string.about_support) : "")
+                        + (RadioApiFactory.selectedIsUnknown()
+                        ? "\n\n" + activity.getString(R.string.backend_unrecognized) : ""),
                         message.getText().toString());
-                assertFalse(about.getButton(AlertDialog.BUTTON_NEUTRAL).isShown());
+                Button koFi = about.getButton(AlertDialog.BUTTON_NEUTRAL);
+                assertEquals(language, support, koFi.isShown());
+                if (support) {
+                    assertEquals(activity.getString(R.string.about_open_kofi), koFi.getText().toString());
+                    assertTextFits(koFi);
+                }
                 assertTextFits(title);
                 assertTextFits(message); // Full measured text may live inside a scrolling viewport.
                 assertEquals(activity.getString(R.string.about_open_github),
@@ -678,6 +689,57 @@ public final class AboutAppUiTest {
         });
     }
 
+    @Test public void supportUsesDeviceRegionIndependentlyOfTranslation() {
+        assertTrue(MainActivity.showSupportFor(Locale.forLanguageTag("fi-SE")));
+        assertFalse(MainActivity.showSupportFor(Locale.forLanguageTag("en-FI")));
+        assertFalse(MainActivity.showSupportFor(Locale.forLanguageTag("sv-AX")));
+        assertFalse(MainActivity.showSupportFor(Locale.ENGLISH));
+    }
+
+    @Test public void unsupportedFirmwareHasALocalizedCloseButtonAndOnlyAppearsOnce() {
+        for (String code : AppLanguage.codes()) {
+            AppLanguage.set(context, code);
+            Context localized = AppLanguage.wrap(context);
+            String message = RadioApiFactory.unsupportedMessage(context);
+            assertTrue(code, message.contains("GitHub") && message.contains("Radio+"));
+            assertFalse(code, localized.getString(R.string.settings_close).isEmpty());
+        }
+        String message = activity.getString(R.string.backend_unrecognized);
+        instrumentation.runOnMainSync(() -> activity.onUnsupportedRadio(message));
+        instrumentation.waitForIdleSync();
+        AlertDialog notice = (AlertDialog) field(MainActivity.class, "firmwareNotice", activity);
+        assertNotNull(notice);
+        instrumentation.runOnMainSync(() -> {
+            assertEquals(message, ((TextView) notice.findViewById(android.R.id.message)).getText().toString());
+            View close = notice.findViewById(R.id.firmware_close);
+            assertEquals(activity.getString(R.string.settings_close), close.getContentDescription());
+            assertTrue(close.performClick());
+        });
+        instrumentation.waitForIdleSync();
+        assertFalse(notice.isShowing());
+        instrumentation.runOnMainSync(() -> activity.onUnsupportedRadio(message));
+        assertNull(field(MainActivity.class, "firmwareNotice", activity));
+        assertNoPlayback();
+    }
+
+    @Test public void supportRequiresATapAndHandlesMissingBrowser() {
+        assumeTrue(MainActivity.showSupportFor(Resources.getSystem().getConfiguration().getLocales().get(0)));
+        browserMonitor = new BrowserMonitor();
+        instrumentation.addMonitor(browserMonitor);
+        openAboutThroughSettings();
+        assertEquals(0, browserMonitor.launches);
+        browserMonitor.unavailable = true;
+        clickAboutButton(AlertDialog.BUTTON_NEUTRAL);
+        assertTrue(about.isShowing());
+        browserMonitor.unavailable = false;
+        clickAboutButton(AlertDialog.BUTTON_NEUTRAL);
+        assertEquals(2, browserMonitor.launches);
+        assertEquals(Intent.ACTION_VIEW, browserMonitor.intent.getAction());
+        assertEquals("https://ko-fi.com/edman01", browserMonitor.intent.getDataString());
+        assertFalse(about.isShowing());
+        assertNoPlayback();
+    }
+
     @Test public void githubRequiresATapUsesCanonicalHttpsAndHandlesMissingBrowser() {
         browserMonitor = new BrowserMonitor();
         instrumentation.addMonitor(browserMonitor);
@@ -1071,7 +1133,8 @@ public final class AboutAppUiTest {
                 - text.getCompoundPaddingTop() - text.getCompoundPaddingBottom() + 2);
         for (int line = 0; line < layout.getLineCount(); line++) {
             assertEquals("Text ellipsis: " + text.getText(), 0, layout.getEllipsisCount(line));
-            assertTrue("Text width: " + text.getText(), layout.getLineWidth(line) <= layout.getWidth() + 2);
+            // Android counts invisible trailing spaces at soft wraps in getLineWidth().
+            assertTrue("Text width: " + text.getText(), layout.getLineMax(line) <= layout.getWidth() + 2);
         }
     }
 

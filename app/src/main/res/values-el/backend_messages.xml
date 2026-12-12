@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backend_feature_unverified">"Αυτή η λειτουργία δεν έχει ακόμη επαληθευτεί στο εργοστασιακό ραδιόφωνο."</string>
+    <string name="backend_unrecognized">"Το Radio+ δεν υποστηρίζει ακόμη το τρέχον υλικολογισμικό του ραδιοφώνου. Μπορείτε να αναφέρετε στο GitHub το μοντέλο της συσκευής και την έκδοση υλικολογισμικού."</string>
+    <string name="backend_awaiting">"Ανίχνευση εργοστασιακού ραδιοφώνου: αναμονή σύνδεσης"</string>
+    <string name="backend_control_prefix">"Έλεγχος ραδιοφώνου: "</string>
+    <string name="backend_band_failed">"Δεν ήταν δυνατή η επιλογή ζώνης συχνοτήτων."</string>
+</resources>

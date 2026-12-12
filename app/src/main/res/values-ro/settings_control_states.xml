@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_toggle_on">"Activat"</string>
+    <string name="settings_toggle_off">"Dezactivat"</string>
+    <string name="settings_more_info">"Mai multe informații"</string>
+    <string name="settings_sensitivity_requirement">"Sensibilitatea căutării se poate modifica numai când este conectat un radio compatibil cu LOCAL/DX. Dacă opțiunea lipsește, Radio+ nu modifică reglajul."</string>
+</resources>

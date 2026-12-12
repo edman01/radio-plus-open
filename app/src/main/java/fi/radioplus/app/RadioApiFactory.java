@@ -1,9 +1,12 @@
 package fi.radioplus.app;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
@@ -50,6 +53,7 @@ final class RadioApiFactory {
         final RadioBackendProfile profile;
         final String stockVersion;
         final String sha256;
+        final String contractHash;
         final String problem;
         final String stockPackage;
 
@@ -58,10 +62,16 @@ final class RadioApiFactory {
         }
 
         Detection(RadioBackendProfile profile, String stockPackage, String version, String hash, String problem) {
+            this(profile, stockPackage, version, hash, hash, problem);
+        }
+
+        Detection(RadioBackendProfile profile, String stockPackage, String version, String hash,
+                String contractHash, String problem) {
             this.profile = profile;
             this.stockPackage = stockPackage;
             this.stockVersion = version;
             this.sha256 = hash;
+            this.contractHash = contractHash;
             this.problem = problem;
         }
     }
@@ -187,7 +197,7 @@ final class RadioApiFactory {
                 // Both packages contain commands used by this adapter. A UI APK
                 // or a service descriptor alone cannot establish this contract.
                 Detection kernel = inspectPackage(context, "com.nwd.kernel");
-                if (kernel == null || !RadioBackendProfile.verifiedNwdPair(candidate.sha256, kernel.sha256)) {
+                if (kernel == null || !RadioBackendProfile.verifiedNwdPair(candidate.contractHash, kernel.contractHash)) {
                     candidate = unknown(stockPackage, candidate.stockVersion,
                             "The NWD audio-routing service has not been verified");
                 }
@@ -196,7 +206,7 @@ final class RadioApiFactory {
                 Detection radio = inspectPackage(context, "com.reglink.apps.radio");
                 Detection tuner = inspectPackage(context, "com.reglink.apps.mtkradio");
                 if (radio == null || tuner == null || !RadioBackendProfile.verifiedReglinkTriplet(
-                        candidate.sha256, radio.sha256, tuner.sha256)) {
+                        candidate.contractHash, radio.contractHash, tuner.contractHash)) {
                     candidate = unknown(stockPackage, candidate.stockVersion,
                             "The Reglink radio service combination has not been verified");
                     SupportTestLog.problem(SupportTestLog.Problem.STOCK_COMBINATION);
@@ -229,10 +239,12 @@ final class RadioApiFactory {
                 : unknown("", "No supported stock radio package was found");
     }
 
+    @SuppressWarnings("deprecation")
     private static Detection inspectPackage(Context context, String stockPackage) {
         try {
             PackageInfo info = context.getPackageManager().getPackageInfo(
-                    stockPackage, 0);
+                    stockPackage, Build.VERSION.SDK_INT >= 28
+                            ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES);
             ApplicationInfo application = info.applicationInfo;
             String version = info.versionName == null ? "" : info.versionName;
             if (application == null || !application.enabled || application.sourceDir == null
@@ -253,15 +265,37 @@ final class RadioApiFactory {
             }
             String hash = sha256(apk);
             SupportTestLog.apk(stockPackage, hash);
+            String codeIdentity = "";
+            try {
+                Signature[] signers = Build.VERSION.SDK_INT >= 28
+                        ? (info.signingInfo == null ? null : info.signingInfo.getApkContentsSigners())
+                        : info.signatures;
+                if (signers != null && signers.length == 1) {
+                    codeIdentity = StockRadioUpdate.identity(apk, signers[0].toByteArray());
+                }
+            } catch (IOException | RuntimeException ignored) {
+                // An unreadable payload can only match by its original full APK hash.
+            }
             if (length != apk.length() || modified != apk.lastModified()) {
                 return unknown(stockPackage, version, "The stock radio changed during inspection; reopen Radio+");
             }
-            RadioBackendProfile profile = RadioBackendProfile.forApkSha256(hash);
+            String contractHash = hash;
+            if (!codeIdentity.isEmpty()) {
+                SharedPreferences verified = context.getSharedPreferences("stock_radio_v1", Context.MODE_PRIVATE);
+                if (StockRadioUpdate.known(stockPackage, hash)) {
+                    verified.edit().putString(stockPackage, codeIdentity + ":" + hash).apply();
+                } else {
+                    String match = StockRadioUpdate.match(stockPackage, codeIdentity,
+                            verified.getString(stockPackage, ""));
+                    if (!match.isEmpty()) contractHash = match;
+                }
+            }
+            RadioBackendProfile profile = RadioBackendProfile.forApkSha256(contractHash);
             if (profile == RadioBackendProfile.UNKNOWN && "com.reglink.services".equals(stockPackage)) {
                 SupportTestLog.problem(SupportTestLog.Problem.STOCK_APK_UNKNOWN);
             }
             if (!stockPackage.equals(profile.stockPackage())) profile = RadioBackendProfile.UNKNOWN;
-            Detection detection = new Detection(profile, stockPackage, version, hash,
+            Detection detection = new Detection(profile, stockPackage, version, hash, contractHash,
                     profile == RadioBackendProfile.UNKNOWN
                             ? "This stock radio APK has not yet been verified" : "");
             cachedIdentities.put(stockPackage, identity);
@@ -294,12 +328,7 @@ final class RadioApiFactory {
                 digest.update(buffer, 0, count);
             }
         }
-        StringBuilder hex = new StringBuilder(64);
-        for (byte value : digest.digest()) {
-            hex.append(Character.forDigit((value >>> 4) & 15, 16));
-            hex.append(Character.forDigit(value & 15, 16));
-        }
-        return hex.toString();
+        return StockRadioUpdate.hex(digest.digest());
     }
 
     private static boolean verifiedSpdFramework() {
@@ -401,11 +430,7 @@ final class RadioApiFactory {
     }
 
     static String unsupportedMessage(Context context) {
-        return AppLanguage.text(context,
-                "Vakioradion ohjausrajapintaa ei tunnistettu. Ohjaus estettiin turvallisuussyistä. "
-                        + "Avaa Asetukset → Tietoja sovelluksesta ja ilmoita radiomalli GitHubissa.",
-                "Stock radio control interface not recognized. Control was blocked for safety. "
-                        + "Open Settings → About and report your head unit model on GitHub.");
+        return AppLanguage.wrap(context).getString(R.string.backend_unrecognized);
     }
 
     static String description(Context context) {

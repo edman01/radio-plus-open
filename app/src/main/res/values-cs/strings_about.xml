@@ -6,5 +6,8 @@
     <string name="about_title">O aplikaci Radio+</string>
     <string name="about_version">Verze %1$s</string>
     <string name="about_open_github">Otevřít GitHub</string>
-    <string name="about_browser_unavailable">GitHub nelze otevřít. Zkontrolujte, zda je nainstalován prohlížeč.</string>
+    <string name="about_free">Aplikace Radio+ je zdarma.</string>
+    <string name="about_support">Líbí se vám Radio+? Pokud chcete podpořit vývoj aplikace, můžete vývojáře pozvat na kávu přes Ko-fi.</string>
+    <string name="about_open_kofi">Otevřít Ko-fi</string>
+    <string name="about_browser_unavailable">Odkaz nelze otevřít. Zkontrolujte, zda je nainstalovaný prohlížeč.</string>
 </resources>

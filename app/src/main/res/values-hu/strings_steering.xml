@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wheel_field_start">"Rögzítés a rádió képernyőjén (60 mp)"</string>
+    <string name="wheel_field_stop">"Rögzítés leállítása a rádió képernyőjén"</string>
+    <string name="wheel_field_help">"Parkolás után nyomd meg a Következő vagy az Előző gombot a Kedvencek vagy az Állomások nézetben. A 60 másodperces napló a következő tesztig a memóriában marad. A Radio+ bezárása előtt mentsd el a Beállítások → Általános → Hibaelhárítás → Napló exportálása menüben."</string>
+    <string name="help_title">"Hibaelhárítás"</string>
+    <string name="help_hint">"Gombteszt és rádióadatok."</string>
+    <string name="help_device">"Rádióadatok"</string>
+    <string name="help_unknown_radio">"A gyári rádió nem ismerhető fel."</string>
+    <string name="help_restore">"Kérd újra a vezérlést, ha a kormánygombok másik lejátszót irányítanak."</string>
+    <string name="steering_restore_route">"Kormányvezérlés visszaállítása"</string>
+    <string name="steering_restore_requested">"Vezérlés kérelmezve. Próbáld ki a Következő gombot a kormányon."</string>
+    <string name="steering_restore_unavailable">"Indítsd el a rádiót, majd próbáld újra."</string>
+    <string name="steering_automatic_hint">"A kormánygombok általában automatikusan működnek az Android médiavezérlőivel. A tesztelt Junsun V7 készüléken e kisegítő szolgáltatás nélkül is működnek. Csak akkor kapcsold be a szolgáltatást, ha a gombok nem működnek a fejegységeden."</string>
+    <string name="steering_test_buttons">"Gombok tesztelése"</string>
+    <string name="steering_test_title">"Kormánygombok tesztje"</string>
+    <string name="steering_test_instructions">"Előbb parkolj le. Indítsd el a 30 másodperces tesztet, majd nyomd meg a kormányon a Következő és az Előző gombot. Csak a gombkódok és a műszaki állapot látható. A teszt nem ment és nem tölt fel fájlokat. Fényképezd le az eredményt."</string>
+    <string name="steering_test_start">"Indítás (30 mp)"</string>
+    <string name="steering_test_previous">"Előző tesztje"</string>
+    <string name="steering_test_next">"Következő tesztje"</string>
+    <string name="steering_test_recording">"Rögzítés a memóriába"</string>
+    <string name="steering_test_stopped">"Rögzítés leállítva"</string>
+    <string name="steering_test_unknown_target">"Nem ismert, melyik alkalmazás kapja a médiagombok jelét. Az aktív munkamenet önmagában ezt nem igazolja."</string>
+    <string name="reglink_wheel_seek">"Gyári rádió keresése (alapértelmezett)"</string>
+    <string name="reglink_wheel_list">"A kijelölt Radio+ lista követése (kísérleti)"</string>
+</resources>

@@ -428,7 +428,7 @@ public final class NwdMediaIsolationTest {
             // player can own the source before the service finishes that tune.
             endpoint.audio.source = source;
             assertEquals(source == 4, invoke("finishConfirmedTuneRoute",
-                    new Class<?>[]{com.hcn.autoradio.IRadioServiceAPI.class}, mcu));
+                    new Class<?>[]{com.hcn.autoradio.IRadioServiceAPI.class, long.class}, mcu, 0L));
             assertTrue("Completing a tune may only observe NWD source ownership", endpoint.audio.sent.isEmpty());
             assertTrue(endpoint.calls.isEmpty());
         }

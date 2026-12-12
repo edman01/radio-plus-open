@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message_000" formatted="false">"Postul meu"</string>
+    <string name="message_001" formatted="false">"Nume "</string>
+    <string name="message_002" formatted="false">"Gol"</string>
+    <string name="message_003" formatted="false">", favorit."</string>
+    <string name="message_004" formatted="false">", nu este favorit."</string>
+    <string name="message_005" formatted="false">" Atinge pentru a asculta și a denumi postul."</string>
+    <string name="message_006" formatted="false">" Ține apăsat pentru a edita."</string>
+    <string name="message_007" formatted="false">"Sigla personalizată a fost salvată"</string>
+    <string name="message_008" formatted="false">"Imaginea nu a putut fi folosită ca siglă"</string>
+    <string name="message_009" formatted="false">"Niciun favorit"</string>
+    <string name="message_010" formatted="false">"LOCAL doar semnal puternic"</string>
+    <string name="message_011" formatted="false">"DX și semnal slab"</string>
+    <string name="message_012" formatted="false">"Sensibilitatea căutării"</string>
+    <string name="message_013" formatted="false">"Închide"</string>
+    <string name="settings_auto_start_enabled">"Pornire automată activată"</string>
+    <string name="settings_auto_start_enabled_junsun" formatted="false">"Pornire automată activată. La Junsun, setează aplicația de pornire la „Gol”."</string>
+    <string name="settings_auto_start_disabled" formatted="false">"Pornire automată dezactivată"</string>
+    <string name="message_016" formatted="false">"Limbă"</string>
+    <string name="message_017" formatted="false">"Anulează"</string>
+    <string name="message_018" formatted="false">"Se finalizează lista posturilor…"</string>
+    <string name="message_019" formatted="false">"Se oprește căutarea automată…"</string>
+    <string name="message_020" formatted="false">"Oprește căutarea automată"</string>
+    <string name="message_021" formatted="false">"Oprește denumirea posturilor"</string>
+    <string name="message_022" formatted="false">"Posturile acordate se salvează în lista posturilor."</string>
+    <string name="message_023" formatted="false">"LOCAL semnal puternic"</string>
+    <string name="message_024" formatted="false">"◀  Mai jos"</string>
+    <string name="message_025" formatted="false">"Mai sus  ▶"</string>
+    <string name="message_026" formatted="false">"Se caută pe o frecvență mai joasă…"</string>
+    <string name="message_027" formatted="false">"Se caută pe o frecvență mai înaltă…"</string>
+    <string name="message_028" formatted="false">"Acordare manuală"</string>
+    <string name="message_029" formatted="false">"Acordează"</string>
+    <string name="message_030" formatted="false">"Așteaptă încărcarea informațiilor radio"</string>
+    <string name="message_031" formatted="false">"Acordare "</string>
+    <string name="message_032" formatted="false">"Se caută un post…"</string>
+    <string name="message_033" formatted="false">"Post acordat • "</string>
+    <string name="message_034" formatted="false">"Fără nume RDS. Verifică recepția ascultând postul."</string>
+    <string name="message_035" formatted="false">"Adăugat în lista posturilor"</string>
+    <string name="message_036" formatted="false">"Lista posturilor a fost actualizată"</string>
+    <string name="message_037" formatted="false">"Introdu o frecvență între 87,5 și 108,0 în pași de 100 kHz"</string>
+    <string name="message_038" formatted="false">"Introdu o frecvență între 522 și 1620 în pași de 9 kHz"</string>
+    <string name="message_039" formatted="false">"Radioul nu răspunde. Acordarea nu s-a efectuat."</string>
+    <string name="message_040" formatted="false">"Radioul nu răspunde. Încearcă din nou."</string>
+    <string name="message_041" formatted="false">"Radioul nu răspunde. Căutarea automată nu a pornit."</string>
+    <string name="message_042" formatted="false">"Căutarea automată nu a putut porni"</string>
+    <string name="message_043" formatted="false">"Se scanează toată banda…"</string>
+    <string name="message_044" formatted="false">"Căutarea automată a fost oprită înainte de pornire"</string>
+    <string name="message_045" formatted="false">"Căutare oprită • posturi păstrate: %d • noi: %d"</string>
+    <string name="message_046" formatted="false">"Se denumesc posturile %d/%d…"</string>
+    <string name="message_047" formatted="false">"Denumirea posturilor a fost oprită"</string>
+    <string name="message_048" formatted="false">"Denumire oprită • posturile găsite au fost păstrate"</string>
+    <string name="message_049" formatted="false">"Căutare încheiată • posturi: %d • noi: %d"</string>
+    <string name="message_050" formatted="false">"Căutare încheiată • lista nu a putut fi citită"</string>
+    <string name="message_051" formatted="false">"Căutare încheiată • niciun post găsit"</string>
+    <string name="message_052" formatted="false">"Introdu o frecvență FM între 87,5 și 108,0, de exemplu 101,7"</string>
+    <string name="message_053" formatted="false">"Introdu o frecvență AM între 522 și 1620 kHz"</string>
+    <string name="message_054" formatted="false">"Lista posturilor"</string>
+    <string name="message_055" formatted="false">"Nu sunt posturi salvate. Pornește întâi căutarea automată."</string>
+    <string name="message_056" formatted="false">"Frecvența postului salvat nu este validă"</string>
+    <string name="message_057" formatted="false">"Redenumește postul"</string>
+    <string name="message_058" formatted="false">"Elimină din favorite"</string>
+    <string name="message_059" formatted="false">"Adaugă la favorite"</string>
+    <string name="message_060" formatted="false">"Redenumește"</string>
+    <string name="message_061" formatted="false">"Schimbă sigla"</string>
+    <string name="message_062" formatted="false">"Reordonează favoritele"</string>
+    <string name="message_063" formatted="false">"Reordonează posturile"</string>
+    <string name="message_064" formatted="false">"Adăugat la favorite"</string>
+    <string name="message_065" formatted="false">"Eliminat din favorite"</string>
+    <string name="message_066" formatted="false">"Sigla postului"</string>
+    <string name="message_067" formatted="false">"Adaugă o siglă de pe dispozitiv…"</string>
+    <string name="message_068" formatted="false">"Elimină sigla"</string>
+    <string name="message_069" formatted="false">"Siglă automată după numele postului"</string>
+    <string name="message_070" formatted="false">"Sigla a fost eliminată"</string>
+    <string name="message_071" formatted="false">"Siglă automată activată"</string>
+    <string name="message_072" formatted="false">"Sigla a fost schimbată"</string>
+    <string name="message_073" formatted="false">"Nu există nicio aplicație pentru alegerea imaginilor"</string>
+    <string name="message_074" formatted="false">"Elimini postul din favorite?"</string>
+    <string name="message_075" formatted="false">"Șterge"</string>
+    <string name="message_076" formatted="false">"De exemplu, Radio Nova"</string>
+    <string name="message_077" formatted="false">"Salvează"</string>
+    <string name="message_078" formatted="false">"Introdu numele postului"</string>
+    <string name="message_079" formatted="false">"Căutarea automată s-a oprit la pierderea conexiunii cu radioul"</string>
+    <string name="message_080" formatted="false">"Alege un post"</string>
+    <string name="message_081" formatted="false">"GATA"</string>
+    <string name="message_082" formatted="false">"Pregătit pentru căutare automată"</string>
+    <string name="message_083" formatted="false">"Căutare automată"</string>
+    <string name="message_084" formatted="false">"Scanare"</string>
+    <string name="message_085" formatted="false">"Căutare"</string>
+    <string name="message_086" formatted="false">"Redare în curs"</string>
+    <string name="message_087" formatted="false">"Se caută posturi…"</string>
+    <string name="message_088" formatted="false">"Trage pentru a reordona posturile"</string>
+    <string name="message_089" formatted="false">"Ordinea posturilor a fost salvată"</string>
+    <string name="message_090" formatted="false">"Mod de previzualizare"</string>
+    <string name="message_091" formatted="false">"Favorite"</string>
+    <string name="message_092" formatted="false">"Favorite salvate în Radio+"</string>
+    <string name="message_093" formatted="false">"Toate posturile găsite"</string>
+    <string name="message_094" formatted="false">"Redare radio în fundal"</string>
+    <string name="message_095" formatted="false">"Menține redarea radioului când aplicația este în fundal"</string>
+    <string name="message_096" formatted="false">"Postul anterior"</string>
+    <string name="message_097" formatted="false">"Pauză"</string>
+    <string name="message_098" formatted="false">"Redă"</string>
+    <string name="message_099" formatted="false">"Postul următor"</string>
+    <string name="message_100" formatted="false">"Oprește"</string>
+    <string name="message_101" formatted="false">"Radioul redă în fundal"</string>
+    <string name="message_102" formatted="false">"Redarea radioului este întreruptă"</string>
+    <string name="message_103" formatted="false">"Radioul este conectat"</string>
+    <string name="message_104" formatted="false">"Conexiunea cu radioul s-a întrerupt"</string>
+    <string name="message_105" formatted="false">"Radioul repornește"</string>
+    <string name="message_106" formatted="false">"Radioul nu a furnizat o interfață de control"</string>
+    <string name="message_107" formatted="false">"Serviciul de acordare al radioului din fabrică nu a fost găsit"</string>
+    <string name="message_108" formatted="false">"Sistemul a blocat accesul la componenta radio"</string>
+    <string name="message_109" formatted="false">"Radioul nu este disponibil"</string>
+    <string name="message_110" formatted="false">"Radioul nu este conectat"</string>
+    <string name="message_111" formatted="false">"Controlul radioului a eșuat"</string>
+    <string name="message_112" formatted="false">"Frecvența de acordare nu este validă"</string>
+    <string name="message_113" formatted="false">"Nu s-a putut activa banda radio selectată"</string>
+    <string name="message_114" formatted="false">"Citirea stării radioului a eșuat"</string>
+    <string name="message_115" formatted="false">"LISTA POSTURILOR"</string>
+    <string name="message_116" formatted="false">"FAVORITE"</string>
+    <string name="message_117" formatted="false">"Nu s-au găsit încă posturi"</string>
+    <string name="message_118" formatted="false">"Nu ai încă favorite"</string>
+    <string name="station_logo_library">"Sigle incluse (%1$d)"</string>
+    <string name="station_logo_image_hint">"PNG, JPG sau WebP · de ex. 400 × 240 px"</string>
+    <string name="support_log_saved">"Jurnalul a fost salvat. Poți trimite fișierul dezvoltatorului."</string>
+    <string name="support_log_save_failed">"Jurnalul de asistență nu a putut fi salvat"</string>
+    <string name="support_log_export">"Exportă jurnalul de asistență"</string>
+    <string name="support_log_title">"Jurnal de asistență"</string>
+    <string name="support_log_description">"Fișierul conține versiunea, profilul radio, comenzile de acordare, stările tehnice și locurile din cod unde s-a blocat aplicația. Nu include nume, locația sau jurnalul Android complet. Tu alegi unde îl salvezi și cui îl trimiți."</string>
+    <string name="support_log_picker_unavailable">"Selectorul de documente nu este disponibil"</string>
+    <string name="reglink_pause_stock">"Pentru pauză, folosește comenzile radioului din fabrică."</string>
+    <string name="reglink_pause_unavailable">"Pauza nu este disponibilă în acest test Reglink. Folosește comenzile radioului din fabrică."</string>
+    <string name="reglink_start_stock">"Pornește mai întâi radioul din fabrică și lasă-l să ruleze în fundal."</string>
+</resources>

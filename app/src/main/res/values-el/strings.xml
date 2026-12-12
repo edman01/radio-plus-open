@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">"Radio+"</string>
+    <string name="stations_empty">"Δεν βρέθηκαν ακόμη σταθμοί.\nΞεκινήστε αυτόματη αναζήτηση από το μενού Συντονισμός."</string>
+    <string name="favorites_empty">"Δεν υπάρχουν ακόμη αγαπημένα.\nΠατήστε παρατεταμένα έναν σταθμό στη λίστα και επιλέξτε Προσθήκη στα αγαπημένα."</string>
+    <string name="content_edit">"Μετονομασία σταθμού"</string>
+    <string name="content_delete">"Αφαίρεση αγαπημένου"</string>
+    <string name="content_add_favorite">"Προσθήκη στα αγαπημένα"</string>
+    <string name="content_remove_favorite">"Αφαίρεση από τα αγαπημένα"</string>
+    <string name="content_seek_down">"Αναζήτηση επόμενου σταθμού σε χαμηλότερη συχνότητα"</string>
+    <string name="content_seek_up">"Αναζήτηση επόμενου σταθμού σε υψηλότερη συχνότητα"</string>
+    <string name="content_more">"Εμφάνιση ρυθμίσεων ραδιοφώνου"</string>
+    <string name="content_previous_favorite">"Προηγούμενο αγαπημένο"</string>
+    <string name="content_next_favorite">"Επόμενο αγαπημένο"</string>
+    <string name="station_waiting">"Επιλέξτε σταθμό"</string>
+    <string name="service_ready">"Εδώ εμφανίζονται στοιχεία σταθμού και τραγουδιού"</string>
+    <string name="action_auto_store">"Συντονισμός"</string>
+    <string name="content_tuning">"Επιλέξτε αυτόματη αναζήτηση ή χειροκίνητο συντονισμό"</string>
+    <string name="tuning_automatic">"Αυτόματη αναζήτηση"</string>
+    <string name="tuning_manual">"Χειροκίνητος συντονισμός"</string>
+    <string name="action_band_short">"FM"</string>
+    <string name="content_switch_band">"Αλλαγή ζώνης. Ενεργή ζώνη: %1$s"</string>
+    <string name="action_stations">"Σταθμοί"</string>
+    <string name="action_saved">"Αγαπημένα"</string>
+    <string name="action_setup">"Ρυθμίσεις"</string>
+    <string name="station_meta">"%1$s  •  %2$s"</string>
+    <string name="station_page_description">"Σελίδα σταθμών %1$d από %2$d"</string>
+    <string name="widget_name">"Σταθμοί Radio+"</string>
+    <string name="widget_description">"Δείτε και επιλέξτε αγαπημένα ή σταθμούς από τη λίστα του Radio+ στην αρχική οθόνη."</string>
+    <string name="widget_configure_title">"Επιλογή περιεχομένου γραφικού στοιχείου"</string>
+    <string name="widget_configure_description">"Μπορείτε να επιλέξετε ξεχωριστά για κάθε γραφικό στοιχείο Radio+."</string>
+    <string name="widget_favorites">"Αγαπημένα"</string>
+    <string name="widget_station_list">"Λίστα σταθμών"</string>
+    <string name="widget_cancel">"Ακύρωση"</string>
+    <string name="content_previous_station">"Προηγούμενος σταθμός"</string>
+    <string name="content_next_station">"Επόμενος σταθμός"</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_steering">"Butoane pe volan"</string>
+    <string name="settings_steering_hint">"Redirecționare opțională a butoanelor când Radio+ este vizibil."</string>
+    <string name="steering_service_name">"Butoane pe volan pentru Radio+"</string>
+    <string name="steering_open_settings">"Deschide setările Android"</string>
+    <string name="steering_settings_unavailable">"Deschide Accesibilitate în setările Android."</string>
+    <string name="steering_permission_description">"Dacă butoanele controlează radioul din fabrică, activează „Butoane pe volan pentru Radio+” în setările de accesibilitate Android. Acest serviciu opțional gestionează doar butoanele următor, anterior și dezactivare sunet/redare, numai când Radio+ este vizibil. Nu citește ecranul sau textul introdus și nu controlează alte aplicații ori butoanele de volum. Nu poate redirecționa butoanele interceptate de firmware-ul mașinii. Pe Android 13 poate fi necesar să permiți mai întâi setările restricționate din informațiile aplicației. Activează serviciul doar când mașina este parcată."</string>
+    <string name="settings_close">"Închide"</string>
+    <string name="settings_radio">"Radio"</string>
+    <string name="settings_general">"General"</string>
+    <string name="settings_playback">"Redare și acordare"</string>
+    <string name="settings_playback_hint">"Alege cum pornește radioul și cum caută posturi."</string>
+    <string name="settings_auto_start_hint">"Pornește Radio+ la pornirea sau la reactivarea unității."</string>
+    <string name="settings_general_hint">"Personalizează aplicația după preferințe."</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"Pornire automată"</string>
+    <string name="settings_language">"Limbă"</string>
+    <string name="settings_sensitivity">"Sensibilitatea căutării"</string>
+    <string name="settings_local">"Doar semnal puternic"</string>
+    <string name="settings_dx">"Și semnal slab"</string>
+    <string name="settings_unknown">"Indisponibil"</string>
+</resources>

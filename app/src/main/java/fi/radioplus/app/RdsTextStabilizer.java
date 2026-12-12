@@ -31,7 +31,11 @@ final class RdsTextStabilizer {
             candidateText = cleanText;
             candidateCount = 1;
         }
-        int confirmations = stableText.isEmpty()
+        // Early RT blocks arrive in fours. Two adjacent polls can sample
+        // the very same unfinished block, even with no new tuner event.
+        boolean shortBlock = cleanText.length() <= 8;
+        boolean extended = !stableText.isEmpty() && cleanText.startsWith(stableText);
+        int confirmations = !shortBlock && (stableText.isEmpty() || extended)
                 ? INITIAL_CONFIRMATIONS
                 : CHANGE_CONFIRMATIONS;
         if (candidateCount >= confirmations) {

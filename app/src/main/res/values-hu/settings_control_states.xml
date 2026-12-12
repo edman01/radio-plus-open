@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_toggle_on">"Be"</string>
+    <string name="settings_toggle_off">"Ki"</string>
+    <string name="settings_more_info">"További információ"</string>
+    <string name="settings_sensitivity_requirement">"A keresés érzékenysége csak LOCAL/DX funkciót támogató rádió csatlakoztatásakor módosítható. Ha ez nem érhető el, a Radio+ változatlanul hagyja a beállítást."</string>
+</resources>

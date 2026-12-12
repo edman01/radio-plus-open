@@ -6,5 +6,8 @@
     <string name="about_title">Tietoja Radio+:sta</string>
     <string name="about_version">Versio %1$s</string>
     <string name="about_open_github">Avaa GitHub</string>
-    <string name="about_browser_unavailable">GitHubia ei voitu avata. Tarkista, että selain on asennettu.</string>
+    <string name="about_free">Radio+ on ilmainen.</string>
+    <string name="about_support">Pidätkö sovelluksesta? Voit halutessasi tukea sen kehitystä tarjoamalla kehittäjälle kahvin Ko-fin kautta.</string>
+    <string name="about_open_kofi">Avaa Ko-fi</string>
+    <string name="about_browser_unavailable">Linkkiä ei voitu avata. Tarkista, että selain on asennettu.</string>
 </resources>

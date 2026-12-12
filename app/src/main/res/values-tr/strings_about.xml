@@ -6,5 +6,8 @@
     <string name="about_title">Radio+ hakkında</string>
     <string name="about_version">Sürüm %1$s</string>
     <string name="about_open_github">GitHub’ı aç</string>
-    <string name="about_browser_unavailable">GitHub açılamadı. Bir tarayıcının yüklü olduğundan emin olun.</string>
+    <string name="about_free">Radio+ ücretsizdir.</string>
+    <string name="about_support">Radio+’ı beğendiniz mi? Dilerseniz Ko-fi üzerinden geliştiriciye bir kahve ısmarlayarak uygulamanın geliştirilmesine destek olabilirsiniz.</string>
+    <string name="about_open_kofi">Ko-fi’yi aç</string>
+    <string name="about_browser_unavailable">Bağlantı açılamadı. Bir tarayıcının yüklü olduğundan emin olun.</string>
 </resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_toggle_on">"Ενεργό"</string>
+    <string name="settings_toggle_off">"Ανενεργό"</string>
+    <string name="settings_more_info">"Περισσότερες πληροφορίες"</string>
+    <string name="settings_sensitivity_requirement">"Η ευαισθησία αναζήτησης αλλάζει μόνο όταν έχει συνδεθεί ραδιόφωνο που υποστηρίζει LOCAL/DX. Αν η ρύθμιση δεν είναι διαθέσιμη, το Radio+ δεν αλλάζει τον δέκτη."</string>
+</resources>

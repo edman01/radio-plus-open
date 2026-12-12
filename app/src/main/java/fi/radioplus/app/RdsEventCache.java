@@ -15,7 +15,7 @@ final class RdsEventCache {
 
     private int frequency = -1;
     private String stationName = "";
-    private String radioText = "";
+    private final HcnRadioText radioText = new HcnRadioText();
     private boolean rdsAvailable;
 
     synchronized void onFrequencyObserved(int observedFrequency) {
@@ -24,7 +24,7 @@ final class RdsEventCache {
         }
         frequency = observedFrequency;
         stationName = "";
-        radioText = "";
+        radioText.clear();
         rdsAvailable = false;
     }
 
@@ -38,8 +38,8 @@ final class RdsEventCache {
             stationName = cleanValue;
             rdsAvailable = rdsAvailable || !stationName.isEmpty();
         } else if (event == EVENT_RT_MESSAGE) {
-            radioText = RdsTextQuality.preferMoreComplete(radioText, cleanValue);
-            rdsAvailable = rdsAvailable || !radioText.isEmpty();
+            radioText.accept(value);
+            rdsAvailable = rdsAvailable || !radioText.value().isEmpty();
         } else if (event == EVENT_RDS_STATE) {
             try {
                 rdsAvailable = (Integer.parseInt(cleanValue) & 4) != 0;
@@ -48,7 +48,7 @@ final class RdsEventCache {
             }
             if (!rdsAvailable) {
                 stationName = "";
-                radioText = "";
+                radioText.clear();
             }
         }
     }
@@ -74,7 +74,7 @@ final class RdsEventCache {
             }
             if (!rdsAvailable) {
                 stationName = "";
-                radioText = "";
+                radioText.clear();
             }
         }
 
@@ -86,7 +86,7 @@ final class RdsEventCache {
 
         String cleanRadioText = RadioMetadataReader.clean(radioTextValue);
         if (!cleanRadioText.isEmpty()) {
-            radioText = RdsTextQuality.preferMoreComplete(radioText, cleanRadioText);
+            radioText.accept(radioTextValue);
             rdsAvailable = true;
         }
     }
@@ -96,7 +96,7 @@ final class RdsEventCache {
     }
 
     synchronized String radioText(int requestedFrequency) {
-        return requestedFrequency == frequency ? radioText : "";
+        return requestedFrequency == frequency ? radioText.value() : "";
     }
 
     synchronized boolean rdsAvailable(int requestedFrequency) {
@@ -106,7 +106,7 @@ final class RdsEventCache {
     synchronized void clear() {
         frequency = -1;
         stationName = "";
-        radioText = "";
+        radioText.clear();
         rdsAvailable = false;
     }
 }

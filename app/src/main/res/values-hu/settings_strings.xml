@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_steering">"Kormánygombok"</string>
+    <string name="settings_steering_hint">"Igény szerint átirányítja a gombokat, amíg a Radio+ látható."</string>
+    <string name="steering_service_name">"Radio+ kormánygombok"</string>
+    <string name="steering_open_settings">"Android-beállítások megnyitása"</string>
+    <string name="steering_settings_unavailable">"Nyisd meg a Kisegítő lehetőségeket az Android beállításaiban."</string>
+    <string name="steering_permission_description">"Ha a gombok a gyári rádiót vezérlik, kapcsold be a Radio+ kormánygombokat az Android Kisegítő lehetőségek menüjében. Ez a választható szolgáltatás csak a következő, az előző és a némítás/lejátszás gombot kezeli, amíg a Radio+ látható. Nem olvassa a képernyőt vagy a beírt szöveget, és nem vezérel más alkalmazásokat vagy hangerőgombokat. Az autó firmware-e által lefoglalt gombok így nem irányíthatók át. Android 13 esetén előbb engedélyezned kellhet a korlátozott beállításokat az alkalmazás adatlapján. Csak parkoló autóban kapcsold be."</string>
+    <string name="settings_close">"Bezárás"</string>
+    <string name="settings_radio">"Rádió"</string>
+    <string name="settings_general">"Általános"</string>
+    <string name="settings_playback">"Lejátszás és hangolás"</string>
+    <string name="settings_playback_hint">"Állítsd be a rádió indítását és az állomások keresését."</string>
+    <string name="settings_auto_start_hint">"A Radio+ indítása a készülék bekapcsolásakor vagy ébresztésekor."</string>
+    <string name="settings_general_hint">"Szabd személyre az alkalmazást."</string>
+    <string name="settings_finnish">"Suomi"</string>
+    <string name="settings_english">"English"</string>
+    <string name="settings_auto_start">"Automatikus indítás"</string>
+    <string name="settings_language">"Nyelv"</string>
+    <string name="settings_sensitivity">"Keresési érzékenység"</string>
+    <string name="settings_local">"Csak erős adók"</string>
+    <string name="settings_dx">"Gyenge adók is"</string>
+    <string name="settings_unknown">"Nem érhető el"</string>
+</resources>

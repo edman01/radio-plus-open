@@ -92,7 +92,7 @@ final class RadioMetadataReader {
                             ? snapshotStationName
                             : eventStationName,
                     eventRadioText.isEmpty()
-                            ? snapshotRadioText
+                            ? HcnRadioText.contiguous(snapshotRadioText)
                             : eventRadioText,
                     stringValue(programTypeField.get(info)),
                     rdsEnabled(rdsState) || eventCache.rdsAvailable(frequency)

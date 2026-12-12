@@ -1087,7 +1087,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
     }
 
     private boolean activateOemPlayback(IRadioServiceAPI current, boolean explicitTakeover, long epoch,
-            boolean startupWheel, long sleepCycle, boolean tuneWithoutKeyClaim) throws RemoteException {
+            boolean startupWheel, long sleepCycle, boolean v7StationTile) throws RemoteException {
         if (!isCurrentPlayback(epoch, current)) return false;
         if (current instanceof ReglinkRadioApi) {
             // Stock-assisted only: no focus request, source switch, PCM marker,
@@ -1175,7 +1175,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             // The V7 PCM routing handoff is hardware-tested only on HCN.
             // On TS, Android PCM may itself switch the analog source to mode 0.
             // Do not apply that workaround before a TS device test verifies it.
-            if (!startupWheel && !tuneWithoutKeyClaim && radioUiResumed && isVerifiedV7(current)
+            if (!startupWheel && radioUiResumed && isVerifiedV7(current)
                     && oemRouteActive && (ownResume || requestFocus)) {
                 // Stock can take the media buttons when it unmutes FM, even though
                 // our session survives. Wait for the handoff before claiming keys.
@@ -1184,7 +1184,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 routingPulseStatus = "reused-after-pause";
             } else if (startupWheel) {
                 scheduleRoutingClaim(current, epoch, RoutingReason.STARTUP, sleepCycle);
-            } else if (!tuneWithoutKeyClaim && RadioApiFactory.usesHcnFramework(current)) {
+            } else if (!v7StationTile && RadioApiFactory.usesHcnFramework(current)) {
                 scheduleRoutingClaim(current, epoch);
             }
         }
@@ -1425,7 +1425,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
                         return;
                     }
                     routingPulseStatus = "running";
-                    MediaKeyRoutingPulse.Result result = MediaKeyRoutingPulse.run(() -> !live.getAsBoolean());
+                    MediaKeyRoutingPulse.Result result = MediaKeyRoutingPulse.run(
+                            () -> !live.getAsBoolean(), isVerifiedV7(current));
                     routingPulseStatus = result.status.name().toLowerCase(Locale.ROOT);
                     if (WheelFieldTrace.INSTANCE.active()) WheelFieldTrace.INSTANCE.line("route=" + reason
                             + " localMarker=" + result.status + " systemKeyTarget=unknown");
@@ -1433,7 +1434,6 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     if (repair) SupportTestLog.event(SupportTestLog.Event.HCN_ROUTE_REPAIR,
                             result.status == MediaKeyRoutingPulse.Status.COMPLETED ? 2 : 0, trigger);
                     if (!live.getAsBoolean() || !result.trackCreated || !result.trackReleased) return;
-                    if (foreground) return; // FM is already playing. Never reselect audio or retune here.
                     if (reason == RoutingReason.REPAIR && result.status == MediaKeyRoutingPulse.Status.COMPLETED)
                         AutoStartPreferences.rememberWheelRestore(RadioPlaybackService.this);
                     // The marker is released. Asking an already audible HCN radio for
@@ -1911,8 +1911,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
             boolean reuseV7Route = returningToHcn || (reusePlayback && previouslyRequested && isVerifiedV7(current)
                     && isCurrentPlayback(epoch, current) && !stationNavigationNeedsTakeover());
             boolean takeOver = !reuseV7Route && (!reusePlayback || stationNavigationNeedsTakeover());
-            // A station tile is a tuning request, not a request for media-key ownership.
-            // A new silent Android track can displace the already audible analog station.
+            // Resuming from pause gives the factory app the keys again. Restore
+            // them once on resume, without issuing a new claim on warm tile taps.
             boolean v7Tile = fromFavorites != null && isVerifiedV7(current);
             boolean resumed = !reuseV7Route && activateOemPlayback(current, takeOver, epoch,
                     false, 0L, v7Tile);
@@ -2273,7 +2273,9 @@ public final class RadioPlaybackService extends MediaBrowserService {
             );
             mainHandler.post(() -> {
                 if (!stopping && radio == current && playbackEpoch == epoch) {
-                    updateMediaMetadata(band, frequency, rdsName, "");
+                    // This refresh only reads PS. An actual empty UI RT update
+                    // must still clear stale track text from Android's session.
+                    updateMediaMetadata(band, frequency, rdsName, null);
                 }
             });
         });
@@ -2303,7 +2305,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
         String cleanRadioText = RadioMetadataReader.clean(radioText);
         boolean sameStation = band == publishedMediaBand
                 && frequency == publishedMediaFrequency;
-        if (sameStation && cleanRadioText.isEmpty()) {
+        if (sameStation && radioText == null) {
             cleanRadioText = publishedRadioText;
         }
         if (sameStation

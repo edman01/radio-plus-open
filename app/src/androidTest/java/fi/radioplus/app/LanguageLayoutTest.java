@@ -31,8 +31,8 @@ public final class LanguageLayoutTest {
         Context context = instrumentation.getTargetContext();
         String previous = AppLanguage.get(context);
         try {
-            assertEquals(12, AppLanguage.codes().length);
-            assertEquals(12, AppLanguage.names().length);
+            assertEquals(15, AppLanguage.codes().length);
+            assertEquals(15, AppLanguage.names().length);
             for (String language : AppLanguage.codes()) {
                 AppLanguage.set(context, language);
                 assertEquals(language, AppLanguage.get(context));
@@ -105,7 +105,7 @@ public final class LanguageLayoutTest {
                             if (candidate != null) list = candidate;
                         }
                         assertNotNull("language list", list);
-                        assertEquals(12, list.getAdapter().getCount());
+                        assertEquals(15, list.getAdapter().getCount());
                         View row = list.getAdapter().getView(index, null, list);
                         list.performItemClick(row, index, list.getAdapter().getItemId(index));
                     });

@@ -7,6 +7,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.graphics.drawable.GradientDrawable;
@@ -76,6 +77,7 @@ public final class MainActivity extends Activity implements
     private static final long STATION_REORDER_PAGE_DELAY_MS = 550L;
     private static final long MANUAL_SEEK_CAPTURE_TIMEOUT_MS = 15_000L;
     private static final String PROJECT_URL = "https://github.com/edman01/radio-plus-open";
+    private static final String KO_FI_URL = "https://ko-fi.com/edman01";
 
     private final ArrayList<View> radioControls = new ArrayList<>();
     private final ArrayList<FavoriteStation> favoriteStations = new ArrayList<>();
@@ -107,6 +109,7 @@ public final class MainActivity extends Activity implements
     private RadioSettingsDialog settingsDialog;
     private long afRequest;
     private AlertDialog aboutDialog;
+    private AlertDialog firmwareNotice;
     private SteeringDiagnosticsDialog steeringDiagnosticsDialog;
     private EditText manualTuningInput;
     private TextView manualTuningStatus;
@@ -349,6 +352,7 @@ public final class MainActivity extends Activity implements
     @Override
     protected void onDestroy() {
         destroyed = true;
+        if (firmwareNotice != null) firmwareNotice.dismiss();
         if (wheelSession != null) wheelSession.close();
         if (settingsDialog != null) {
             settingsDialog.dismiss();
@@ -792,15 +796,28 @@ public final class MainActivity extends Activity implements
         });
     }
 
+    // The app language is a user preference, independent of the device region.
+    // This is a local display preference, not a location check.
+    static boolean showSupportFor(Locale locale) {
+        String region = locale.getCountry();
+        return region.length() == 2 && !"FI".equals(region) && !"AX".equals(region)
+                && !"ZZ".equals(region);
+    }
+
     private void showAboutDialog() {
         if (destroyed || isFinishing() || (aboutDialog != null && aboutDialog.isShowing())) return;
+        boolean support = showSupportFor(Resources.getSystem().getConfiguration().getLocales().get(0))
+                || (BuildConfig.DEBUG && getResources().getBoolean(R.bool.preview_support));
+        String message = getString(R.string.about_version, BuildConfig.VERSION_NAME)
+                + "\n\n" + PROJECT_URL + "\n\n" + getString(R.string.about_free);
+        if (support) message += "\n" + getString(R.string.about_support);
+        if (RadioApiFactory.selectedIsUnknown()) message += "\n\n" + getString(R.string.backend_unrecognized);
         AlertDialog.Builder builder = new AlertDialog.Builder(this)
                 .setTitle(R.string.about_title)
-                .setMessage(getString(R.string.about_version, BuildConfig.VERSION_NAME)
-                        + "\n\n" + PROJECT_URL + (RadioApiFactory.selectedIsUnknown()
-                        ? "\n\n" + getString(R.string.help_unknown_radio) : ""))
+                .setMessage(message)
                 .setPositiveButton(R.string.about_open_github, null)
                 .setNegativeButton(R.string.settings_back, null);
+        if (support) builder.setNeutralButton(R.string.about_open_kofi, null);
 
         AlertDialog dialog = builder.create();
         aboutDialog = dialog;
@@ -811,14 +828,19 @@ public final class MainActivity extends Activity implements
         styleCarDialog(dialog);
         // Set the listener after show so a missing/blocked browser does not
         // automatically close the version and project information.
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(PROJECT_URL)));
-                dialog.dismiss();
-            } catch (ActivityNotFoundException | SecurityException error) {
-                toast(getString(R.string.about_browser_unavailable));
-            }
-        });
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(
+                view -> openAboutLink(dialog, PROJECT_URL));
+        if (support) dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(
+                view -> openAboutLink(dialog, KO_FI_URL));
+    }
+
+    private void openAboutLink(AlertDialog dialog, String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            dialog.dismiss();
+        } catch (ActivityNotFoundException | SecurityException error) {
+            toast(getString(R.string.about_browser_unavailable));
+        }
     }
 
     private void showHelpDialog() {
@@ -2569,6 +2591,7 @@ public final class MainActivity extends Activity implements
             return;
         }
         radioConnected = connected;
+        if (connected && firmwareNotice != null) firmwareNotice.dismiss();
         if (settingsDialog != null && settingsDialog.isShowing())
             getWindow().getDecorView().post(() -> refreshAf(null));
         if (!connected) {
@@ -2613,6 +2636,25 @@ public final class MainActivity extends Activity implements
                     "Ready for automatic scan"
             ));
         }
+    }
+
+    @Override public void onUnsupportedRadio(String message) {
+        if (!activityStarted || isFinishing() || destroyed || firmwareNotice != null) return;
+        android.content.SharedPreferences prefs = getSharedPreferences("radio_plus_ui", MODE_PRIVATE);
+        if (prefs.getBoolean("firmware_notice_shown", false)) return;
+        View header = getLayoutInflater().inflate(R.layout.firmware_notice_header, null);
+        AlertDialog notice = new AlertDialog.Builder(this)
+                .setCustomTitle(header)
+                .setMessage(message)
+                .setPositiveButton(R.string.about_open_github, null)
+                .create();
+        firmwareNotice = notice;
+        header.findViewById(R.id.firmware_close).setOnClickListener(v -> notice.dismiss());
+        notice.setOnDismissListener(ignored -> firmwareNotice = null);
+        notice.show();
+        styleCarDialog(notice);
+        notice.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> openAboutLink(notice, PROJECT_URL));
+        prefs.edit().putBoolean("firmware_notice_shown", true).apply();
     }
 
     @Override

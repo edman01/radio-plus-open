@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_back">"← Πίσω"</string>
+    <string name="settings_navigate_back">"Πίσω"</string>
+    <string name="settings_about">"Σχετικά με την εφαρμογή"</string>
+    <string name="about_title">"Σχετικά με το Radio+"</string>
+    <string name="about_version">"Έκδοση %1$s"</string>
+    <string name="about_open_github">"Άνοιγμα GitHub"</string>
+    <string name="about_free">"Το Radio+ είναι δωρεάν."</string>
+    <string name="about_support">Σας αρέσει το Radio+; Αν θέλετε να στηρίξετε την ανάπτυξή του, μπορείτε να κεράσετε τον προγραμματιστή έναν καφέ στο Ko-fi.</string>
+    <string name="about_open_kofi">"Άνοιγμα Ko-fi"</string>
+    <string name="about_browser_unavailable">"Δεν ήταν δυνατό το άνοιγμα του συνδέσμου. Ελέγξτε αν υπάρχει εγκατεστημένο πρόγραμμα περιήγησης."</string>
+</resources>

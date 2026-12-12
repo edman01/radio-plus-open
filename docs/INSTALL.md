@@ -21,7 +21,7 @@ Install and configure only while parked.
    [change its logo](LOGOS.md).
 
 Choose your language in **Settings → General → Language**.
-All 12 languages are included and work offline. English is the default.
+All 15 languages are included and work offline. English is the default.
 
 Station names and RDS text depend on reception and the stock radio service.
 You can rename a station if its name is missing.

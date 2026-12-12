@@ -1,7 +1,8 @@
 # Languages and translations
 
 Radio+ includes English (default), Finnish, German, French, Spanish, Portuguese,
-Italian, Swedish, Polish, Dutch, Turkish and Czech. Choose a language in
+Italian, Swedish, Polish, Dutch, Turkish, Czech, Romanian, Greek and Hungarian.
+Choose a language in
 **Settings → General → Language**. All languages are available offline.
 User-supplied station names and broadcast RDS text are not translated.
 
