@@ -79,7 +79,10 @@ public final class StationLogoDialogTest {
             Context localized = context.createConfigurationContext(config);
             String hint = localized.getString(R.string.station_logo_image_hint);
             for (String part : new String[]{"PNG","JPG","WebP","400","240"}) assertTrue(language, hint.contains(part));
-            assertTrue(language, localized.getString(R.string.station_logo_library, 8).contains("8"));
+            // Android formats the count using the locale's digits (for example ٨).
+            String count = String.format(localized.getResources().getConfiguration()
+                    .getLocales().get(0), "%d", 8);
+            assertTrue(language, localized.getString(R.string.station_logo_library, 8).contains(count));
             if (!"en".equals(language)) assertNotEquals("Untranslated help: " + language,
                     "PNG, JPG or WebP · e.g. 400 × 240 px", hint);
         }
