@@ -12,7 +12,7 @@
     <string name="settings_glow">Sij na sredini</string>
     <string name="settings_frequency">Prikaži frekvenco</string>
     <string name="settings_playing_frame">Okvir trenutne postaje</string>
-    <string name="settings_metadata_color">Frekvenca in RDS</string>
+    <string name="settings_metadata_color">Barva frekvence in besedila RDS</string>
     <string name="sample_rds">Radijsko besedilo RDS</string>
     <string name="sample_playing_station">Trenutna postaja</string>
     <string name="color_custom">Barva po meri</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Dvojna puščica</string>
     <string name="arrow_triangle">Trikotnik</string>
     <string name="arrow_skip">Preskok</string>
+    <string name="appearance_sizes">Velikosti</string>
+    <string name="appearance_arrows">Puščice za menjavo postaje</string>
+    <string name="appearance_background">Ozadje in poudarki</string>
+    <string name="appearance_station">Podatki o postaji</string>
+    <string name="appearance_shared">Skupno obema temama</string>
     <string name="reset_appearance">Obnovi privzete nastavitve</string>
     <string name="reset_theme_question">Ali želite obnoviti privzeti videz samo za temo %1$s?</string>
 </resources>

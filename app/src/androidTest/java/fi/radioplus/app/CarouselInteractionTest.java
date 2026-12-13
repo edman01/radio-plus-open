@@ -1377,6 +1377,13 @@ public class CarouselInteractionTest extends CarouselTestBase {
             assertTrue(settings.findViewById(id).isShown());
         }
         verifyChoice(settings,true);
+        View full = settings.findViewById(R.id.settings_full_screen);
+        String hint = activity.getString(R.string.settings_full_screen_hint);
+        assertTrue(full.getContentDescription().toString().contains(hint));
+        ArrayList<View> hints = new ArrayList<>();
+        settings.getWindow().getDecorView().findViewsWithText(hints, hint, View.FIND_VIEWS_WITH_TEXT);
+        assertEquals(1, hints.size());
+        assertTrue(hints.get(0).isShown());
         assertNull(settings.findViewById(R.id.settings_language));
         pressText("Yleiset");
         waitFrame(350);

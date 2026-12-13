@@ -12,7 +12,7 @@
     <string name="settings_glow">Gloed in het midden</string>
     <string name="settings_frequency">Frequentie tonen</string>
     <string name="settings_playing_frame">Rand van actieve zender</string>
-    <string name="settings_metadata_color">Frequentie en RDS</string>
+    <string name="settings_metadata_color">Kleur van frequentie en RDS-tekst</string>
     <string name="sample_rds">RDS-radiotekst</string>
     <string name="sample_playing_station">Huidige zender</string>
     <string name="color_custom">Eigen kleur</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Dubbele pijl</string>
     <string name="arrow_triangle">Driehoek</string>
     <string name="arrow_skip">Overslaan</string>
+    <string name="appearance_sizes">Grootte</string>
+    <string name="appearance_arrows">Pijlen voor zenderkeuze</string>
+    <string name="appearance_background">Achtergrond en accenten</string>
+    <string name="appearance_station">Zenderinformatie</string>
+    <string name="appearance_shared">Voor beide thema’s</string>
     <string name="reset_appearance">Standaardwaarden herstellen</string>
     <string name="reset_theme_question">Alleen het uiterlijk van het thema %1$s terugzetten naar de standaardwaarden?</string>
 </resources>

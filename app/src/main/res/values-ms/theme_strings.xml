@@ -12,7 +12,7 @@
     <string name="settings_glow">Cahaya di tengah</string>
     <string name="settings_frequency">Tunjukkan frekuensi</string>
     <string name="settings_playing_frame">Bingkai stesen aktif</string>
-    <string name="settings_metadata_color">Frekuensi dan RDS</string>
+    <string name="settings_metadata_color">Warna frekuensi dan teks RDS</string>
     <string name="sample_rds">Teks radio RDS</string>
     <string name="sample_playing_station">Stesen semasa</string>
     <string name="color_custom">Warna tersuai</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Anak panah berganda</string>
     <string name="arrow_triangle">Segi tiga</string>
     <string name="arrow_skip">Langkau</string>
+    <string name="appearance_sizes">Saiz</string>
+    <string name="appearance_arrows">Anak panah tukar stesen</string>
+    <string name="appearance_background">Latar belakang dan sorotan</string>
+    <string name="appearance_station">Maklumat stesen</string>
+    <string name="appearance_shared">Dikongsi oleh kedua-dua tema</string>
     <string name="reset_appearance">Pulihkan lalai</string>
     <string name="reset_theme_question">Pulihkan rupa lalai untuk tema %1$s sahaja?</string>
 </resources>

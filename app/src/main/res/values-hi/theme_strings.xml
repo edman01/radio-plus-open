@@ -12,7 +12,7 @@
     <string name="settings_glow">बीच की चमक</string>
     <string name="settings_frequency">फ़्रीक्वेंसी दिखाएँ</string>
     <string name="settings_playing_frame">मौजूदा स्टेशन का बॉर्डर</string>
-    <string name="settings_metadata_color">फ़्रीक्वेंसी और RDS</string>
+    <string name="settings_metadata_color">फ़्रीक्वेंसी और RDS टेक्स्ट का रंग</string>
     <string name="sample_rds">RDS रेडियो टेक्स्ट</string>
     <string name="sample_playing_station">मौजूदा स्टेशन</string>
     <string name="color_custom">अपना रंग</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">दोहरा तीर</string>
     <string name="arrow_triangle">त्रिकोण</string>
     <string name="arrow_skip">आगे बढ़ें</string>
+    <string name="appearance_sizes">आकार</string>
+    <string name="appearance_arrows">स्टेशन बदलने के तीर</string>
+    <string name="appearance_background">बैकग्राउंड और हाइलाइट</string>
+    <string name="appearance_station">स्टेशन की जानकारी</string>
+    <string name="appearance_shared">दोनों थीम की साझा सेटिंग</string>
     <string name="reset_appearance">डिफ़ॉल्ट बहाल करें</string>
     <string name="reset_theme_question">क्या सिर्फ़ %1$s थीम का डिफ़ॉल्ट रूप बहाल करें?</string>
 </resources>

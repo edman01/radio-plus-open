@@ -12,7 +12,7 @@
     <string name="settings_glow">Quầng sáng ở giữa</string>
     <string name="settings_frequency">Hiện tần số</string>
     <string name="settings_playing_frame">Viền đài đang phát</string>
-    <string name="settings_metadata_color">Tần số và RDS</string>
+    <string name="settings_metadata_color">Màu tần số và văn bản RDS</string>
     <string name="sample_rds">Văn bản RDS</string>
     <string name="sample_playing_station">Đài đang phát</string>
     <string name="color_custom">Màu tùy chỉnh</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Mũi tên đôi</string>
     <string name="arrow_triangle">Tam giác</string>
     <string name="arrow_skip">Bỏ qua</string>
+    <string name="appearance_sizes">Kích thước</string>
+    <string name="appearance_arrows">Mũi tên chuyển đài</string>
+    <string name="appearance_background">Nền và màu nhấn</string>
+    <string name="appearance_station">Thông tin đài</string>
+    <string name="appearance_shared">Dùng chung cho cả hai giao diện</string>
     <string name="reset_appearance">Khôi phục mặc định</string>
     <string name="reset_theme_question">Chỉ khôi phục giao diện mặc định của chủ đề %1$s?</string>
 </resources>

@@ -12,7 +12,7 @@
     <string name="settings_glow">זוהר במרכז</string>
     <string name="settings_frequency">הצגת תדר</string>
     <string name="settings_playing_frame">מסגרת התחנה הפעילה</string>
-    <string name="settings_metadata_color">תדר ו־RDS</string>
+    <string name="settings_metadata_color">צבע התדר וטקסט ה־RDS</string>
     <string name="sample_rds">טקסט רדיו RDS</string>
     <string name="sample_playing_station">התחנה הנוכחית</string>
     <string name="color_custom">צבע מותאם אישית</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">חץ כפול</string>
     <string name="arrow_triangle">משולש</string>
     <string name="arrow_skip">דילוג</string>
+    <string name="appearance_sizes">גדלים</string>
+    <string name="appearance_arrows">חיצים למעבר בין תחנות</string>
+    <string name="appearance_background">רקע והדגשות</string>
+    <string name="appearance_station">פרטי התחנה</string>
+    <string name="appearance_shared">משותף לשתי ערכות הנושא</string>
     <string name="reset_appearance">שחזור ברירות המחדל</string>
     <string name="reset_theme_question">לשחזר את מראה ברירת המחדל רק עבור ערכת הנושא %1$s?</string>
 </resources>

@@ -12,7 +12,7 @@
     <string name="settings_glow">Λάμψη στο κέντρο</string>
     <string name="settings_frequency">Εμφάνιση συχνότητας</string>
     <string name="settings_playing_frame">Περίγραμμα ενεργού σταθμού</string>
-    <string name="settings_metadata_color">Συχνότητα και RDS</string>
+    <string name="settings_metadata_color">Χρώμα συχνότητας και κειμένου RDS</string>
     <string name="sample_rds">Ραδιοκείμενο RDS</string>
     <string name="sample_playing_station">Τρέχων σταθμός</string>
     <string name="color_custom">Προσαρμοσμένο χρώμα</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Διπλό βέλος</string>
     <string name="arrow_triangle">Τρίγωνο</string>
     <string name="arrow_skip">Παράλειψη</string>
+    <string name="appearance_sizes">Μεγέθη</string>
+    <string name="appearance_arrows">Βέλη αλλαγής σταθμού</string>
+    <string name="appearance_background">Φόντο και επισημάνσεις</string>
+    <string name="appearance_station">Πληροφορίες σταθμού</string>
+    <string name="appearance_shared">Κοινές ρυθμίσεις και για τα δύο θέματα</string>
     <string name="reset_appearance">Επαναφορά προεπιλογών</string>
     <string name="reset_theme_question">Να επανέλθει η προεπιλεγμένη εμφάνιση μόνο για το θέμα %1$s;</string>
 </resources>

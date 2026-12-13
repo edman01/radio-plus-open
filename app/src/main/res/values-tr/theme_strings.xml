@@ -12,7 +12,7 @@
     <string name="settings_glow">Merkezdeki parlama</string>
     <string name="settings_frequency">Frekansı göster</string>
     <string name="settings_playing_frame">Etkin istasyon çerçevesi</string>
-    <string name="settings_metadata_color">Frekans ve RDS</string>
+    <string name="settings_metadata_color">Frekans ve RDS metni rengi</string>
     <string name="sample_rds">RDS radyo metni</string>
     <string name="sample_playing_station">Geçerli istasyon</string>
     <string name="color_custom">Özel renk</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Çift ok</string>
     <string name="arrow_triangle">Üçgen</string>
     <string name="arrow_skip">Atla</string>
+    <string name="appearance_sizes">Boyutlar</string>
+    <string name="appearance_arrows">İstasyon değiştirme okları</string>
+    <string name="appearance_background">Arka plan ve vurgular</string>
+    <string name="appearance_station">İstasyon bilgileri</string>
+    <string name="appearance_shared">Her iki tema için ortak</string>
     <string name="reset_appearance">Varsayılanlara dön</string>
     <string name="reset_theme_question">Yalnızca %1$s temasının görünümü varsayılana döndürülsün mü?</string>
 </resources>

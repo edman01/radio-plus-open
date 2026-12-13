@@ -12,7 +12,7 @@
     <string name="settings_glow">中央の光彩</string>
     <string name="settings_frequency">周波数を表示</string>
     <string name="settings_playing_frame">再生中の放送局の枠</string>
-    <string name="settings_metadata_color">周波数とRDS</string>
+    <string name="settings_metadata_color">周波数とRDSテキストの色</string>
     <string name="sample_rds">RDSラジオテキスト</string>
     <string name="sample_playing_station">受信中の放送局</string>
     <string name="color_custom">カスタムカラー</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">二重矢印</string>
     <string name="arrow_triangle">三角形</string>
     <string name="arrow_skip">スキップ</string>
+    <string name="appearance_sizes">サイズ</string>
+    <string name="appearance_arrows">選局用の矢印</string>
+    <string name="appearance_background">背景とアクセント</string>
+    <string name="appearance_station">放送局情報</string>
+    <string name="appearance_shared">両方のテーマに共通の設定</string>
     <string name="reset_appearance">既定に戻す</string>
     <string name="reset_theme_question">%1$s テーマの外観だけを既定に戻しますか？</string>
 </resources>

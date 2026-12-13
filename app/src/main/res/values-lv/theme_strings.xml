@@ -12,7 +12,7 @@
     <string name="settings_glow">Mirdzums centrā</string>
     <string name="settings_frequency">Rādīt frekvenci</string>
     <string name="settings_playing_frame">Aktīvās stacijas rāmis</string>
-    <string name="settings_metadata_color">Frekvence un RDS</string>
+    <string name="settings_metadata_color">Frekvences un RDS teksta krāsa</string>
     <string name="sample_rds">RDS radio teksts</string>
     <string name="sample_playing_station">Pašreizējā stacija</string>
     <string name="color_custom">Pielāgota krāsa</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Dubultbulta</string>
     <string name="arrow_triangle">Trīsstūris</string>
     <string name="arrow_skip">Izlaist</string>
+    <string name="appearance_sizes">Izmēri</string>
+    <string name="appearance_arrows">Staciju pārslēgšanas bultiņas</string>
+    <string name="appearance_background">Fons un izcēlumi</string>
+    <string name="appearance_station">Stacijas informācija</string>
+    <string name="appearance_shared">Kopīgs abiem motīviem</string>
     <string name="reset_appearance">Atjaunot noklusējumu</string>
     <string name="reset_theme_question">Vai atjaunot tikai motīva %1$s noklusējuma izskatu?</string>
 </resources>

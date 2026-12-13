@@ -12,7 +12,7 @@
     <string name="settings_glow">Leuchten in der Mitte</string>
     <string name="settings_frequency">Frequenz anzeigen</string>
     <string name="settings_playing_frame">Rahmen des aktiven Senders</string>
-    <string name="settings_metadata_color">Frequenz und RDS</string>
+    <string name="settings_metadata_color">Farbe von Frequenz und RDS-Text</string>
     <string name="sample_rds">RDS-Radiotext</string>
     <string name="sample_playing_station">Aktueller Sender</string>
     <string name="color_custom">Eigene Farbe</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Doppelpfeil</string>
     <string name="arrow_triangle">Dreieck</string>
     <string name="arrow_skip">Überspringen</string>
+    <string name="appearance_sizes">Größen</string>
+    <string name="appearance_arrows">Pfeile für den Senderwechsel</string>
+    <string name="appearance_background">Hintergrund und Akzente</string>
+    <string name="appearance_station">Senderinformationen</string>
+    <string name="appearance_shared">Für beide Designs</string>
     <string name="reset_appearance">Standard wiederherstellen</string>
     <string name="reset_theme_question">Nur das Aussehen des Designs „%1$s“ zurücksetzen?</string>
 </resources>

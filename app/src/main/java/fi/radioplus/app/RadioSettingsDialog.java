@@ -303,24 +303,22 @@ final class RadioSettingsDialog extends Dialog {
         bar.bottomMargin = dp(compact ? 8 : 12);
         content.addView(theme,bar);
 
+        appearanceHeading(R.string.appearance_sizes);
         group(levelRow(Level.TEXT), levelRow(Level.ICONS));
+        appearanceHeading(R.string.appearance_arrows);
         int arrows = DisplayPreferences.arrows(activity);
         View arrow = action(R.id.settings_arrows, R.string.settings_arrows, "",
                 StationArrows.pair(activity, arrows, WHITE, compact ? 31 : 36), this::showArrows);
         arrow.setContentDescription(arrowDescription(arrows));
         group(arrow, levelRow(Level.ARROWS));
+        appearanceHeading(R.string.appearance_background);
         group(colorRow(palette, Tone.BACKGROUND), levelRow(Level.GLOW));
         group(colorRow(palette, Tone.ACCENT), colorRow(palette, Tone.FRAME));
-        group(colorRow(palette, Tone.METADATA), switchRow(R.id.settings_frequency, R.string.settings_frequency,
+        appearanceHeading(R.string.appearance_station);
+        group(colorRow(palette, Tone.METADATA), switchRow(R.id.settings_frequency, R.string.settings_frequency, 0,
                 DisplayPreferences.showFrequency(activity), show -> {
                     DisplayPreferences.setFrequency(activity, show);
                     listener.onAppearanceChanged();
-                }));
-        group(colorRow(palette, Tone.SETTINGS),
-                switchRow(R.id.settings_full_screen,R.string.settings_full_screen,
-                DisplayPreferences.fullScreen(activity), enabled -> {
-                    listener.onFullScreenChanged(enabled);
-                    DisplayPreferences.applyBars(getWindow(),enabled);
                 }));
         TextView reset = text(R.string.reset_appearance, compact ? 17 : 18, WHITE);
         reset.setId(R.id.settings_reset_appearance);
@@ -334,11 +332,28 @@ final class RadioSettingsDialog extends Dialog {
         resetParams.gravity = Gravity.END;
         resetParams.topMargin = dp(compact ? 6 : 12);
         content.addView(reset,resetParams);
+
+        // These two choices are shared and deliberately outside the theme reset.
+        appearanceHeading(R.string.appearance_shared);
+        group(colorRow(palette, Tone.SETTINGS), null);
+        group(switchRow(R.id.settings_full_screen, R.string.settings_full_screen,
+                R.string.settings_full_screen_hint, DisplayPreferences.fullScreen(activity), enabled -> {
+                    listener.onFullScreenChanged(enabled);
+                    DisplayPreferences.applyBars(getWindow(),enabled);
+                }), null);
     }
 
-    private LinearLayout switchRow(int id, int label, boolean checked, ToggleListener listener) {
+    private void appearanceHeading(int title) {
+        TextView name = text(title, compact ? 16 : 17, accent);
+        name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        name.setPaddingRelative(dp(4), dp(compact ? 6 : 10), dp(4), dp(5));
+        heading(name);
+        content.addView(name);
+    }
+
+    private LinearLayout switchRow(int id, int label, int hint, boolean checked, ToggleListener listener) {
         LinearLayout row = row();
-        bindToggle(row, id, label, 0, checked, listener);
+        bindToggle(row, id, label, hint, checked, listener);
         styleRow(row);
         return row;
     }

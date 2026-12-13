@@ -12,7 +12,7 @@
     <string name="settings_glow">Ортадағы жарқыл</string>
     <string name="settings_frequency">Жиілікті көрсету</string>
     <string name="settings_playing_frame">Белсенді станция жақтауы</string>
-    <string name="settings_metadata_color">Жиілік және RDS</string>
+    <string name="settings_metadata_color">Жиілік пен RDS мәтінінің түсі</string>
     <string name="sample_rds">RDS радиомәтіні</string>
     <string name="sample_playing_station">Ағымдағы станция</string>
     <string name="color_custom">Өз түсіңіз</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Қос көрсеткі</string>
     <string name="arrow_triangle">Үшбұрыш</string>
     <string name="arrow_skip">Өткізу</string>
+    <string name="appearance_sizes">Өлшемдер</string>
+    <string name="appearance_arrows">Станция ауыстыру көрсеткілері</string>
+    <string name="appearance_background">Фон және ерекшелеу</string>
+    <string name="appearance_station">Станция туралы ақпарат</string>
+    <string name="appearance_shared">Екі тақырыпқа да ортақ</string>
     <string name="reset_appearance">Әдепкі мәндерді қайтару</string>
     <string name="reset_theme_question">Тек %1$s тақырыбының әдепкі көрінісін қайтару керек пе?</string>
 </resources>

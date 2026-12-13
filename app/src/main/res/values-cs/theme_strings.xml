@@ -12,7 +12,7 @@
     <string name="settings_glow">Záře uprostřed</string>
     <string name="settings_frequency">Zobrazit frekvenci</string>
     <string name="settings_playing_frame">Rámeček přehrávané stanice</string>
-    <string name="settings_metadata_color">Frekvence a RDS</string>
+    <string name="settings_metadata_color">Barva frekvence a textu RDS</string>
     <string name="sample_rds">Radiotext RDS</string>
     <string name="sample_playing_station">Aktuální stanice</string>
     <string name="color_custom">Vlastní barva</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Dvojitá šipka</string>
     <string name="arrow_triangle">Trojúhelník</string>
     <string name="arrow_skip">Přeskočit</string>
+    <string name="appearance_sizes">Velikosti</string>
+    <string name="appearance_arrows">Šipky pro změnu stanice</string>
+    <string name="appearance_background">Pozadí a zvýraznění</string>
+    <string name="appearance_station">Informace o stanici</string>
+    <string name="appearance_shared">Společné pro oba motivy</string>
     <string name="reset_appearance">Obnovit výchozí nastavení</string>
     <string name="reset_theme_question">Obnovit výchozí vzhled pouze pro motiv %1$s?</string>
 </resources>

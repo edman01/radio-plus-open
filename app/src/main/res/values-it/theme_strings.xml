@@ -12,7 +12,7 @@
     <string name="settings_glow">Bagliore centrale</string>
     <string name="settings_frequency">Mostra frequenza</string>
     <string name="settings_playing_frame">Bordo della stazione attiva</string>
-    <string name="settings_metadata_color">Frequenza e RDS</string>
+    <string name="settings_metadata_color">Colore della frequenza e del testo RDS</string>
     <string name="sample_rds">Testo radio RDS</string>
     <string name="sample_playing_station">Stazione attuale</string>
     <string name="color_custom">Colore personalizzato</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Freccia doppia</string>
     <string name="arrow_triangle">Triangolo</string>
     <string name="arrow_skip">Salta</string>
+    <string name="appearance_sizes">Dimensioni</string>
+    <string name="appearance_arrows">Frecce per cambiare stazione</string>
+    <string name="appearance_background">Sfondo e colori in risalto</string>
+    <string name="appearance_station">Informazioni sulla stazione</string>
+    <string name="appearance_shared">Impostazioni comuni ai due temi</string>
     <string name="reset_appearance">Ripristina predefiniti</string>
     <string name="reset_theme_question">Ripristinare l’aspetto predefinito solo per il tema %1$s?</string>
 </resources>

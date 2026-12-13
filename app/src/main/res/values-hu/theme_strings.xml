@@ -12,7 +12,7 @@
     <string name="settings_glow">Középső fényhatás</string>
     <string name="settings_frequency">Frekvencia megjelenítése</string>
     <string name="settings_playing_frame">Aktív állomás kerete</string>
-    <string name="settings_metadata_color">Frekvencia és RDS</string>
+    <string name="settings_metadata_color">A frekvencia és az RDS-szöveg színe</string>
     <string name="sample_rds">RDS-rádiószöveg</string>
     <string name="sample_playing_station">Aktuális állomás</string>
     <string name="color_custom">Egyéni szín</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Dupla nyíl</string>
     <string name="arrow_triangle">Háromszög</string>
     <string name="arrow_skip">Ugrás</string>
+    <string name="appearance_sizes">Méretek</string>
+    <string name="appearance_arrows">Állomásváltó nyilak</string>
+    <string name="appearance_background">Háttér és kiemelések</string>
+    <string name="appearance_station">Állomásadatok</string>
+    <string name="appearance_shared">Mindkét téma közös beállításai</string>
     <string name="reset_appearance">Alapértékek visszaállítása</string>
     <string name="reset_theme_question">Csak a(z) %1$s téma alapértelmezett megjelenését állítja vissza?</string>
 </resources>

@@ -12,7 +12,7 @@
     <string name="settings_glow">Сяйво в центрі</string>
     <string name="settings_frequency">Показувати частоту</string>
     <string name="settings_playing_frame">Рамка активної станції</string>
-    <string name="settings_metadata_color">Частота й RDS</string>
+    <string name="settings_metadata_color">Колір частоти й тексту RDS</string>
     <string name="sample_rds">Радіотекст RDS</string>
     <string name="sample_playing_station">Поточна станція</string>
     <string name="color_custom">Власний колір</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Подвійна стрілка</string>
     <string name="arrow_triangle">Трикутник</string>
     <string name="arrow_skip">Пропуск</string>
+    <string name="appearance_sizes">Розміри</string>
+    <string name="appearance_arrows">Стрілки перемикання станцій</string>
+    <string name="appearance_background">Тло й акценти</string>
+    <string name="appearance_station">Відомості про станцію</string>
+    <string name="appearance_shared">Спільні для обох тем</string>
     <string name="reset_appearance">Відновити типові налаштування</string>
     <string name="reset_theme_question">Відновити типовий вигляд лише для теми %1$s?</string>
 </resources>

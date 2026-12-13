@@ -12,7 +12,7 @@
     <string name="settings_glow">Сияние в центъра</string>
     <string name="settings_frequency">Показвай честотата</string>
     <string name="settings_playing_frame">Рамка на текущата станция</string>
-    <string name="settings_metadata_color">Честота и RDS</string>
+    <string name="settings_metadata_color">Цвят на честотата и RDS текста</string>
     <string name="sample_rds">RDS радиотекст</string>
     <string name="sample_playing_station">Текуща станция</string>
     <string name="color_custom">Цвят по избор</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Двойна стрелка</string>
     <string name="arrow_triangle">Триъгълник</string>
     <string name="arrow_skip">Пропускане</string>
+    <string name="appearance_sizes">Размери</string>
+    <string name="appearance_arrows">Стрелки за смяна на станцията</string>
+    <string name="appearance_background">Фон и акценти</string>
+    <string name="appearance_station">Информация за станцията</string>
+    <string name="appearance_shared">Общи за двете теми</string>
     <string name="reset_appearance">Възстанови настройките по подразбиране</string>
     <string name="reset_theme_question">Да се възстанови ли стандартният изглед само за темата %1$s?</string>
 </resources>

@@ -12,7 +12,7 @@
     <string name="settings_glow">Strălucire în centru</string>
     <string name="settings_frequency">Afișează frecvența</string>
     <string name="settings_playing_frame">Conturul postului activ</string>
-    <string name="settings_metadata_color">Frecvență și RDS</string>
+    <string name="settings_metadata_color">Culoarea frecvenței și a textului RDS</string>
     <string name="sample_rds">Text radio RDS</string>
     <string name="sample_playing_station">Postul curent</string>
     <string name="color_custom">Culoare proprie</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Dublă</string>
     <string name="arrow_triangle">Triunghi</string>
     <string name="arrow_skip">Salt</string>
+    <string name="appearance_sizes">Dimensiuni</string>
+    <string name="appearance_arrows">Săgeți pentru schimbarea postului</string>
+    <string name="appearance_background">Fundal și accente</string>
+    <string name="appearance_station">Informații despre post</string>
+    <string name="appearance_shared">Comune ambelor teme</string>
     <string name="reset_appearance">Restabilește valorile implicite</string>
     <string name="reset_theme_question">Restabilești aspectul implicit doar pentru tema %1$s?</string>
 </resources>

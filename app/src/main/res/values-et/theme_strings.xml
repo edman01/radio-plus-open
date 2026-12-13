@@ -12,7 +12,7 @@
     <string name="settings_glow">Keskosa kuma</string>
     <string name="settings_frequency">Kuva sagedus</string>
     <string name="settings_playing_frame">Aktiivse jaama raam</string>
-    <string name="settings_metadata_color">Sagedus ja RDS</string>
+    <string name="settings_metadata_color">Sageduse ja RDS-teksti värv</string>
     <string name="sample_rds">RDS-raadiotekst</string>
     <string name="sample_playing_station">Praegune jaam</string>
     <string name="color_custom">Oma värv</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Topeltnool</string>
     <string name="arrow_triangle">Kolmnurk</string>
     <string name="arrow_skip">Jäta vahele</string>
+    <string name="appearance_sizes">Suurused</string>
+    <string name="appearance_arrows">Jaama vahetamise nooled</string>
+    <string name="appearance_background">Taust ja esiletõstmine</string>
+    <string name="appearance_station">Jaama teave</string>
+    <string name="appearance_shared">Mõlema teema ühised seaded</string>
     <string name="reset_appearance">Taasta vaikesätted</string>
     <string name="reset_theme_question">Kas taastada ainult teema %1$s vaikekujundus?</string>
 </resources>

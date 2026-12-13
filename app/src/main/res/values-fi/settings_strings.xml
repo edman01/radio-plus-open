@@ -20,8 +20,8 @@
     <string name="settings_auto_start">Automaattikäynnistys</string>
     <string name="settings_language">Kieli</string>
     <string name="settings_text_size">Tekstin koko</string>
-    <string name="settings_full_screen">Koko näyttö</string>
-    <string name="settings_full_screen_hint">Piilota tila- ja navigointipalkit.</string>
+    <string name="settings_full_screen">Koko näytön tila</string>
+    <string name="settings_full_screen_hint">Piilottaa Androidin tila- ja navigointipalkit.</string>
     <string name="settings_sensitivity">Hakuherkkyys</string>
     <string name="settings_local">Vain vahvat asemat</string>
     <string name="settings_dx">Myös heikot asemat</string>

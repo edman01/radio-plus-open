@@ -12,7 +12,7 @@
     <string name="settings_glow">Keskiosan hehku</string>
     <string name="settings_frequency">Näytä taajuus</string>
     <string name="settings_playing_frame">Soivan aseman kehys</string>
-    <string name="settings_metadata_color">Taajuus ja RDS</string>
+    <string name="settings_metadata_color">Taajuuden ja RDS-tekstin väri</string>
     <string name="sample_rds">RDS-radioteksti</string>
     <string name="sample_playing_station">Soiva asema</string>
     <string name="color_custom">Oma väri</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Kaksoisnuoli</string>
     <string name="arrow_triangle">Kolmio</string>
     <string name="arrow_skip">Ohitus</string>
+    <string name="appearance_sizes">Koot</string>
+    <string name="appearance_arrows">Asemanvaihtonuolet</string>
+    <string name="appearance_background">Tausta ja korostukset</string>
+    <string name="appearance_station">Asematiedot</string>
+    <string name="appearance_shared">Molemmille teemoille yhteiset</string>
     <string name="reset_appearance">Palauta oletukset</string>
     <string name="reset_theme_question">Palautetaanko vain %1$s-teeman ulkoasu oletusasetuksiin?</string>
 </resources>

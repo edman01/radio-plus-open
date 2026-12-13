@@ -12,7 +12,7 @@
     <string name="settings_glow">Halo central</string>
     <string name="settings_frequency">Afficher la fréquence</string>
     <string name="settings_playing_frame">Cadre de la station en cours</string>
-    <string name="settings_metadata_color">Fréquence et RDS</string>
+    <string name="settings_metadata_color">Couleur de la fréquence et du texte RDS</string>
     <string name="sample_rds">Texte radio RDS</string>
     <string name="sample_playing_station">Station en écoute</string>
     <string name="color_custom">Couleur personnalisée</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Double flèche</string>
     <string name="arrow_triangle">Triangle</string>
     <string name="arrow_skip">Saut</string>
+    <string name="appearance_sizes">Tailles</string>
+    <string name="appearance_arrows">Flèches de changement de station</string>
+    <string name="appearance_background">Arrière-plan et accents</string>
+    <string name="appearance_station">Informations sur la station</string>
+    <string name="appearance_shared">Commun aux deux thèmes</string>
     <string name="reset_appearance">Rétablir les valeurs par défaut</string>
     <string name="reset_theme_question">Rétablir l’apparence par défaut du thème %1$s uniquement ?</string>
 </resources>

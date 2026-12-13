@@ -13,7 +13,7 @@
     <string name="settings_glow">Center glow</string>
     <string name="settings_frequency">Show frequency</string>
     <string name="settings_playing_frame">Playing station border</string>
-    <string name="settings_metadata_color">Frequency and RDS</string>
+    <string name="settings_metadata_color">Frequency and RDS text color</string>
     <string name="sample_rds">RDS RadioText</string>
     <string name="sample_playing_station">Current station</string>
     <string name="color_custom">Custom color</string>
@@ -26,6 +26,11 @@
     <string name="arrow_double">Double</string>
     <string name="arrow_triangle">Triangle</string>
     <string name="arrow_skip">Skip</string>
+    <string name="appearance_sizes">Sizes</string>
+    <string name="appearance_arrows">Station arrows</string>
+    <string name="appearance_background">Background and accents</string>
+    <string name="appearance_station">Station information</string>
+    <string name="appearance_shared">Shared by both themes</string>
     <string name="reset_appearance">Restore defaults</string>
     <string name="reset_theme_question">Restore the default appearance for the %1$s theme only?</string>
 </resources>

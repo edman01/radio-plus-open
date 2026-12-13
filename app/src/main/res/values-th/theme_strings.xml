@@ -12,7 +12,7 @@
     <string name="settings_glow">แสงเรืองตรงกลาง</string>
     <string name="settings_frequency">แสดงความถี่</string>
     <string name="settings_playing_frame">กรอบสถานีที่กำลังเล่น</string>
-    <string name="settings_metadata_color">ความถี่และ RDS</string>
+    <string name="settings_metadata_color">สีของความถี่และข้อความ RDS</string>
     <string name="sample_rds">ข้อความวิทยุ RDS</string>
     <string name="sample_playing_station">สถานีปัจจุบัน</string>
     <string name="color_custom">สีที่กำหนดเอง</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">ลูกศรคู่</string>
     <string name="arrow_triangle">สามเหลี่ยม</string>
     <string name="arrow_skip">ข้าม</string>
+    <string name="appearance_sizes">ขนาด</string>
+    <string name="appearance_arrows">ลูกศรเปลี่ยนสถานี</string>
+    <string name="appearance_background">พื้นหลังและการเน้น</string>
+    <string name="appearance_station">ข้อมูลสถานี</string>
+    <string name="appearance_shared">ใช้ร่วมกันทั้งสองธีม</string>
     <string name="reset_appearance">คืนค่าเริ่มต้น</string>
     <string name="reset_theme_question">คืนค่ารูปลักษณ์เริ่มต้นเฉพาะธีม %1$s หรือไม่</string>
 </resources>

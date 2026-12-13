@@ -12,7 +12,7 @@
     <string name="settings_glow">Ljómi í miðju</string>
     <string name="settings_frequency">Sýna tíðni</string>
     <string name="settings_playing_frame">Rammi virkrar stöðvar</string>
-    <string name="settings_metadata_color">Tíðni og RDS</string>
+    <string name="settings_metadata_color">Litur á tíðni og RDS-texta</string>
     <string name="sample_rds">RDS-útvarpstexti</string>
     <string name="sample_playing_station">Núverandi stöð</string>
     <string name="color_custom">Sérsniðinn litur</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Tvöföld ör</string>
     <string name="arrow_triangle">Þríhyrningur</string>
     <string name="arrow_skip">Sleppa</string>
+    <string name="appearance_sizes">Stærðir</string>
+    <string name="appearance_arrows">Örvar til að skipta um stöð</string>
+    <string name="appearance_background">Bakgrunnur og áherslur</string>
+    <string name="appearance_station">Upplýsingar um stöð</string>
+    <string name="appearance_shared">Sameiginlegt fyrir bæði þemu</string>
     <string name="reset_appearance">Endurheimta sjálfgefin gildi</string>
     <string name="reset_theme_question">Endurheimta sjálfgefið útlit eingöngu fyrir þemað %1$s?</string>
 </resources>

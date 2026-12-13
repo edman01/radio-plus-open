@@ -12,7 +12,7 @@
     <string name="settings_glow">Glød i midten</string>
     <string name="settings_frequency">Vis frekvens</string>
     <string name="settings_playing_frame">Ramme om aktiv station</string>
-    <string name="settings_metadata_color">Frekvens og RDS</string>
+    <string name="settings_metadata_color">Farve på frekvens og RDS-tekst</string>
     <string name="sample_rds">RDS-radiotekst</string>
     <string name="sample_playing_station">Aktuel station</string>
     <string name="color_custom">Egen farve</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Dobbeltpil</string>
     <string name="arrow_triangle">Trekant</string>
     <string name="arrow_skip">Spring over</string>
+    <string name="appearance_sizes">Størrelser</string>
+    <string name="appearance_arrows">Pile til stationsskift</string>
+    <string name="appearance_background">Baggrund og fremhævning</string>
+    <string name="appearance_station">Stationsoplysninger</string>
+    <string name="appearance_shared">Fælles for begge temaer</string>
     <string name="reset_appearance">Gendan standarder</string>
     <string name="reset_theme_question">Vil du kun gendanne standardudseendet for temaet %1$s?</string>
 </resources>

@@ -12,7 +12,7 @@
     <string name="settings_glow">Resplandor central</string>
     <string name="settings_frequency">Mostrar frecuencia</string>
     <string name="settings_playing_frame">Borde de la emisora actual</string>
-    <string name="settings_metadata_color">Frecuencia y RDS</string>
+    <string name="settings_metadata_color">Color de la frecuencia y del texto RDS</string>
     <string name="sample_rds">Radiotexto RDS</string>
     <string name="sample_playing_station">Emisora actual</string>
     <string name="color_custom">Color personalizado</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Doble</string>
     <string name="arrow_triangle">Triángulo</string>
     <string name="arrow_skip">Saltar</string>
+    <string name="appearance_sizes">Tamaños</string>
+    <string name="appearance_arrows">Flechas para cambiar de emisora</string>
+    <string name="appearance_background">Fondo y colores de énfasis</string>
+    <string name="appearance_station">Información de la emisora</string>
+    <string name="appearance_shared">Común a ambos temas</string>
     <string name="reset_appearance">Restablecer valores</string>
     <string name="reset_theme_question">¿Restablecer la apariencia predeterminada solo para el tema %1$s?</string>
 </resources>

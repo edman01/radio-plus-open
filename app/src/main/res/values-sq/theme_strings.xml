@@ -12,7 +12,7 @@
     <string name="settings_glow">Shkëlqimi në qendër</string>
     <string name="settings_frequency">Shfaq frekuencën</string>
     <string name="settings_playing_frame">Korniza e stacionit aktiv</string>
-    <string name="settings_metadata_color">Frekuenca dhe RDS</string>
+    <string name="settings_metadata_color">Ngjyra e frekuencës dhe e tekstit RDS</string>
     <string name="sample_rds">Teksti i radios RDS</string>
     <string name="sample_playing_station">Stacioni aktual</string>
     <string name="color_custom">Ngjyrë e personalizuar</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Shigjetë e dyfishtë</string>
     <string name="arrow_triangle">Trekëndësh</string>
     <string name="arrow_skip">Kapërce</string>
+    <string name="appearance_sizes">Madhësitë</string>
+    <string name="appearance_arrows">Shigjetat për ndërrimin e stacionit</string>
+    <string name="appearance_background">Sfondi dhe theksimet</string>
+    <string name="appearance_station">Të dhënat e stacionit</string>
+    <string name="appearance_shared">Të përbashkëta për të dyja temat</string>
     <string name="reset_appearance">Rikthe parazgjedhjet</string>
     <string name="reset_theme_question">Të rikthehet pamja e parazgjedhur vetëm për temën %1$s?</string>
 </resources>

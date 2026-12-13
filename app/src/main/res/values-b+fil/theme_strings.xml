@@ -12,7 +12,7 @@
     <string name="settings_glow">Liwanag sa gitna</string>
     <string name="settings_frequency">Ipakita ang frequency</string>
     <string name="settings_playing_frame">Balangkas ng kasalukuyang istasyon</string>
-    <string name="settings_metadata_color">Frequency at RDS</string>
+    <string name="settings_metadata_color">Kulay ng frequency at text ng RDS</string>
     <string name="sample_rds">Teksto ng radyo (RDS)</string>
     <string name="sample_playing_station">Kasalukuyang istasyon</string>
     <string name="color_custom">Sariling kulay</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Dobleng arrow</string>
     <string name="arrow_triangle">Tatsulok</string>
     <string name="arrow_skip">Laktawan</string>
+    <string name="appearance_sizes">Mga laki</string>
+    <string name="appearance_arrows">Mga arrow para magpalit ng istasyon</string>
+    <string name="appearance_background">Background at mga highlight</string>
+    <string name="appearance_station">Impormasyon ng istasyon</string>
+    <string name="appearance_shared">Para sa parehong tema</string>
     <string name="reset_appearance">Ibalik sa default</string>
     <string name="reset_theme_question">Ibalik ang default na hitsura ng temang %1$s lang?</string>
 </resources>

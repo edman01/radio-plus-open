@@ -12,7 +12,7 @@
     <string name="settings_glow">Poświata na środku</string>
     <string name="settings_frequency">Pokaż częstotliwość</string>
     <string name="settings_playing_frame">Ramka bieżącej stacji</string>
-    <string name="settings_metadata_color">Częstotliwość i RDS</string>
+    <string name="settings_metadata_color">Kolor częstotliwości i tekstu RDS</string>
     <string name="sample_rds">Radiotekst RDS</string>
     <string name="sample_playing_station">Bieżąca stacja</string>
     <string name="color_custom">Własny kolor</string>
@@ -25,6 +25,11 @@
     <string name="arrow_double">Podwójna strzałka</string>
     <string name="arrow_triangle">Trójkąt</string>
     <string name="arrow_skip">Pomiń</string>
+    <string name="appearance_sizes">Rozmiary</string>
+    <string name="appearance_arrows">Strzałki zmiany stacji</string>
+    <string name="appearance_background">Tło i wyróżnienia</string>
+    <string name="appearance_station">Informacje o stacji</string>
+    <string name="appearance_shared">Wspólne dla obu motywów</string>
     <string name="reset_appearance">Przywróć domyślne</string>
     <string name="reset_theme_question">Przywrócić domyślny wygląd tylko dla motywu %1$s?</string>
 </resources>
