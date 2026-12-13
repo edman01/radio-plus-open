@@ -2,7 +2,7 @@
 
 I wasn’t quite happy with the stock radio app on my Junsun V7, so I built my own. Radio+ is a free, open-source FM/AM radio app for Android head units.
 
-![Radio+ in English with HitMix playing. Classic shows six favorite stations in a row. Simple shows the same favorites in a carousel.](docs/images/radio-plus-themes-en.png)
+![Choose between two Radio+ themes. The Classic theme shows favorites in a row. The Simple theme shows them in a carousel.](docs/images/radio-plus-theme-options-en.png)
 
 [Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 10](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta10)
 
@@ -25,8 +25,8 @@ I wasn’t quite happy with the stock radio app on my Junsun V7, so I built my o
 
 ### Appearance and language
 
-- Choose the [Classic layout](docs/images/radio-plus-classic-en.png) or the new [Simple carousel](docs/images/radio-plus-simple-en.png) in **Settings → Appearance → Theme**. Classic is the default.
-- In Simple, swipe across the cards or station name to browse without changing stations. Tap a card to listen.
+- Switch between the [Classic theme](docs/images/radio-plus-classic-en.png) (default) and the [Simple theme](docs/images/radio-plus-simple-en.png) in **Settings → Appearance → Theme**.
+- In Simple, swipe across the carousel or station name to browse without changing stations. Tap a card to listen.
 - [Customize each theme](docs/HOW_IT_WORKS.md#display-settings) with its own colors, text and logo sizes, station arrows and center glow. Choose whether to show the frequency.
 - Use custom station logos from your head unit or a USB drive.<br>
   *For copyright reasons, the APK doesn’t include station logos, but you can [import your own](docs/LOGOS.md).*

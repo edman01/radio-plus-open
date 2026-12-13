@@ -9,7 +9,7 @@
 - Hold a card in Simple and choose **Reorder stations** or **Reorder favorites**. Drag as many cards as you like, then tap **Done** to save or **Cancel** to undo all moves.
 - Tap the scan indicator and choose **Stop automatic scan** to end a scan early.
 
-[Compare Classic and Simple](images/radio-plus-themes-en.png)
+[Compare the Classic and Simple themes](images/radio-plus-theme-options-en.png)
 
 ### Customize the radio screen
 
