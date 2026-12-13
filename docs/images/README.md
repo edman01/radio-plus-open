@@ -1,16 +1,14 @@
-# Illustrations
+# Project images
 
-The PNG images in this folder are AI-assisted illustrations, not photographs or
-screenshots proving hardware compatibility.
+`radio-plus-head-unit-demo.png` is the README cover. It shows the Favorites
+screen with six Finnish radio stations and SuomiPop selected.
 
-- `radio-plus-head-unit-demo.png`: an illustrative head-unit view.
-- `radio-plus-emulator.png`: an illustrative app view.
-- `logo-import-menu.png`: an illustration of the logo import menu.
+The app view in `radio-plus-emulator.png` and the logo import menu in
+`logo-import-menu.png` are AI-assisted illustrations with fictional station data.
 
-The station names, geometric logos and track text are fictional.
 Station logos shown here are not included in the app. You can
 [import your own permitted images](../LOGOS.md).
 
-`download-apk.svg` is the README’s download button, not an app screenshot.
+`download-apk.svg` is the README’s download button.
 
 See [third-party notices](../../THIRD_PARTY_NOTICES.md) for artwork licensing.

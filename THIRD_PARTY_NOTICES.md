@@ -29,9 +29,9 @@ OpenRadioFM's supported devices. See [experimental profiles](docs/EXPERIMENTAL.m
 The public app has no bundled station-logo collection or automatic logo download.
 Use images you have permission to use when importing custom logos.
 
-The documentation uses illustrations with fictional station names and geometric
-logos. They do not show a verified installation or imply broadcaster endorsement.
-See [the illustration guide](docs/images/README.md).
+The README cover shows station names and logos as examples of custom favorites.
+Their appearance does not imply broadcaster endorsement. The other app
+illustrations use fictional station data. See [project images](docs/images/README.md).
 
 Third-party artwork, including artwork in earlier revisions, is not covered by
 the project's MIT license. The code license does not grant rights to the launcher
