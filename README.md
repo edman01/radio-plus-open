@@ -80,6 +80,8 @@ Play Protect may block Radio+ on some head units. One possible reason is the opt
 
 Radio+ is open source, digitally signed and requires no internet permission. The accessibility service is off by default.
 
+If Android shows **“App not installed”**, check for a separate Play Protect message. The error alone doesn’t identify the cause.
+
 **Workaround** — If Play Protect only says it can’t verify the APK and [the checksum matches the official release](docs/TESTING.md#google-play-protect-blocks-the-apk-during-installation), you can temporarily turn off Play Protect scanning while installing Radio+. **Turn it back on right away, even if installation fails.**
 
 ---
