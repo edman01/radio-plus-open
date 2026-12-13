@@ -10,7 +10,7 @@ I wasn’t quite happy with the stock radio app on my Junsun V7, so I built my o
 
 ### Listening and controls
 
-- Listen to FM/AM offline with your head unit’s built-in tuner.
+- Switch between the full station list and your favorites.
 - Save favorites, rename stations and drag them into your preferred order.
 - Switch stations in your chosen order using steering-wheel buttons or Android media controls.
 - Keep listening while using navigation or other apps.
@@ -30,9 +30,17 @@ I wasn’t quite happy with the stock radio app on my Junsun V7, so I built my o
 - Use full screen and adjust text size from 90% to 110%.
 - Choose from [40 languages](docs/LOCALIZATION.md) or follow Android’s language setting.
 
+## How it works
+
+When you select a station, Radio+ uses the factory radio service to tune your head unit’s built-in FM/AM receiver and play the audio.
+
+You can use Radio+ for everyday listening, but **keep the original radio app installed and enabled**. No internet connection, root access or firmware changes are needed.
+
+[How the tuner works](docs/HOW_IT_WORKS.md)
+
 ## Compatibility
 
-Radio+ needs **Android 8.1 or later** and a compatible factory radio service. Features vary by tuner, firmware and launcher.
+Radio+ requires **Android 8.1 or later**. Compatibility and available features depend on your head unit’s radio software, tuner, firmware and launcher.
 
 **Tested and reported working**
 
@@ -52,7 +60,7 @@ Other Chinese Android head units may work if they use the same radio software an
 
 ## Install or update
 
-**Keep the factory radio app installed and enabled.** No root or firmware changes are needed. Set up Radio+ while parked.
+Set up Radio+ while parked.
 
 - **First install** — Open the APK in the head unit’s file manager. In Radio+, open **Tuning** to find stations. Press and hold a station to add it to **Favorites**.
 - **Update** — Install over your existing Community version to keep your stations, favorites, logos and settings.
@@ -67,7 +75,7 @@ If Android shows **“App not installed”**, check for a separate Google Play P
 
 [Report a test result or request support](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with your model and firmware version. For a new model, link to the exact firmware if available. Otherwise, mention whether you can [share the factory radio APK and any separate radio service APK privately](docs/COMPATIBILITY.md#request-support).
 
-[Leave an optional tip on Ko-fi](https://ko-fi.com/edman01) · [Contribute](CONTRIBUTING.md) · [Build from source](docs/BUILD.md) · [How the tuner works](docs/HOW_IT_WORKS.md)
+[Leave an optional tip on Ko-fi](https://ko-fi.com/edman01) · [Contribute](CONTRIBUTING.md) · [Build from source](docs/BUILD.md)
 
 ---
 
