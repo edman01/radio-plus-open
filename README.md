@@ -75,7 +75,11 @@ If Android shows **“App not installed”**, check for a separate Google Play P
 
 [Report a test result or request support](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with your model and firmware version. For a new model, link to the exact firmware if available. Otherwise, mention whether you can [share the factory radio APK and any separate radio service APK privately](docs/COMPATIBILITY.md#request-support).
 
-[Leave an optional tip on Ko-fi](https://ko-fi.com/edman01) · [Contribute](CONTRIBUTING.md) · [Build from source](docs/BUILD.md) · [Report a bug](https://github.com/edman01/radio-plus-open/issues/new?labels=bug)
+[Leave an optional tip on Ko-fi](https://ko-fi.com/edman01) · [Contribute](CONTRIBUTING.md) · [Build from source](docs/BUILD.md)
+
+## Report a bug
+
+[Open a bug report](https://github.com/edman01/radio-plus-open/issues/new?labels=bug) and include your Radio+ version, your head unit model, and the steps to reproduce the problem.
 
 ---
 
