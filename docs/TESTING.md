@@ -8,16 +8,13 @@ For results on real head units, see [tested firmware and owner reports](COMPATIB
 
 If Play Protect offers to scan Radio+, let the scan finish. [Google recommends
 keeping Play Protect on](https://support.google.com/googleplay/answer/2812853).
-If it warns that the app may be harmful or blocks it for security reasons,
-**stop**. Leave protection on and [report the exact warning and release
-version](https://github.com/edman01/radio-plus-open/issues).
 
-Use this workaround only if Play Protect says it cannot verify the APK and shows
-no other warning. A generic “App not installed” message alone is not enough.
+This workaround applies only when Play Protect says it cannot verify the APK.
+It does not apply to a harmful app warning or a generic “App not installed” message.
 
-1. Download the APK from [Radio+ Releases](https://github.com/edman01/radio-plus-open/releases) and compare its SHA-256 with `SHA256SUMS.txt` from the same release. Stop if they differ or you cannot check the file. A match confirms that the file is identical to the published APK. It does not guarantee safety.
-2. As a last resort, open **Play Store → profile icon → Play Protect → Settings** and temporarily turn off **Scan apps with Play Protect**.
-3. Try installing Radio+ once. **Turn scanning back on immediately, even if installation fails**, then run a Play Protect scan.
+1. Download the APK from [Radio+ Releases](https://github.com/edman01/radio-plus-open/releases) and compare its SHA-256 with `SHA256SUMS.txt` from the same release. A match confirms that the file is identical to the published APK. It does not guarantee safety.
+2. If the checksums match, you can temporarily turn off **Scan apps with Play Protect** under **Play Store → profile icon → Play Protect → Settings** while installing Radio+.
+3. **Turn scanning back on right away, even if installation fails**, then run a Play Protect scan.
 
 ### Experimental FM alternative frequencies (AF)
 
