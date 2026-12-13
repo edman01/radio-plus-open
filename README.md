@@ -73,7 +73,7 @@ An optional tip helps maintain Radio+. The app is free to use.
 
 [Custom logo guide](docs/LOGOS.md) · [Known issues](docs/TESTING.md#known-issues) · [How the tuner works](docs/HOW_IT_WORKS.md) · [Build from source](docs/BUILD.md)
 
-[![Download Community Beta 9 APK](docs/images/download-apk.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta9/RadioPlus-0.16.1-community-beta9.apk)
+[![Download Community Beta 9 APK](docs/images/download-apk-beta9.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta9/RadioPlus-0.16.1-community-beta9.apk)
 
 **Google Play Protect**
 
