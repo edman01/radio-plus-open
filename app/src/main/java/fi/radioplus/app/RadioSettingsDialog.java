@@ -217,7 +217,7 @@ final class RadioSettingsDialog extends Dialog {
         if (subtitle == 0) name.setPadding(0, 0, 0, dp(compact ? 12 : 18));
         content.addView(name);
         if (subtitle == 0) return;
-        TextView hint = text(subtitle, compact ? 16 : 18, MUTED);
+        TextView hint = text(subtitle, 16, MUTED);
         hint.setPadding(0, dp(6), 0, dp(12));
         content.addView(hint);
     }
@@ -225,7 +225,7 @@ final class RadioSettingsDialog extends Dialog {
     private LinearLayout label(int title, int subtitle) {
         LinearLayout label = column();
         label.addView(text(title, compact ? 22 : 24, WHITE));
-        TextView hint = text(subtitle, compact ? 16 : 18, MUTED);
+        TextView hint = text(subtitle, 16, MUTED);
         hint.setPadding(0, dp(6), 0, 0);
         label.addView(hint);
         return label;
