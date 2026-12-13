@@ -76,11 +76,13 @@ An optional tip helps maintain Radio+. The app is free to use.
 
 **Google Play Protect**
 
-Some Android head units may block Radio+ during installation.
+Play Protect may block Radio+ on some head units. One possible reason is the optional accessibility service for steering-wheel controls. [Google treats this permission as sensitive](https://developers.google.com/android/play-protect/warning-dev-guidance). The exact cause is still under investigation.
 
-Radio+ is open source, digitally signed and requires no internet permission. Please download the APK only from the official GitHub releases.
+Radio+ is open source, digitally signed and requires no internet permission. The accessibility service is off by default.
 
-If you encounter a warning, keep Play Protect enabled and [report the issue](https://github.com/edman01/radio-plus-open/issues).
+**If Play Protect warns that the app may be harmful, stop and [report the warning](https://github.com/edman01/radio-plus-open/issues).**
+
+**Workaround** — If Play Protect only says it can’t verify the APK, [check the official download and its checksum](docs/TESTING.md#google-play-protect-blocks-the-apk-during-installation) first. As a last resort, you can turn off Play Protect scanning for one installation attempt. **Turn it back on immediately, even if installation fails.**
 
 ---
 

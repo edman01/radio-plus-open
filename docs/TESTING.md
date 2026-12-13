@@ -6,17 +6,18 @@ For results on real head units, see [tested firmware and owner reports](COMPATIB
 
 ### Google Play Protect blocks the APK during installation
 
-If Play Protect offers to scan Radio+, let the scan finish first. If it says the
-app is harmful, **stop**. Leave protection on and [report the exact warning and
-release version](https://github.com/edman01/radio-plus-open/issues).
+If Play Protect offers to scan Radio+, let the scan finish. [Google recommends
+keeping Play Protect on](https://support.google.com/googleplay/answer/2812853).
+If it warns that the app may be harmful or blocks it for security reasons,
+**stop**. Leave protection on and [report the exact warning and release
+version](https://github.com/edman01/radio-plus-open/issues).
 
-If Play Protect only says it cannot verify the APK and still blocks installation:
+Use this workaround only if Play Protect says it cannot verify the APK and shows
+no other warning. A generic “App not installed” message alone is not enough.
 
-1. Download the APK from [Radio+ Releases](https://github.com/edman01/radio-plus-open/releases) and compare its SHA-256 with `SHA256SUMS.txt` from that release. If they differ, do not install it.
-2. As a last resort for that verified APK, open **Play Store → profile icon → Play Protect → Settings** and temporarily turn off **Scan apps with Play Protect**.
+1. Download the APK from [Radio+ Releases](https://github.com/edman01/radio-plus-open/releases) and compare its SHA-256 with `SHA256SUMS.txt` from the same release. Stop if they differ or you cannot check the file. A match confirms that the file is identical to the published APK. It does not guarantee safety.
+2. As a last resort, open **Play Store → profile icon → Play Protect → Settings** and temporarily turn off **Scan apps with Play Protect**.
 3. Try installing Radio+ once. **Turn scanning back on immediately, even if installation fails**, then run a Play Protect scan.
-
-This is not a fix for a generic “App not installed” error. [Google recommends keeping Play Protect on](https://support.google.com/googleplay/answer/2812853).
 
 ### Experimental FM alternative frequencies (AF)
 
