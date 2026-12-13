@@ -475,7 +475,10 @@ public final class MainActivity extends Activity implements
     }
 
     private void applySystemBars() {
-        DisplayPreferences.applyBars(getWindow(), DisplayPreferences.fullScreen(this));
+        boolean fullScreen = DisplayPreferences.fullScreen(this);
+        DisplayPreferences.applyBars(getWindow(), fullScreen);
+        SkodaHeaderBackdropView header = findViewById(R.id.header_backdrop);
+        if (header != null) header.setDividerVisible(!fullScreen);
     }
 
     @Override

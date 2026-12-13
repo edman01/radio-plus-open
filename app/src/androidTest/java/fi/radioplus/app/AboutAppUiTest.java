@@ -1022,17 +1022,34 @@ public final class AboutAppUiTest {
                 "settingsDialog", activity);
         instrumentation.runOnMainSync(() -> {
             settings.showGeneral();
+            View header = activity.findViewById(R.id.header_backdrop);
+            int withDivider = headerBlueAt(header, 1.5f);
             Switch toggle = settings.findViewById(R.id.settings_full_screen);
             assertFalse(toggle.isChecked());
             toggle.performClick();
             assertTrue(DisplayPreferences.fullScreen(context));
+            int glow = headerBlueAt(header, 1.5f);
+            assertTrue("The divider disappears", glow < withDivider);
+            assertTrue("The glow remains", glow > headerBlueAt(header, 14f));
             settings.showGeneral();
             toggle = settings.findViewById(R.id.settings_full_screen);
             assertTrue(toggle.isChecked());
             toggle.performClick();
             assertFalse(DisplayPreferences.fullScreen(context));
+            assertEquals(withDivider, headerBlueAt(header, 1.5f));
         });
         assertNoPlayback();
+    }
+
+    private static int headerBlueAt(View header, float yDp) {
+        int y = (int) (yDp * header.getResources().getDisplayMetrics().density);
+        Bitmap sample = Bitmap.createBitmap(1, y + 1, Bitmap.Config.ARGB_8888);
+        try {
+            header.draw(new Canvas(sample));
+            return Color.blue(sample.getPixel(0, y));
+        } finally {
+            sample.recycle();
+        }
     }
 
     @Test public void visibleBackButtonsReturnToSettingsThenRadioWithoutStartingPlayback() throws Exception {

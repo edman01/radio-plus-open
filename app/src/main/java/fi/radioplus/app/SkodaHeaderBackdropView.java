@@ -18,10 +18,17 @@ public final class SkodaHeaderBackdropView extends View {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private Shader baseShader;
     private Shader glowShader;
+    private boolean dividerVisible = true;
 
     public SkodaHeaderBackdropView(Context context, AttributeSet attrs) {
         super(context, attrs);
         setLayerType(LAYER_TYPE_SOFTWARE, null);
+    }
+
+    void setDividerVisible(boolean visible) {
+        if (dividerVisible == visible) return;
+        dividerVisible = visible;
+        invalidate();
     }
 
     @Override
@@ -84,9 +91,12 @@ public final class SkodaHeaderBackdropView extends View {
         canvas.drawLine(0f, railY, width, railY, paint);
 
         paint.clearShadowLayer();
-        paint.setStrokeWidth(1.35f * density);
-        paint.setColor(Color.argb(220, 205, 210, 230));
-        canvas.drawLine(0f, railY, width, railY, paint);
+        // Keep the soft glow above the station even without a status bar.
+        if (dividerVisible) {
+            paint.setStrokeWidth(1.35f * density);
+            paint.setColor(Color.argb(220, 205, 210, 230));
+            canvas.drawLine(0f, railY, width, railY, paint);
+        }
 
         paint.setStrokeWidth(1f);
         paint.setColor(Color.argb(18, 159, 180, 220));
