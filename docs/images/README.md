@@ -1,7 +1,7 @@
 # Project images
 
-`radio-plus-head-unit-demo.png` is the README cover. It shows the Favorites
-screen with six Finnish radio stations and SuomiPop selected.
+`radio-plus-hitmix-cover-en.png` is the README cover. It shows the English
+Favorites view in full screen with six Finnish stations and HitMix selected.
 
 The app view in `radio-plus-emulator.png` and the logo import menu in
 `logo-import-menu.png` are AI-assisted illustrations with fictional station data.

@@ -4,7 +4,7 @@ Radio+ is a free, open-source FM/AM app I originally developed for my Junsun V7.
 
 I’ve also added [experimental support for other Android head units](#compatibility). Compatibility depends on the factory radio software and tuner.
 
-![Radio+ FM and AM radio for Android head units. The Favorites screen shows six stations with SuomiPop selected.](docs/images/radio-plus-head-unit-demo.png)
+![Radio+ FM and AM radio for Android head units. The full-screen Favorites view shows six stations with HitMix selected and the current song below the station name.](docs/images/radio-plus-hitmix-cover-en.png)
 
 *Station logos are shown for illustration only. The APK comes without logos, but you can [import your own](docs/LOGOS.md).*
 
