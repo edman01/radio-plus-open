@@ -7,11 +7,9 @@ For results on real head units, see [tested firmware and owner reports](COMPATIB
 ### Radio+ closes on startup or audio cuts out
 
 Park before testing. Keep the app installed and leave its data intact until
-you have saved the log. In Community Betas 8 and 9 open **Settings → General →
-Troubleshooting → Export support log**. In Beta 6 use **General → About app**.
-
-The following changes are in the source after Beta 9, in builds with support
-logging enabled.
+you have saved the log. Open **Settings → General → Troubleshooting →
+Export support log**. Community Beta 10 also lets you recover the log if the
+main app closes before you can open Settings.
 
 1. If Radio+ closes too quickly, open **Radio+ report** in the app list.
    It belongs to the same installation and reads the saved log without starting
@@ -48,7 +46,7 @@ no other warning. It does not apply to a harmful app warning.
 
 ### Experimental FM alternative frequencies (AF)
 
-AF lets the factory tuner follow the same FM programme to another frequency; it does not select the next favorite. Beta 9 offers direct AF control only on matching V7 HCN, TS, NWD MCU or SPD profiles when the required factory state is available. On older recognized HCN and stock-assisted Reglink profiles, Radio+ can instead offer a shortcut to the factory app. A shortcut is not an AF switch, and a switch changing state is not proof of an on-air handover. See the [firmware-specific limits](COMPATIBILITY.md#experimental-support).
+AF lets the factory tuner follow the same FM programme to another frequency; it does not select the next favorite. Beta 10 offers direct AF control only on matching V7 HCN, TS, NWD MCU or SPD profiles when the required factory state is available. On older recognized HCN and stock-assisted Reglink profiles, Radio+ can instead offer a shortcut to the factory app. A shortcut is not an AF switch, and a switch changing state is not proof of an on-air handover. See the [firmware-specific limits](COMPATIBILITY.md#experimental-support).
 
 ### Junsun V7: steering-wheel Next skips stations
 
@@ -56,7 +54,7 @@ Next/Previous worked on the [originally tested V7](COMPATIBILITY.md#tested-and-w
 
 **Compare the two inputs while parked:**
 
-1. With FM playing, open **Favorites** and select a station whose next neighbor you know. For a trace, open **Settings → General → Troubleshooting → Steering button test** and start the 60-second recording.
+1. With FM playing, open **Favorites** and select a station whose next neighbor you know. For a trace, open **Settings → General → Troubleshooting → Test steering-wheel buttons** and confirm the 60-second button test.
 2. Press Next on the wheel once. Note which tile is highlighted and which station you hear five seconds later.
 3. Select the same starting station again. Tap the on-screen right arrow once and compare. Both should select the same neighbor, exactly once, and keep playing. If only one input skips or goes silent, say which one.
 4. If you recorded a trace, choose **Export support log** in Troubleshooting before closing Radio+. Include the app version and firmware with your [bug report](../CONTRIBUTING.md#report-a-bug). Do not post full device logs or personal identifiers.
@@ -66,6 +64,25 @@ Next/Previous worked on the [originally tested V7](COMPATIBILITY.md#tested-and-w
 While parked, check that the factory radio plays first. In Radio+, tune to a known FM station and listen. Try a favorite, pause/resume, then leave and reopen the app. Note separately if the frequency or highlight changed but the speakers stayed silent. Test AM, scanning, physical controls and sleep/wake separately, only where supported.
 
 [Report compatibility](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with the model, firmware, stock radio version, Radio+ version, and what you actually tried. If the same unit and firmware already have an issue, reply there.
+
+## Community Beta 10 checks
+
+On an Android 13 emulator (1280 × 720, 160 dpi), the signed Beta 10 APK
+installed on a clean profile with Classic selected. Switching to Simple
+opened the carousel. After the main process stopped, **Radio+ report**
+opened on its own and exported a text log through Android’s file picker.
+
+The signed Beta 10 APK also installed directly over Beta 9. Android kept the
+original installation time and app user ID. Radio+ kept the Classic layout,
+110% text size and full-screen mode after the update.
+
+The separate debug build passed the appearance and troubleshooting layout
+checks in all 40 languages with large text at 1280 × 720 and 800 × 480.
+Tests also covered carousel browsing and reordering, arrow styles, per-theme
+colors, and restoring one theme without changing the other.
+
+These checks cover the app and update path. Tuner audio, reception, physical
+steering-wheel buttons and vendor installers still need head-unit testing.
 
 ## Community Beta 9 checks
 

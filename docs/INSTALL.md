@@ -11,7 +11,7 @@ Install and configure only while parked.
 
 ## Install
 
-1. Download `RadioPlus-0.16.1-community-beta9.apk` from [Community Beta 9](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta9).
+1. Download `RadioPlus-0.16.1-community-beta10.apk` from [Community Beta 10](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta10).
    Its SHA-256 checksum is in `SHA256SUMS.txt` in the same release.
 2. Copy the APK to the head unit, for example using a USB drive. Open it in
    Android's file manager and allow installation from that source.
@@ -22,9 +22,10 @@ Install and configure only while parked.
 
 In **Settings → General → Language**, choose **Automatic** to follow Android
 or select one of [40 offline languages](LOCALIZATION.md).
-In Community Beta 9, **Text size** in the same menu adjusts Radio+ from 90% to 110% of the Android
-text size. Turn on **Full screen** to hide the status and navigation bars.
-If you build from the latest source, see [Settings → Appearance](HOW_IT_WORKS.md#appearance-in-the-source-after-beta-9).
+
+Open [Settings → Appearance](HOW_IT_WORKS.md#display-settings) to choose
+**Classic** or **Simple**, adjust text and logo sizes, or change the colors
+and station arrows. Turn on **Full screen** to hide the status and navigation bars.
 
 Station names and RDS text depend on reception and the stock radio service.
 You can rename a station if its name is missing.
@@ -47,13 +48,13 @@ Updates must use the same package and signing key.
 The community package is `fi.radioplus.app.play`. It is separate from the stock
 radio app; the `play` suffix is an existing package identifier.
 
-Community Beta 9 includes the [experimental profiles](EXPERIMENTAL.md) for
+Community Beta 10 includes the [experimental profiles](EXPERIMENTAL.md) for
 additional radio implementations; a separate experimental APK is not needed.
 Hardware results and feature limits vary by profile.
 Check the exact supported service/firmware before installing.
 
-Beta 9 is version `0.16.1-community-beta9` (version code `131`). You can install
-it directly over Community Betas 2–8. There is no need to install intermediate versions.
+Beta 10 is version `0.16.1-community-beta10` (version code `132`). You can install
+it directly over Community Betas 2–9. There is no need to install intermediate versions.
 
 ## Problems?
 

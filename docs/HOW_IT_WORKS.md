@@ -150,14 +150,6 @@ and [RadioMetadataReader](../app/src/main/java/fi/radioplus/app/RadioMetadataRea
 
 ## Display settings
 
-In Community Beta 9, **Settings → General** includes **Text size** (90% to 110%)
-and **Full screen**. At 100%, Radio+ follows the Android text size.
-
-**Full screen** is off by default. Turn it on to hide the status and navigation
-bars on supported head units. Swipe in from a screen edge to show them briefly.
-
-### Appearance in the source after Beta 9
-
 Open **Settings → Appearance → Theme** to switch between **Classic** and
 **Simple**. Classic is the default. In Simple, swipe across the cards or the
 station name to browse without changing stations. Tap a card to tune in.
@@ -168,18 +160,22 @@ Drag as many cards as you like, then tap **Done** to save or **Cancel** to
 discard the moves. Each list has its own order.
 
 Each theme remembers its text size (80% to 120%), station logo size (80% to
-110%), radio colors, center glow and frequency visibility. Pick a preset or
-use **Custom color** to preview a shade and adjust its brightness.
+110%), radio colors, center glow and frequency visibility. At 100%, text follows
+the Android text size. Pick a preset or use **Custom color** to preview a shade
+and adjust its brightness.
 
 Open **Station arrows → Arrow style** to choose a shape, a light or dark
 finish and the strength of the edge highlight. On framed arrows, the finish
 sets the button color and the symbol contrasts with it. **Default** keeps
 the original colors. Tap **Save** to apply your choices to the current theme.
-**Arrow size** changes the artwork without changing the touch area.
+**Arrow size** scales the artwork from 70% to 130% without changing the touch area.
+
+Under **Shared by both themes**, choose the **Settings accent color** or turn
+on **Full screen** to hide the Android status and navigation bars. Swipe in from
+a screen edge to show them briefly. Full screen is off by default.
 
 **Restore defaults** asks for confirmation and resets only the current theme.
-Full screen and the settings accent color are shared across themes and stay
-as you set them. Your stations, favorites and imported logos are also kept.
+It keeps shared settings, stations, favorites and imported logos.
 
 ## What Radio+ provides
 

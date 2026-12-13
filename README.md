@@ -2,9 +2,9 @@
 
 I wasn’t quite happy with the stock radio app on my Junsun V7, so I built my own. Radio+ is a free, open-source FM/AM radio app for Android head units.
 
-![Radio+ Favorites showing six stations with HitMix selected and the current song below the station name.](docs/images/radio-plus-hitmix-cover-en.png)
+![Radio+ in English with HitMix playing. Classic shows six favorite stations in a row. Simple shows the same favorites in a carousel.](docs/images/radio-plus-themes-en.png)
 
-[Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 9](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta9)
+[Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 10](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta10)
 
 ## Features
 
@@ -19,15 +19,18 @@ I wasn’t quite happy with the stock radio app on my Junsun V7, so I built my o
 
 ### Tuning and station information
 
-- Scan automatically, adjust scan sensitivity or tune manually.
+- Scan automatically, adjust scan sensitivity or tune manually. Tap the progress indicator to stop an automatic scan.
 - Show or hide RDS RadioText, including song titles and artists when broadcast.
 - Enable [Alternative Frequencies (AF)](docs/TESTING.md#experimental-fm-alternative-frequencies-af) to follow the same FM station as you travel. AF is experimental.
 
 ### Appearance and language
 
+- Choose the [Classic layout](docs/images/radio-plus-classic-en.png) or the new [Simple carousel](docs/images/radio-plus-simple-en.png) in **Settings → Appearance → Theme**. Classic is the default.
+- In Simple, swipe across the cards or station name to browse without changing stations. Tap a card to listen.
+- [Customize each theme](docs/HOW_IT_WORKS.md#display-settings) with its own colors, text and logo sizes, station arrows and center glow. Choose whether to show the frequency.
 - Use custom station logos from your head unit or a USB drive.<br>
   *For copyright reasons, the APK doesn’t include station logos, but you can [import your own](docs/LOGOS.md).*
-- Use full screen and adjust text size from 90% to 110%.
+- Hide the Android status and navigation bars with **Full screen**.
 - Choose from [40 languages](docs/LOCALIZATION.md) or follow Android’s language setting.
 
 ## How it works
@@ -65,9 +68,9 @@ Set up Radio+ while parked.
 - **First install** — Open the APK in the head unit’s file manager. In Radio+, open **Tuning** to find stations. Press and hold a station to add it to **Favorites**.
 - **Update** — Install over your existing Community version to keep your stations, favorites, logos and settings.
 
-[![Download Community Beta 9 APK](docs/images/download-apk-beta9.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta9/RadioPlus-0.16.1-community-beta9.apk)
+[![Download Community Beta 10 APK](docs/images/download-apk-beta10.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta10/RadioPlus-0.16.1-community-beta10.apk)
 
-[Installation guide](docs/INSTALL.md) · [SHA-256 checksums](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta9/SHA256SUMS.txt) · [Known issues](docs/TESTING.md#known-issues)
+[Installation guide](docs/INSTALL.md) · [SHA-256 checksums](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta10/SHA256SUMS.txt) · [Known issues](docs/TESTING.md#known-issues)
 
 If Android shows **“App not installed”**, check for a separate Google Play Protect message. [Troubleshoot installation and verify the APK](docs/TESTING.md#google-play-protect-blocks-the-apk-during-installation).
 
@@ -80,6 +83,8 @@ If Android shows **“App not installed”**, check for a separate Google Play P
 ## Report a bug
 
 [Open a bug report](https://github.com/edman01/radio-plus-open/issues/new?labels=bug) and include your Radio+ version, your head unit model, and the steps to reproduce the problem.
+
+If Radio+ closes on startup, open **Radio+ report** in the app list to [save the support log](docs/TESTING.md#radio-closes-on-startup-or-audio-cuts-out). Review the file before sharing it.
 
 ---
 

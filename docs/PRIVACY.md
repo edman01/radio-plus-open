@@ -2,7 +2,7 @@
 
 ## Local support log
 
-Default source builds disable the support log. Community Beta 9 uses the
+Default source builds disable the support log. Community Beta 10 uses the
 Reglink device-test configuration, which keeps a bounded technical log in
 app-private storage (two files, about 128 KiB total). It records the app version,
 inspected radio-APK fingerprints, runtime tuner/source states, numeric tuning
@@ -13,13 +13,13 @@ proof of a diagnosis or audible reception.
 No device identifiers, location, contact details, station names, typed text,
 logos, document URIs or full Android logcat are collected by this logger. It does
 not transmit anything. To save a copy, choose **Export support log** under
-**General → About app** in Beta 6 or **General → Troubleshooting** in Beta 9,
+**Settings → General → Troubleshooting** in Community Beta 10,
 confirm and select a location in Android's document picker. You decide whether
 and where to send the file. Uninstalling or clearing app data removes the private
 log. Exported copies remain where you saved them.
 
-In source versions after Beta 9 with logging enabled, **Radio+ report** reads
-the same saved log in a separate process within Radio+. A private marker allows
+In Community Beta 10, **Radio+ report** reads the same saved log in a
+separate process within Radio+. A private marker allows
 the next launch to offer the report after a Java crash. On Android 11 and later,
 the report can include Android’s last exit category for the main Radio+ process.
 The app does not read the system crash dump.

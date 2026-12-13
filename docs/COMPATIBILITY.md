@@ -66,7 +66,7 @@ check for the HCN package. Leave the factory app installed and enabled.
 ## Experimental support
 
 **Experimental support — hardware results vary by firmware and tuner.**
-Included in [Community Beta 9](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta9).
+Included in [Community Beta 10](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta10).
 Read the [profile limitations and installation notes](EXPERIMENTAL.md) before trying them.
 
 | Head unit / platform | Firmware version | Stock radio package |
@@ -91,7 +91,7 @@ does not guarantee compatibility.
 
 The [AJ002-OB / XTDA72C report](https://github.com/edman01/radio-plus-open/issues/5#issuecomment-7422124414)
 mentions MT8163 and AJ `2023.12.18.16_3_2224`. Its radio APK and operation
-remain unconfirmed. On verified HCN radios the code after Beta 9 can read
+remain unconfirmed. On recognized HCN profiles, Beta 10 can read
 presets independently of optional RDS fields and event callbacks.
 An [exported support log](TESTING.md#radio-closes-on-startup-or-audio-cuts-out)
 can help identify the installed HCN APK without sharing the APK itself.
@@ -179,7 +179,7 @@ APKs, firmware, or device dumps to a public issue.
 
 [Report compatibility](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml)
 with your head unit model, firmware, Radio+ version, stock radio package/version,
-and what works or does not. In Beta 9 the detected radio is shown under
+and what works or does not. Find the detected radio under
 **Settings → General → Troubleshooting → Radio information**.
 Do not include device identifiers or account information.
 
