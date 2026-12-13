@@ -84,15 +84,15 @@ public final class SkodaHeaderBackdropView extends View {
         float center = width / 2f;
 
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(5f * density);
         paint.setStrokeCap(Paint.Cap.BUTT);
-        paint.setColor(Color.argb(46, 118, 145, 198));
-        paint.setShadowLayer(7f * density, 0, 0, Color.argb(90, 103, 127, 185));
-        canvas.drawLine(0f, railY, width, railY, paint);
-
-        paint.clearShadowLayer();
-        // Keep the soft glow above the station even without a status bar.
+        // Both strokes belong to the status bar divider. The radial glow stays.
         if (dividerVisible) {
+            paint.setStrokeWidth(5f * density);
+            paint.setColor(Color.argb(46, 118, 145, 198));
+            paint.setShadowLayer(7f * density, 0, 0, Color.argb(90, 103, 127, 185));
+            canvas.drawLine(0f, railY, width, railY, paint);
+            paint.clearShadowLayer();
+
             paint.setStrokeWidth(1.35f * density);
             paint.setColor(Color.argb(220, 205, 210, 230));
             canvas.drawLine(0f, railY, width, railY, paint);

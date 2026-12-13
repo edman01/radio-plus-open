@@ -1023,29 +1023,33 @@ public final class AboutAppUiTest {
         instrumentation.runOnMainSync(() -> {
             settings.showGeneral();
             View header = activity.findViewById(R.id.header_backdrop);
-            int withDivider = headerBlueAt(header, 1.5f);
+            int withDivider = headerBlueAt(header, 0, 1.5f);
             Switch toggle = settings.findViewById(R.id.settings_full_screen);
             assertFalse(toggle.isChecked());
             toggle.performClick();
             assertTrue(DisplayPreferences.fullScreen(context));
-            int glow = headerBlueAt(header, 1.5f);
-            assertTrue("The divider disappears", glow < withDivider);
-            assertTrue("The glow remains", glow > headerBlueAt(header, 14f));
+            int top = headerBlueAt(header, 0, 1.5f);
+            assertTrue("The divider disappears", top < withDivider);
+            assertEquals("No shadow stripe at the top", headerBlueAt(header, 0, 14f), top, 4);
+            assertTrue("The station glow remains", headerBlueAt(header, header.getWidth() / 2, 60f)
+                    > headerBlueAt(header, 0, 60f));
             settings.showGeneral();
             toggle = settings.findViewById(R.id.settings_full_screen);
             assertTrue(toggle.isChecked());
             toggle.performClick();
             assertFalse(DisplayPreferences.fullScreen(context));
-            assertEquals(withDivider, headerBlueAt(header, 1.5f));
+            assertEquals(withDivider, headerBlueAt(header, 0, 1.5f));
         });
         assertNoPlayback();
     }
 
-    private static int headerBlueAt(View header, float yDp) {
+    private static int headerBlueAt(View header, int x, float yDp) {
         int y = (int) (yDp * header.getResources().getDisplayMetrics().density);
         Bitmap sample = Bitmap.createBitmap(1, y + 1, Bitmap.Config.ARGB_8888);
         try {
-            header.draw(new Canvas(sample));
+            Canvas canvas = new Canvas(sample);
+            canvas.translate(-x, 0);
+            header.draw(canvas);
             return Color.blue(sample.getPixel(0, y));
         } finally {
             sample.recycle();
