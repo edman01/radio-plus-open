@@ -2,7 +2,7 @@
 
 ## What's new since Beta 7
 
-- **23 new languages** bring the total to [40 offline languages](LOCALIZATION.md).
+- **23 new languages** bring the total to [40 offline languages](LOCALIZATION.md). Radio+ now also supports Albanian, Arabic, Bosnian, Bulgarian, Croatian, Danish, Estonian, Filipino, Hebrew, Hindi, Icelandic, Indonesian, Japanese, Kazakh, Korean, Latvian, Lithuanian, Malay, Norwegian Bokmål, Serbian (Latin), Slovenian, Thai and Vietnamese.
 - **Automatic language selection** follows the first supported language in Android’s preferred list. A language you chose manually stays selected after the update.
 - **Arabic and Hebrew** use a right-to-left layout.
 - **Clearer translations** distinguish scanning from manual tuning and explain what the steering-wheel button test and support log do.
