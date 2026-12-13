@@ -1971,10 +1971,6 @@ public final class MainActivity extends Activity implements
         manualTuneKey = "";
         beginAutoScanTracking();
         if (debugPreview) {
-            mainHandler.postDelayed(
-                    () -> finishAutoScan(currentState == null ? 0 : currentState.band),
-                    15000L
-            );
             return;
         }
         if (!radioClient.requestScan(true)) {
@@ -2001,6 +1997,12 @@ public final class MainActivity extends Activity implements
         mainHandler.removeCallbacks(autoScanStartTimeoutTask);
         mainHandler.removeCallbacks(autoScanHardTimeoutTask);
         mainHandler.removeCallbacks(autoScanStopTimeoutTask);
+        if (debugPreview) {
+            // No tuner can acknowledge a preview scan. Use a single cancellable
+            // completion so stopping it cannot finish the next preview early.
+            mainHandler.postDelayed(autoScanHardTimeoutTask, 15_000L);
+            return;
+        }
         mainHandler.postDelayed(
                 autoScanStartTimeoutTask,
                 AUTO_SCAN_START_GRACE_MS + 1200L

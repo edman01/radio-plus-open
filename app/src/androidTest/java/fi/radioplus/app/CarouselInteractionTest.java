@@ -227,9 +227,11 @@ public class CarouselInteractionTest extends CarouselTestBase {
     }
 
     private void pressText(String text) {
-        long end = SystemClock.uptimeMillis()+2600L;
+        // Establish the automation connection before timing the dialog lookup.
+        android.app.UiAutomation automation = inst.getUiAutomation();
+        long end = SystemClock.uptimeMillis() + 5000L;
         while(SystemClock.uptimeMillis()<end) {
-            android.view.accessibility.AccessibilityNodeInfo root=inst.getUiAutomation().getRootInActiveWindow();
+            android.view.accessibility.AccessibilityNodeInfo root = automation.getRootInActiveWindow();
             if(root!=null) {
                 for(android.view.accessibility.AccessibilityNodeInfo n : root.findAccessibilityNodeInfosByText(text)) {
                     if(!text.contentEquals(n.getText()==null?"":n.getText())
@@ -259,6 +261,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
 
     @Test public void stopScanFromSpinnerInBothThemes() throws Exception {
         launch(4,"fi");
+        inst.getUiAutomation();
         for (boolean theme2 : new boolean[]{true,false}) {
             if(!theme2) {
                 DisplayPreferences.setThemeTwo(ctx,false);
