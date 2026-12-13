@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"Zahteva za upravljanje je poslana. Preizkusite gumb »Naprej« na volanu."</string>
     <string name="steering_restore_unavailable">"Začnite predvajati radio in poskusite znova."</string>
     <string name="steering_automatic_hint">"Gumbi na volanu običajno delujejo samodejno z Android medijskimi kontrolniki. Na preizkušenem Junsun V7 delujejo brez te storitve dostopnosti. To izbirno storitev omogočite le, če gumbi na vaši napravi ne delujejo."</string>
-    <string name="steering_test_buttons">"Preizkusite gumbe"</string>
+    <string name="steering_test_buttons">"Preizkusi gumbe na volanu"</string>
+    <string name="help_access_hint">Odprite pomoč, če s tipkami na volanu ne morete menjati postaj.</string>
+    <string name="help_seek_hint">Izberite iskanje frekvenc ali pomikanje po seznamu postaj.</string>
+    <string name="help_test_hint">Preverite, ali Radio+ zazna tipki Naprej in Nazaj na volanu.</string>
+    <string name="help_test_active_hint">Preizkus poteka. Rezultat lahko shranite v diagnostični dnevnik.</string>
+    <string name="help_device_hint">Preverite, ali je Radio+ prepoznal tovarniško aplikacijo za radio.</string>
+    <string name="help_export_hint">Podatke o radiu in morebitne rezultate preizkusa shranite v besedilno datoteko.</string>
     <string name="steering_test_title">"Preizkus gumbov na volanu"</string>
     <string name="steering_test_instructions">"Najprej parkirajte vozilo. Zaženite 30-sekundni preizkus in na volanu pritisnite tipki za naslednjo in prejšnjo postajo. Prikazane so samo kode tipk in tehnično stanje. Datoteke se ne shranijo ali pošljejo. Fotografirajte rezultat."</string>
     <string name="steering_test_start">"Začnite test (30 s)"</string>

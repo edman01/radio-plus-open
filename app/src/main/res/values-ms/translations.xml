@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"Kawalan telah diminta. Cuba butang Seterusnya pada stereng."</string>
     <string name="steering_restore_unavailable">"Mulakan main radio, kemudian cuba lagi."</string>
     <string name="steering_automatic_hint">"Butang roda kawalan biasanya berfungsi secara automatik dengan kawalan media Android. Pada Junsun V7 yang diuji, mereka bekerja tanpa perkhidmatan kebolehcapaian ini. Benarkan perkhidmatan opsyenal ini hanya jika butang tidak berfungsi pada peranti anda."</string>
-    <string name="steering_test_buttons">"Uji butang"</string>
+    <string name="steering_test_buttons">"Uji butang stereng"</string>
+    <string name="help_access_hint">Buka bantuan jika butang stereng tidak menukar stesen.</string>
+    <string name="help_seek_hint">Pilih carian frekuensi atau layari senarai stesen.</string>
+    <string name="help_test_hint">Semak sama ada Radio+ mengesan butang Seterusnya dan Sebelumnya pada stereng.</string>
+    <string name="help_test_active_hint">Ujian sedang dijalankan. Anda boleh menyimpan hasilnya dalam log diagnostik.</string>
+    <string name="help_device_hint">Semak sama ada Radio+ mengenali aplikasi radio asal.</string>
+    <string name="help_export_hint">Simpan maklumat radio dan hasil ujian yang ada dalam fail teks.</string>
     <string name="steering_test_title">"Ujian butang stereng"</string>
     <string name="steering_test_instructions">"Letakkan kereta di tempat letak kereta dahulu. Mulakan ujian 30 saat dan tekan butang seterusnya dan sebelumnya pada stereng. Hanya kod butang dan status teknikal dipaparkan. Tiada fail disimpan atau dimuat naik. Ambil gambar hasil ujian."</string>
     <string name="steering_test_start">"Mulakan ujian (30 s)"</string>

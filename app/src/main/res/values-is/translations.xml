@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"Óskað var eftir stjórnun. Prófaðu hnappinn fyrir næstu stöð á stýrinu."</string>
     <string name="steering_restore_unavailable">"Byrjaðu útvarpsspilun og reyndu síðan aftur."</string>
     <string name="steering_automatic_hint">"Stýrihnappar virka venjulega sjálfkrafa með Android fjölmiðlastýringum. Á prófuðu Junsun V7 vinna þeir án þessarar aðgengisþjónustu. Virkjaðu þessa valfrjálsa þjónustu aðeins ef hnapparnir virka ekki á tækinu þínu."</string>
-    <string name="steering_test_buttons">"Prófa hnappana"</string>
+    <string name="steering_test_buttons">"Prófa hnappa á stýrinu"</string>
+    <string name="help_access_hint">Opnaðu hjálpina ef stýrishnapparnir skipta ekki um stöð.</string>
+    <string name="help_seek_hint">Veldu tíðnileit eða flettu í stöðvalistanum.</string>
+    <string name="help_test_hint">Athugaðu hvort Radio+ nemur þegar ýtt er á Næsta og Fyrra á stýrinu.</string>
+    <string name="help_test_active_hint">Prófun stendur yfir. Þú getur vistað niðurstöðuna í greiningarskránni.</string>
+    <string name="help_device_hint">Athugaðu hvort Radio+ þekkti upprunalega útvarpsforritið.</string>
+    <string name="help_export_hint">Vistaðu útvarpsupplýsingar og tiltækar prófunarniðurstöður í textaskrá.</string>
     <string name="steering_test_title">"Prófun á stýrishnöppum"</string>
     <string name="steering_test_instructions">"Leggðu bílnum fyrst. Ræstu 30 sekúndna prófun og ýttu á hnappana fyrir næstu og fyrri stöð á stýrinu. Aðeins hnappakóðar og tæknileg staða sjást. Engar skrár eru vistaðar eða sendar. Taktu mynd af niðurstöðunni."</string>
     <string name="steering_test_start">"Hefja próf (30 s)"</string>

@@ -12,7 +12,13 @@
     <string name="steering_restore_requested">Wysłano żądanie. Naciśnij przycisk Dalej na kierownicy.</string>
     <string name="steering_restore_unavailable">Włącz radio i spróbuj ponownie.</string>
     <string name="steering_automatic_hint">"Przyciski na kierownicy zwykle działają automatycznie dzięki sterowaniu multimediami w Androidzie. Na przetestowanym Junsun V7 działają bez tej usługi ułatwień dostępu. Włącz tę opcjonalną usługę tylko wtedy, gdy przyciski nie działają w Twoim radiu."</string>
-    <string name="steering_test_buttons">"Testuj przyciski"</string>
+    <string name="steering_test_buttons">"Przetestuj przyciski na kierownicy"</string>
+    <string name="help_access_hint">Otwórz pomoc, jeśli przyciski na kierownicy nie zmieniają stacji.</string>
+    <string name="help_seek_hint">Wybierz wyszukiwanie częstotliwości lub przeglądanie listy stacji.</string>
+    <string name="help_test_hint">Sprawdź, czy Radio+ wykrywa przyciski Dalej i Wstecz na kierownicy.</string>
+    <string name="help_test_active_hint">Test trwa. Wynik możesz zapisać w dzienniku diagnostycznym.</string>
+    <string name="help_device_hint">Sprawdź, czy Radio+ rozpoznało fabryczną aplikację radia.</string>
+    <string name="help_export_hint">Zapisz dane radia i dostępne wyniki testu w pliku tekstowym.</string>
     <string name="steering_test_title">"Test przycisków na kierownicy"</string>
     <string name="steering_test_instructions">"Najpierw zaparkuj. Rozpocznij 30-sekundowy test i naciśnij na kierownicy przyciski następnej i poprzedniej stacji. Tutaj wyświetlane są tylko kody przycisków i stan techniczny; żadne pliki nie są zapisywane ani wysyłane. Zrób zdjęcie wyniku."</string>
     <string name="steering_test_start">"Rozpocznij 30 s"</string>

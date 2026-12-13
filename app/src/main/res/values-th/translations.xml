@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"ขอสิทธิ์ควบคุมแล้ว ลองกดปุ่มถัดไปบนพวงมาลัย"</string>
     <string name="steering_restore_unavailable">"เริ่มเล่นวิทยุ แล้วลองใหม่"</string>
     <string name="steering_automatic_hint">"โดยปกติปุ่มบนพวงมาลัยจะทำงานอัตโนมัติผ่านส่วนควบคุมสื่อของ Android ในการทดสอบกับ Junsun V7 ปุ่มทำงานได้โดยไม่ต้องใช้บริการการช่วยเหลือพิเศษนี้ เปิดใช้บริการนี้เฉพาะเมื่อปุ่มบนเครื่องของคุณไม่ทำงาน"</string>
-    <string name="steering_test_buttons">"ทดสอบปุ่ม"</string>
+    <string name="steering_test_buttons">"ทดสอบปุ่มบนพวงมาลัย"</string>
+    <string name="help_access_hint">เปิดวิธีใช้หากปุ่มบนพวงมาลัยเปลี่ยนสถานีไม่ได้</string>
+    <string name="help_seek_hint">เลือกระหว่างการค้นหาความถี่กับการเลื่อนดูรายชื่อสถานี</string>
+    <string name="help_test_hint">ตรวจสอบว่า Radio+ รับสัญญาณจากปุ่มถัดไปและก่อนหน้าบนพวงมาลัยหรือไม่</string>
+    <string name="help_test_active_hint">กำลังทดสอบ คุณบันทึกผลไว้ในบันทึกการวินิจฉัยได้</string>
+    <string name="help_device_hint">ตรวจสอบว่า Radio+ รู้จักแอปวิทยุเดิมของรถหรือไม่</string>
+    <string name="help_export_hint">บันทึกข้อมูลวิทยุและผลทดสอบ (ถ้ามี) เป็นไฟล์ข้อความ</string>
     <string name="steering_test_title">"ทดสอบปุ่มบนพวงมาลัย"</string>
     <string name="steering_test_instructions">"โปรดจอดรถก่อน เริ่มการทดสอบ 30 วินาที แล้วกดปุ่มถัดไปและก่อนหน้าบนพวงมาลัย ระบบจะแสดงเฉพาะรหัสปุ่มและสถานะทางเทคนิค ไม่มีการบันทึกหรืออัปโหลดไฟล์ โปรดถ่ายรูปผลการทดสอบ"</string>
     <string name="steering_test_start">"เริ่มการทดสอบ (30 s)"</string>

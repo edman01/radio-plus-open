@@ -12,7 +12,13 @@
     <string name="steering_restore_requested">"S-a cerut controlul. Încearcă butonul Următor de pe volan."</string>
     <string name="steering_restore_unavailable">"Pornește redarea radioului și încearcă din nou."</string>
     <string name="steering_automatic_hint">"De regulă, butoanele de pe volan funcționează automat prin comenzile media Android. Pe modelul Junsun V7 testat funcționează fără acest serviciu de accesibilitate. Activează serviciul opțional doar dacă butoanele nu funcționează pe unitatea ta."</string>
-    <string name="steering_test_buttons">"Testează butoanele"</string>
+    <string name="steering_test_buttons">"Testează butoanele de pe volan"</string>
+    <string name="help_access_hint">Deschide ajutorul dacă butoanele de pe volan nu schimbă postul.</string>
+    <string name="help_seek_hint">Alege între căutarea frecvențelor și parcurgerea listei de posturi.</string>
+    <string name="help_test_hint">Verifică dacă Radio+ detectează butoanele Următorul și Anteriorul de pe volan.</string>
+    <string name="help_test_active_hint">Test în curs. Poți salva rezultatul în jurnalul de diagnosticare.</string>
+    <string name="help_device_hint">Verifică dacă Radio+ a recunoscut aplicația radio din fabrică.</string>
+    <string name="help_export_hint">Salvează datele radioului și eventualele rezultate ale testului într-un fișier text.</string>
     <string name="steering_test_title">"Testul butoanelor de pe volan"</string>
     <string name="steering_test_instructions">"Parchează mai întâi. Pornește testul de 30 s, apoi apasă Următor și Anterior pe volan. Aici apar doar codurile butoanelor și starea tehnică. Nu se salvează și nu se trimit fișiere. Fotografiază rezultatul."</string>
     <string name="steering_test_start">"Start 30 s"</string>

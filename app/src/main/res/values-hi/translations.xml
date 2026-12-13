@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"नियंत्रण का अनुरोध भेजा गया। स्टीयरिंग व्हील पर अगला बटन आज़माएँ।"</string>
     <string name="steering_restore_unavailable">"रेडियो प्लेबैक प्रारंभ करें, फिर फिर से कोशिश करें."</string>
     <string name="steering_automatic_hint">"स्टीयरिंग व्हील के बटन आम तौर पर Android के मीडिया कंट्रोल से अपने आप काम करते हैं। परीक्षण में Junsun V7 पर इन बटनों ने इस सुलभता सेवा के बिना भी काम किया। इस वैकल्पिक सेवा को तभी चालू करें जब आपके डिवाइस पर बटन काम न करें।"</string>
-    <string name="steering_test_buttons">"बटनों की जाँच करें"</string>
+    <string name="steering_test_buttons">"स्टीयरिंग के बटन जाँचें"</string>
+    <string name="help_access_hint">अगर स्टीयरिंग के बटन से स्टेशन नहीं बदलता, तो मदद खोलें।</string>
+    <string name="help_seek_hint">फ़्रीक्वेंसी खोजने या स्टेशनों की सूची देखने का विकल्प चुनें।</string>
+    <string name="help_test_hint">जाँचें कि Radio+ स्टीयरिंग के अगला और पिछला बटन दबाने पर संकेत पाता है या नहीं।</string>
+    <string name="help_test_active_hint">टेस्ट चल रहा है। आप नतीजे डायग्नोस्टिक लॉग में सेव कर सकते हैं।</string>
+    <string name="help_device_hint">जाँचें कि Radio+ ने पहले से इंस्टॉल किए गए रेडियो ऐप को पहचाना है या नहीं।</string>
+    <string name="help_export_hint">रेडियो की जानकारी और उपलब्ध टेस्ट के नतीजे टेक्स्ट फ़ाइल में सेव करें।</string>
     <string name="steering_test_title">"स्टीयरिंग व्हील बटन जाँच"</string>
     <string name="steering_test_instructions">"पहले गाड़ी पार्क करें। 30 सेकंड का परीक्षण शुरू करें और स्टीयरिंग पर अगला और पिछला बटन दबाएँ। सिर्फ़ बटन कोड और तकनीकी स्थिति दिखाई जाती है। कोई फ़ाइल सेव या अपलोड नहीं होती। नतीजे की फ़ोटो लें।"</string>
     <string name="steering_test_start">"जाँच प्रारंभ करें (30 s)"</string>

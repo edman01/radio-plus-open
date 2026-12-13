@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"Pieprasīta vadība. Izmēģiniet stūres pogu „Nākamā”."</string>
     <string name="steering_restore_unavailable">"Sāciet radio atskaņošanu un mēģiniet vēlreiz."</string>
     <string name="steering_automatic_hint">"Stūres pogas parasti darbojas automātiski ar Android multivides vadības ierīcēm. Pārbaudītajos Junsun V7 tie darbojas bez šī pieejamības pakalpojuma. Iespējojiet šo papildu pakalpojumu tikai tad, ja pogas nedarbojas jūsu ierīcē."</string>
-    <string name="steering_test_buttons">"Pārbaudiet pogas"</string>
+    <string name="steering_test_buttons">"Pārbaudīt stūres pogas"</string>
+    <string name="help_access_hint">Atveriet palīdzību, ja ar stūres pogām nevar pārslēgt stacijas.</string>
+    <string name="help_seek_hint">Izvēlieties frekvenču meklēšanu vai staciju saraksta pārlūkošanu.</string>
+    <string name="help_test_hint">Pārbaudiet, vai Radio+ uztver stūres pogu “Nākamā” un “Iepriekšējā” nospiešanu.</string>
+    <string name="help_test_active_hint">Notiek tests. Rezultātu varat saglabāt diagnostikas žurnālā.</string>
+    <string name="help_device_hint">Pārbaudiet, vai Radio+ atpazina sākotnējo radio lietotni.</string>
+    <string name="help_export_hint">Saglabājiet radio datus un pieejamos testa rezultātus teksta failā.</string>
     <string name="steering_test_title">"Stūres pogu pārbaude"</string>
     <string name="steering_test_instructions">"Vispirms novietojiet auto stāvvietā. Sāciet 30 sekunžu testu un uz stūres nospiediet nākamās un iepriekšējās stacijas pogas. Tiek rādīti tikai pogu kodi un tehniskais stāvoklis. Faili netiek saglabāti vai nosūtīti. Nofotografējiet rezultātu."</string>
     <string name="steering_test_start">"Sākt testu (30 s)"</string>

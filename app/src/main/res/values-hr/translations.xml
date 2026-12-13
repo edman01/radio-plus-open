@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"Zatraženo je upravljanje. Isprobajte tipku „Sljedeća” na upravljaču."</string>
     <string name="steering_restore_unavailable">"Pokreni reprodukciju radija, a zatim pokušaj ponovno."</string>
     <string name="steering_automatic_hint">"Tipke na upravljaču obično rade automatski s Android kontrolama medija. Na testiranom Junsun V7 rade bez ove usluge pristupačnosti. Omogućite ovu opcijsku uslugu samo ako gumbi ne rade na vašem uređaju."</string>
-    <string name="steering_test_buttons">"Testirajte gumbe"</string>
+    <string name="steering_test_buttons">"Provjeri tipke na upravljaču"</string>
+    <string name="help_access_hint">Otvorite pomoć ako tipke na upravljaču ne mijenjaju postaje.</string>
+    <string name="help_seek_hint">Odaberite pretraživanje frekvencija ili kretanje po popisu postaja.</string>
+    <string name="help_test_hint">Provjerite prepoznaje li Radio+ tipke Sljedeće i Prethodno na upravljaču.</string>
+    <string name="help_test_active_hint">Test je u tijeku. Rezultat možete spremiti u dijagnostički zapisnik.</string>
+    <string name="help_device_hint">Provjerite je li Radio+ prepoznao tvorničku aplikaciju radija.</string>
+    <string name="help_export_hint">Spremite podatke o radiju i dostupne rezultate testa u tekstnu datoteku.</string>
     <string name="steering_test_title">"Provjera tipki na upravljaču"</string>
     <string name="steering_test_instructions">"Najprije parkirajte vozilo. Pokrenite test od 30 sekundi pa na upravljaču pritisnite tipke za sljedeću i prethodnu postaju. Prikazuju se samo kodovi tipki i tehničko stanje. Datoteke se ne spremaju ni ne šalju. Fotografirajte rezultat."</string>
     <string name="steering_test_start">"Počni test (30 s)"</string>

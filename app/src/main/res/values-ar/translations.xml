@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"تم طلب التحكم. جرّب زر «التالي» على المقود."</string>
     <string name="steering_restore_unavailable">"شغّل الراديو ثم حاول مرة أخرى."</string>
     <string name="steering_automatic_hint">"تعمل أزرار المقود عادةً تلقائيًا عبر عناصر التحكم في الوسائط في Android. في جهاز Junsun V7 الذي اختبرناه تعمل دون خدمة تسهيل الاستخدام هذه. فعّلها فقط إذا لم تعمل الأزرار على جهازك."</string>
-    <string name="steering_test_buttons">"اختبار الأزرار"</string>
+    <string name="steering_test_buttons">"اختبار أزرار المقود"</string>
+    <string name="help_access_hint">افتح المساعدة إذا لم تتبدل المحطات عند الضغط على أزرار المقود.</string>
+    <string name="help_seek_hint">اختر البحث عن الترددات أو التنقل بين المحطات في القائمة.</string>
+    <string name="help_test_hint">تحقق من استجابة تطبيق ‎Radio+‎ لزرّي «التالي» و«السابق» على المقود.</string>
+    <string name="help_test_active_hint">الاختبار جارٍ. يمكنك حفظ النتيجة في سجل التشخيص.</string>
+    <string name="help_device_hint">تحقق مما إذا كان تطبيق ‎Radio+‎ قد تعرّف على تطبيق الراديو الأصلي.</string>
+    <string name="help_export_hint">احفظ بيانات الراديو ونتائج الاختبار إن وجدت في ملف نصي.</string>
     <string name="steering_test_title">"اختبار أزرار المقود"</string>
     <string name="steering_test_instructions">"اركن السيارة أولًا. ابدأ الاختبار لمدة 30 ثانية، ثم اضغط على زرّي التالي والسابق على المقود. لا تظهر سوى رموز الأزرار والحالة التقنية، ولا تُحفظ أو تُرفع أي ملفات. التقط صورة للنتيجة."</string>
     <string name="steering_test_start">"اختبار البدء (30 s)"</string>

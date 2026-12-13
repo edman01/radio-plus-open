@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"Hiniling ang kontrol. Subukan ang pindutang Susunod sa manibela."</string>
     <string name="steering_restore_unavailable">"Paandarin ang radyo at subukang muli."</string>
     <string name="steering_automatic_hint">"Karaniwang gumagana ang mga pindutan sa manibela sa pamamagitan ng mga kontrol ng media ng Android. Sa Junsun V7 na sinubukan, gumana ang mga ito kahit walang serbisyo ng Accessibility. I-on lang ang opsyonal na serbisyong ito kung hindi gumagana ang mga pindutan sa iyong radyo."</string>
-    <string name="steering_test_buttons">"Subukan ang mga pindutan"</string>
+    <string name="steering_test_buttons">"Subukan ang mga pindutan sa manibela"</string>
+    <string name="help_access_hint">Buksan ang tulong kung hindi makapagpalit ng istasyon gamit ang mga pindutan sa manibela.</string>
+    <string name="help_seek_hint">Piliin kung maghahanap ng frequency o maglilibot sa listahan ng mga istasyon.</string>
+    <string name="help_test_hint">Tingnan kung natutukoy ng Radio+ ang pagpindot sa Susunod at Nakaraan sa manibela.</string>
+    <string name="help_test_active_hint">Isinasagawa ang pagsubok. Maaari mong i-save ang resulta sa log ng pagsusuri.</string>
+    <string name="help_device_hint">Tingnan kung nakilala ng Radio+ ang orihinal na radio app.</string>
+    <string name="help_export_hint">I-save sa text file ang impormasyon ng radyo at mga resulta ng pagsubok kung mayroon.</string>
     <string name="steering_test_title">"Pagsubok ng mga pindutan sa manibela"</string>
     <string name="steering_test_instructions">"Iparada muna ang sasakyan. Simulan ang 30 segundong pagsubok, saka pindutin ang Susunod at Nakaraan sa manibela. Mga code ng pindutan at teknikal na kalagayan lang ang makikita. Walang file na ise-save o ia-upload. Kunan ng litrato ang resulta."</string>
     <string name="steering_test_start">"Simulan ang pagsubok (30 s)"</string>

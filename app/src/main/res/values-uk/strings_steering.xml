@@ -12,7 +12,13 @@
     <string name="steering_restore_requested">"Запит на керування надіслано. Натисніть на кермі кнопку переходу до наступної станції."</string>
     <string name="steering_restore_unavailable">"Увімкніть відтворення радіо та повторіть спробу."</string>
     <string name="steering_automatic_hint">"Зазвичай кнопки на кермі працюють автоматично завдяки засобам керування медіа в Android. На перевіреній магнітолі Junsun V7 вони працюють і без цієї служби спеціальних можливостей. Увімкніть цю додаткову службу, лише якщо кнопки на вашій магнітолі не працюють."</string>
-    <string name="steering_test_buttons">"Перевірити кнопки"</string>
+    <string name="steering_test_buttons">"Перевірити кнопки на кермі"</string>
+    <string name="help_access_hint">Відкрийте довідку, якщо кнопки на кермі не перемикають станції.</string>
+    <string name="help_seek_hint">Виберіть пошук частот або перегляд списку станцій.</string>
+    <string name="help_test_hint">Перевірте, чи реагує Radio+ на кнопки «Далі» й «Назад» на кермі.</string>
+    <string name="help_test_active_hint">Триває тест. Результат можна зберегти в журналі діагностики.</string>
+    <string name="help_device_hint">Перевірте, чи розпізнано в Radio+ штатний радіозастосунок.</string>
+    <string name="help_export_hint">Збережіть дані радіо та наявні результати тесту в текстовому файлі.</string>
     <string name="steering_test_title">"Перевірка кнопок на кермі"</string>
     <string name="steering_test_instructions">"Спершу припаркуйте авто. Запустіть тест на 30 с і натисніть на кермі кнопки переходу до наступної та попередньої станцій. Тут показано лише коди кнопок і технічний стан. Файли не зберігаються й не надсилаються. Сфотографуйте результат."</string>
     <string name="steering_test_start">"Почати (30 с)"</string>

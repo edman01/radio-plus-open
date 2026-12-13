@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"Поискан е контрол. Опитайте бутона „Следваща“ на волана."</string>
     <string name="steering_restore_unavailable">"Стартирайте възпроизвеждането на радиото и опитайте отново."</string>
     <string name="steering_automatic_hint">"Бутоните на волана обикновено работят автоматично чрез управлението на мултимедията в Android. При тествания Junsun V7 работят без тази услуга за достъпност. Активирайте я само ако бутоните не работят."</string>
-    <string name="steering_test_buttons">"Тествайте бутоните"</string>
+    <string name="steering_test_buttons">"Тест на бутоните на волана"</string>
+    <string name="help_access_hint">Отворете помощта, ако бутоните на волана не сменят станциите.</string>
+    <string name="help_seek_hint">Изберете търсене на честоти или преглед на списъка със станции.</string>
+    <string name="help_test_hint">Проверете дали Radio+ разпознава бутоните „Напред“ и „Назад“ на волана.</string>
+    <string name="help_test_active_hint">Тестът е в ход. Можете да запазите резултата в диагностичния дневник.</string>
+    <string name="help_device_hint">Проверете дали Radio+ разпозна фабричното приложение за радио.</string>
+    <string name="help_export_hint">Запазете данните за радиото и наличните резултати от теста в текстов файл.</string>
     <string name="steering_test_title">"Тест на бутоните на волана"</string>
     <string name="steering_test_instructions">"За да започнете теста, първо паркирайте. Стартирайте 30-секундния тест и натиснете двата бутона на волана за смяна на станцията. Показват се само кодовете на бутоните и техническото състояние. Не се записват или изпращат файлове. Снимайте резултата."</string>
     <string name="steering_test_start">"Стартиране на теста (30 s)"</string>

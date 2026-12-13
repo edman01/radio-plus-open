@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"Paprašyta valdymo teisių. Išbandykite vairo mygtuką „Kita“."</string>
     <string name="steering_restore_unavailable">"Pradėkite radijo atkūrimą ir bandykite dar kartą."</string>
     <string name="steering_automatic_hint">"Vairo mygtukai paprastai veikia automatiškai su „Android“ medijos valdikliais. Išbandytame „Junsun V7“ jie dirba be šios prieinamumo paslaugos. Įjunkite šią pasirinktinę paslaugą tik tuo atveju, jei mygtukai neveikia jūsų prietaise."</string>
-    <string name="steering_test_buttons">"Išbandykite mygtukus"</string>
+    <string name="steering_test_buttons">"Išbandyti vairo mygtukus"</string>
+    <string name="help_access_hint">Atverkite pagalbą, jei vairo mygtukai neperjungia stočių.</string>
+    <string name="help_seek_hint">Pasirinkite dažnių paiešką arba stočių sąrašo naršymą.</string>
+    <string name="help_test_hint">Patikrinkite, ar „Radio+“ aptinka vairo mygtukų „Kita“ ir „Ankstesnė“ paspaudimus.</string>
+    <string name="help_test_active_hint">Vyksta bandymas. Rezultatą galite išsaugoti diagnostikos žurnale.</string>
+    <string name="help_device_hint">Patikrinkite, ar „Radio+“ atpažino gamyklinę radijo programėlę.</string>
+    <string name="help_export_hint">Išsaugokite radijo duomenis ir turimus bandymo rezultatus tekstiniame faile.</string>
     <string name="steering_test_title">"Vairo mygtukų patikra"</string>
     <string name="steering_test_instructions">"Pirmiausia pastatykite automobilį. Pradėkite 30 sekundžių bandymą ir paspauskite ant vairo esančius kitos ir ankstesnės stoties mygtukus. Rodomi tik mygtukų kodai ir techninė būsena. Failai neišsaugomi ir nesiunčiami. Nufotografuokite rezultatą."</string>
     <string name="steering_test_start">"Pradėti testą (30 s)"</string>

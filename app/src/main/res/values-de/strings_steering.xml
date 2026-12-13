@@ -12,7 +12,13 @@
     <string name="steering_restore_requested">Lenkradsteuerung angefordert. Teste die Weiter-Taste am Lenkrad.</string>
     <string name="steering_restore_unavailable">Starte die Radiowiedergabe und versuche es erneut.</string>
     <string name="steering_automatic_hint">"Lenkradtasten funktionieren normalerweise automatisch über die Android-Mediensteuerung. Auf dem getesteten Junsun V7 funktionieren sie ohne diesen Bedienungshilfendienst. Aktivieren Sie den optionalen Dienst nur, wenn die Tasten auf Ihrem Autoradio nicht funktionieren."</string>
-    <string name="steering_test_buttons">"Tasten testen"</string>
+    <string name="steering_test_buttons">"Lenkradtasten testen"</string>
+    <string name="help_access_hint">Hilfe, wenn die Lenkradtasten den Sender nicht wechseln.</string>
+    <string name="help_seek_hint">Zwischen Sendersuchlauf und Senderliste wählen.</string>
+    <string name="help_test_hint">Prüfen, ob Radio+ die Lenkradtasten „Weiter“ und „Zurück“ erkennt.</string>
+    <string name="help_test_active_hint">Der Test läuft. Das Ergebnis lässt sich im Diagnoseprotokoll speichern.</string>
+    <string name="help_device_hint">Prüfen, ob Radio+ die vorinstallierte Radio-App erkannt hat.</string>
+    <string name="help_export_hint">Radiodaten und vorhandene Testergebnisse als Textdatei speichern.</string>
     <string name="steering_test_title">"Lenkradtastentest"</string>
     <string name="steering_test_instructions">"Parken Sie zuerst. Starten Sie den 30-Sekunden-Test und drücken Sie am Lenkrad die Tasten für den nächsten und vorherigen Sender. Hier erscheinen nur Tastencodes und der technische Status; es werden keine Dateien gespeichert oder hochgeladen. Fotografieren Sie das Ergebnis."</string>
     <string name="steering_test_start">"30 s starten"</string>

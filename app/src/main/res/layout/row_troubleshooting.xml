@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground">
+    <View
+        android:id="@+id/help_divider" android:layout_width="match_parent" android:layout_height="1dp"
+        android:layout_marginStart="56dp" android:layout_marginEnd="10dp" android:background="#2A3A4B" />
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:id="@+id/help_content" android:gravity="center_vertical" android:baselineAligned="false"
+        android:minHeight="76dp"
+        android:paddingStart="12dp" android:paddingEnd="10dp" android:paddingVertical="5dp">
+        <ImageView
+            android:id="@android:id/icon" android:layout_width="26dp" android:layout_height="26dp"
+            android:importantForAccessibility="no" />
+        <LinearLayout
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:orientation="vertical" android:layout_marginStart="18dp" android:layout_marginEnd="10dp">
+            <TextView
+                android:id="@android:id/text1" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium" android:textSize="20sp" android:textColor="#F0F3F7" />
+            <TextView
+                android:id="@android:id/text2" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:textSize="15sp" android:textColor="#ADBED0" />
+        </LinearLayout>
+        <ImageView
+            android:id="@+id/help_chevron" android:layout_width="20dp" android:layout_height="20dp"
+            android:src="@drawable/simple_chevron" android:tint="#ADBED0" android:importantForAccessibility="no" />
+    </LinearLayout>
+</LinearLayout>

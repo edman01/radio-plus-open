@@ -255,6 +255,58 @@ public final class LanguageLayoutTest {
         assertTrue(failures.toString(), failures.isEmpty());
     }
 
+    @Test public void troubleshootingFitsEveryLanguageWithLargeText() {
+        assumeTrue(BuildConfig.DEBUG && "ranchu".equals(android.os.Build.HARDWARE));
+        Context context = instrumentation.getTargetContext();
+        String previous = AppLanguage.selection(context);
+        DisplayPreferences.Level text = DisplayPreferences.Level.TEXT;
+        int previousSize = text.selected(context);
+        List<String> failures = new ArrayList<>();
+        try {
+            text.set(context, text.labels(context).length - 1);
+            for (String code : AppLanguage.codes()) {
+                AppLanguage.set(context, code);
+                Activity activity = instrumentation.startActivitySync(new Intent(context, MainActivity.class)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        .putExtra("preview", true));
+                try {
+                    instrumentation.runOnMainSync(() -> {
+                        assertEquals(code, activity.getResources().getConfiguration().getLocales().get(0).toLanguageTag());
+                        View viewport = activity.findViewById(android.R.id.content);
+                        for (int hint : new int[]{R.string.help_access_hint, R.string.help_restore,
+                                R.string.help_seek_hint, R.string.backend_feature_unverified}) {
+                            Dialog dialog = new TroubleshootingDialog(activity, () -> hint,
+                                    () -> {}, () -> {}, () -> {}, () -> {});
+                            View root = dialog.getWindow().getDecorView();
+                            int width = dialog.getWindow().getAttributes().width;
+                            int height = viewport.getHeight();
+                            root.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                                    View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.AT_MOST));
+                            root.layout(0, 0, width, root.getMeasuredHeight());
+                            checkLabels(root, code, failures);
+                            ViewGroup rows = dialog.findViewById(R.id.help_actions);
+                            int min = Math.round(48 * activity.getResources().getDisplayMetrics().density);
+                            assertTrue(code, ((View) rows.getParent()).getHeight() >= min);
+                            for (int i = 0; i < rows.getChildCount(); i++) {
+                                View row = rows.getChildAt(i);
+                                assertTrue(code, row.getHeight() >= min && row.isFocusable() && row.isClickable());
+                                assertFalse(code, ((TextView) row.findViewById(android.R.id.text2)).getText().toString().isEmpty());
+                            }
+                        }
+                    });
+                } finally {
+                    instrumentation.runOnMainSync(activity::finish);
+                }
+            }
+        } finally {
+            text.set(context, previousSize);
+            AppLanguage.set(context, previous);
+            // Instrumentation may exit before the last asynchronous preference writes finish.
+            assertTrue(context.getSharedPreferences("radio_plus_ui", Context.MODE_PRIVATE).edit().commit());
+        }
+        assertTrue(failures.toString(), failures.isEmpty());
+    }
+
     private void checkDialogText(Dialog dialog, String code, List<String> failures) {
         android.view.Window window = dialog.getWindow();
         View root = window.getDecorView();

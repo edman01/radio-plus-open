@@ -12,7 +12,13 @@
     <string name="steering_restore_requested">Stuurwielbediening aangevraagd. Probeer Volgende op het stuur.</string>
     <string name="steering_restore_unavailable">Start de radio en probeer het opnieuw.</string>
     <string name="steering_automatic_hint">"Stuurwielknoppen werken meestal automatisch via de mediabediening van Android. Op de geteste Junsun V7 werken ze zonder deze toegankelijkheidsservice. Schakel de optionele service alleen in als de knoppen op je autoradio niet werken."</string>
-    <string name="steering_test_buttons">"Knoppen testen"</string>
+    <string name="steering_test_buttons">"Stuurknoppen testen"</string>
+    <string name="help_access_hint">Open de hulp als je met de stuurknoppen niet van zender kunt wisselen.</string>
+    <string name="help_seek_hint">Kies tussen frequenties zoeken en door de zenderlijst bladeren.</string>
+    <string name="help_test_hint">Controleer of Radio+ de stuurknoppen Volgende en Vorige herkent.</string>
+    <string name="help_test_active_hint">De test loopt. Je kunt het resultaat opslaan in het diagnoselogboek.</string>
+    <string name="help_device_hint">Controleer of Radio+ de oorspronkelijke radio-app heeft herkend.</string>
+    <string name="help_export_hint">Sla de radiogegevens en eventuele testresultaten op in een tekstbestand.</string>
     <string name="steering_test_title">"Test van stuurwielknoppen"</string>
     <string name="steering_test_instructions">"Parkeer eerst. Start de test van 30 seconden en druk op de knoppen voor volgende en vorige op het stuur. Hier verschijnen alleen knopcodes en technische status; er worden geen bestanden opgeslagen of verstuurd. Maak een foto van het resultaat."</string>
     <string name="steering_test_start">"Start 30 s"</string>

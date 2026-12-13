@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"Kontrol telah diminta. Coba tombol Berikutnya di kemudi."</string>
     <string name="steering_restore_unavailable">"Mulai pemutaran radio, lalu coba lagi."</string>
     <string name="steering_automatic_hint">"Tombol steering wheel biasanya bekerja secara otomatis dengan kontrol media Android. Pada Junsun V7 yang diuji, mereka bekerja tanpa layanan aksesibilitas ini. Aktifkan layanan pilihan ini hanya jika tombol tidak bekerja pada divais Anda."</string>
-    <string name="steering_test_buttons">"Uji tombolnya"</string>
+    <string name="steering_test_buttons">"Uji tombol setir"</string>
+    <string name="help_access_hint">Buka bantuan jika tombol setir tidak dapat mengganti stasiun.</string>
+    <string name="help_seek_hint">Pilih pencarian frekuensi atau penelusuran daftar stasiun.</string>
+    <string name="help_test_hint">Periksa apakah Radio+ mendeteksi tombol Berikutnya dan Sebelumnya di setir.</string>
+    <string name="help_test_active_hint">Pengujian berlangsung. Anda dapat menyimpan hasilnya di log diagnostik.</string>
+    <string name="help_device_hint">Periksa apakah Radio+ mengenali aplikasi radio bawaan.</string>
+    <string name="help_export_hint">Simpan data radio dan hasil uji yang tersedia dalam file teks.</string>
     <string name="steering_test_title">"Uji tombol kemudi"</string>
     <string name="steering_test_instructions">"Parkirkan mobil terlebih dahulu. Mulai tes 30 detik lalu tekan tombol berikutnya dan sebelumnya di kemudi. Hanya kode tombol dan status teknis yang ditampilkan. Tidak ada file yang disimpan atau diunggah. Foto hasilnya."</string>
     <string name="steering_test_start">"Mulai uji (30 s)"</string>

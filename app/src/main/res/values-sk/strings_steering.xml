@@ -12,7 +12,13 @@
     <string name="steering_restore_requested">"Žiadosť o ovládanie bola odoslaná. Skúste stlačiť Ďalej na volante."</string>
     <string name="steering_restore_unavailable">"Spustite prehrávanie rádia a skúste to znova."</string>
     <string name="steering_automatic_hint">"Tlačidlá na volante zvyčajne fungujú automaticky vďaka ovládaniu médií v Androide. Na testovanom rádiu Junsun V7 fungujú aj bez tejto služby prístupnosti. Túto voliteľnú službu zapnite, len ak tlačidlá na vašom autorádiu nefungujú."</string>
-    <string name="steering_test_buttons">"Otestovať tlačidlá"</string>
+    <string name="steering_test_buttons">"Vyskúšať tlačidlá na volante"</string>
+    <string name="help_access_hint">Ak tlačidlá na volante neprepínajú stanice, otvorte pomocníka.</string>
+    <string name="help_seek_hint">Vyberte vyhľadávanie frekvencií alebo prechádzanie zoznamu staníc.</string>
+    <string name="help_test_hint">Overte, či Radio+ rozpozná tlačidlá Ďalšia a Predchádzajúca na volante.</string>
+    <string name="help_test_active_hint">Prebieha test. Výsledok môžete uložiť do diagnostického denníka.</string>
+    <string name="help_device_hint">Overte, či Radio+ rozpoznalo pôvodnú aplikáciu rádia.</string>
+    <string name="help_export_hint">Uložte údaje o rádiu a prípadné výsledky testu do textového súboru.</string>
     <string name="steering_test_title">"Test tlačidiel na volante"</string>
     <string name="steering_test_instructions">"Najprv zaparkujte. Spustite 30-sekundový test a na volante stlačte Ďalej a Späť. Zobrazia sa iba kódy tlačidiel a technický stav. Žiadne súbory sa neukladajú ani neodosielajú. Výsledok odfoťte."</string>
     <string name="steering_test_start">"Spustiť (30 s)"</string>

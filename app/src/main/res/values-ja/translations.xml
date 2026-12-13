@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"制御をリクエストしました。ステアリングの「次へ」ボタンを試してください。"</string>
     <string name="steering_restore_unavailable">"ラジオを再生し、もう一度試してください。"</string>
     <string name="steering_automatic_hint">"ステアリングスイッチは通常、Android のメディア操作で自動的に動作します。テストした Junsun V7 ではこのユーザー補助サービスは不要でした。ボタンが動作しない場合にのみ有効にしてください。"</string>
-    <string name="steering_test_buttons">"ボタンをテスト"</string>
+    <string name="steering_test_buttons">"ステアリングスイッチのテスト"</string>
+    <string name="help_access_hint">ハンドルのボタンで選局できないときの対処方法を確認します。</string>
+    <string name="help_seek_hint">周波数の自動選局と放送局リストの切り替えから選びます。</string>
+    <string name="help_test_hint">ハンドルの「次へ」「前へ」を押したときに Radio+ が反応するか確認します。</string>
+    <string name="help_test_active_hint">テスト中です。結果は診断ログに保存できます。</string>
+    <string name="help_device_hint">Radio+ が純正ラジオアプリを認識したか確認します。</string>
+    <string name="help_export_hint">ラジオの情報とテスト結果（ある場合）をテキストファイルに保存します。</string>
     <string name="steering_test_title">"ハンドルボタンテスト"</string>
     <string name="steering_test_instructions">"先に車を駐車してください。 30 秒間のテストを開始し、ステアリングの次と前のボタンを押します。ボタンコードと技術的な状態のみが表示されます。ファイルの保存や送信は行いません。結果を撮影してください。"</string>
     <string name="steering_test_start">"テストを開始 (30 s)"</string>

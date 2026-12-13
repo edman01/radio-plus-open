@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"Der er anmodet om kontrol. Prøv knappen Næste på rattet."</string>
     <string name="steering_restore_unavailable">"Start radioafspilning, og prøv derefter igen."</string>
     <string name="steering_automatic_hint">"Ratknapperne fungerer normalt automatisk med Android-mediekontrolelementer. På den testede Junsun V7 arbejder de uden denne tilgængelighedstjeneste. Aktiver kun denne valgfrie tjeneste, hvis knapperne ikke fungerer på din enhed."</string>
-    <string name="steering_test_buttons">"Test knapperne"</string>
+    <string name="steering_test_buttons">"Test ratknapperne"</string>
+    <string name="help_access_hint">Åbn hjælpen, hvis ratknapperne ikke skifter station.</string>
+    <string name="help_seek_hint">Vælg mellem frekvenssøgning og at bladre i stationslisten.</string>
+    <string name="help_test_hint">Se, om Radio+ registrerer Næste og Forrige på rattet.</string>
+    <string name="help_test_active_hint">Testen er i gang. Du kan gemme resultatet i diagnosticeringsloggen.</string>
+    <string name="help_device_hint">Se, om Radio+ genkendte den fabriksinstallerede radioapp.</string>
+    <string name="help_export_hint">Gem radiooplysninger og eventuelle testresultater i en tekstfil.</string>
     <string name="steering_test_title">"Test af ratknapper"</string>
     <string name="steering_test_instructions">"Parkér bilen først. Start testen på 30 sekunder, og tryk på Næste og Forrige på rattet. Kun knapkoder og teknisk status vises. Ingen filer gemmes eller uploades. Tag et billede af resultatet."</string>
     <string name="steering_test_start">"Start test (30 s)"</string>

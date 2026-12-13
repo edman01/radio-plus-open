@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"Đã yêu cầu quyền điều khiển. Hãy thử nút Tiếp theo trên vô lăng."</string>
     <string name="steering_restore_unavailable">"Bắt đầu phát radio, rồi thử lại."</string>
     <string name="steering_automatic_hint">"Nút trên vô lăng thường hoạt động tự động qua bộ điều khiển đa phương tiện của Android. Trên Junsun V7 đã thử nghiệm, các nút hoạt động mà không cần dịch vụ hỗ trợ tiếp cận này. Chỉ bật dịch vụ nếu các nút không hoạt động."</string>
-    <string name="steering_test_buttons">"Kiểm tra các nút"</string>
+    <string name="steering_test_buttons">"Kiểm tra nút trên vô lăng"</string>
+    <string name="help_access_hint">Mở hướng dẫn nếu các nút trên vô lăng không chuyển được đài.</string>
+    <string name="help_seek_hint">Chọn dò tần số hoặc duyệt danh sách đài.</string>
+    <string name="help_test_hint">Kiểm tra xem Radio+ có nhận được tín hiệu từ nút Tiếp theo và Trước đó trên vô lăng không.</string>
+    <string name="help_test_active_hint">Đang kiểm tra. Bạn có thể lưu kết quả vào nhật ký chẩn đoán.</string>
+    <string name="help_device_hint">Kiểm tra xem Radio+ có nhận ra ứng dụng radio gốc không.</string>
+    <string name="help_export_hint">Lưu thông tin radio và kết quả kiểm tra (nếu có) vào tệp văn bản.</string>
     <string name="steering_test_title">"Kiểm tra nút trên vô lăng"</string>
     <string name="steering_test_instructions">"Hãy đỗ xe trước. Bắt đầu kiểm tra trong 30 giây rồi nhấn nút tiếp theo và trước đó trên vô lăng. Chỉ mã nút và trạng thái kỹ thuật được hiển thị. Không có tệp nào được lưu hoặc tải lên. Hãy chụp ảnh kết quả."</string>
     <string name="steering_test_start">"Bắt đầu thử nghiệm (30 s)"</string>

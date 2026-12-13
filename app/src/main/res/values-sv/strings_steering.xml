@@ -12,7 +12,13 @@
     <string name="steering_restore_requested">Rattstyrning har begärts. Prova Nästa på ratten.</string>
     <string name="steering_restore_unavailable">Starta radiouppspelningen och försök igen.</string>
     <string name="steering_automatic_hint">"Rattknapparna fungerar vanligtvis automatiskt via Androids mediekontroller. På den testade Junsun V7 fungerar de utan den här tillgänglighetstjänsten. Aktivera den valfria tjänsten endast om knapparna inte fungerar på din bilstereo."</string>
-    <string name="steering_test_buttons">"Testa knappar"</string>
+    <string name="steering_test_buttons">"Testa rattknapparna"</string>
+    <string name="help_access_hint">Öppna hjälpen om du inte kan byta station med rattknapparna.</string>
+    <string name="help_seek_hint">Välj om knapparna ska söka en frekvens eller byta station i listan.</string>
+    <string name="help_test_hint">Se om Radio+ känner av Nästa och Föregående på ratten.</string>
+    <string name="help_test_active_hint">Testet pågår. Du kan spara resultatet i felsökningsloggen.</string>
+    <string name="help_device_hint">Kontrollera om Radio+ kände igen den förinstallerade radioappen.</string>
+    <string name="help_export_hint">Spara radiouppgifter och eventuella testresultat i en textfil.</string>
     <string name="steering_test_title">"Test av rattknappar"</string>
     <string name="steering_test_instructions">"Parkera först. Starta testet på 30 sekunder och tryck på nästa och föregående på ratten. Här visas bara knappkoder och teknisk status; inga filer sparas eller skickas. Ta ett foto av resultatet."</string>
     <string name="steering_test_start">"Starta 30 s"</string>

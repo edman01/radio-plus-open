@@ -162,19 +162,29 @@ public final class AboutAppUiTest {
         clickAboutButton(AlertDialog.BUTTON_NEGATIVE);
         RadioSettingsDialog settings = (RadioSettingsDialog) field(MainActivity.class, "settingsDialog", activity);
         assertNull(settings.findViewById(R.id.settings_af));
+        assertNotNull(findText(settings.findViewById(R.id.settings_help), activity.getString(R.string.help_hint)));
         clickSettingsAction(settings, R.id.settings_help);
+        TroubleshootingDialog help = helpMenu();
         instrumentation.runOnMainSync(() -> {
-            for (View root : WindowInspector.getGlobalWindowViews()) {
-                if (findText(root, activity.getString(R.string.help_device)) == null) continue;
-                assertNotNull(findText(root, activity.getString(R.string.steering_test_title)));
-                assertEquals(BuildConfig.REGLINK_STOCK_ASSISTED,
-                        findText(root, activity.getString(R.string.support_log_export)) != null);
-                assertNull(findText(root, activity.getString(R.string.steering_restore_route)));
-                return;
-            }
-            fail("Help must offer radio details and a single button test");
+            ViewGroup rows = help.findViewById(R.id.help_actions);
+            assertEquals(BuildConfig.REGLINK_STOCK_ASSISTED ? 4 : 3, rows.getChildCount());
+            assertEquals(R.id.settings_steering, rows.getChildAt(0).getId());
+            assertNotNull(findText(rows.getChildAt(0), activity.getString(R.string.help_access_hint)));
+            assertNotNull(findText(rows.getChildAt(1), activity.getString(R.string.steering_test_buttons)));
+            assertNotNull(findText(rows.getChildAt(1), activity.getString(R.string.help_test_hint)));
+            assertNotNull(findText(rows.getChildAt(2), activity.getString(R.string.help_device)));
+            assertNotNull(findText(rows.getChildAt(2), activity.getString(R.string.help_device_hint)));
+            assertEquals(BuildConfig.REGLINK_STOCK_ASSISTED,
+                    findText(rows, activity.getString(R.string.help_export_hint)) != null);
+            assertEquals(BuildConfig.REGLINK_STOCK_ASSISTED,
+                    findText(rows, activity.getString(R.string.support_log_export)) != null);
+            assertNull(findText(rows, activity.getString(R.string.steering_restore_route)));
+            assertTrue(help.findViewById(R.id.help_device).performClick());
         });
+        instrumentation.waitForIdleSync();
         clickChildBack();
+        assertSame(help, helpMenu());
+        clickHelpBack(help);
         instrumentation.runOnMainSync(() -> {
             findText(settings.getWindow().getDecorView(), activity.getString(R.string.settings_radio)).performClick();
             settings.updateAf(true, false, false);
@@ -182,6 +192,65 @@ public final class AboutAppUiTest {
             assertNull(settings.findViewById(R.id.settings_help));
         });
         assertNoPlayback();
+    }
+
+    @Test public void troubleshootingOpensOriginalTestWithoutStartingCapture() {
+        assumeTrue(android.os.Build.VERSION.SDK_INT >= 29);
+        openAboutThroughSettings();
+        clickAboutButton(AlertDialog.BUTTON_NEGATIVE);
+        RadioSettingsDialog settings = (RadioSettingsDialog) field(MainActivity.class, "settingsDialog", activity);
+        clickSettingsAction(settings, R.id.settings_help);
+        TroubleshootingDialog help = helpMenu();
+        instrumentation.runOnMainSync(() -> assertTrue(help.findViewById(R.id.help_test).performClick()));
+        instrumentation.waitForIdleSync();
+        assertFalse(help.isShowing());
+        assertFalse(WheelFieldTrace.INSTANCE.active());
+        assertFalse(SteeringDiagnosticTrace.get().isRecording());
+        instrumentation.runOnMainSync(() -> {
+            int label = BuildConfig.REGLINK_STOCK_ASSISTED
+                    ? R.string.wheel_field_help : R.string.steering_test_instructions;
+            for (View root : WindowInspector.getGlobalWindowViews()) {
+                if (findText(root, activity.getString(label)) != null) return;
+            }
+            fail("Expected the existing test instructions for this build");
+        });
+        instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
+        instrumentation.waitForIdleSync();
+        assertTrue(settings.isShowing());
+        assertNotNull(settings.findViewById(R.id.settings_help));
+        assertNoPlayback();
+    }
+
+    @Test public void troubleshootingShowsStopOnlyDuringAnActiveFieldTest() {
+        assumeTrue(BuildConfig.REGLINK_STOCK_ASSISTED && android.os.Build.VERSION.SDK_INT >= 29);
+        openAboutThroughSettings();
+        clickAboutButton(AlertDialog.BUTTON_NEGATIVE);
+        RadioSettingsDialog settings = (RadioSettingsDialog) field(MainActivity.class, "settingsDialog", activity);
+        WheelFieldTrace trace = WheelFieldTrace.INSTANCE;
+        assumeTrue(trace.report().isEmpty());
+        trace.begin(android.os.SystemClock.uptimeMillis());
+        try {
+            clickSettingsAction(settings, R.id.settings_help);
+            TroubleshootingDialog help = helpMenu();
+            instrumentation.runOnMainSync(() -> {
+                View row = help.findViewById(R.id.help_test);
+                assertNotNull(findText(row, activity.getString(R.string.wheel_field_stop)));
+                assertNotNull(findText(row, activity.getString(R.string.help_test_active_hint)));
+                assertTrue(row.performClick());
+            });
+            instrumentation.waitForIdleSync();
+            assertFalse(trace.active());
+            assertFalse(help.isShowing());
+            assertTrue(settings.isShowing());
+            clickSettingsAction(settings, R.id.settings_help);
+            TroubleshootingDialog reopened = helpMenu();
+            instrumentation.runOnMainSync(() -> assertNotNull(findText(reopened.findViewById(R.id.help_test),
+                    activity.getString(R.string.steering_test_buttons))));
+            clickHelpBack(reopened);
+            assertNoPlayback();
+        } finally {
+            trace.stop();
+        }
     }
 
     @Test public void unsupportedScanIsHiddenButTsManualTuningRemainsReachable() throws Exception {
@@ -1072,24 +1141,19 @@ public final class AboutAppUiTest {
             instrumentation.waitForIdleSync();
             clickSettingsAction(settings, id);
             if (id == R.id.settings_help) {
+                TroubleshootingDialog help = helpMenu();
                 instrumentation.runOnMainSync(() -> {
-                    for (View root : WindowInspector.getGlobalWindowViews()) {
-                        TextView text = findText(root, activity.getString(R.string.settings_steering));
-                        if (text == null) continue;
-                        android.view.ViewParent ancestor = text.getParent();
-                        while (ancestor != null && !(ancestor instanceof android.widget.ListView)) ancestor = ancestor.getParent();
-                        if (!(ancestor instanceof android.widget.ListView)) continue;
-                        android.widget.ListView list = (android.widget.ListView) ancestor;
-                        assertEquals(activity.getString(R.string.settings_steering), list.getItemAtPosition(0));
-                        list.performItemClick(list.getChildAt(0), 0, list.getItemIdAtPosition(0));
-                        return;
-                    }
-                    fail("Missing Troubleshooting menu");
+                    View row = help.findViewById(R.id.settings_steering);
+                    assertNotNull(findText(row, activity.getString(R.string.settings_steering)));
+                    assertTrue(row.performClick());
                 });
                 instrumentation.waitForIdleSync();
                 clickChildBack();
+                assertSame(help, helpMenu());
+                clickHelpBack(help);
+            } else {
+                clickChildBack();
             }
-            clickChildBack();
             assertTrue("Child Back returns to settings", settings.isShowing());
             assertNotNull("Back preserves the category that opened the dialog",
                     settings.findViewById(id == R.id.settings_text_size ? R.id.settings_theme : R.id.settings_language));
@@ -1143,6 +1207,28 @@ public final class AboutAppUiTest {
             assertTrue(action.performClick());
         });
         instrumentation.waitForIdleSync();
+    }
+
+    private TroubleshootingDialog helpMenu() {
+        TroubleshootingDialog help = (TroubleshootingDialog) field(MainActivity.class, "helpDialog", activity);
+        assertNotNull(help);
+        assertTrue(help.isShowing());
+        return help;
+    }
+
+    private void clickHelpBack(TroubleshootingDialog help) {
+        instrumentation.runOnMainSync(() -> {
+            View back = help.findViewById(R.id.help_back);
+            assertEquals(activity.getString(R.string.settings_navigate_back), back.getContentDescription());
+            Rect bounds = new Rect();
+            assertTrue(back.getGlobalVisibleRect(bounds));
+            int min = Math.round(48 * activity.getResources().getDisplayMetrics().density);
+            assertTrue(bounds.width() >= min && bounds.height() >= min);
+            assertTrue(back.performClick());
+        });
+        instrumentation.waitForIdleSync();
+        assertFalse(help.isShowing());
+        assertNull(field(MainActivity.class, "helpDialog", activity));
     }
 
     private void clickChildBack() {

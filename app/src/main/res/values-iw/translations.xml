@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"נשלחה בקשת שליטה. נסו את הלחצן ״הבא״ בהגה."</string>
     <string name="steering_restore_unavailable">"יש להפעיל את הרדיו ולנסות שוב."</string>
     <string name="steering_automatic_hint">"לחצני ההגה פועלים בדרך כלל באופן אוטומטי דרך בקרי המדיה של Android. במכשיר Junsun V7 שנבדק הם פעלו ללא שירות נגישות זה. יש להפעיל אותו רק אם הלחצנים אינם פועלים."</string>
-    <string name="steering_test_buttons">"בדוק את הכפתורים"</string>
+    <string name="steering_test_buttons">"בדיקת לחצני ההגה"</string>
+    <string name="help_access_hint">פתחו את העזרה אם לחצני ההגה לא מעבירים בין תחנות.</string>
+    <string name="help_seek_hint">בחירה בין חיפוש תדרים לדפדוף ברשימת התחנות.</string>
+    <string name="help_test_hint">בדקו אם ‎Radio+‎ מזהה לחיצות על הלחצנים ״הבא״ ו״הקודם״ בהגה.</string>
+    <string name="help_test_active_hint">הבדיקה מתבצעת. אפשר לשמור את התוצאה ביומן האבחון.</string>
+    <string name="help_device_hint">בדקו אם ‎Radio+‎ זיהה את אפליקציית הרדיו המקורית.</string>
+    <string name="help_export_hint">שמרו את נתוני הרדיו ואת תוצאות הבדיקה, אם ישנן, בקובץ טקסט.</string>
     <string name="steering_test_title">"בדיקת לחצני ההגה"</string>
     <string name="steering_test_instructions">"תחילה יש להחנות את הרכב. יש להתחיל בדיקה של 30 שניות וללחוץ על לחצני התחנה הבאה והקודמת בהגה. מוצגים רק קודי הלחצנים והמצב הטכני. אין שמירה או העלאה של קבצים. יש לצלם את התוצאה."</string>
     <string name="steering_test_start">"התחל בדיקה (30 s)"</string>

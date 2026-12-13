@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"U kërkua kontrolli. Provo butonin «Përpara» në timon."</string>
     <string name="steering_restore_unavailable">"Fillo të luash radion, pastaj provo përsëri."</string>
     <string name="steering_automatic_hint">"Butonat e timonit zakonisht funksionojnë automatikisht nëpërmjet komandave të medias në Android. Në Junsun V7 të testuar, funksionojnë pa këtë shërbim të aksesueshmërisë. Aktivizojeni vetëm nëse butonat nuk funksionojnë."</string>
-    <string name="steering_test_buttons">"Testo butonat"</string>
+    <string name="steering_test_buttons">"Provo butonat e timonit"</string>
+    <string name="help_access_hint">Hap ndihmën nëse butonat në timon nuk ndërrojnë stacionin.</string>
+    <string name="help_seek_hint">Zgjidh kërkimin e frekuencave ose shfletimin e listës së stacioneve.</string>
+    <string name="help_test_hint">Kontrollo nëse Radio+ dallon shtypjen e butonave Vijues dhe Paraardhës në timon.</string>
+    <string name="help_test_active_hint">Testi po kryhet. Rezultatin mund ta ruash në regjistrin e diagnostikimit.</string>
+    <string name="help_device_hint">Kontrollo nëse Radio+ e ka njohur aplikacionin origjinal të radios.</string>
+    <string name="help_export_hint">Ruaj të dhënat e radios dhe rezultatet e testit, nëse ka, në një skedar teksti.</string>
     <string name="steering_test_title">"Testi i butonave në timon"</string>
     <string name="steering_test_instructions">"Parkoni makinën më parë. Nisni testin 30 sekonda dhe shtypni të dy butonat për ndërrimin e stacionit në timon. Shfaqen vetëm kodet e butonave dhe gjendja teknike. Nuk ruhen dhe nuk ngarkohen skedarë. Fotografoni rezultatin."</string>
     <string name="steering_test_start">"Fillo testimin (30 s)"</string>

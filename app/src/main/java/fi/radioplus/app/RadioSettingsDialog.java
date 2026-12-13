@@ -219,7 +219,7 @@ final class RadioSettingsDialog extends Dialog {
             addAction(R.id.settings_about, R.string.settings_about,
                     activity.getString(R.string.about_version, BuildConfig.VERSION_NAME),
                     listener::onAbout);
-            addAction(R.id.settings_help, R.string.help_title, "", listener::onHelp);
+            addAction(R.id.settings_help, R.string.help_title, R.string.help_hint, listener::onHelp);
         }
     }
 

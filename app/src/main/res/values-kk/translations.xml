@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"Басқару сұралды. Рульдегі «Келесі» түймесін басып көріңіз."</string>
     <string name="steering_restore_unavailable">"Радионы ойнатуды бастап, қайталап көріңіз."</string>
     <string name="steering_automatic_hint">"Рульдегі түймелер әдетте Android медиа басқару құралдары арқылы автоматты түрде жұмыс істейді. Сынақтан өткен Junsun V7 құрылғысында бұл қызмет қажет болмады. Қызметті түймелер істемесе ғана қосыңыз."</string>
-    <string name="steering_test_buttons">"Батырмаларды сынау"</string>
+    <string name="steering_test_buttons">"Рульдегі түймелерді тексеру"</string>
+    <string name="help_access_hint">Рульдегі түймелер станцияны ауыстырмаса, анықтаманы ашыңыз.</string>
+    <string name="help_seek_hint">Жиілікті іздеуді немесе станциялар тізімін шолуды таңдаңыз.</string>
+    <string name="help_test_hint">Radio+ рульдегі «Келесі» және «Алдыңғы» түймелерінің басылғанын анықтай ма, соны тексеріңіз.</string>
+    <string name="help_test_active_hint">Сынақ жүріп жатыр. Нәтижені диагностика журналына сақтай аласыз.</string>
+    <string name="help_device_hint">Radio+ бастапқы радио қолданбасын танығанын тексеріңіз.</string>
+    <string name="help_export_hint">Радио деректерін және бар болса, сынақ нәтижелерін мәтіндік файлға сақтаңыз.</string>
     <string name="steering_test_title">"Рульдің батырмаларын сынау"</string>
     <string name="steering_test_instructions">"Алдымен көлікті тұраққа қойыңыз. 30 секундтық сынақты бастаңыз да, рульдегі келесі және алдыңғы станция түймелерін басыңыз. Тек түйме кодтары мен техникалық күй көрсетіледі. Файлдар сақталмайды және жіберілмейді. Нәтижені суретке түсіріңіз."</string>
     <string name="steering_test_start">"Сынақты бастау (30 s)"</string>

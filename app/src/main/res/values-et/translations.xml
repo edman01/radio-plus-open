@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"Juhtimisõigust on taotletud. Proovige roolil nuppu „Järgmine“."</string>
     <string name="steering_restore_unavailable">"Käivitage raadio esitus ja proovige uuesti."</string>
     <string name="steering_automatic_hint">"Rooliratta nupud töötavad tavaliselt automaatselt koos Androidi meedia juhtseadmetega. Testitud Junsun V7-l töötavad nad ilma selle juurdepääsetavuse teenuseta. Luba see valikuline teenus ainult siis, kui nupud ei tööta teie seadmes."</string>
-    <string name="steering_test_buttons">"Testi nupud"</string>
+    <string name="steering_test_buttons">"Kontrolli roolinuppe"</string>
+    <string name="help_access_hint">Ava juhend, kui roolinupud ei vaheta jaama.</string>
+    <string name="help_seek_hint">Vali sagedusotsing või jaamaloendi sirvimine.</string>
+    <string name="help_test_hint">Kontrolli, kas Radio+ tuvastab roolinuppude „Järgmine” ja „Eelmine” vajutused.</string>
+    <string name="help_test_active_hint">Test on pooleli. Tulemuse saad salvestada diagnostikalogisse.</string>
+    <string name="help_device_hint">Kontrolli, kas Radio+ tundis ära algse raadiorakenduse.</string>
+    <string name="help_export_hint">Salvesta raadio andmed ja olemasolevad testitulemused tekstifaili.</string>
     <string name="steering_test_title">"Rooliratta nuppude test"</string>
     <string name="steering_test_instructions">"Pargi esmalt auto. Käivita 30 sekundi pikkune test ning vajuta roolil järgmise ja eelmise jaama nuppu. Kuvatakse ainult nupukoodid ja tehniline olek. Faile ei salvestata ega saadeta. Pildista tulemust."</string>
     <string name="steering_test_start">"Alusta testi (30 s)"</string>

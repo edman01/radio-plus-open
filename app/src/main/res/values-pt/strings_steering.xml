@@ -12,7 +12,13 @@
     <string name="steering_restore_requested">Pedido enviado. Experimente o botão Seguinte no volante.</string>
     <string name="steering_restore_unavailable">Inicie a reprodução do rádio e tente novamente.</string>
     <string name="steering_automatic_hint">"Os botões do volante normalmente funcionam automaticamente através dos controlos multimédia do Android. No Junsun V7 testado, funcionam sem este serviço de acessibilidade. Ative este serviço opcional apenas se os botões não funcionarem no seu autorrádio."</string>
-    <string name="steering_test_buttons">"Testar botões"</string>
+    <string name="steering_test_buttons">"Testar os comandos do volante"</string>
+    <string name="help_access_hint">Consulte a ajuda se não conseguir mudar de estação no volante.</string>
+    <string name="help_seek_hint">Escolha entre procurar frequências e percorrer a lista de estações.</string>
+    <string name="help_test_hint">Verifique se a aplicação deteta os botões Seguinte e Anterior do volante.</string>
+    <string name="help_test_active_hint">Teste em curso. Pode guardar o resultado no registo de diagnóstico.</string>
+    <string name="help_device_hint">Veja se a aplicação de rádio de origem foi reconhecida.</string>
+    <string name="help_export_hint">Guarde os dados do rádio e os eventuais resultados do teste num ficheiro de texto.</string>
     <string name="steering_test_title">"Teste dos botões do volante"</string>
     <string name="steering_test_instructions">"Estacione primeiro. Inicie o teste de 30 segundos e prima os botões seguinte e anterior do volante. Aqui só aparecem os códigos dos botões e o estado técnico; não são guardados nem enviados ficheiros. Tire uma fotografia do resultado."</string>
     <string name="steering_test_start">"Iniciar 30 s"</string>

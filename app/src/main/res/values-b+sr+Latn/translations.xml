@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"Zatraženo je upravljanje. Probajte dugme „Sledeća“ na volanu."</string>
     <string name="steering_restore_unavailable">"Počinjemo sa radio reprodukcijom, a onda ponovo pokušajmo."</string>
     <string name="steering_automatic_hint">"Dugmad na volanu obično rade automatski preko Android medijskih kontrola. Na testiranom uređaju Junsun V7 rade bez ove usluge pristupačnosti. Uključite je samo ako dugmad ne rade."</string>
-    <string name="steering_test_buttons">"Testiraj dugmada"</string>
+    <string name="steering_test_buttons">"Testiraj dugmad na volanu"</string>
+    <string name="help_access_hint">Otvorite pomoć ako dugmad na volanu ne menjaju stanice.</string>
+    <string name="help_seek_hint">Izaberite pretragu frekvencija ili kretanje kroz listu stanica.</string>
+    <string name="help_test_hint">Proverite da li Radio+ prepoznaje dugmad Sledeće i Prethodno na volanu.</string>
+    <string name="help_test_active_hint">Test je u toku. Rezultat možete sačuvati u dijagnostičkom dnevniku.</string>
+    <string name="help_device_hint">Proverite da li je Radio+ prepoznao fabričku aplikaciju za radio.</string>
+    <string name="help_export_hint">Sačuvajte podatke o radiju i dostupne rezultate testa u tekstualnoj datoteci.</string>
     <string name="steering_test_title">"Provera dugmadi na volanu"</string>
     <string name="steering_test_instructions">"Prvo parkirajte vozilo. Pokrenite test od 30 sekundi i pritisnite dugmad za sledeću i prethodnu stanicu na volanu. Vide se samo kodovi dugmadi i tehničko stanje. Datoteke se ne čuvaju niti šalju. Fotografišite rezultat."</string>
     <string name="steering_test_start">"Početak testa (30 s)"</string>

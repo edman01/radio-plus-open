@@ -12,7 +12,13 @@
     <string name="steering_restore_requested">Direksiyon kumandası istendi. Direksiyondaki Sonraki tuşunu deneyin.</string>
     <string name="steering_restore_unavailable">Radyoyu çalmaya başlatıp tekrar deneyin.</string>
     <string name="steering_automatic_hint">"Direksiyon tuşları genellikle Android medya kontrolleri üzerinden otomatik olarak çalışır. Test edilen Junsun V7’de bu erişilebilirlik hizmeti olmadan çalışırlar. İsteğe bağlı hizmeti yalnızca cihazınızda tuşlar çalışmıyorsa etkinleştirin."</string>
-    <string name="steering_test_buttons">"Tuşları test et"</string>
+    <string name="steering_test_buttons">"Direksiyon tuşlarını test et"</string>
+    <string name="help_access_hint">Direksiyon tuşları istasyonu değiştirmiyorsa yardımı açın.</string>
+    <string name="help_seek_hint">Frekans arama veya istasyon listesinde gezinme seçeneklerinden birini seçin.</string>
+    <string name="help_test_hint">Radio+ uygulamasının direksiyondaki Sonraki ve Önceki tuşlarını algılayıp algılamadığını kontrol edin.</string>
+    <string name="help_test_active_hint">Test sürüyor. Sonucu tanılama günlüğüne kaydedebilirsiniz.</string>
+    <string name="help_device_hint">Radio+ uygulamasının yerleşik radyo uygulamasını tanıyıp tanımadığını kontrol edin.</string>
+    <string name="help_export_hint">Radyo bilgilerini ve varsa test sonuçlarını bir metin dosyasına kaydedin.</string>
     <string name="steering_test_title">"Direksiyon tuşu testi"</string>
     <string name="steering_test_instructions">"Önce park edin. 30 saniyelik testi başlatın ve direksiyondaki sonraki ve önceki tuşlarına basın. Burada yalnızca tuş kodları ve teknik durum gösterilir; dosya kaydedilmez veya gönderilmez. Sonucun fotoğrafını çekin."</string>
     <string name="steering_test_start">"30 sn başlat"</string>

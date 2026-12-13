@@ -105,6 +105,7 @@ public final class MainActivity extends Activity implements
     private EditText manualFrequency;
     private AlertDialog manualTuningDialog;
     private RadioSettingsDialog settingsDialog;
+    private TroubleshootingDialog helpDialog;
     private long afRequest;
     private AlertDialog aboutDialog;
     private AlertDialog firmwareNotice;
@@ -373,6 +374,7 @@ public final class MainActivity extends Activity implements
         if (colorDialog != null) colorDialog.dismiss();
         if (firmwareNotice != null) firmwareNotice.dismiss();
         if (wheelSession != null) wheelSession.close();
+        if (helpDialog != null) helpDialog.dismiss();
         if (settingsDialog != null) {
             settingsDialog.dismiss();
         }
@@ -918,32 +920,18 @@ public final class MainActivity extends Activity implements
     }
 
     private void showHelpDialog() {
-        boolean exportAvailable = BuildConfig.REGLINK_STOCK_ASSISTED;
-        String test = getString(exportAvailable && WheelFieldTrace.INSTANCE.active()
-                ? R.string.wheel_field_stop : R.string.steering_test_title);
-        String device = getString(R.string.help_device);
-        String steering = getString(R.string.settings_steering);
-        String[] items = exportAvailable
-                ? new String[]{steering, test, device, getString(R.string.support_log_export)}
-                : new String[]{steering, test, device};
-        AlertDialog menu = new AlertDialog.Builder(this).setTitle(R.string.help_title)
-                .setItems(items, null).setNegativeButton(R.string.settings_back, null).create();
-        menu.show();
-        styleCarDialog(menu);
-        menu.getListView().setOnItemClickListener((parent, view, index, id) -> {
-            if (index == 0) {
-                showSteeringKeySetup(); // Back returns to Troubleshooting.
-            } else if (index == 1) {
-                menu.dismiss(); // The recording takes place on the radio screen.
-                if (exportAvailable) fieldTest(); else showSteeringDiagnostics();
-            } else if (index == 2) {
-                showCarDialog(new AlertDialog.Builder(this).setTitle(R.string.help_device)
+        if (helpDialog != null && helpDialog.isShowing()) return;
+        helpDialog = new TroubleshootingDialog(this, () -> steeringSetup().hint,
+                this::showSteeringKeySetup,
+                BuildConfig.REGLINK_STOCK_ASSISTED ? this::fieldTest : this::showSteeringDiagnostics,
+                () -> showCarDialog(new AlertDialog.Builder(this).setTitle(R.string.help_device)
                         .setMessage(RadioApiFactory.description(this))
-                        .setNegativeButton(R.string.settings_back, null));
-            } else {
-                exportSupportLog();
-            }
+                        .setNegativeButton(R.string.settings_back, null)),
+                this::exportSupportLog);
+        helpDialog.setOnDismissListener(dialog -> {
+            if (helpDialog == dialog) helpDialog = null;
         });
+        helpDialog.show();
     }
 
     private void exportSupportLog() {
@@ -957,8 +945,25 @@ public final class MainActivity extends Activity implements
                 }));
     }
 
+    private enum SteeringSetup {
+        LIST(R.string.help_seek_hint), UNAVAILABLE(R.string.backend_feature_unverified),
+        RESTORE(R.string.help_restore), ACCESSIBILITY(R.string.help_access_hint);
+
+        final int hint;
+        SteeringSetup(int hint) { this.hint = hint; }
+    }
+
+    private SteeringSetup steeringSetup() {
+        if (BuildConfig.REGLINK_STOCK_ASSISTED && RadioApiFactory.usesS602LauncherLists())
+            return SteeringSetup.LIST;
+        if (RadioPlaybackService.shouldIgnoreRawMediaKeys()) return SteeringSetup.UNAVAILABLE;
+        if (!debugPreview && RadioPlaybackService.supportsWheelRouteRepair()) return SteeringSetup.RESTORE;
+        return SteeringSetup.ACCESSIBILITY;
+    }
+
     private void showSteeringKeySetup() {
-        if (BuildConfig.REGLINK_STOCK_ASSISTED && RadioApiFactory.usesS602LauncherLists()) {
+        SteeringSetup setup = steeringSetup();
+        if (setup == SteeringSetup.LIST) {
             android.content.SharedPreferences prefs = getSharedPreferences("radio_plus_navigation", MODE_PRIVATE);
             AlertDialog picker = new AlertDialog.Builder(this).setTitle(R.string.settings_steering)
                     .setSingleChoiceItems(new String[]{getString(R.string.reglink_wheel_seek),
@@ -973,12 +978,11 @@ public final class MainActivity extends Activity implements
             styleCarDialog(picker);
             return;
         }
-        if (RadioPlaybackService.shouldIgnoreRawMediaKeys()) {
+        if (setup == SteeringSetup.UNAVAILABLE) {
             showUnverifiedBackendFeature();
             return;
         }
-        boolean repair = !debugPreview && RadioPlaybackService.supportsWheelRouteRepair();
-        if (repair) {
+        if (setup == SteeringSetup.RESTORE) {
             showCarDialog(new AlertDialog.Builder(this).setTitle(R.string.settings_steering)
                     .setItems(new String[]{getString(R.string.steering_restore_route),
                             getString(R.string.steering_open_settings)}, (ignored, which) -> {

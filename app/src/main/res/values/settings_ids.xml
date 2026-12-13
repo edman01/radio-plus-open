@@ -3,6 +3,9 @@
     <item name="settings_af" type="id" />
     <item name="settings_radio_text" type="id" />
     <item name="settings_steering" type="id" />
+    <item name="help_test" type="id" />
+    <item name="help_device" type="id" />
+    <item name="help_export" type="id" />
     <item name="settings_help" type="id" />
     <item name="settings_close" type="id" />
     <item name="settings_auto_start" type="id" />

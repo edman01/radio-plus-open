@@ -95,7 +95,13 @@
     <string name="steering_restore_requested">"제어를 요청했습니다. 스티어링 휠의 다음 버튼을 눌러 보세요."</string>
     <string name="steering_restore_unavailable">"라디오 재생을 시작한 다음 다시 시도하십시오."</string>
     <string name="steering_automatic_hint">"스티어링 휠 버튼은 일반적으로 Android 미디어 제어 기능으로 자동 작동합니다. 테스트한 Junsun V7에서는 이 접근성 서비스 없이도 작동했습니다. 기기에서 버튼이 작동하지 않을 때만 이 서비스를 켜세요."</string>
-    <string name="steering_test_buttons">"버튼을 테스트"</string>
+    <string name="steering_test_buttons">"스티어링 휠 버튼 테스트"</string>
+    <string name="help_access_hint">핸들 버튼으로 방송국을 바꿀 수 없을 때 도움말을 확인하세요.</string>
+    <string name="help_seek_hint">주파수 검색과 방송국 목록 탐색 중에서 선택합니다.</string>
+    <string name="help_test_hint">Radio+가 핸들의 다음 및 이전 버튼 입력을 감지하는지 확인하세요.</string>
+    <string name="help_test_active_hint">테스트가 진행 중입니다. 결과를 진단 로그에 저장할 수 있습니다.</string>
+    <string name="help_device_hint">Radio+가 기본 라디오 앱을 인식했는지 확인하세요.</string>
+    <string name="help_export_hint">라디오 정보와 테스트 결과(있는 경우)를 텍스트 파일로 저장하세요.</string>
     <string name="steering_test_title">"스티어링 휠 버튼 테스트"</string>
     <string name="steering_test_instructions">"먼저 주차하세요. 30초 테스트를 시작한 다음 핸들의 다음 및 이전 버튼을 누르세요. 버튼 코드와 기술 상태만 표시되며 파일은 저장되거나 업로드되지 않습니다. 결과를 촬영하세요."</string>
     <string name="steering_test_start">"테스트 시작 (30 s)"</string>
