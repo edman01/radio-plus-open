@@ -150,8 +150,7 @@ and [RadioMetadataReader](../app/src/main/java/fi/radioplus/app/RadioMetadataRea
 
 ## Display settings
 
-In builds from the main branch after Community Beta 8, open **Settings → General**
-to adjust the display. **Text size** ranges from 90% to 110% in 5% steps. At 100%,
+Open **Settings → General** to adjust the display. **Text size** ranges from 90% to 110% in 5% steps. At 100%,
 Radio+ follows the Android text size. Changing it here only affects Radio+.
 
 **Full screen** is off by default. Turn it on to hide the status and navigation

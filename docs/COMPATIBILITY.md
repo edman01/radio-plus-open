@@ -66,7 +66,7 @@ check for the HCN package. Leave the factory app installed and enabled.
 ## Experimental support
 
 **Experimental support — hardware results vary by firmware and tuner.**
-Included in [Community Beta 8](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta8).
+Included in [Community Beta 9](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta9).
 Read the [profile limitations and installation notes](EXPERIMENTAL.md) before trying them.
 
 | Head unit / platform | Firmware version | Stock radio package |
@@ -172,7 +172,7 @@ APKs, firmware, or device dumps to a public issue.
 
 [Report compatibility](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml)
 with your head unit model, firmware, Radio+ version, stock radio package/version,
-and what works or does not. In Beta 8 the detected radio is shown under
+and what works or does not. In Beta 9 the detected radio is shown under
 **Settings → General → Troubleshooting → Radio information**.
 Do not include device identifiers or account information.
 

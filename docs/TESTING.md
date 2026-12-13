@@ -22,7 +22,7 @@ no other warning. It does not apply to a harmful app warning.
 
 ### Experimental FM alternative frequencies (AF)
 
-AF lets the factory tuner follow the same FM programme to another frequency; it does not select the next favorite. Beta 8 offers direct AF control only on matching V7 HCN, TS, NWD MCU or SPD profiles when the required factory state is available. On older recognized HCN and stock-assisted Reglink profiles, Radio+ can instead offer a shortcut to the factory app. A shortcut is not an AF switch, and a switch changing state is not proof of an on-air handover. See the [firmware-specific limits](COMPATIBILITY.md#experimental-support).
+AF lets the factory tuner follow the same FM programme to another frequency; it does not select the next favorite. Beta 9 offers direct AF control only on matching V7 HCN, TS, NWD MCU or SPD profiles when the required factory state is available. On older recognized HCN and stock-assisted Reglink profiles, Radio+ can instead offer a shortcut to the factory app. A shortcut is not an AF switch, and a switch changing state is not proof of an on-air handover. See the [firmware-specific limits](COMPATIBILITY.md#experimental-support).
 
 ### Junsun V7: steering-wheel Next skips stations
 
@@ -40,6 +40,20 @@ Next/Previous worked on the [originally tested V7](COMPATIBILITY.md#tested-and-w
 While parked, check that the factory radio plays first. In Radio+, tune to a known FM station and listen. Try a favorite, pause/resume, then leave and reopen the app. Note separately if the frequency or highlight changed but the speakers stayed silent. Test AM, scanning, physical controls and sleep/wake separately, only where supported.
 
 [Report compatibility](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with the model, firmware, stock radio version, Radio+ version, and what you actually tried. If the same unit and firmware already have an issue, reply there.
+
+## Community Beta 9 checks
+
+On an Android 13 emulator (1280 × 720, 160 dpi, Android font scale 1.0), the
+signed Beta 9 APK installed and opened on a clean profile and as a direct update
+from each Community Beta 2–8 and Experimental 1–3 APK. Android kept the original
+installation time and app user ID in each update.
+
+Android’s Files app installed the APK both on a clean profile and over Beta 8.
+The update kept Finnish selected and **Show RDS RadioText** turned off. On a
+fresh installation, **Full screen** was off and **Text size** was 100%. The
+app switched to 110% text and full screen, and reopened in full screen.
+
+These emulator checks do not cover Play Protect, vendor installers or tuner hardware.
 
 ## Community Beta 8 checks
 

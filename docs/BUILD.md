@@ -29,15 +29,15 @@ Preview station names and radio text are fixtures, not live reception. Release
 builds do not enable preview mode. The public build has no bundled station logos.
 See [testing](TESTING.md) for instrumentation commands and hardware limitations.
 
-## Community Beta 8
+## Community Beta 9
 
-To build the Community Beta 8 configuration from this release, run the following command at the project root.
+To build the Community Beta 9 configuration from this release, run the following command at the project root.
 
 ```sh
-gradle -I tools/community-beta8.gradle -PafTest=true :app:assemblePlayRelease
+gradle -I tools/community-beta9.gradle -PafTest=true :app:assemblePlayRelease
 ```
 
-This selects `0.16.1-community-beta8` (version code `130`) with experimental AF and supported Reglink profiles enabled. The APK contains no station logos. See [release signing](#release-signing) for signing options.
+This selects `0.16.1-community-beta9` (version code `131`) with experimental AF and supported Reglink profiles enabled. The APK contains no station logos. See [release signing](#release-signing) for signing options.
 
 ## Reglink device-test build
 
