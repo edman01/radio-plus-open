@@ -30,6 +30,14 @@
     <string name="appearance_background">Háttér és kiemelések</string>
     <string name="appearance_station">Állomásadatok</string>
     <string name="appearance_shared">Mindkét téma közös beállításai</string>
+    <string name="arrow_color">Nyilak színe</string>
+    <string name="arrow_circle">Kör</string>
+    <string name="arrow_bold">Vastag</string>
+    <string name="arrow_fast">Előretekerés</string>
+    <string name="arrow_track">Következő szám</string>
+    <string name="arrow_square">Négyzet</string>
+    <string name="arrow_thin">Vékony</string>
+    <string name="arrow_edge">Szegély kiemelése</string>
     <string name="reset_appearance">Alapértékek visszaállítása</string>
     <string name="reset_theme_question">Csak a(z) %1$s téma alapértelmezett megjelenését állítja vissza?</string>
 </resources>

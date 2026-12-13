@@ -30,6 +30,14 @@
     <string name="appearance_background">Bakgrund och markeringar</string>
     <string name="appearance_station">Stationsinformation</string>
     <string name="appearance_shared">Gemensamt för båda temana</string>
+    <string name="arrow_color">Pilfärg</string>
+    <string name="arrow_circle">Cirkel</string>
+    <string name="arrow_bold">Tjock</string>
+    <string name="arrow_fast">Snabbspolning</string>
+    <string name="arrow_track">Nästa spår</string>
+    <string name="arrow_square">Kvadrat</string>
+    <string name="arrow_thin">Tunn</string>
+    <string name="arrow_edge">Kantmarkering</string>
     <string name="reset_appearance">Återställ standardvärden</string>
     <string name="reset_theme_question">Vill du återställa utseendet för enbart temat %1$s?</string>
 </resources>

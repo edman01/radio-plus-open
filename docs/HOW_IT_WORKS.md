@@ -167,10 +167,15 @@ Hold a card in **Stations** or **Favorites** and choose the reorder option.
 Drag as many cards as you like, then tap **Done** to save or **Cancel** to
 discard the moves. Each list has its own order.
 
-Each theme remembers its text size (80% to 120%), station icon size (80% to
-110%), radio colors, arrow style and frequency visibility. Pick a preset or
-use **Custom color** to choose a shade, adjust brightness and preview the
-result before saving.
+Each theme remembers its text size (80% to 120%), station logo size (80% to
+110%), radio colors, center glow and frequency visibility. Pick a preset or
+use **Custom color** to preview a shade and adjust its brightness.
+
+Open **Station arrows → Arrow style** to choose a shape, a light or dark
+finish and the strength of the edge highlight. On framed arrows, the finish
+sets the button color and the symbol contrasts with it. **Default** keeps
+the original colors. Tap **Save** to apply your choices to the current theme.
+**Arrow size** changes the artwork without changing the touch area.
 
 **Restore defaults** asks for confirmation and resets only the current theme.
 Full screen and the settings accent color are shared across themes and stay

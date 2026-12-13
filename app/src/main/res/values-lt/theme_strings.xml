@@ -18,9 +18,9 @@
     <string name="color_custom">Pasirinktinė spalva</string>
     <string name="color_brightness">Ryškumas</string>
     <string name="arrow_plain">Be rėmelio</string>
-    <string name="arrow_dark">Tamsus</string>
+    <string name="arrow_dark">Tamsi</string>
     <string name="arrow_graphite">Grafitas</string>
-    <string name="arrow_light">Šviesus</string>
+    <string name="arrow_light">Šviesi</string>
     <string name="arrow_straight">Tiesi rodyklė</string>
     <string name="arrow_double">Dviguba rodyklė</string>
     <string name="arrow_triangle">Trikampis</string>
@@ -30,6 +30,14 @@
     <string name="appearance_background">Fonas ir paryškinimai</string>
     <string name="appearance_station">Stoties informacija</string>
     <string name="appearance_shared">Bendra abiem temoms</string>
+    <string name="arrow_color">Rodyklių spalva</string>
+    <string name="arrow_circle">Apskritimas</string>
+    <string name="arrow_bold">Stora</string>
+    <string name="arrow_fast">Greitas sukimas</string>
+    <string name="arrow_track">Kitas takelis</string>
+    <string name="arrow_square">Kvadratas</string>
+    <string name="arrow_thin">Plona</string>
+    <string name="arrow_edge">Kraštų paryškinimas</string>
     <string name="reset_appearance">Atkurti numatytąsias reikšmes</string>
     <string name="reset_theme_question">Atkurti tik temos „%1$s“ numatytąją išvaizdą?</string>
 </resources>

@@ -30,6 +30,14 @@
     <string name="appearance_background">बैकग्राउंड और हाइलाइट</string>
     <string name="appearance_station">स्टेशन की जानकारी</string>
     <string name="appearance_shared">दोनों थीम की साझा सेटिंग</string>
+    <string name="arrow_color">तीर का रंग</string>
+    <string name="arrow_circle">वृत्त</string>
+    <string name="arrow_bold">मोटा</string>
+    <string name="arrow_fast">तेज़ी से आगे</string>
+    <string name="arrow_track">अगला ट्रैक</string>
+    <string name="arrow_square">वर्ग</string>
+    <string name="arrow_thin">पतला</string>
+    <string name="arrow_edge">किनारों की चमक</string>
     <string name="reset_appearance">डिफ़ॉल्ट बहाल करें</string>
     <string name="reset_theme_question">क्या सिर्फ़ %1$s थीम का डिफ़ॉल्ट रूप बहाल करें?</string>
 </resources>

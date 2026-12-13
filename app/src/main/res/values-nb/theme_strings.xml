@@ -30,6 +30,14 @@
     <string name="appearance_background">Bakgrunn og utheving</string>
     <string name="appearance_station">Stasjonsinformasjon</string>
     <string name="appearance_shared">Felles for begge temaene</string>
+    <string name="arrow_color">Pilfarge</string>
+    <string name="arrow_circle">Sirkel</string>
+    <string name="arrow_bold">Tykk</string>
+    <string name="arrow_fast">Spol fremover</string>
+    <string name="arrow_track">Neste spor</string>
+    <string name="arrow_square">Firkant</string>
+    <string name="arrow_thin">Tynn</string>
+    <string name="arrow_edge">Kantmarkering</string>
     <string name="reset_appearance">Gjenopprett standarder</string>
     <string name="reset_theme_question">Vil du gjenopprette standardutseendet bare for temaet %1$s?</string>
 </resources>

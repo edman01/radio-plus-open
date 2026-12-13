@@ -30,6 +30,14 @@
     <string name="appearance_background">Sfondi dhe theksimet</string>
     <string name="appearance_station">Të dhënat e stacionit</string>
     <string name="appearance_shared">Të përbashkëta për të dyja temat</string>
+    <string name="arrow_color">Ngjyra e shigjetave</string>
+    <string name="arrow_circle">Rreth</string>
+    <string name="arrow_bold">E trashë</string>
+    <string name="arrow_fast">Avancim i shpejtë</string>
+    <string name="arrow_track">Kënga tjetër</string>
+    <string name="arrow_square">Katror</string>
+    <string name="arrow_thin">E hollë</string>
+    <string name="arrow_edge">Theksimi i skajeve</string>
     <string name="reset_appearance">Rikthe parazgjedhjet</string>
     <string name="reset_theme_question">Të rikthehet pamja e parazgjedhur vetëm për temën %1$s?</string>
 </resources>

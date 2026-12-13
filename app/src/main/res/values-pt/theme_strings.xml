@@ -18,9 +18,9 @@
     <string name="color_custom">Cor personalizada</string>
     <string name="color_brightness">Brilho</string>
     <string name="arrow_plain">Sem moldura</string>
-    <string name="arrow_dark">Escuro</string>
+    <string name="arrow_dark">Escura</string>
     <string name="arrow_graphite">Grafite</string>
-    <string name="arrow_light">Claro</string>
+    <string name="arrow_light">Clara</string>
     <string name="arrow_straight">Reta</string>
     <string name="arrow_double">Dupla</string>
     <string name="arrow_triangle">Triângulo</string>
@@ -30,6 +30,14 @@
     <string name="appearance_background">Fundo e destaques</string>
     <string name="appearance_station">Informações da estação</string>
     <string name="appearance_shared">Comum aos dois temas</string>
+    <string name="arrow_color">Cor das setas</string>
+    <string name="arrow_circle">Círculo</string>
+    <string name="arrow_bold">Grossa</string>
+    <string name="arrow_fast">Avanço rápido</string>
+    <string name="arrow_track">Próxima faixa</string>
+    <string name="arrow_square">Quadrado</string>
+    <string name="arrow_thin">Fina</string>
+    <string name="arrow_edge">Intensidade da borda</string>
     <string name="reset_appearance">Restaurar padrões</string>
     <string name="reset_theme_question">Restaurar a aparência padrão apenas do tema %1$s?</string>
 </resources>

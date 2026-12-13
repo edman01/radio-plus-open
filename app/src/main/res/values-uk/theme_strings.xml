@@ -30,6 +30,14 @@
     <string name="appearance_background">Тло й акценти</string>
     <string name="appearance_station">Відомості про станцію</string>
     <string name="appearance_shared">Спільні для обох тем</string>
+    <string name="arrow_color">Колір стрілок</string>
+    <string name="arrow_circle">Коло</string>
+    <string name="arrow_bold">Товста</string>
+    <string name="arrow_fast">Перемотування</string>
+    <string name="arrow_track">Наступний трек</string>
+    <string name="arrow_square">Квадрат</string>
+    <string name="arrow_thin">Тонка</string>
+    <string name="arrow_edge">Виразність контуру</string>
     <string name="reset_appearance">Відновити типові налаштування</string>
     <string name="reset_theme_question">Відновити типовий вигляд лише для теми %1$s?</string>
 </resources>

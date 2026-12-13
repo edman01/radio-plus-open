@@ -13,6 +13,7 @@ import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.os.Build;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.Window;
 import android.widget.ImageButton;
@@ -23,11 +24,13 @@ import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.ScrollView;
+import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
 
 import fi.radioplus.app.DisplayPreferences.Level;
 import fi.radioplus.app.DisplayPreferences.Tone;
+import fi.radioplus.app.StationArrows.Shade;
 
 /** Landscape settings with a stable category rail and large, descriptive controls. */
 final class RadioSettingsDialog extends Dialog {
@@ -63,6 +66,8 @@ final class RadioSettingsDialog extends Dialog {
     private int accent, selection;
     private final boolean compact, paired;
     private Dialog choiceDialog;
+
+    Dialog currentChoice() { return choiceDialog; }
     private final int rowHeight;
 
     RadioSettingsDialog(Activity activity, Boolean localMode, Listener listener) {
@@ -309,7 +314,7 @@ final class RadioSettingsDialog extends Dialog {
         int arrows = DisplayPreferences.arrows(activity);
         View arrow = action(R.id.settings_arrows, R.string.settings_arrows, "",
                 StationArrows.pair(activity, arrows, WHITE, compact ? 31 : 36), this::showArrows);
-        arrow.setContentDescription(arrowDescription(arrows));
+        arrow.setContentDescription(arrowDescription(arrows) + ", " + activity.getString(DisplayPreferences.arrowShade(activity).label));
         group(arrow, levelRow(Level.ARROWS));
         appearanceHeading(R.string.appearance_background);
         group(colorRow(palette, Tone.BACKGROUND), levelRow(Level.GLOW));
@@ -469,42 +474,236 @@ final class RadioSettingsDialog extends Dialog {
     }
 
     private void showArrows() {
-        if (choiceDialog != null && choiceDialog.isShowing()) return;
-        Dialog dialog = new Dialog(activity, R.style.RadioDialogTheme);
-        GridLayout options = new GridLayout(activity);
-        options.setColumnCount(activity.findViewById(android.R.id.content).getWidth() >= dp(700) ? 2 : 1);
-        options.setId(R.id.arrow_options);
-        int current = DisplayPreferences.arrows(activity);
-        for (int i = 0; i < StationArrows.COUNT; i++) {
-            int index = StationArrows.styleAt(i);
-            View sample = StationArrows.pair(activity, index, WHITE, compact ? 42 : 50);
-            View option = addOption(options, StationArrows.label(activity, index), sample,
-                    current == index, () -> {
-                        dialog.dismiss();
-                        if (current == index) return;
-                        DisplayPreferences.setArrows(activity, index);
-                        listener.onAppearanceChanged();
-                    });
-            option.setContentDescription(arrowDescription(index));
+        if (choiceDialog == null || !choiceDialog.isShowing()) new ArrowPicker().show();
+    }
+
+    /** Edit the glyph and its shade together. Only Save changes the playing screen. */
+    private final class ArrowPicker {
+        final Dialog dialog = new Dialog(activity, R.style.RadioDialogTheme);
+        final GridLayout options = new GridLayout(activity);
+        final RadioGroup shades = new RadioGroup(activity);
+        int style = DisplayPreferences.arrows(activity);
+        Shade shade = DisplayPreferences.arrowShade(activity);
+        int edge = DisplayPreferences.arrowEdge(activity);
+
+        void show() {
+            int width = activity.findViewById(android.R.id.content).getWidth();
+            int columns = width >= dp(720) ? 2 : 1;
+            options.setColumnCount(columns);
+            options.setId(R.id.arrow_options);
+            LinearLayout controls = column();
+            LinearLayout colorRow = width >= dp(600) ? row() : column();
+            controls.addView(colorRow, new LinearLayout.LayoutParams(-1, -2));
+            TextView title = text(R.string.arrow_color, 18, WHITE);
+            title.setPaddingRelative(dp(8), dp(3), dp(8), dp(4));
+            colorRow.addView(title, width >= dp(600) ? new LinearLayout.LayoutParams(0, -2, 1)
+                    : new LinearLayout.LayoutParams(-1, -2));
+            shades.setOrientation(LinearLayout.HORIZONTAL);
+            shades.setBaselineAligned(false);
+            for (Shade item : Shade.values()) {
+                RadioButton button = new RadioButton(activity);
+                button.setButtonDrawable(null);
+                button.setId(item.id);
+                button.setText(item.label);
+                button.setGravity(Gravity.CENTER);
+                button.setPadding(dp(3), 0, dp(3), 0);
+                button.setTextSize(compact ? 16 : 18);
+                button.setMinHeight(dp(48));
+                button.setBackground(shadeBackground());
+                button.setTextColor(new ColorStateList(new int[][]{
+                        {android.R.attr.state_checked}, {}}, new int[]{accent, WHITE}));
+                RadioGroup.LayoutParams slot = new RadioGroup.LayoutParams(0, -2, 1);
+                slot.setMargins(dp(3), 0, dp(3), 0);
+                shades.addView(button, slot);
+            }
+            colorRow.addView(shades, width >= dp(600) ? new LinearLayout.LayoutParams(0, -2, 2.4f)
+                    : new LinearLayout.LayoutParams(-1, -2));
+            controls.addView(edgeControl(), new LinearLayout.LayoutParams(-1, -2));
+            shades.check(shade.id);
+            shades.setOnCheckedChangeListener((group, id) -> {
+                for (Shade item : Shade.values()) {
+                    if (item.id == id) {
+                        shade = item;
+                        updateSamples();
+                        break;
+                    }
+                }
+            });
+            for (int i = 0; i < StationArrows.COUNT; i++) {
+                int index = StationArrows.styleAt(i);
+                View option = addOption(options, StationArrows.label(activity, index), pair(index),
+                        style == index, () -> {
+                            style = index;
+                            for (int j = 0; j < options.getChildCount(); j++) {
+                                options.getChildAt(j).setSelected(StationArrows.styleAt(j) == style);
+                            }
+                        });
+                option.setContentDescription(arrowDescription(index));
+            }
+            int rows = (StationArrows.COUNT + columns - 1) / columns;
+            showPicker(dialog, R.string.settings_arrows, options, 224 + rows * (compact ? 58 : 66),
+                    controls, this::save);
         }
-        showPicker(dialog, R.string.settings_arrows, options, compact ? 424 : 486);
+
+        LinearLayout edgeControl() {
+            LinearLayout bar = row();
+            TextView title = text(R.string.arrow_edge, compact ? 16 : 18, WHITE);
+            title.setPaddingRelative(dp(8), dp(2), dp(8), dp(2));
+            bar.addView(title, new LinearLayout.LayoutParams(0,-2,1));
+            LinearLayout slider = row();
+            bar.addView(slider, new LinearLayout.LayoutParams(0,-2,2.4f));
+            SeekBar seek = new SeekBar(activity);
+            seek.setId(R.id.arrow_edge);
+            title.setLabelFor(seek.getId());
+            seek.setMax(4);
+            seek.setProgress(edge / 25);
+            seek.setProgressTintList(ColorStateList.valueOf(accent));
+            seek.setThumbTintList(ColorStateList.valueOf(accent));
+            slider.addView(seek, new LinearLayout.LayoutParams(0, dp(48), 1));
+            java.text.NumberFormat percent = java.text.NumberFormat.getPercentInstance(
+                    activity.getResources().getConfiguration().getLocales().get(0));
+            TextView value = text(0, 17, WHITE);
+            value.setText(percent.format(edge / 100d));
+            value.setMinWidth((int) Math.ceil(value.getPaint().measureText(percent.format(1d))));
+            value.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+            value.setPaddingRelative(0, 0, dp(8), 0);
+            slider.addView(value);
+            seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+                @Override public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                    if (edge == progress * 25) return;
+                    edge = progress * 25;
+                    value.setText(percent.format(edge / 100d));
+                    updateSamples();
+                }
+                @Override public void onStartTrackingTouch(SeekBar bar) {}
+                @Override public void onStopTrackingTouch(SeekBar bar) {}
+            });
+            return bar;
+        }
+
+        StateListDrawable shadeBackground() {
+            StateListDrawable background = new StateListDrawable();
+            background.addState(new int[]{android.R.attr.state_pressed}, shape(PANEL, accent, 8));
+            background.addState(new int[]{android.R.attr.state_focused}, shape(PANEL, accent, 8));
+            background.addState(new int[]{android.R.attr.state_checked}, shape(selection, accent, 8));
+            background.addState(new int[]{}, shape(PANEL, 0xff334252, 8));
+            return background;
+        }
+
+        View pair(int style) {
+            return StationArrows.pair(activity, style, WHITE, compact ? 42 : 50,
+                    DisplayPreferences.Level.ARROWS.scale(activity), shade, edge);
+        }
+
+        void updateSamples() {
+            // Keep the focused row and scroll position when changing color.
+            for (int i = 0; i < options.getChildCount(); i++) {
+                LinearLayout option = (LinearLayout) options.getChildAt(i);
+                option.removeViewAt(1);
+                option.addView(pair(StationArrows.styleAt(i)), 1);
+            }
+        }
+
+        void save() {
+            dialog.dismiss();
+            if (style == DisplayPreferences.arrows(activity) && shade == DisplayPreferences.arrowShade(activity)
+                    && edge == DisplayPreferences.arrowEdge(activity)) return;
+            DisplayPreferences.setArrows(activity, style, shade, edge);
+            listener.onAppearanceChanged();
+        }
+    }
+
+    /** Both ends of the viewport fall between rows, even with multi-line translations. */
+    private final class ArrowScroll extends ScrollView {
+        private final GridLayout grid;
+        private int step;
+        private boolean dragging, opened;
+        private final Runnable align = () -> {
+            if (!dragging && step > 0) scrollTo(0, Math.round((float)getScrollY() / step) * step);
+        };
+
+        ArrowScroll(GridLayout options) {
+            super(activity);
+            grid = options;
+            addView(grid);
+            setVerticalFadingEdgeEnabled(false);
+            setOverScrollMode(OVER_SCROLL_NEVER);
+        }
+
+        @Override protected void onMeasure(int widthSpec, int heightSpec) {
+            super.onMeasure(widthSpec, heightSpec);
+            int tallest = 0;
+            for (int i = 0; i < grid.getChildCount(); i++)
+                tallest = Math.max(tallest, grid.getChildAt(i).getMeasuredHeight());
+            if (tallest == 0) return;
+            boolean changed = false;
+            for (int i = 0; i < grid.getChildCount(); i++) {
+                View option = grid.getChildAt(i);
+                if (option.getMinimumHeight() < tallest) {
+                    option.setMinimumHeight(tallest);
+                    changed = true;
+                }
+            }
+            if (changed) super.onMeasure(widthSpec, heightSpec);
+            step = tallest + 2 * dp(1);
+            int rows = getMeasuredHeight() / step;
+            if (rows > 0) setMeasuredDimension(getMeasuredWidth(), rows * step);
+        }
+
+        @Override protected void onLayout(boolean changed, int l, int t, int r, int b) {
+            super.onLayout(changed, l, t, r, b);
+            if (opened || step == 0) return;
+            opened = true;
+            for (int i = 0; i < grid.getChildCount(); i++) {
+                if (grid.getChildAt(i).isSelected()) {
+                    int row = i / grid.getColumnCount();
+                    scrollTo(0, Math.max(0, row - getHeight() / step / 2) * step);
+                    break;
+                }
+            }
+        }
+
+        @Override public boolean dispatchTouchEvent(MotionEvent event) {
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    dragging = true;
+                    removeCallbacks(align);
+                    break;
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    dragging = false;
+                    postDelayed(align, 90);
+                    break;
+            }
+            return super.dispatchTouchEvent(event);
+        }
+
+        @Override protected void onScrollChanged(int x, int y, int oldX, int oldY) {
+            super.onScrollChanged(x,y,oldX,oldY);
+            removeCallbacks(align);
+            if (!dragging && step > 0 && y % step != 0) postDelayed(align, 90);
+        }
     }
 
     private View addOption(GridLayout options, String name, View sample, boolean selected, Runnable choose) {
         LinearLayout option = row();
         option.setFocusable(true);
-        option.setMinimumHeight(dp(compact ? 56 : 68));
+        option.setMinimumHeight(dp(compact ? 56 : 64));
         option.setPaddingRelative(dp(12), dp(4), dp(8), dp(4));
-        option.setSelected(selected);
         option.setBackground(categoryBackground());
-        TextView label = text(0, compact ? 17 : 18, selected ? accent : WHITE);
+        TextView label = text(0, compact ? 17 : 18, WHITE);
+        label.setTextColor(new ColorStateList(new int[][]{
+                {android.R.attr.state_selected}, {}}, new int[]{accent, WHITE}));
         label.setText(name);
         label.setPaddingRelative(0, 0, dp(6), 0);
         option.addView(label, new LinearLayout.LayoutParams(0, -2, 1));
         option.addView(sample);
         TextView check = text(0, 23, accent);
         check.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-        if (selected) check.setText("✓");
+        check.setText("✓");
+        check.setTextColor(new ColorStateList(new int[][]{
+                {android.R.attr.state_selected}, {}}, new int[]{accent, Color.TRANSPARENT}));
+        check.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         option.addView(check, new LinearLayout.LayoutParams(dp(32), -2));
         option.setOnClickListener(v -> choose.run());
         int i = options.getChildCount(), columns = options.getColumnCount();
@@ -513,11 +712,16 @@ final class RadioSettingsDialog extends Dialog {
                 GridLayout.spec(i % columns, GridLayout.FILL, 1f));
         slot.width = 0;
         slot.setMargins(dp(2), dp(1), dp(2), dp(1));
+        option.setSelected(selected);
         options.addView(option, slot);
         return option;
     }
 
     private void showPicker(Dialog dialog, int title, View options, int height) {
+        showPicker(dialog, title, options, height, null, null);
+    }
+
+    private void showPicker(Dialog dialog, int title, View options, int height, View controls, Runnable save) {
         choiceDialog = dialog;
         dialog.setOnDismissListener(d -> {
             if (choiceDialog == d) choiceDialog = null;
@@ -531,15 +735,41 @@ final class RadioSettingsDialog extends Dialog {
         heading.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         heading(heading);
         box.addView(heading);
-        ScrollView scroll = new ScrollView(activity);
-        scroll.addView(options);
-        box.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+        if (controls != null) box.addView(controls, new LinearLayout.LayoutParams(-1,-2));
+        if (controls == null) {
+            ScrollView scroll = new ScrollView(activity);
+            scroll.addView(options);
+            box.addView(scroll, new LinearLayout.LayoutParams(-1,0,1));
+        } else {
+            FrameLayout viewport = new FrameLayout(activity);
+            viewport.addView(new ArrowScroll((GridLayout) options),
+                    new FrameLayout.LayoutParams(-1,-2,Gravity.CENTER_VERTICAL));
+            box.addView(viewport, new LinearLayout.LayoutParams(-1,0,1));
+        }
         TextView cancel = text(R.string.message_017,19,WHITE);
         cancel.setGravity(Gravity.CENTER);
         cancel.setFocusable(true);
         cancel.setBackground(interactive());
         cancel.setOnClickListener(v -> dialog.dismiss());
-        box.addView(cancel,new LinearLayout.LayoutParams(-1,dp(52)));
+        if (save == null) {
+            box.addView(cancel,new LinearLayout.LayoutParams(-1,dp(52)));
+        } else {
+            cancel.setId(R.id.arrow_cancel);
+            LinearLayout footer = row();
+            footer.setPadding(0, dp(8), 0, 0);
+            footer.addView(cancel,new LinearLayout.LayoutParams(0,dp(52),1));
+            TextView apply = text(R.string.message_077, 19, RadioPalette.textOn(accent));
+            apply.setId(R.id.arrow_save);
+            apply.setGravity(Gravity.CENTER);
+            apply.setBackground(shape(accent, 0, 8));
+            apply.setForeground(CarouselPanel.ripple());
+            apply.setFocusable(true);
+            apply.setOnClickListener(v -> save.run());
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0,dp(52),1);
+            params.setMarginStart(dp(10));
+            footer.addView(apply, params);
+            box.addView(footer);
+        }
         dialog.setContentView(box);
         Window window = dialog.getWindow();
         if (window != null) {

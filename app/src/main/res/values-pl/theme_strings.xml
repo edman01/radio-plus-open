@@ -30,6 +30,14 @@
     <string name="appearance_background">Tło i wyróżnienia</string>
     <string name="appearance_station">Informacje o stacji</string>
     <string name="appearance_shared">Wspólne dla obu motywów</string>
+    <string name="arrow_color">Kolor strzałek</string>
+    <string name="arrow_circle">Koło</string>
+    <string name="arrow_bold">Gruba</string>
+    <string name="arrow_fast">Przewijanie</string>
+    <string name="arrow_track">Następny utwór</string>
+    <string name="arrow_square">Kwadrat</string>
+    <string name="arrow_thin">Cienka</string>
+    <string name="arrow_edge">Intensywność obramowania</string>
     <string name="reset_appearance">Przywróć domyślne</string>
     <string name="reset_theme_question">Przywrócić domyślny wygląd tylko dla motywu %1$s?</string>
 </resources>

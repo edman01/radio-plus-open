@@ -31,6 +31,14 @@
     <string name="appearance_background">Background and accents</string>
     <string name="appearance_station">Station information</string>
     <string name="appearance_shared">Shared by both themes</string>
+    <string name="arrow_color">Arrow color</string>
+    <string name="arrow_circle">Circle</string>
+    <string name="arrow_bold">Bold</string>
+    <string name="arrow_fast">Fast forward</string>
+    <string name="arrow_track">Next track</string>
+    <string name="arrow_square">Square</string>
+    <string name="arrow_thin">Thin</string>
+    <string name="arrow_edge">Edge highlight</string>
     <string name="reset_appearance">Restore defaults</string>
     <string name="reset_theme_question">Restore the default appearance for the %1$s theme only?</string>
 </resources>

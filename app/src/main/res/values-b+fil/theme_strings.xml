@@ -30,6 +30,14 @@
     <string name="appearance_background">Background at mga highlight</string>
     <string name="appearance_station">Impormasyon ng istasyon</string>
     <string name="appearance_shared">Para sa parehong tema</string>
+    <string name="arrow_color">Kulay ng arrow</string>
+    <string name="arrow_circle">Bilog</string>
+    <string name="arrow_bold">Makapal</string>
+    <string name="arrow_fast">Mabilis na pagsulong</string>
+    <string name="arrow_track">Susunod na track</string>
+    <string name="arrow_square">Parisukat</string>
+    <string name="arrow_thin">Manipis</string>
+    <string name="arrow_edge">Diin sa gilid</string>
     <string name="reset_appearance">Ibalik sa default</string>
     <string name="reset_theme_question">Ibalik ang default na hitsura ng temang %1$s lang?</string>
 </resources>

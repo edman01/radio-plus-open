@@ -30,6 +30,14 @@
     <string name="appearance_background">الخلفية والتمييز</string>
     <string name="appearance_station">معلومات المحطة</string>
     <string name="appearance_shared">إعدادات مشتركة بين المظهرين</string>
+    <string name="arrow_color">لون الأسهم</string>
+    <string name="arrow_circle">دائرة</string>
+    <string name="arrow_bold">سميك</string>
+    <string name="arrow_fast">تقديم سريع</string>
+    <string name="arrow_track">المقطع التالي</string>
+    <string name="arrow_square">مربع</string>
+    <string name="arrow_thin">رفيع</string>
+    <string name="arrow_edge">إبراز الحواف</string>
     <string name="reset_appearance">استعادة الإعدادات الافتراضية</string>
     <string name="reset_theme_question">هل تريد استعادة المظهر الافتراضي لسمة %1$s فقط؟</string>
 </resources>

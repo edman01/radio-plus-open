@@ -30,6 +30,14 @@
     <string name="appearance_background">Achtergrond en accenten</string>
     <string name="appearance_station">Zenderinformatie</string>
     <string name="appearance_shared">Voor beide thema’s</string>
+    <string name="arrow_color">Pijlkleur</string>
+    <string name="arrow_circle">Cirkel</string>
+    <string name="arrow_bold">Dik</string>
+    <string name="arrow_fast">Vooruitspoelen</string>
+    <string name="arrow_track">Volgend nummer</string>
+    <string name="arrow_square">Vierkant</string>
+    <string name="arrow_thin">Dun</string>
+    <string name="arrow_edge">Randaccent</string>
     <string name="reset_appearance">Standaardwaarden herstellen</string>
     <string name="reset_theme_question">Alleen het uiterlijk van het thema %1$s terugzetten naar de standaardwaarden?</string>
 </resources>

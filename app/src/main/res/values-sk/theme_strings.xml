@@ -18,9 +18,9 @@
     <string name="color_custom">Vlastná farba</string>
     <string name="color_brightness">Jas</string>
     <string name="arrow_plain">Bez rámčeka</string>
-    <string name="arrow_dark">Tmavý</string>
+    <string name="arrow_dark">Tmavá</string>
     <string name="arrow_graphite">Grafitový</string>
-    <string name="arrow_light">Svetlý</string>
+    <string name="arrow_light">Svetlá</string>
     <string name="arrow_straight">Priama šípka</string>
     <string name="arrow_double">Dvojitá šípka</string>
     <string name="arrow_triangle">Trojuholník</string>
@@ -30,6 +30,14 @@
     <string name="appearance_background">Pozadie a zvýraznenie</string>
     <string name="appearance_station">Informácie o stanici</string>
     <string name="appearance_shared">Spoločné pre obe témy</string>
+    <string name="arrow_color">Farba šípok</string>
+    <string name="arrow_circle">Kruh</string>
+    <string name="arrow_bold">Hrubá</string>
+    <string name="arrow_fast">Rýchly posun</string>
+    <string name="arrow_track">Ďalšia skladba</string>
+    <string name="arrow_square">Štvorec</string>
+    <string name="arrow_thin">Tenká</string>
+    <string name="arrow_edge">Zvýraznenie okraja</string>
     <string name="reset_appearance">Obnoviť predvolené nastavenia</string>
     <string name="reset_theme_question">Obnoviť predvolený vzhľad iba pre motív %1$s?</string>
 </resources>

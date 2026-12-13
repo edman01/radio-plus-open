@@ -18,9 +18,9 @@
     <string name="color_custom">Barva po meri</string>
     <string name="color_brightness">Svetlost</string>
     <string name="arrow_plain">Brez okvirja</string>
-    <string name="arrow_dark">Temno</string>
+    <string name="arrow_dark">Temna</string>
     <string name="arrow_graphite">Grafitno</string>
-    <string name="arrow_light">Svetlo</string>
+    <string name="arrow_light">Svetla</string>
     <string name="arrow_straight">Ravna puščica</string>
     <string name="arrow_double">Dvojna puščica</string>
     <string name="arrow_triangle">Trikotnik</string>
@@ -30,6 +30,14 @@
     <string name="appearance_background">Ozadje in poudarki</string>
     <string name="appearance_station">Podatki o postaji</string>
     <string name="appearance_shared">Skupno obema temama</string>
+    <string name="arrow_color">Barva puščic</string>
+    <string name="arrow_circle">Krog</string>
+    <string name="arrow_bold">Debela</string>
+    <string name="arrow_fast">Hitro naprej</string>
+    <string name="arrow_track">Naslednja skladba</string>
+    <string name="arrow_square">Kvadrat</string>
+    <string name="arrow_thin">Tanka</string>
+    <string name="arrow_edge">Poudarjenost roba</string>
     <string name="reset_appearance">Obnovi privzete nastavitve</string>
     <string name="reset_theme_question">Ali želite obnoviti privzeti videz samo za temo %1$s?</string>
 </resources>

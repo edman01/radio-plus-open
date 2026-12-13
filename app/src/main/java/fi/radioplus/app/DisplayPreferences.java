@@ -131,12 +131,30 @@ final class DisplayPreferences {
     }
 
     static int arrows(Context context) {
-        int value = prefs(context).getInt(key(context,"arrows"), 0);
-        return value >= 0 && value < StationArrows.COUNT ? value : 0;
+        return StationArrows.storedStyle(prefs(context).getInt(key(context, "arrows"), 0));
     }
 
-    static void setArrows(Context context, int index) {
-        prefs(context).edit().putInt(key(context,"arrows"), index).apply();
+    static StationArrows.Shade arrowShade(Context context) {
+        // Old "Light" was a pale circle. Do not rewrite preferences just for opening Settings.
+        SharedPreferences ui = prefs(context);
+        int fallback = ui.getInt(key(context, "arrows"), 0) == StationArrows.LEGACY_LIGHT
+                ? StationArrows.Shade.LIGHT.value : 0;
+        int value = ui.getInt(key(context, "arrow_shade"), fallback);
+        for (StationArrows.Shade shade : StationArrows.Shade.values()) {
+            if (value == shade.value) return shade;
+        }
+        return StationArrows.Shade.DEFAULT;
+    }
+
+    static int arrowEdge(Context context) {
+        int value = prefs(context).getInt(key(context, "arrow_edge"), 50);
+        return value >= 0 && value <= 100 && value % 25 == 0 ? value : 50;
+    }
+
+    static void setArrows(Context context, int style, StationArrows.Shade shade, int edge) {
+        prefs(context).edit().putInt(key(context, "arrows"), style)
+                .putInt(key(context, "arrow_shade"), shade.value)
+                .putInt(key(context, "arrow_edge"), edge).apply();
     }
 
     static boolean showFrequency(Context context) {
@@ -158,6 +176,8 @@ final class DisplayPreferences {
         // Override the legacy shared size for this theme only. The other theme can still use it.
         edit.putInt(key(context, TEXT_SIZE), 100)
                 .remove(key(context, "arrows"))
+                .remove(key(context, "arrow_shade"))
+                .remove(key(context, "arrow_edge"))
                 .remove(key(context, "frequency"))
                 .apply();
     }

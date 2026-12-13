@@ -30,6 +30,14 @@
     <string name="appearance_background">背景とアクセント</string>
     <string name="appearance_station">放送局情報</string>
     <string name="appearance_shared">両方のテーマに共通の設定</string>
+    <string name="arrow_color">矢印の色</string>
+    <string name="arrow_circle">丸形</string>
+    <string name="arrow_bold">太線</string>
+    <string name="arrow_fast">早送り</string>
+    <string name="arrow_track">次の曲</string>
+    <string name="arrow_square">正方形</string>
+    <string name="arrow_thin">細線</string>
+    <string name="arrow_edge">輪郭の強調</string>
     <string name="reset_appearance">既定に戻す</string>
     <string name="reset_theme_question">%1$s テーマの外観だけを既定に戻しますか？</string>
 </resources>

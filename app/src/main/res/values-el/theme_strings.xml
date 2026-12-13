@@ -30,6 +30,14 @@
     <string name="appearance_background">Φόντο και επισημάνσεις</string>
     <string name="appearance_station">Πληροφορίες σταθμού</string>
     <string name="appearance_shared">Κοινές ρυθμίσεις και για τα δύο θέματα</string>
+    <string name="arrow_color">Χρώμα βελών</string>
+    <string name="arrow_circle">Κύκλος</string>
+    <string name="arrow_bold">Παχύ</string>
+    <string name="arrow_fast">Γρήγορη προώθηση</string>
+    <string name="arrow_track">Επόμενο κομμάτι</string>
+    <string name="arrow_square">Τετράγωνο</string>
+    <string name="arrow_thin">Λεπτό</string>
+    <string name="arrow_edge">Ένταση περιγράμματος</string>
     <string name="reset_appearance">Επαναφορά προεπιλογών</string>
     <string name="reset_theme_question">Να επανέλθει η προεπιλεγμένη εμφάνιση μόνο για το θέμα %1$s;</string>
 </resources>

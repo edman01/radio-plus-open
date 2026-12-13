@@ -20,7 +20,7 @@
     <string name="arrow_plain">Sans cadre</string>
     <string name="arrow_dark">Sombre</string>
     <string name="arrow_graphite">Graphite</string>
-    <string name="arrow_light">Clair</string>
+    <string name="arrow_light">Claire</string>
     <string name="arrow_straight">Flèche droite</string>
     <string name="arrow_double">Double flèche</string>
     <string name="arrow_triangle">Triangle</string>
@@ -30,6 +30,14 @@
     <string name="appearance_background">Arrière-plan et accents</string>
     <string name="appearance_station">Informations sur la station</string>
     <string name="appearance_shared">Commun aux deux thèmes</string>
+    <string name="arrow_color">Couleur des flèches</string>
+    <string name="arrow_circle">Cercle</string>
+    <string name="arrow_bold">Épaisse</string>
+    <string name="arrow_fast">Avance rapide</string>
+    <string name="arrow_track">Piste suivante</string>
+    <string name="arrow_square">Carré</string>
+    <string name="arrow_thin">Fine</string>
+    <string name="arrow_edge">Intensité du contour</string>
     <string name="reset_appearance">Rétablir les valeurs par défaut</string>
     <string name="reset_theme_question">Rétablir l’apparence par défaut du thème %1$s uniquement ?</string>
 </resources>

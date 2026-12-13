@@ -30,6 +30,14 @@
     <string name="appearance_background">Nền và màu nhấn</string>
     <string name="appearance_station">Thông tin đài</string>
     <string name="appearance_shared">Dùng chung cho cả hai giao diện</string>
+    <string name="arrow_color">Màu mũi tên</string>
+    <string name="arrow_circle">Hình tròn</string>
+    <string name="arrow_bold">Đậm</string>
+    <string name="arrow_fast">Tua nhanh</string>
+    <string name="arrow_track">Bản nhạc tiếp theo</string>
+    <string name="arrow_square">Hình vuông</string>
+    <string name="arrow_thin">Mảnh</string>
+    <string name="arrow_edge">Độ nổi bật của viền</string>
     <string name="reset_appearance">Khôi phục mặc định</string>
     <string name="reset_theme_question">Chỉ khôi phục giao diện mặc định của chủ đề %1$s?</string>
 </resources>

@@ -18,9 +18,9 @@
     <string name="color_custom">Sérsniðinn litur</string>
     <string name="color_brightness">Birtustig</string>
     <string name="arrow_plain">Án ramma</string>
-    <string name="arrow_dark">Dökkt</string>
+    <string name="arrow_dark">Dökkur</string>
     <string name="arrow_graphite">Grafít</string>
-    <string name="arrow_light">Ljóst</string>
+    <string name="arrow_light">Ljós</string>
     <string name="arrow_straight">Bein ör</string>
     <string name="arrow_double">Tvöföld ör</string>
     <string name="arrow_triangle">Þríhyrningur</string>
@@ -30,6 +30,14 @@
     <string name="appearance_background">Bakgrunnur og áherslur</string>
     <string name="appearance_station">Upplýsingar um stöð</string>
     <string name="appearance_shared">Sameiginlegt fyrir bæði þemu</string>
+    <string name="arrow_color">Litur örva</string>
+    <string name="arrow_circle">Hringur</string>
+    <string name="arrow_bold">Þykk</string>
+    <string name="arrow_fast">Spóla áfram</string>
+    <string name="arrow_track">Næsta lag</string>
+    <string name="arrow_square">Ferningur</string>
+    <string name="arrow_thin">Þunn</string>
+    <string name="arrow_edge">Áhersla á brúnir</string>
     <string name="reset_appearance">Endurheimta sjálfgefin gildi</string>
     <string name="reset_theme_question">Endurheimta sjálfgefið útlit eingöngu fyrir þemað %1$s?</string>
 </resources>

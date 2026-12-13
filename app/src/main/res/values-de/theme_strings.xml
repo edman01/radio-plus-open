@@ -30,6 +30,14 @@
     <string name="appearance_background">Hintergrund und Akzente</string>
     <string name="appearance_station">Senderinformationen</string>
     <string name="appearance_shared">Für beide Designs</string>
+    <string name="arrow_color">Pfeilfarbe</string>
+    <string name="arrow_circle">Kreis</string>
+    <string name="arrow_bold">Fett</string>
+    <string name="arrow_fast">Vorlauf</string>
+    <string name="arrow_track">Nächster Titel</string>
+    <string name="arrow_square">Quadrat</string>
+    <string name="arrow_thin">Dünn</string>
+    <string name="arrow_edge">Randbetonung</string>
     <string name="reset_appearance">Standard wiederherstellen</string>
     <string name="reset_theme_question">Nur das Aussehen des Designs „%1$s“ zurücksetzen?</string>
 </resources>

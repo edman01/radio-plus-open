@@ -18,9 +18,9 @@
     <string name="color_custom">Prilagođena boja</string>
     <string name="color_brightness">Osvetljenost</string>
     <string name="arrow_plain">Bez okvira</string>
-    <string name="arrow_dark">Tamno</string>
+    <string name="arrow_dark">Tamna</string>
     <string name="arrow_graphite">Grafitno</string>
-    <string name="arrow_light">Svetlo</string>
+    <string name="arrow_light">Svetla</string>
     <string name="arrow_straight">Prava strelica</string>
     <string name="arrow_double">Dvostruka strelica</string>
     <string name="arrow_triangle">Trougao</string>
@@ -30,6 +30,14 @@
     <string name="appearance_background">Pozadina i isticanje</string>
     <string name="appearance_station">Podaci o stanici</string>
     <string name="appearance_shared">Zajedničko za obe teme</string>
+    <string name="arrow_color">Boja strelica</string>
+    <string name="arrow_circle">Krug</string>
+    <string name="arrow_bold">Debela</string>
+    <string name="arrow_fast">Brzo napred</string>
+    <string name="arrow_track">Sledeća pesma</string>
+    <string name="arrow_square">Kvadrat</string>
+    <string name="arrow_thin">Tanka</string>
+    <string name="arrow_edge">Isticanje ivice</string>
     <string name="reset_appearance">Vrati podrazumevano</string>
     <string name="reset_theme_question">Vratiti podrazumevani izgled samo za temu %1$s?</string>
 </resources>

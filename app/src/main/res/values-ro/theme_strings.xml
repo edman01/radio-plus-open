@@ -18,9 +18,9 @@
     <string name="color_custom">Culoare proprie</string>
     <string name="color_brightness">Luminozitate</string>
     <string name="arrow_plain">Fără chenar</string>
-    <string name="arrow_dark">Întunecat</string>
+    <string name="arrow_dark">Închisă</string>
     <string name="arrow_graphite">Grafit</string>
-    <string name="arrow_light">Luminos</string>
+    <string name="arrow_light">Deschisă</string>
     <string name="arrow_straight">Dreaptă</string>
     <string name="arrow_double">Dublă</string>
     <string name="arrow_triangle">Triunghi</string>
@@ -30,6 +30,14 @@
     <string name="appearance_background">Fundal și accente</string>
     <string name="appearance_station">Informații despre post</string>
     <string name="appearance_shared">Comune ambelor teme</string>
+    <string name="arrow_color">Culoarea săgeților</string>
+    <string name="arrow_circle">Cerc</string>
+    <string name="arrow_bold">Groasă</string>
+    <string name="arrow_fast">Derulare rapidă</string>
+    <string name="arrow_track">Piesa următoare</string>
+    <string name="arrow_square">Pătrat</string>
+    <string name="arrow_thin">Subțire</string>
+    <string name="arrow_edge">Intensitatea conturului</string>
     <string name="reset_appearance">Restabilește valorile implicite</string>
     <string name="reset_theme_question">Restabilești aspectul implicit doar pentru tema %1$s?</string>
 </resources>

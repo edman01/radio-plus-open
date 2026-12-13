@@ -27,6 +27,12 @@
     <item type="id" name="choose_classic" />
     <item type="id" name="choose_simple" />
     <item type="id" name="arrow_options" />
+    <item type="id" name="arrow_default" />
+    <item type="id" name="arrow_light" />
+    <item type="id" name="arrow_dark" />
+    <item type="id" name="arrow_save" />
+    <item type="id" name="arrow_cancel" />
+    <item type="id" name="arrow_edge" />
     <item type="id" name="classic_dial" />
     <item type="id" name="palette_dial" />
     <string name="sample_frequency" translatable="false">%1$s\u2002%2$s</string>

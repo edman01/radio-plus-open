@@ -30,6 +30,14 @@
     <string name="appearance_background">Taust ja esiletõstmine</string>
     <string name="appearance_station">Jaama teave</string>
     <string name="appearance_shared">Mõlema teema ühised seaded</string>
+    <string name="arrow_color">Noolte värv</string>
+    <string name="arrow_circle">Ring</string>
+    <string name="arrow_bold">Jäme</string>
+    <string name="arrow_fast">Edasikerimine</string>
+    <string name="arrow_track">Järgmine lugu</string>
+    <string name="arrow_square">Ruut</string>
+    <string name="arrow_thin">Peen</string>
+    <string name="arrow_edge">Serva esiletõstmine</string>
     <string name="reset_appearance">Taasta vaikesätted</string>
     <string name="reset_theme_question">Kas taastada ainult teema %1$s vaikekujundus?</string>
 </resources>

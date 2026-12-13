@@ -30,6 +30,14 @@
     <string name="appearance_background">Arka plan ve vurgular</string>
     <string name="appearance_station">İstasyon bilgileri</string>
     <string name="appearance_shared">Her iki tema için ortak</string>
+    <string name="arrow_color">Ok rengi</string>
+    <string name="arrow_circle">Daire</string>
+    <string name="arrow_bold">Kalın</string>
+    <string name="arrow_fast">Hızlı ileri sar</string>
+    <string name="arrow_track">Sonraki parça</string>
+    <string name="arrow_square">Kare</string>
+    <string name="arrow_thin">İnce</string>
+    <string name="arrow_edge">Kenar vurgusu</string>
     <string name="reset_appearance">Varsayılanlara dön</string>
     <string name="reset_theme_question">Yalnızca %1$s temasının görünümü varsayılana döndürülsün mü?</string>
 </resources>

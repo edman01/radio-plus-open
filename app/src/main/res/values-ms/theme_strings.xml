@@ -30,6 +30,14 @@
     <string name="appearance_background">Latar belakang dan sorotan</string>
     <string name="appearance_station">Maklumat stesen</string>
     <string name="appearance_shared">Dikongsi oleh kedua-dua tema</string>
+    <string name="arrow_color">Warna anak panah</string>
+    <string name="arrow_circle">Bulatan</string>
+    <string name="arrow_bold">Tebal</string>
+    <string name="arrow_fast">Maju pantas</string>
+    <string name="arrow_track">Trek seterusnya</string>
+    <string name="arrow_square">Segi empat sama</string>
+    <string name="arrow_thin">Nipis</string>
+    <string name="arrow_edge">Sorotan tepi</string>
     <string name="reset_appearance">Pulihkan lalai</string>
     <string name="reset_theme_question">Pulihkan rupa lalai untuk tema %1$s sahaja?</string>
 </resources>

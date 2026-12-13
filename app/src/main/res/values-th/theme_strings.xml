@@ -30,6 +30,14 @@
     <string name="appearance_background">พื้นหลังและการเน้น</string>
     <string name="appearance_station">ข้อมูลสถานี</string>
     <string name="appearance_shared">ใช้ร่วมกันทั้งสองธีม</string>
+    <string name="arrow_color">สีลูกศร</string>
+    <string name="arrow_circle">วงกลม</string>
+    <string name="arrow_bold">หนา</string>
+    <string name="arrow_fast">กรอไปข้างหน้า</string>
+    <string name="arrow_track">แทร็กถัดไป</string>
+    <string name="arrow_square">สี่เหลี่ยมจัตุรัส</string>
+    <string name="arrow_thin">บาง</string>
+    <string name="arrow_edge">การเน้นขอบ</string>
     <string name="reset_appearance">คืนค่าเริ่มต้น</string>
     <string name="reset_theme_question">คืนค่ารูปลักษณ์เริ่มต้นเฉพาะธีม %1$s หรือไม่</string>
 </resources>

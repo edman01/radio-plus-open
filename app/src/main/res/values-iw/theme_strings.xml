@@ -30,6 +30,14 @@
     <string name="appearance_background">רקע והדגשות</string>
     <string name="appearance_station">פרטי התחנה</string>
     <string name="appearance_shared">משותף לשתי ערכות הנושא</string>
+    <string name="arrow_color">צבע החיצים</string>
+    <string name="arrow_circle">עיגול</string>
+    <string name="arrow_bold">עבה</string>
+    <string name="arrow_fast">הרצה קדימה</string>
+    <string name="arrow_track">הרצועה הבאה</string>
+    <string name="arrow_square">ריבוע</string>
+    <string name="arrow_thin">דק</string>
+    <string name="arrow_edge">הדגשת קווי מתאר</string>
     <string name="reset_appearance">שחזור ברירות המחדל</string>
     <string name="reset_theme_question">לשחזר את מראה ברירת המחדל רק עבור ערכת הנושא %1$s?</string>
 </resources>

@@ -30,6 +30,14 @@
     <string name="appearance_background">Фон и акценти</string>
     <string name="appearance_station">Информация за станцията</string>
     <string name="appearance_shared">Общи за двете теми</string>
+    <string name="arrow_color">Цвят на стрелките</string>
+    <string name="arrow_circle">Кръг</string>
+    <string name="arrow_bold">Дебела</string>
+    <string name="arrow_fast">Превъртане</string>
+    <string name="arrow_track">Следваща песен</string>
+    <string name="arrow_square">Квадрат</string>
+    <string name="arrow_thin">Тънка</string>
+    <string name="arrow_edge">Открояване на контура</string>
     <string name="reset_appearance">Възстанови настройките по подразбиране</string>
     <string name="reset_theme_question">Да се възстанови ли стандартният изглед само за темата %1$s?</string>
 </resources>

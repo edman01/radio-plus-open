@@ -17,6 +17,7 @@ import java.lang.reflect.Field;
 
 import fi.radioplus.app.DisplayPreferences.Level;
 import fi.radioplus.app.DisplayPreferences.Tone;
+import fi.radioplus.app.StationArrows.Shade;
 
 import static org.junit.Assert.*;
 
@@ -875,7 +876,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
     @Test public void resetOnlyCurrentThemeAndKeepSharedPreferences() throws Exception {
         launch(4,"fi");
         DisplayPreferences.setThemeTwo(ctx,false);
-        DisplayPreferences.setArrows(ctx,StationArrows.GRAPHITE);
+        DisplayPreferences.setArrows(ctx, StationArrows.GRAPHITE, Shade.DARK, 25);
         DisplayPreferences.setColor(ctx, DisplayPreferences.Tone.FRAME,0xff8844aa);
         DisplayPreferences.setFrequency(ctx,true);
         DisplayPreferences.Level.ICONS.set(ctx,0);
@@ -883,7 +884,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
         DisplayPreferences.setThemeTwo(ctx,true);
         DisplayPreferences.setFrequency(ctx,false);
         DisplayPreferences.Level.ICONS.set(ctx,6);
-        DisplayPreferences.setArrows(ctx,StationArrows.DARK);
+        DisplayPreferences.setArrows(ctx, StationArrows.CIRCLE, Shade.LIGHT, 75);
         for (DisplayPreferences.Tone tone : DisplayPreferences.Tone.values())
             DisplayPreferences.setColor(ctx,tone,0xff91d6f1);
         call("switchPanel");
@@ -892,13 +893,17 @@ public class CarouselInteractionTest extends CarouselTestBase {
         menuClick(menu,R.id.settings_reset_appearance);
         pressText("Peruuta");
         waitFrame(310);
-        assertEquals(StationArrows.DARK, DisplayPreferences.arrows(ctx));
+        assertEquals(StationArrows.CIRCLE, DisplayPreferences.arrows(ctx));
+        assertEquals(Shade.LIGHT, DisplayPreferences.arrowShade(ctx));
+        assertEquals(75, DisplayPreferences.arrowEdge(ctx));
         assertEquals(6, DisplayPreferences.Level.ICONS.selected(ctx));
         menuClick(menu,R.id.settings_reset_appearance);
         pressText("Palauta oletukset");
         waitFrame(500);
         verifyChoice(menu,true);
         assertEquals(0, DisplayPreferences.arrows(ctx));
+        assertEquals(Shade.DEFAULT, DisplayPreferences.arrowShade(ctx));
+        assertEquals(50, DisplayPreferences.arrowEdge(ctx));
         assertEquals(4, DisplayPreferences.Level.ICONS.selected(ctx));
         assertEquals(4, DisplayPreferences.Level.TEXT.selected(ctx));
         assertTrue(DisplayPreferences.showFrequency(ctx));
@@ -913,6 +918,8 @@ public class CarouselInteractionTest extends CarouselTestBase {
         DisplayPreferences.setThemeTwo(ctx,false);
         assertTrue(DisplayPreferences.showFrequency(ctx));
         assertEquals(StationArrows.GRAPHITE, DisplayPreferences.arrows(ctx));
+        assertEquals(Shade.DARK, DisplayPreferences.arrowShade(ctx));
+        assertEquals(25, DisplayPreferences.arrowEdge(ctx));
         assertEquals(0xff8844aa,DisplayPreferences.color(ctx,DisplayPreferences.Tone.FRAME));
         assertEquals(0, DisplayPreferences.Level.ICONS.selected(ctx));
         assertEquals(3, DisplayPreferences.Level.TEXT.selected(ctx));
@@ -1259,6 +1266,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
         assertTrue(rows.getChildAt(0).getContentDescription().toString().contains("Classic (Oletus)"));
         assertTrue(rows.getChildAt(1).getContentDescription().toString().contains("Simple"));
         touchItem(rows.getChildAt(1),60);
+        menuClick(arrows, R.id.arrow_save);
         assertEquals(StationArrows.OTHER_THEME,DisplayPreferences.arrows(ctx));
         menuClick(menu,R.id.settings_close);
         assertFalse(DisplayPreferences.theme2(ctx));
@@ -1284,6 +1292,123 @@ public class CarouselInteractionTest extends CarouselTestBase {
         }
     }
 
+    @Test public void legacyArrowButtonsKeepTheirColorsAndSkipCanUseEitherShade() throws Exception {
+        launch(4, "fi");
+        android.content.SharedPreferences prefs = ctx.getSharedPreferences("radio_plus_ui", 0);
+        prefs.edit().putInt("theme2.arrows", 9).putInt("classic.arrows", 7).apply();
+        assertEquals(StationArrows.CIRCLE, DisplayPreferences.arrows(ctx));
+        assertEquals(Shade.LIGHT, DisplayPreferences.arrowShade(ctx));
+        call("switchPanel");
+        waitFrame(310);
+        RadioSettingsDialog menu = appearanceMenu();
+        menuClick(menu, R.id.settings_arrows);
+        android.app.Dialog picker = menu.currentChoice();
+        menuClick(picker, R.id.arrow_dark);
+        android.widget.SeekBar edge = picker.findViewById(R.id.arrow_edge);
+        inst.runOnMainSync(() -> edge.setProgress(0));
+        menuClick(picker, R.id.arrow_cancel);
+        assertEquals(9, prefs.getInt("theme2.arrows", 0));
+        assertEquals(Shade.LIGHT, DisplayPreferences.arrowShade(ctx));
+        assertEquals(50, DisplayPreferences.arrowEdge(ctx));
+
+        for (Shade shade : new Shade[]{Shade.DARK, Shade.LIGHT}) {
+            menuClick(menu, R.id.settings_arrows);
+            picker = menu.currentChoice();
+            ViewGroup rows = picker.findViewById(R.id.arrow_options);
+            int i = 0;
+            while (StationArrows.styleAt(i) != 4) i++;
+            View skip = rows.getChildAt(i);
+            inst.runOnMainSync(skip::performClick);
+            menuClick(picker, shade.id);
+            android.widget.SeekBar slider = picker.findViewById(R.id.arrow_edge);
+            inst.runOnMainSync(() -> slider.setProgress(4));
+            assertTrue(skip.isSelected());
+            assertNotEquals(shade, DisplayPreferences.arrowShade(ctx));
+            menuClick(picker, R.id.arrow_save);
+            assertEquals(4, DisplayPreferences.arrows(ctx));
+            assertEquals(shade, DisplayPreferences.arrowShade(ctx));
+            assertEquals(100, DisplayPreferences.arrowEdge(ctx));
+            assertPlaying(2);
+        }
+        choose(menu, false);
+        assertEquals(StationArrows.CIRCLE, DisplayPreferences.arrows(ctx));
+        assertEquals(Shade.DEFAULT, DisplayPreferences.arrowShade(ctx));
+        assertEquals(50, DisplayPreferences.arrowEdge(ctx));
+        choose(menu, true);
+        assertEquals(4, DisplayPreferences.arrows(ctx));
+        assertEquals(Shade.LIGHT, DisplayPreferences.arrowShade(ctx));
+        assertEquals(100, DisplayPreferences.arrowEdge(ctx));
+    }
+
+    @Test public void allArrowStylesRenderInBothColorsAndDirections() throws Exception {
+        launch(4, "fi");
+        inst.runOnMainSync(() -> {
+            for (boolean simple : new boolean[]{true, false}) {
+                DisplayPreferences.setThemeTwo(ctx, simple);
+                java.util.HashSet<Integer> styles = new java.util.HashSet<>();
+                for (int i = 0; i < StationArrows.COUNT; i++) {
+                    int style = StationArrows.styleAt(i);
+                    assertTrue(styles.add(style));
+                    assertEquals(style, StationArrows.storedStyle(style));
+                    for (Shade shade : new Shade[]{Shade.DARK, Shade.LIGHT}) {
+                        DisplayPreferences.setArrows(ctx, style, shade, 50);
+                        for (int foreground : new int[]{Color.BLACK, Color.WHITE}) {
+                            for (boolean previous : new boolean[]{true, false}) {
+                                android.widget.ImageView button = new android.widget.ImageView(activity);
+                                StationArrows.apply(button, style, previous, foreground);
+                                android.graphics.drawable.Drawable drawable = button.getDrawable();
+                                Bitmap image = Bitmap.createBitmap(120, 120, Bitmap.Config.ARGB_8888);
+                                drawable.setBounds(0, 0, 120, 120);
+                                drawable.draw(new Canvas(image));
+                                int light = 0, dark = 0;
+                                for (int y = 0; y < 120; y++) {
+                                    for (int x = 0; x < 120; x++) {
+                                        int pixel = image.getPixel(x, y);
+                                        if (Color.alpha(pixel) < 225) continue;
+                                        if (Color.luminance(pixel) < .20f) dark++;
+                                        if (Color.luminance(pixel) > .22f) light++;
+                                    }
+                                }
+                                image.recycle();
+                                String label = StationArrows.label(activity, style) + " " + shade;
+                                assertTrue(label + " dark=" + dark + ", light=" + light,
+                                        shade == Shade.DARK ? dark > light : light > dark);
+                                if (StationArrows.hasFrame(style, simple))
+                                    assertTrue(label + " has no visible symbol", Math.min(light, dark) > 50);
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    @Test public void arrowRowsFitAfterOpeningAndScrollingAtMaxSize() throws Exception {
+        launch(8, "fi");
+        Level.ARROWS.set(ctx, 6);
+        DisplayPreferences.setArrows(ctx, 4, Shade.DARK, 100);
+        RadioSettingsDialog menu = appearanceMenu();
+        menuClick(menu, R.id.settings_arrows);
+        ViewGroup rows = menu.currentChoice().findViewById(R.id.arrow_options);
+        android.widget.ScrollView scroll = (android.widget.ScrollView)rows.getParent();
+        for (int offset : new int[]{-1, 0, 39, 93, rows.getHeight()}) {
+            if (offset >= 0) inst.runOnMainSync(() -> scroll.scrollTo(0, offset));
+            waitFrame(240);
+            int visible = 0;
+            for (int i = 0; i < rows.getChildCount(); i++) {
+                View row = rows.getChildAt(i);
+                int y = row.getTop() - scroll.getScrollY();
+                boolean shown = y < scroll.getHeight() && y + row.getHeight() > 0;
+                if (offset == -1 && row.isSelected()) assertTrue(shown);
+                if (!shown) continue;
+                assertTrue("Cut row " + i + " at " + y + " in " + scroll.getHeight(),
+                        y >= 0 && y + row.getHeight() <= scroll.getHeight());
+                visible++;
+            }
+            assertTrue(visible > 0);
+        }
+    }
+
     @Test public void arrowsAreIndependentAndAdvanceOnce() throws Exception {
         launch(4,"fi");
         RadioSettingsDialog menu=appearanceMenu();
@@ -1295,7 +1420,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
             assertTrue(rows.getChildAt(i-1).isSelected());
             View option=rows.getChildAt(i);
             inst.runOnMainSync(option::performClick);
-            waitFrame(300);
+            menuClick(dialog, R.id.arrow_save);
             assertEquals(StationArrows.styleAt(i),DisplayPreferences.arrows(ctx));
             assertPlaying(2);
         }

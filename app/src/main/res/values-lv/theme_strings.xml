@@ -18,9 +18,9 @@
     <string name="color_custom">Pielāgota krāsa</string>
     <string name="color_brightness">Spilgtums</string>
     <string name="arrow_plain">Bez rāmja</string>
-    <string name="arrow_dark">Tumšs</string>
+    <string name="arrow_dark">Tumša</string>
     <string name="arrow_graphite">Grafīts</string>
-    <string name="arrow_light">Gaišs</string>
+    <string name="arrow_light">Gaiša</string>
     <string name="arrow_straight">Taisna bulta</string>
     <string name="arrow_double">Dubultbulta</string>
     <string name="arrow_triangle">Trīsstūris</string>
@@ -30,6 +30,14 @@
     <string name="appearance_background">Fons un izcēlumi</string>
     <string name="appearance_station">Stacijas informācija</string>
     <string name="appearance_shared">Kopīgs abiem motīviem</string>
+    <string name="arrow_color">Bultiņu krāsa</string>
+    <string name="arrow_circle">Aplis</string>
+    <string name="arrow_bold">Bieza</string>
+    <string name="arrow_fast">Pārtīšana</string>
+    <string name="arrow_track">Nākamais ieraksts</string>
+    <string name="arrow_square">Kvadrāts</string>
+    <string name="arrow_thin">Plāna</string>
+    <string name="arrow_edge">Malu izcēlums</string>
     <string name="reset_appearance">Atjaunot noklusējumu</string>
     <string name="reset_theme_question">Vai atjaunot tikai motīva %1$s noklusējuma izskatu?</string>
 </resources>

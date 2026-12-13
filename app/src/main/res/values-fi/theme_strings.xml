@@ -30,6 +30,14 @@
     <string name="appearance_background">Tausta ja korostukset</string>
     <string name="appearance_station">Asematiedot</string>
     <string name="appearance_shared">Molemmille teemoille yhteiset</string>
+    <string name="arrow_color">Nuolten väri</string>
+    <string name="arrow_circle">Ympyrä</string>
+    <string name="arrow_bold">Paksu</string>
+    <string name="arrow_fast">Pikakelaus</string>
+    <string name="arrow_track">Seuraava raita</string>
+    <string name="arrow_square">Neliö</string>
+    <string name="arrow_thin">Ohut</string>
+    <string name="arrow_edge">Reunakorostus</string>
     <string name="reset_appearance">Palauta oletukset</string>
     <string name="reset_theme_question">Palautetaanko vain %1$s-teeman ulkoasu oletusasetuksiin?</string>
 </resources>

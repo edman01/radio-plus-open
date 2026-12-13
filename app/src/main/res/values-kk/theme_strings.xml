@@ -30,6 +30,14 @@
     <string name="appearance_background">Фон және ерекшелеу</string>
     <string name="appearance_station">Станция туралы ақпарат</string>
     <string name="appearance_shared">Екі тақырыпқа да ортақ</string>
+    <string name="arrow_color">Көрсеткілер түсі</string>
+    <string name="arrow_circle">Шеңбер</string>
+    <string name="arrow_bold">Қалың</string>
+    <string name="arrow_fast">Алға айналдыру</string>
+    <string name="arrow_track">Келесі трек</string>
+    <string name="arrow_square">Шаршы</string>
+    <string name="arrow_thin">Жіңішке</string>
+    <string name="arrow_edge">Жиекті ерекшелеу</string>
     <string name="reset_appearance">Әдепкі мәндерді қайтару</string>
     <string name="reset_theme_question">Тек %1$s тақырыбының әдепкі көрінісін қайтару керек пе?</string>
 </resources>

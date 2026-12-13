@@ -233,6 +233,13 @@ public final class LanguageLayoutTest {
                         });
                         menu.showAppearance();
                         checkDialogText(menu, code, failures);
+                        menu.findViewById(R.id.settings_arrows).performClick();
+                        Dialog arrows = menu.currentChoice();
+                        try {
+                            checkDialogText(arrows, code, failures);
+                        } finally {
+                            arrows.dismiss();
+                        }
                         for (DisplayPreferences.Tone tone : DisplayPreferences.Tone.values()) {
                             checkDialogText(new RadioColorDialog(activity, tone, () -> {}), code, failures);
                         }

@@ -26,10 +26,18 @@
     <string name="arrow_triangle">Segitiga</string>
     <string name="arrow_skip">Lewati</string>
     <string name="appearance_sizes">Ukuran</string>
-    <string name="appearance_arrows">Panah pengganti stasiun</string>
+    <string name="appearance_arrows">Panah untuk berpindah stasiun</string>
     <string name="appearance_background">Latar belakang dan sorotan</string>
     <string name="appearance_station">Informasi stasiun</string>
     <string name="appearance_shared">Berlaku untuk kedua tema</string>
+    <string name="arrow_color">Warna panah</string>
+    <string name="arrow_circle">Lingkaran</string>
+    <string name="arrow_bold">Tebal</string>
+    <string name="arrow_fast">Maju cepat</string>
+    <string name="arrow_track">Trek berikutnya</string>
+    <string name="arrow_square">Persegi</string>
+    <string name="arrow_thin">Tipis</string>
+    <string name="arrow_edge">Penegasan tepi</string>
     <string name="reset_appearance">Pulihkan default</string>
     <string name="reset_theme_question">Pulihkan tampilan default hanya untuk tema %1$s?</string>
 </resources>
