@@ -2,7 +2,7 @@
     <string name="settings_theme">Motyw</string>
     <string name="ribbon_done">Gotowe</string>
     <string name="settings_appearance">Wygląd</string>
-    <string name="settings_icon_size">Rozmiar ikon stacji</string>
+    <string name="settings_icon_size">Rozmiar logo stacji</string>
     <string name="settings_background_color">Kolor tła</string>
     <string name="settings_accent_color">Kolor akcentu w radiu</string>
     <string name="settings_menu_accent">Kolor akcentu w ustawieniach</string>

@@ -2,7 +2,7 @@
     <string name="settings_theme">Teema</string>
     <string name="ribbon_done">Valmis</string>
     <string name="settings_appearance">Ulkoasu</string>
-    <string name="settings_icon_size">Kuvakkeiden koko</string>
+    <string name="settings_icon_size">Asemalogojen koko</string>
     <string name="settings_background_color">Taustaväri</string>
     <string name="settings_accent_color">Radion korostusväri</string>
     <string name="settings_menu_accent">Asetusten korostusväri</string>

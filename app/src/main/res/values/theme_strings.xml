@@ -3,7 +3,7 @@
     <string name="theme_two" translatable="false">Simple</string>
     <string name="ribbon_done">Done</string>
     <string name="settings_appearance">Appearance</string>
-    <string name="settings_icon_size">Station icon size</string>
+    <string name="settings_icon_size">Station logo size</string>
     <string name="settings_background_color">Background color</string>
     <string name="settings_accent_color">Radio accent color</string>
     <string name="settings_menu_accent">Settings accent color</string>

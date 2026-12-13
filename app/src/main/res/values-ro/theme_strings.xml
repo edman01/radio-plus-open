@@ -2,7 +2,7 @@
     <string name="settings_theme">Temă</string>
     <string name="ribbon_done">Gata</string>
     <string name="settings_appearance">Aspect</string>
-    <string name="settings_icon_size">Dimensiunea pictogramelor posturilor</string>
+    <string name="settings_icon_size">Dimensiunea siglelor posturilor</string>
     <string name="settings_background_color">Culoarea fundalului</string>
     <string name="settings_accent_color">Culoarea de accent a radioului</string>
     <string name="settings_menu_accent">Culoarea de accent a setărilor</string>

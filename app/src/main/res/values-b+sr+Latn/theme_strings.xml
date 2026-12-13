@@ -2,7 +2,7 @@
     <string name="settings_theme">Tema</string>
     <string name="ribbon_done">Gotovo</string>
     <string name="settings_appearance">Izgled</string>
-    <string name="settings_icon_size">Veličina ikona stanica</string>
+    <string name="settings_icon_size">Veličina logotipa stanica</string>
     <string name="settings_background_color">Boja pozadine</string>
     <string name="settings_accent_color">Boja isticanja na radiju</string>
     <string name="settings_menu_accent">Boja isticanja u podešavanjima</string>

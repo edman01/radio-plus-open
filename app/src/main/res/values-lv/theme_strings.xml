@@ -2,7 +2,7 @@
     <string name="settings_theme">Dizains</string>
     <string name="ribbon_done">Gatavs</string>
     <string name="settings_appearance">Izskats</string>
-    <string name="settings_icon_size">Staciju ikonu izmērs</string>
+    <string name="settings_icon_size">Staciju logotipu izmērs</string>
     <string name="settings_background_color">Fona krāsa</string>
     <string name="settings_accent_color">Radio izcēluma krāsa</string>
     <string name="settings_menu_accent">Iestatījumu izcēluma krāsa</string>

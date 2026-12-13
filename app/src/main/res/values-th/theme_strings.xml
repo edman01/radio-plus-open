@@ -2,7 +2,7 @@
     <string name="settings_theme">ธีม</string>
     <string name="ribbon_done">เสร็จสิ้น</string>
     <string name="settings_appearance">ลักษณะที่ปรากฏ</string>
-    <string name="settings_icon_size">ขนาดไอคอนสถานี</string>
+    <string name="settings_icon_size">ขนาดโลโก้สถานี</string>
     <string name="settings_background_color">สีพื้นหลัง</string>
     <string name="settings_accent_color">สีเน้นของวิทยุ</string>
     <string name="settings_menu_accent">สีเน้นของการตั้งค่า</string>

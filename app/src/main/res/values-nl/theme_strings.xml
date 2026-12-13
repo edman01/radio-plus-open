@@ -2,7 +2,7 @@
     <string name="settings_theme">Thema</string>
     <string name="ribbon_done">Klaar</string>
     <string name="settings_appearance">Weergave</string>
-    <string name="settings_icon_size">Grootte van zenderpictogrammen</string>
+    <string name="settings_icon_size">Grootte van zenderlogo’s</string>
     <string name="settings_background_color">Achtergrondkleur</string>
     <string name="settings_accent_color">Accentkleur van de radio</string>
     <string name="settings_menu_accent">Accentkleur van de instellingen</string>

@@ -2,7 +2,7 @@
     <string name="settings_theme">Tema</string>
     <string name="ribbon_done">Tapos na</string>
     <string name="settings_appearance">Hitsura</string>
-    <string name="settings_icon_size">Laki ng icon ng istasyon</string>
+    <string name="settings_icon_size">Laki ng logo ng istasyon</string>
     <string name="settings_background_color">Kulay ng background</string>
     <string name="settings_accent_color">Kulay ng highlight sa radyo</string>
     <string name="settings_menu_accent">Kulay ng highlight sa mga setting</string>

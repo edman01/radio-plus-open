@@ -2,7 +2,7 @@
     <string name="settings_theme">Θέμα</string>
     <string name="ribbon_done">Τέλος</string>
     <string name="settings_appearance">Εμφάνιση</string>
-    <string name="settings_icon_size">Μέγεθος εικονιδίων σταθμών</string>
+    <string name="settings_icon_size">Μέγεθος λογοτύπων σταθμών</string>
     <string name="settings_background_color">Χρώμα φόντου</string>
     <string name="settings_accent_color">Χρώμα επισήμανσης ραδιοφώνου</string>
     <string name="settings_menu_accent">Χρώμα επισήμανσης ρυθμίσεων</string>

@@ -2,7 +2,7 @@
     <string name="settings_theme">Téma</string>
     <string name="ribbon_done">Kész</string>
     <string name="settings_appearance">Megjelenés</string>
-    <string name="settings_icon_size">Állomásikonok mérete</string>
+    <string name="settings_icon_size">Állomáslogók mérete</string>
     <string name="settings_background_color">Háttérszín</string>
     <string name="settings_accent_color">A rádió kiemelőszíne</string>
     <string name="settings_menu_accent">A beállítások kiemelőszíne</string>

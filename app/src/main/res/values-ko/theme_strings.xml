@@ -2,7 +2,7 @@
     <string name="settings_theme">테마</string>
     <string name="ribbon_done">완료</string>
     <string name="settings_appearance">화면 설정</string>
-    <string name="settings_icon_size">방송국 아이콘 크기</string>
+    <string name="settings_icon_size">방송국 로고 크기</string>
     <string name="settings_background_color">배경색</string>
     <string name="settings_accent_color">라디오 강조색</string>
     <string name="settings_menu_accent">설정 강조색</string>

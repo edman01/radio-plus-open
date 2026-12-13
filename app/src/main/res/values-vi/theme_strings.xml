@@ -2,7 +2,7 @@
     <string name="settings_theme">Giao diện</string>
     <string name="ribbon_done">Xong</string>
     <string name="settings_appearance">Giao diện</string>
-    <string name="settings_icon_size">Kích thước biểu tượng đài</string>
+    <string name="settings_icon_size">Kích thước logo đài</string>
     <string name="settings_background_color">Màu nền</string>
     <string name="settings_accent_color">Màu nhấn của radio</string>
     <string name="settings_menu_accent">Màu nhấn của phần cài đặt</string>

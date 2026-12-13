@@ -2,7 +2,7 @@
     <string name="settings_theme">Tema</string>
     <string name="ribbon_done">Fine</string>
     <string name="settings_appearance">Aspetto</string>
-    <string name="settings_icon_size">Dimensioni delle icone delle stazioni</string>
+    <string name="settings_icon_size">Dimensione dei loghi delle stazioni</string>
     <string name="settings_background_color">Colore di sfondo</string>
     <string name="settings_accent_color">Colore di risalto della radio</string>
     <string name="settings_menu_accent">Colore di risalto delle impostazioni</string>

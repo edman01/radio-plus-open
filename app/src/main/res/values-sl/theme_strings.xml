@@ -2,7 +2,7 @@
     <string name="settings_theme">Tema</string>
     <string name="ribbon_done">Končano</string>
     <string name="settings_appearance">Videz</string>
-    <string name="settings_icon_size">Velikost ikon postaj</string>
+    <string name="settings_icon_size">Velikost logotipov postaj</string>
     <string name="settings_background_color">Barva ozadja</string>
     <string name="settings_accent_color">Barva poudarka v radiu</string>
     <string name="settings_menu_accent">Barva poudarka v nastavitvah</string>

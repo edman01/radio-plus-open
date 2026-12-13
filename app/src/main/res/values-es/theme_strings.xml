@@ -2,7 +2,7 @@
     <string name="settings_theme">Tema</string>
     <string name="ribbon_done">Listo</string>
     <string name="settings_appearance">Apariencia</string>
-    <string name="settings_icon_size">Tamaño de los iconos de emisora</string>
+    <string name="settings_icon_size">Tamaño de los logos de las emisoras</string>
     <string name="settings_background_color">Color de fondo</string>
     <string name="settings_accent_color">Color de énfasis de la radio</string>
     <string name="settings_menu_accent">Color de énfasis de los ajustes</string>

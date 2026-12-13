@@ -2,7 +2,7 @@
     <string name="settings_theme">Motiv</string>
     <string name="ribbon_done">Hotovo</string>
     <string name="settings_appearance">Vzhled</string>
-    <string name="settings_icon_size">Velikost ikon stanic</string>
+    <string name="settings_icon_size">Velikost log stanic</string>
     <string name="settings_background_color">Barva pozadí</string>
     <string name="settings_accent_color">Barva zvýraznění rádia</string>
     <string name="settings_menu_accent">Barva zvýraznění v nastavení</string>

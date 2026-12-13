@@ -2,7 +2,7 @@
     <string name="settings_theme">Tema</string>
     <string name="ribbon_done">Klar</string>
     <string name="settings_appearance">Utseende</string>
-    <string name="settings_icon_size">Storlek på stationsikoner</string>
+    <string name="settings_icon_size">Storlek på stationslogotyper</string>
     <string name="settings_background_color">Bakgrundsfärg</string>
     <string name="settings_accent_color">Accentfärg för radion</string>
     <string name="settings_menu_accent">Accentfärg för inställningarna</string>

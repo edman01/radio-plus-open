@@ -2,7 +2,7 @@
     <string name="settings_theme">Kujundus</string>
     <string name="ribbon_done">Valmis</string>
     <string name="settings_appearance">Välimus</string>
-    <string name="settings_icon_size">Jaamaikoonide suurus</string>
+    <string name="settings_icon_size">Jaamalogode suurus</string>
     <string name="settings_background_color">Taustavärv</string>
     <string name="settings_accent_color">Raadio esiletõstuvärv</string>
     <string name="settings_menu_accent">Seadete esiletõstuvärv</string>

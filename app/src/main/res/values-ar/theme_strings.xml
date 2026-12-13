@@ -2,7 +2,7 @@
     <string name="settings_theme">المظهر</string>
     <string name="ribbon_done">تم</string>
     <string name="settings_appearance">العرض</string>
-    <string name="settings_icon_size">حجم رموز المحطات</string>
+    <string name="settings_icon_size">حجم شعارات المحطات</string>
     <string name="settings_background_color">لون الخلفية</string>
     <string name="settings_accent_color">لون التمييز في الراديو</string>
     <string name="settings_menu_accent">لون التمييز في الإعدادات</string>

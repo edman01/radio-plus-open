@@ -2,7 +2,7 @@
     <string name="settings_theme">Тақырып</string>
     <string name="ribbon_done">Дайын</string>
     <string name="settings_appearance">Көрініс</string>
-    <string name="settings_icon_size">Станция белгішелерінің өлшемі</string>
+    <string name="settings_icon_size">Станция логотипінің өлшемі</string>
     <string name="settings_background_color">Фон түсі</string>
     <string name="settings_accent_color">Радиодағы бөлектеу түсі</string>
     <string name="settings_menu_accent">Параметрлердегі бөлектеу түсі</string>

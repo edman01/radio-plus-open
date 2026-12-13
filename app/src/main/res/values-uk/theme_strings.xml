@@ -2,7 +2,7 @@
     <string name="settings_theme">Тема</string>
     <string name="ribbon_done">Готово</string>
     <string name="settings_appearance">Вигляд</string>
-    <string name="settings_icon_size">Розмір піктограм станцій</string>
+    <string name="settings_icon_size">Розмір логотипів станцій</string>
     <string name="settings_background_color">Колір тла</string>
     <string name="settings_accent_color">Колір акценту радіо</string>
     <string name="settings_menu_accent">Колір акценту в налаштуваннях</string>

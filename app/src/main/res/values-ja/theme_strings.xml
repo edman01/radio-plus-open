@@ -2,7 +2,7 @@
     <string name="settings_theme">テーマ</string>
     <string name="ribbon_done">完了</string>
     <string name="settings_appearance">外観</string>
-    <string name="settings_icon_size">放送局アイコンのサイズ</string>
+    <string name="settings_icon_size">放送局ロゴのサイズ</string>
     <string name="settings_background_color">背景色</string>
     <string name="settings_accent_color">ラジオのアクセントカラー</string>
     <string name="settings_menu_accent">設定のアクセントカラー</string>

@@ -2,7 +2,7 @@
     <string name="settings_theme">Þema</string>
     <string name="ribbon_done">Lokið</string>
     <string name="settings_appearance">Útlit</string>
-    <string name="settings_icon_size">Stærð stöðvatákna</string>
+    <string name="settings_icon_size">Stærð merkja útvarpsstöðva</string>
     <string name="settings_background_color">Bakgrunnslitur</string>
     <string name="settings_accent_color">Áherslulitur útvarps</string>
     <string name="settings_menu_accent">Áherslulitur stillinga</string>

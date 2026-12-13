@@ -2,7 +2,7 @@
     <string name="settings_theme">ערכת נושא</string>
     <string name="ribbon_done">סיום</string>
     <string name="settings_appearance">תצוגה</string>
-    <string name="settings_icon_size">גודל סמלי התחנות</string>
+    <string name="settings_icon_size">גודל הלוגו של התחנה</string>
     <string name="settings_background_color">צבע רקע</string>
     <string name="settings_accent_color">צבע הדגשה ברדיו</string>
     <string name="settings_menu_accent">צבע הדגשה בהגדרות</string>

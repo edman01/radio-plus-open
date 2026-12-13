@@ -207,6 +207,84 @@ public final class LanguageLayoutTest {
         return null;
     }
 
+    /** Check every row, including those outside the visible part of the scroll view. */
+    @Test public void appearanceTranslationsFitAtLargeTextSize() {
+        assumeTrue(BuildConfig.DEBUG && "ranchu".equals(android.os.Build.HARDWARE));
+        Context context = instrumentation.getTargetContext();
+        String previous = AppLanguage.selection(context);
+        DisplayPreferences.Level text = DisplayPreferences.Level.TEXT;
+        int previousSize = text.selected(context);
+        List<String> failures = new ArrayList<>();
+        try {
+            text.set(context, text.labels(context).length - 1);
+            for (String code : AppLanguage.codes()) {
+                AppLanguage.set(context, code);
+                Activity activity = instrumentation.startActivitySync(new Intent(context, MainActivity.class)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        .putExtra("preview", true));
+                try {
+                    instrumentation.runOnMainSync(() -> {
+                        assertEquals(code, activity.getResources().getConfiguration().getLocales().get(0).toLanguageTag());
+                        RadioSettingsDialog menu = new RadioSettingsDialog(activity, false, new RadioSettingsDialog.Listener() {
+                            public void onLanguage() {}
+                            public void onSensitivity() {}
+                            public void onAbout() {}
+                            public void onAutoStartChanged(boolean enabled) {}
+                        });
+                        menu.showAppearance();
+                        checkDialogText(menu, code, failures);
+                        for (DisplayPreferences.Tone tone : DisplayPreferences.Tone.values()) {
+                            checkDialogText(new RadioColorDialog(activity, tone, () -> {}), code, failures);
+                        }
+                    });
+                } finally {
+                    instrumentation.runOnMainSync(activity::finish);
+                }
+            }
+        } finally {
+            text.set(context, previousSize);
+            AppLanguage.set(context, previous);
+        }
+        assertTrue(failures.toString(), failures.isEmpty());
+    }
+
+    private void checkDialogText(Dialog dialog, String code, List<String> failures) {
+        android.view.Window window = dialog.getWindow();
+        View root = window.getDecorView();
+        int w = window.getAttributes().width, h = window.getAttributes().height;
+        assertTrue(w > 0 && h > 0);
+        root.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
+        root.layout(0, 0, w, h);
+        checkLabels(root, code, failures);
+    }
+
+    private void checkLabels(View view, String code, List<String> failures) {
+        if (view.getVisibility() != View.VISIBLE) return;
+        if (view instanceof TextView) {
+            TextView label = (TextView) view;
+            if (label.length() == 0) return;
+            android.text.Layout layout = label.getLayout();
+            int h = label.getHeight() - label.getCompoundPaddingTop() - label.getCompoundPaddingBottom();
+            if (layout == null || layout.getHeight() > h + 2 || layout.getLineCount() == 0) {
+                failures.add(code + " height " + label.getText());
+                return;
+            }
+            int w = label.getWidth() - label.getCompoundPaddingLeft() - label.getCompoundPaddingRight();
+            if (layout.getLineEnd(layout.getLineCount() - 1) < label.length()) {
+                failures.add(code + " incomplete " + label.getText());
+            }
+            for (int line = 0; line < layout.getLineCount(); line++) {
+                if (layout.getEllipsisCount(line) > 0 || layout.getLineMax(line) > w + 2) {
+                    failures.add(code + " width " + label.getText());
+                }
+            }
+        } else if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) checkLabels(group.getChildAt(i), code, failures);
+        }
+    }
+
     @Test public void translatedScreensFitViewport() throws Exception {
         if (android.os.Build.VERSION.SDK_INT < 29) return;
         assumeTrue("Preview cleanup requires a debug build", BuildConfig.DEBUG);

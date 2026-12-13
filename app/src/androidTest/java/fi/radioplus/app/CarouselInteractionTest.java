@@ -777,6 +777,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
         assertTrue(activity.findViewById(R.id.dial_frequency).isShown());
         menuClick(menu, R.id.settings_frequency);
         assertFalse(activity.findViewById(R.id.dial_frequency).isShown());
+        assertEquals("Asemalogojen koko", activity.getString(R.string.settings_icon_size));
         menuClick(menu,R.id.settings_icon_size);
         pressText(DisplayPreferences.Level.ICONS.labels(activity)[6]);
         waitFrame(400);
