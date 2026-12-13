@@ -249,7 +249,8 @@ public final class LanguageLayoutTest {
                     });
                     inspect(screenFailures, language + "-station");
                     instrumentation.runOnMainSync(() -> station[0].dismiss());
-                    for (String method : new String[]{"showAboutDialog", "showSteeringKeySetup", "showSteeringDiagnostics",
+                    for (String method : new String[]{"showAboutDialog", "showHelpDialog",
+                            "showSteeringKeySetup", "showSteeringDiagnostics", "fieldTest", "exportSupportLog",
                             "showLanguageDialog", "showReceptionModeDialog",
                             "showStationActionsDialog", "showManualTuningDialog"}) {
                         instrumentation.runOnMainSync(() -> {

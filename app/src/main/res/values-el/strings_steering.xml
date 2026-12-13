@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="wheel_field_start">"Καταγραφή στην οθόνη ραδιοφώνου (60 δ.)"</string>
-    <string name="wheel_field_stop">"Διακοπή καταγραφής στην οθόνη ραδιοφώνου"</string>
+    <string name="wheel_field_start">"Δοκιμή κουμπιών τιμονιού (60 δ.)"</string>
+    <string name="wheel_field_stop">"Διακοπή δοκιμής κουμπιών"</string>
     <string name="wheel_field_help">"Με το όχημα σταθμευμένο, πατήστε Επόμενο ή Προηγούμενο στα Αγαπημένα ή στους Σταθμούς. Η καταγραφή 60 δευτερολέπτων μένει στη μνήμη μέχρι την επόμενη δοκιμή. Πριν κλείσετε το Radio+, αποθηκεύστε τη από τις Ρυθμίσεις → Γενικά → Αντιμετώπιση προβλημάτων → Εξαγωγή αρχείου καταγραφής."</string>
     <string name="help_title">"Αντιμετώπιση προβλημάτων"</string>
     <string name="help_hint">"Δοκιμή κουμπιών και στοιχεία ραδιοφώνου."</string>

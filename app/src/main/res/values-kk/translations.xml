@@ -80,8 +80,8 @@
     <string name="about_support">"Radio+ ұнай ма? Әзірлеуді қолдағыңыз келсе, Ko-fi арқылы әзірлеушіге кофе алып бере аласыз."</string>
     <string name="about_open_kofi">"Ko-fi ашу"</string>
     <string name="about_browser_unavailable">"Сілтеме ашылмады. Браузер орнатылғанын тексеріңіз."</string>
-    <string name="wheel_field_start">"Радио экранында жазуды бастау (60 s)"</string>
-    <string name="wheel_field_stop">"Радио экранында жазуды тоқтату"</string>
+    <string name="wheel_field_start">"Рульдегі түймелерді тексеру (60 с)"</string>
+    <string name="wheel_field_stop">"Түймелерді тексеруді тоқтату"</string>
     <string name="wheel_field_help">"Алдымен көлікті тұраққа қойыңыз. Таңдаулы немесе станциялар тізімінде келесі не алдыңғы станция түймесін басыңыз. 60 секундтық жазба келесі сынаққа дейін жадта қалады. Radio+ қолданбасын жаппас бұрын жазбаны мына мәзірден сақтаңыз.\nБаптаулар → Жалпы → Ақауларды жою → Қолдау журналын экспорттау"</string>
     <string name="help_title">"Ақауларды жою"</string>
     <string name="help_hint">"Түймелерді тексеру және радио туралы ақпарат."</string>
@@ -106,12 +106,12 @@
     <string name="message_000" formatted="false">"Менің станциям"</string>
     <string name="message_001" formatted="false">"Атауын өзгерту "</string>
     <string name="message_002" formatted="false">"Бос"</string>
-    <string name="message_003" formatted="false">", Артық көретін арна."</string>
-    <string name="message_004" formatted="false">", Бетбелгілерде жоқ."</string>
+    <string name="message_003" formatted="false">", таңдаулы станция."</string>
+    <string name="message_004" formatted="false">", таңдаулыда жоқ."</string>
     <string name="message_005" formatted="false">" Радионы тыңдау үшін басыңыз да, радионы атаңыз."</string>
     <string name="message_006" formatted="false">" Түзеу үшін басып тұрыңыз."</string>
-    <string name="message_007" formatted="false">"Өзінің логотипі сақталды"</string>
-    <string name="message_008" formatted="false">"Бұл сурет логотип ретінде қолданылмайды"</string>
+    <string name="message_007" formatted="false">"Таңдалған логотип сақталды"</string>
+    <string name="message_008" formatted="false">"Бұл суретті логотип ретінде пайдалану мүмкін болмады"</string>
     <string name="message_009" formatted="false">"Таңдаулы станциялар әзірге жоқ"</string>
     <string name="message_010" formatted="false">"LOCAL · Тек күшті сигнал"</string>
     <string name="message_011" formatted="false">"DX · Әлсіз сигнал да"</string>
@@ -155,7 +155,7 @@
     <string name="message_048" formatted="false">"Атау беру тоқтатылды. Табылған станциялар сақталды."</string>
     <string name="message_049" formatted="false">"Іздеу аяқталды • Станциялар: %d • Жаңа: %d"</string>
     <string name="message_050" formatted="false">"Іздеу аяқталды. Станциялар тізімі оқылмады."</string>
-    <string name="message_051" formatted="false">"Іздеу аяқталды • Станциялар әлі табылмады"</string>
+    <string name="message_051" formatted="false">"Іздеу аяқталды • Станциялар табылмады"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Мысал: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"Станциялар тізімі"</string>
@@ -166,16 +166,16 @@
     <string name="message_059" formatted="false">"Таңдаулыға қосу"</string>
     <string name="message_060" formatted="false">"Атауын өзгерту"</string>
     <string name="message_061" formatted="false">"Логотипті өзгерту"</string>
-    <string name="message_062" formatted="false">"Артық көретін арналардың ретін өзгерту"</string>
-    <string name="message_063" formatted="false">"Радиостанцияларды қайта реттеп көрсету"</string>
+    <string name="message_062" formatted="false">"Таңдаулылар ретін өзгерту"</string>
+    <string name="message_063" formatted="false">"Станциялар ретін өзгерту"</string>
     <string name="message_064" formatted="false">"Таңдаулыға қосылды"</string>
     <string name="message_065" formatted="false">"Таңдаулыдан алып тасталды"</string>
     <string name="message_066" formatted="false">"Станцияның логотипі"</string>
-    <string name="message_067" formatted="false">"Құрылғыдан өзіңіздің логотипі таңдалсын…"</string>
+    <string name="message_067" formatted="false">"Құрылғыдан логотип қосу…"</string>
     <string name="message_068" formatted="false">"Логотипті өшіру"</string>
-    <string name="message_069" formatted="false">"Станцияның атауынан автоматты түрде логотипі"</string>
-    <string name="message_070" formatted="false">"Логотип өшірілген"</string>
-    <string name="message_071" formatted="false">"Авто логотипі рұқсат етілген"</string>
+    <string name="message_069" formatted="false">"Логотипті станция атауы бойынша автоматты түрде таңдау"</string>
+    <string name="message_070" formatted="false">"Логотип жойылды"</string>
+    <string name="message_071" formatted="false">"Логотипті автоматты түрде таңдау қосылды"</string>
     <string name="message_072" formatted="false">"Логотип өзгертілді"</string>
     <string name="message_073" formatted="false">"Құрылғыда кескін таңдаушысы табылмады"</string>
     <string name="message_074" formatted="false">"Бұл станцияны таңдаулыдан алып тастайсыз ба?"</string>
@@ -192,7 +192,7 @@
     <string name="message_085" formatted="false">"Жиілігін іздеу"</string>
     <string name="message_086" formatted="false">"Ойнатылуда"</string>
     <string name="message_087" formatted="false">"Станцияларды іздеу…"</string>
-    <string name="message_088" formatted="false">"Станцияларды ретімен ауыстыру үшін сүйреңіз"</string>
+    <string name="message_088" formatted="false">"Станциялар ретін өзгерту үшін сүйреңіз"</string>
     <string name="message_089" formatted="false">"Станциялар реті сақталды"</string>
     <string name="message_090" formatted="false">"Нобайлау режімі"</string>
     <string name="message_091" formatted="false">"Таңдаулы"</string>
@@ -231,8 +231,8 @@
     <string name="support_log_title">"Қолдау журналы"</string>
     <string name="support_log_description">"Файлда нұсқа, радио профилі, баптау пәрмендері, техникалық күйлер және қолданбадағы қате орындары көрсетіледі. Онда адам аттары, орналасқан жер деректері және Android жүйесінің толық журналы жоқ. Файлды қайда сақтап, кімге жіберуді өзіңіз таңдайсыз."</string>
     <string name="support_log_picker_unavailable">"Құжат таңдау мүмкін емес"</string>
-    <string name="reglink_pause_stock">"Ойнату аялдамасын бастапқы радио басқаруымен орнату."</string>
-    <string name="reglink_pause_unavailable">"Бұл Reglink сынауында Аялдату мүмкін емес. Бастапқы радио басқаруы қолданылады."</string>
-    <string name="reglink_start_stock">"Алдымен бастапқы радио қолданбаны жегіп, оны аясында жұмыс істеп тұрсын."</string>
+    <string name="reglink_pause_stock">"Ойнатуды кідірту үшін зауыттық радионың түймелерін пайдаланыңыз."</string>
+    <string name="reglink_pause_unavailable">"Бұл Reglink сынағында ойнатуды кідірту мүмкін емес. Зауыттық радионың түймелерін пайдаланыңыз."</string>
+    <string name="reglink_start_stock">"Алдымен зауыттық радио қолданбасын іске қосып, оны фондық режимде қалдырыңыз."</string>
     <string name="language_automatic">"Автоматты"</string>
 </resources>

@@ -18,7 +18,7 @@
     <string name="steering_service_name">"Radio+ · Nút trên vô lăng"</string>
     <string name="steering_open_settings">"Mở cài đặt Android"</string>
     <string name="steering_settings_unavailable">"Mở mục Trợ năng trong phần cài đặt Android."</string>
-    <string name="steering_permission_description">"Nếu ứng dụng phát thanh gốc đáp ứng các nút bánh lái, bật dịch vụ Radio+ trong cài đặt truy cập dễ dàng của Android. Dịch vụ tùy chọn này chỉ xử lý các nút tiếp theo, trước, âm thanh và chơi khi Radio+ có thể thấy. Nó không đọc được màn hình hay văn bản bạn gõ. Nó không kiểm soát các ứng dụng khác hoặc các nút âm lượng. Nó không thể chuyển hướng các nút bị chặn bởi firmware của xe. Trên Android 13, bạn có thể cần phải cho phép các cài đặt hạn chế trong menu thông tin ứng dụng. Chỉ bật dịch vụ này khi xe đã đỗ."</string>
+    <string name="steering_permission_description">"Nếu radio gốc phản hồi khi bạn nhấn nút trên vô lăng, hãy bật dịch vụ nút vô lăng của Radio+ trong phần Trợ năng của Android. Dịch vụ tùy chọn này chỉ xử lý các nút chuyển đài tiếp theo, chuyển về đài trước, tắt tiếng và phát khi Radio+ hiển thị trên màn hình. Dịch vụ không đọc nội dung màn hình hay văn bản bạn nhập, không điều khiển ứng dụng khác hoặc các nút âm lượng. Không thể chuyển hướng lệnh từ những nút mà phần mềm điều khiển của xe đã xử lý. Trên Android 13, có thể bạn cần cho phép các chế độ cài đặt bị hạn chế trong phần thông tin ứng dụng trước. Chỉ bật dịch vụ khi xe đã đỗ."</string>
     <string name="settings_close">"Đóng"</string>
     <string name="settings_radio">"Radio"</string>
     <string name="settings_general">"Chung"</string>
@@ -26,7 +26,7 @@
     <string name="settings_playback_hint">"Chọn cách mà radio bắt đầu và tìm kiếm các đài."</string>
     <string name="settings_auto_start_hint">"Mở Radio+ khi thiết bị khởi động hoặc thức dậy."</string>
     <string name="settings_radio_text">"Hiện văn bản RDS"</string>
-    <string name="settings_radio_text_hint">"Văn bản xuất hiện nếu đài phát thanh hỗ trợ nó và đài phát sóng nó."</string>
+    <string name="settings_radio_text_hint">"Văn bản sẽ xuất hiện nếu bộ thu hỗ trợ tính năng này và đài phát có gửi văn bản."</string>
     <string name="settings_general_hint">"Tùy chỉnh ứng dụng."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>
@@ -80,8 +80,8 @@
     <string name="about_support">"Bạn thích Radio+? Nếu muốn hỗ trợ phát triển, bạn có thể mời nhà phát triển một ly cà phê qua Ko-fi."</string>
     <string name="about_open_kofi">"Mở Ko-fi"</string>
     <string name="about_browser_unavailable">"Không thể mở liên kết. Kiểm tra xem trình duyệt đã được cài đặt."</string>
-    <string name="wheel_field_start">"Bắt đầu ghi âm trên màn hình radio (60 s)"</string>
-    <string name="wheel_field_stop">"Dừng ghi âm trên màn hình radio"</string>
+    <string name="wheel_field_start">"Kiểm tra nút trên vô lăng (60 giây)"</string>
+    <string name="wheel_field_stop">"Dừng kiểm tra nút"</string>
     <string name="wheel_field_help">"Hãy đỗ xe trước. Trong mục Yêu thích hoặc Đài, nhấn nút tiếp theo hoặc trước đó. Bản ghi 60 giây được giữ trong bộ nhớ cho đến khi có thử nghiệm mới. Trước khi đóng Radio+, hãy lưu bản ghi trong\nCài đặt → Chung → Khắc phục sự cố → Xuất nhật ký hỗ trợ"</string>
     <string name="help_title">"Khắc phục sự cố"</string>
     <string name="help_hint">"Kiểm tra nút và thông tin radio."</string>
@@ -106,12 +106,12 @@
     <string name="message_000" formatted="false">"Đài của tôi"</string>
     <string name="message_001" formatted="false">"Đổi tên "</string>
     <string name="message_002" formatted="false">"Trống"</string>
-    <string name="message_003" formatted="false">", Đài yêu thích."</string>
-    <string name="message_004" formatted="false">", Không có trong danh sách ưa thích."</string>
+    <string name="message_003" formatted="false">", đài yêu thích."</string>
+    <string name="message_004" formatted="false">", không có trong mục yêu thích."</string>
     <string name="message_005" formatted="false">" Nhấn để nghe và đặt tên đài."</string>
     <string name="message_006" formatted="false">" Nhấn và giữ để sửa."</string>
-    <string name="message_007" formatted="false">"Lưu biểu tượng tùy chỉnh"</string>
-    <string name="message_008" formatted="false">"Không thể dùng hình ảnh này làm biểu tượng"</string>
+    <string name="message_007" formatted="false">"Đã lưu logo tùy chỉnh"</string>
+    <string name="message_008" formatted="false">"Không thể dùng ảnh này làm logo"</string>
     <string name="message_009" formatted="false">"Chưa có đài yêu thích"</string>
     <string name="message_010" formatted="false">"LOCAL · Chỉ đài có tín hiệu mạnh"</string>
     <string name="message_011" formatted="false">"DX · Cả đài có tín hiệu yếu"</string>
@@ -128,10 +128,10 @@
     <string name="message_021" formatted="false">"Dừng gán tên đài"</string>
     <string name="message_022" formatted="false">"Các đài được điều chỉnh sẽ được lưu trong danh sách đài."</string>
     <string name="message_023" formatted="false">"LOCAL · Chỉ đài có tín hiệu mạnh"</string>
-    <string name="message_024" formatted="false">"◀  Tìm kiếm tần số thấp"</string>
-    <string name="message_025" formatted="false">"Tìm kiếm tần số cao  ▶"</string>
-    <string name="message_026" formatted="false">"Tìm kiếm trên tần số thấp…"</string>
-    <string name="message_027" formatted="false">"Tìm kiếm trên tần số cao hơn…"</string>
+    <string name="message_024" formatted="false">"◀  Dò tần số thấp hơn"</string>
+    <string name="message_025" formatted="false">"Dò tần số cao hơn  ▶"</string>
+    <string name="message_026" formatted="false">"Đang dò tần số thấp hơn…"</string>
+    <string name="message_027" formatted="false">"Đang dò tần số cao hơn…"</string>
     <string name="message_028" formatted="false">"Dò thủ công"</string>
     <string name="message_029" formatted="false">"Dò"</string>
     <string name="message_030" formatted="false">"Đợi thông tin radio tải"</string>
@@ -149,13 +149,13 @@
     <string name="message_042" formatted="false">"Không thể bắt đầu tìm kiếm tự động"</string>
     <string name="message_043" formatted="false">"Đang tìm kiếm toàn bộ phạm vi tần số…"</string>
     <string name="message_044" formatted="false">"Tìm kiếm tự động đã bị hủy trước khi bắt đầu"</string>
-    <string name="message_045" formatted="false">"Tìm kiếm dừng lại • Đã lưu: %d • Mới: %d"</string>
+    <string name="message_045" formatted="false">"Đã dừng dò đài • Đã lưu: %d • Mới: %d"</string>
     <string name="message_046" formatted="false">"Đang gán tên đài %d/%d…"</string>
     <string name="message_047" formatted="false">"Đã dừng đặt tên đài"</string>
     <string name="message_048" formatted="false">"Đã dừng đặt tên đài. Đã lưu các đài tìm thấy."</string>
-    <string name="message_049" formatted="false">"Tìm kiếm hoàn tất • Đài: %d • Mới: %d"</string>
+    <string name="message_049" formatted="false">"Dò xong • Số đài: %d • Mới: %d"</string>
     <string name="message_050" formatted="false">"Tìm kiếm hoàn tất. Không thể đọc danh sách đài."</string>
-    <string name="message_051" formatted="false">"Tìm kiếm hoàn tất • Chưa tìm thấy đài nào"</string>
+    <string name="message_051" formatted="false">"Dò xong • Không tìm thấy đài nào"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Ví dụ: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"Danh sách đài"</string>
@@ -165,20 +165,20 @@
     <string name="message_058" formatted="false">"Xóa khỏi yêu thích"</string>
     <string name="message_059" formatted="false">"Thêm vào yêu thích"</string>
     <string name="message_060" formatted="false">"Đổi tên"</string>
-    <string name="message_061" formatted="false">"Thay đổi biểu tượng"</string>
-    <string name="message_062" formatted="false">"Đặt lại thứ tự các đài yêu thích"</string>
-    <string name="message_063" formatted="false">"Đặt lại thứ tự đài phát thanh"</string>
+    <string name="message_061" formatted="false">"Đổi logo"</string>
+    <string name="message_062" formatted="false">"Sắp xếp lại đài yêu thích"</string>
+    <string name="message_063" formatted="false">"Sắp xếp lại các đài"</string>
     <string name="message_064" formatted="false">"Đã thêm vào yêu thích"</string>
     <string name="message_065" formatted="false">"Đã xóa khỏi yêu thích"</string>
     <string name="message_066" formatted="false">"Logo đài"</string>
-    <string name="message_067" formatted="false">"Chọn một biểu tượng tùy chỉnh từ thiết bị…"</string>
-    <string name="message_068" formatted="false">"Xoá biểu tượng"</string>
+    <string name="message_067" formatted="false">"Thêm logo tùy chỉnh từ thiết bị…"</string>
+    <string name="message_068" formatted="false">"Xóa logo"</string>
     <string name="message_069" formatted="false">"Logo tự động dựa trên tên đài"</string>
     <string name="message_070" formatted="false">"Đã xóa logo"</string>
-    <string name="message_071" formatted="false">"Bật biểu tượng tự động"</string>
-    <string name="message_072" formatted="false">"Logo đã thay đổi"</string>
+    <string name="message_071" formatted="false">"Đã bật chế độ chọn logo tự động"</string>
+    <string name="message_072" formatted="false">"Đã đổi logo"</string>
     <string name="message_073" formatted="false">"Không tìm thấy trình chọn hình ảnh trên thiết bị"</string>
-    <string name="message_074" formatted="false">"Xoá đài này khỏi danh sách ưa thích?"</string>
+    <string name="message_074" formatted="false">"Xóa đài này khỏi mục yêu thích?"</string>
     <string name="message_075" formatted="false">"Xóa"</string>
     <string name="message_076" formatted="false">"Ví dụ: Radio Nova"</string>
     <string name="message_077" formatted="false">"Lưu"</string>
@@ -196,8 +196,8 @@
     <string name="message_089" formatted="false">"Đã lưu thứ tự các đài"</string>
     <string name="message_090" formatted="false">"Chế độ xem thử"</string>
     <string name="message_091" formatted="false">"Yêu thích"</string>
-    <string name="message_092" formatted="false">"Đài ưa thích đã được lưu trong Radio+"</string>
-    <string name="message_093" formatted="false">"Tìm thấy tất cả các đài"</string>
+    <string name="message_092" formatted="false">"Các đài yêu thích đã lưu trong Radio+"</string>
+    <string name="message_093" formatted="false">"Tất cả các đài đã tìm thấy"</string>
     <string name="message_094" formatted="false">"Đọc kênh phát thanh ở nền"</string>
     <string name="message_095" formatted="false">"Truyền thanh tiếp tục phát khi ứng dụng đang ở nền"</string>
     <string name="message_096" formatted="false">"Đài trước"</string>
@@ -225,14 +225,14 @@
     <string name="message_118" formatted="false">"Chưa có đài yêu thích"</string>
     <string name="station_logo_library">"Logo trong (%1$d)"</string>
     <string name="station_logo_image_hint">"PNG, JPG, WebP · Ví dụ: 400 × 240 px"</string>
-    <string name="support_log_saved">"Bản ghi hỗ trợ đã được lưu. Bạn có thể gửi tập tin cho nhà phát triển."</string>
-    <string name="support_log_save_failed">"Không thể lưu bản ghi hỗ trợ"</string>
+    <string name="support_log_saved">"Đã lưu nhật ký hỗ trợ. Bạn có thể gửi tệp cho nhà phát triển."</string>
+    <string name="support_log_save_failed">"Không thể lưu nhật ký hỗ trợ"</string>
     <string name="support_log_export">"Xuất nhật ký hỗ trợ"</string>
     <string name="support_log_title">"Nhật ký hỗ trợ"</string>
-    <string name="support_log_description">"Tập tin chứa phiên bản, hồ sơ radio, lệnh điều chỉnh, trạng thái kỹ thuật và chi tiết về nơi ứng dụng bị hỏng. Nó không chứa tên, dữ liệu vị trí hoặc bản ghi Android đầy đủ. Bạn quyết định lưu tập tin ở đâu và gửi nó cho ai."</string>
+    <string name="support_log_description">"Tệp chứa phiên bản, cấu hình radio, lệnh dò đài, trạng thái kỹ thuật và thông tin về phần ứng dụng gặp sự cố. Tệp không chứa tên, dữ liệu vị trí hay toàn bộ nhật ký Android. Bạn tự chọn nơi lưu và người nhận tệp."</string>
     <string name="support_log_picker_unavailable">"Không có trình chọn tài liệu"</string>
-    <string name="reglink_pause_stock">"Dùng điều khiển radio gốc để tạm dừng chơi nhạc."</string>
-    <string name="reglink_pause_unavailable">"Không thể tạm dừng trong bài kiểm tra Reglink này. Dùng điều khiển radio gốc."</string>
-    <string name="reglink_start_stock">"Bắt đầu ứng dụng radio gốc trước và để nó chạy trong nền."</string>
+    <string name="reglink_pause_stock">"Dùng các nút điều khiển của radio gốc để tạm dừng phát."</string>
+    <string name="reglink_pause_unavailable">"Bản thử nghiệm Reglink này không hỗ trợ tạm dừng. Hãy dùng các nút điều khiển của radio gốc."</string>
+    <string name="reglink_start_stock">"Hãy mở ứng dụng radio gốc trước rồi để ứng dụng chạy nền."</string>
     <string name="language_automatic">"Tự động"</string>
 </resources>

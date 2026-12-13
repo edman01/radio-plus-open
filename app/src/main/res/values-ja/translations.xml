@@ -80,8 +80,8 @@
     <string name="about_support">"Radio+ を気に入っていただけましたか？開発を応援したい方は、Ko-fi で開発者にコーヒーをごちそういただけます。"</string>
     <string name="about_open_kofi">"Ko-fi を開く"</string>
     <string name="about_browser_unavailable">"リンクを開けませんでした。 ブラウザがインストールされているか確認します。"</string>
-    <string name="wheel_field_start">"ラジオ画面で操作を記録（60 秒）"</string>
-    <string name="wheel_field_stop">"ラジオ画面での操作記録を停止"</string>
+    <string name="wheel_field_start">"ステアリングボタンのテスト（60 秒）"</string>
+    <string name="wheel_field_stop">"ボタンテストを終了"</string>
     <string name="wheel_field_help">"先に車を駐車してください。 お気に入りまたは放送局一覧で次または前のボタンを押します。60 秒間の記録はメモリに残り、新しいテストで上書きされます。Radio+ を閉じる前に次のメニューから保存してください。\n設定 → 一般 → トラブルシューティング → サポートログをエクスポート"</string>
     <string name="help_title">"トラブルシューティング"</string>
     <string name="help_hint">"ボタンテストとラジオ情報"</string>
@@ -106,8 +106,8 @@
     <string name="message_000" formatted="false">"自分の放送局"</string>
     <string name="message_001" formatted="false">"名前を変更 "</string>
     <string name="message_002" formatted="false">"空"</string>
-    <string name="message_003" formatted="false">", 好きな放送局."</string>
-    <string name="message_004" formatted="false">", お気に入りにない."</string>
+    <string name="message_003" formatted="false">"、お気に入りに登録済み。"</string>
+    <string name="message_004" formatted="false">"、お気に入りに未登録。"</string>
     <string name="message_005" formatted="false">" 聴くにはタップして、ステーションの名前を入力します。"</string>
     <string name="message_006" formatted="false">" 編集するには押しておく。"</string>
     <string name="message_007" formatted="false">"カスタムロゴが保存されました"</string>
@@ -128,10 +128,10 @@
     <string name="message_021" formatted="false">"局名の取得を停止"</string>
     <string name="message_022" formatted="false">"チューニングした局は局リストに保存されます。"</string>
     <string name="message_023" formatted="false">"LOCAL · 強い電波のみ"</string>
-    <string name="message_024" formatted="false">"◀  低い周波数を探す"</string>
-    <string name="message_025" formatted="false">"高い周波数を探す  ▶"</string>
-    <string name="message_026" formatted="false">"低周波で探索…"</string>
-    <string name="message_027" formatted="false">"より高い周波数で探索…"</string>
+    <string name="message_024" formatted="false">"◀  低い周波数を検索"</string>
+    <string name="message_025" formatted="false">"高い周波数を検索  ▶"</string>
+    <string name="message_026" formatted="false">"低い周波数を検索中…"</string>
+    <string name="message_027" formatted="false">"高い周波数を検索中…"</string>
     <string name="message_028" formatted="false">"手動選局"</string>
     <string name="message_029" formatted="false">"選局"</string>
     <string name="message_030" formatted="false">"ラジオ情報が読み込まれるまでお待ちください"</string>
@@ -155,7 +155,7 @@
     <string name="message_048" formatted="false">"局名の取得を停止しました。検出した局は保存されました。"</string>
     <string name="message_049" formatted="false">"検索完了 • 放送局: %d • 新規: %d"</string>
     <string name="message_050" formatted="false">"検索完了。局リストを読み込めませんでした。"</string>
-    <string name="message_051" formatted="false">"検索完了 • 放送局がまだ見つかっていません"</string>
+    <string name="message_051" formatted="false">"検索完了 • 放送局が見つかりませんでした"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (例: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"放送局一覧"</string>
@@ -166,17 +166,17 @@
     <string name="message_059" formatted="false">"お気に入りに追加"</string>
     <string name="message_060" formatted="false">"名前を変更"</string>
     <string name="message_061" formatted="false">"ロゴを変更"</string>
-    <string name="message_062" formatted="false">"お気に入りの放送局の順序を変更"</string>
-    <string name="message_063" formatted="false">"放送局の順序変更"</string>
+    <string name="message_062" formatted="false">"お気に入りを並べ替え"</string>
+    <string name="message_063" formatted="false">"放送局を並べ替え"</string>
     <string name="message_064" formatted="false">"お気に入りに追加しました"</string>
     <string name="message_065" formatted="false">"お気に入りから削除しました"</string>
     <string name="message_066" formatted="false">"放送局のロゴ"</string>
     <string name="message_067" formatted="false">"デバイスからカスタムロゴを選択…"</string>
     <string name="message_068" formatted="false">"ロゴを削除"</string>
     <string name="message_069" formatted="false">"放送局名からロゴを自動選択"</string>
-    <string name="message_070" formatted="false">"ロゴを削除"</string>
-    <string name="message_071" formatted="false">"自動ロゴ有効"</string>
-    <string name="message_072" formatted="false">"ロゴ変更"</string>
+    <string name="message_070" formatted="false">"ロゴを削除しました"</string>
+    <string name="message_071" formatted="false">"ロゴの自動選択を有効にしました"</string>
+    <string name="message_072" formatted="false">"ロゴを変更しました"</string>
     <string name="message_073" formatted="false">"デバイスに画像選択ツールが見つかりません"</string>
     <string name="message_074" formatted="false">"この放送局をお気に入りから削除しますか？"</string>
     <string name="message_075" formatted="false">"削除"</string>
@@ -192,7 +192,7 @@
     <string name="message_085" formatted="false">"周波数を探す"</string>
     <string name="message_086" formatted="false">"再生中"</string>
     <string name="message_087" formatted="false">"局を探す…"</string>
-    <string name="message_088" formatted="false">"ドラッグしてステーションの順序を変更"</string>
+    <string name="message_088" formatted="false">"ドラッグして放送局を並べ替え"</string>
     <string name="message_089" formatted="false">"放送局の順序を保存しました"</string>
     <string name="message_090" formatted="false">"プレビューモード"</string>
     <string name="message_091" formatted="false">"お気に入り"</string>
@@ -229,10 +229,10 @@
     <string name="support_log_save_failed">"サポートログを保存できませんでした"</string>
     <string name="support_log_export">"サポートログをエクスポート"</string>
     <string name="support_log_title">"サポートログ"</string>
-    <string name="support_log_description">"ファイルにはバージョン、ラジオプロファイル、チューニングコマンド、技術的状態、アプリがクラッシュした場所の詳細が含まれています。 これには名前や位置データ、Androidのログが含まれていない。 あなたが決める ファイルをどこに保存し 誰に送るか"</string>
+    <string name="support_log_description">"ファイルにはバージョン、ラジオのプロファイル、選局コマンド、機器の状態、アプリ内でクラッシュが発生した箇所の情報が含まれます。氏名、位置情報、Android のログ全体は含まれません。保存先と送信先はご自身で選べます。"</string>
     <string name="support_log_picker_unavailable">"ドキュメント選択機能を利用できません"</string>
-    <string name="reglink_pause_stock">"再生を一時停止するには、オリジナルのラジオコントロールを使用してください。"</string>
-    <string name="reglink_pause_unavailable">"一時停止はこの Reglink テストでは使用できません。オリジナルのラジオコントロールを使ってください。"</string>
-    <string name="reglink_start_stock">"まずオリジナルのラジオアプリケーションを起動し、バックグラウンドで実行させてください。"</string>
+    <string name="reglink_pause_stock">"一時停止するには純正ラジオのボタンを使ってください。"</string>
+    <string name="reglink_pause_unavailable">"この Reglink テスト版では一時停止できません。純正ラジオのボタンを使ってください。"</string>
+    <string name="reglink_start_stock">"先に純正ラジオアプリを起動し、バックグラウンドで実行したままにしてください。"</string>
     <string name="language_automatic">"自動"</string>
 </resources>

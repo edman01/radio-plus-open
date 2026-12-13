@@ -134,7 +134,7 @@ final class TranslationCatalog {
         ids.put("Could not save the support log", R.string.support_log_save_failed);
         ids.put("Export support log", R.string.support_log_export);
         ids.put("Support log", R.string.support_log_title);
-        ids.put("The file contains the version, radio profile, tuning commands, technical states and app crash locations. No names, location or full Android log. You choose where to save and send it.", R.string.support_log_description);
+        ids.put("The file includes the app version, radio profile, tuning commands, technical status and where in the code a crash occurred. It excludes names, location data and the full Android log. You choose where to save the file and who to send it to.", R.string.support_log_description);
         ids.put("Document picker is unavailable", R.string.support_log_picker_unavailable);
         ids.put("Use the stock radio controls to pause.", R.string.reglink_pause_stock);
         ids.put("Pause is unavailable in this Reglink test. Use the stock radio controls.", R.string.reglink_pause_unavailable);

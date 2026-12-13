@@ -11,7 +11,7 @@
     <string name="message_008" formatted="false">"Kuvaa ei voitu käyttää logona"</string>
     <string name="message_009" formatted="false">"Ei suosikkeja"</string>
     <string name="message_010" formatted="false">"LOCAL vain vahvat asemat"</string>
-    <string name="message_011" formatted="false">"DX myös heikot"</string>
+    <string name="message_011" formatted="false">"DX myös heikot asemat"</string>
     <string name="message_012" formatted="false">"Hakuherkkyys"</string>
     <string name="message_013" formatted="false">"Sulje"</string>
     <string name="settings_auto_start_enabled">Automaattikäynnistys päällä</string>
@@ -29,7 +29,7 @@
     <string name="message_025" formatted="false">"Etsi ylempi  ▶"</string>
     <string name="message_026" formatted="false">"Etsitään alempaa asemaa…"</string>
     <string name="message_027" formatted="false">"Etsitään ylempää asemaa…"</string>
-    <string name="message_028" formatted="false">"Manuaaliviritys"</string>
+    <string name="message_028" formatted="false">"Manuaalinen viritys"</string>
     <string name="message_029" formatted="false">"Viritä"</string>
     <string name="message_030" formatted="false">"Odota radiotietojen latautumista"</string>
     <string name="message_031" formatted="false">"Viritetään "</string>
@@ -89,8 +89,8 @@
     <string name="message_085" formatted="false">"Haku"</string>
     <string name="message_086" formatted="false">"Toistetaan"</string>
     <string name="message_087" formatted="false">"Etsitään asemia…"</string>
-    <string name="message_088" formatted="false">"Järjestä kanavia vetämällä"</string>
-    <string name="message_089" formatted="false">"Kanavajärjestys tallennettu"</string>
+    <string name="message_088" formatted="false">"Järjestä asemia vetämällä"</string>
+    <string name="message_089" formatted="false">"Asemajärjestys tallennettu"</string>
     <string name="message_090" formatted="false">"Esikatselutila"</string>
     <string name="message_091" formatted="false">"Suosikit"</string>
     <string name="message_092" formatted="false">"Radio+:aan tallennetut suosikit"</string>
@@ -126,7 +126,7 @@
     <string name="support_log_save_failed">Lokin tallennus epäonnistui</string>
     <string name="support_log_export">Vie vianmääritysloki</string>
     <string name="support_log_title">Vianmääritysloki</string>
-    <string name="support_log_description">Tiedosto sisältää version, radioprofiilin, virityskomennot, tekniset tilat ja mahdollisen kaatumisen koodipaikat. Ei nimiä, sijaintia tai koko Android-lokia. Tallennat ja lähetät tiedoston itse.</string>
+    <string name="support_log_description">Tiedostossa on sovelluksen versio, radioprofiili, virityskomennot, tekniset tilatiedot ja tiedot siitä, missä kohdassa koodia sovellus kaatui. Se ei sisällä nimiä, sijaintitietoja eikä koko Android-lokia. Valitset itse, minne tallennat tiedoston ja kenelle lähetät sen.</string>
     <string name="support_log_picker_unavailable">Tiedoston tallennusvalikko ei ole käytettävissä</string>
     <string name="reglink_pause_stock">Käytä tauotukseen vakioradion ohjausta.</string>
     <string name="reglink_pause_unavailable">Tauotus ei ole käytössä Reglink-testissä. Käytä vakioradion ohjausta.</string>

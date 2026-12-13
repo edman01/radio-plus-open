@@ -80,8 +80,8 @@
     <string name="about_support">"נהנים מ־Radio+\u200E? אם תרצו לתמוך בפיתוח, תוכלו להזמין את המפתח לקפה דרך Ko-fi."</string>
     <string name="about_open_kofi">"פתיחה Ko-fi"</string>
     <string name="about_browser_unavailable">"לא ניתן לפתוח את הקישור. בדוק שהדפדפן מותקן."</string>
-    <string name="wheel_field_start">"התחלת רישום במסך הרדיו (60 שניות)"</string>
-    <string name="wheel_field_stop">"עצירת הרישום במסך הרדיו"</string>
+    <string name="wheel_field_start">"בדיקת לחצני ההגה (60 שניות)"</string>
+    <string name="wheel_field_stop">"עצירת בדיקת הלחצנים"</string>
     <string name="wheel_field_help">"תחילה יש להחנות את הרכב. במועדפים או בתחנות, יש ללחוץ על הלחצן לתחנה הבאה או הקודמת. ההקלטה בת 60 השניות נשמרת בזיכרון עד לבדיקה הבאה. לפני סגירת Radio+\u200E יש לשמור אותה דרך\nהגדרות ← כללי ← פתרון בעיות ← ייצוא יומן תמיכה"</string>
     <string name="help_title">"פתרון בעיות"</string>
     <string name="help_hint">"בדיקת לחצנים ומידע על הרדיו."</string>
@@ -106,11 +106,11 @@
     <string name="message_000" formatted="false">"התחנה שלי"</string>
     <string name="message_001" formatted="false">"שינוי שם "</string>
     <string name="message_002" formatted="false">"ריק"</string>
-    <string name="message_003" formatted="false">", תחנה אהובה."</string>
-    <string name="message_004" formatted="false">", לא בבחירות."</string>
+    <string name="message_003" formatted="false">", תחנה מועדפת."</string>
+    <string name="message_004" formatted="false">", אינה במועדפים."</string>
     <string name="message_005" formatted="false">" לחץ כדי להקשיב ולתת שם לתחנה."</string>
     <string name="message_006" formatted="false">" לחץ והחזק כדי לערוך."</string>
-    <string name="message_007" formatted="false">"שמור לוגו מותאם אישית"</string>
+    <string name="message_007" formatted="false">"הלוגו המותאם אישית נשמר"</string>
     <string name="message_008" formatted="false">"אי אפשר להשתמש בתמונה זו כלוגו"</string>
     <string name="message_009" formatted="false">"עדיין אין מועדפים"</string>
     <string name="message_010" formatted="false">"LOCAL · רק תחנות חזקות"</string>
@@ -131,7 +131,7 @@
     <string name="message_024" formatted="false">"▶  חיפוש בתדרים נמוכים"</string>
     <string name="message_025" formatted="false">"חיפוש בתדרים גבוהים  ◀"</string>
     <string name="message_026" formatted="false">"מחפש בתדר נמוך יותר…"</string>
-    <string name="message_027" formatted="false">"מחפש בתדירות גבוהה יותר…"</string>
+    <string name="message_027" formatted="false">"מחפש בתדר גבוה יותר…"</string>
     <string name="message_028" formatted="false">"כיוון ידני"</string>
     <string name="message_029" formatted="false">"כיוון"</string>
     <string name="message_030" formatted="false">"חכה לטעינת מידע הרדיו"</string>
@@ -149,13 +149,13 @@
     <string name="message_042" formatted="false">"לא ניתן להתחיל את החיפוש האוטומטי"</string>
     <string name="message_043" formatted="false">"מחפשים בכל טווח התדרים…"</string>
     <string name="message_044" formatted="false">"החיפוש האוטומטי בוטל לפני שהחל"</string>
-    <string name="message_045" formatted="false">"החיפוש עצר • שמורות: %d • חדשות: %d"</string>
+    <string name="message_045" formatted="false">"החיפוש הופסק • נשמרו: %d • חדשות: %d"</string>
     <string name="message_046" formatted="false">"הקצאת שמות תחנות %d/%d…"</string>
     <string name="message_047" formatted="false">"הקצאת שמות לתחנות הופסקה"</string>
     <string name="message_048" formatted="false">"הקצאת השמות הופסקה. התחנות שנמצאו נשמרו."</string>
     <string name="message_049" formatted="false">"החיפוש הושלם • תחנות: %d • חדשות: %d"</string>
     <string name="message_050" formatted="false">"החיפוש הושלם. לא ניתן לקרוא את רשימת התחנות."</string>
-    <string name="message_051" formatted="false">"החיפוש הושלם • טרם נמצאו תחנות"</string>
+    <string name="message_051" formatted="false">"החיפוש הושלם • לא נמצאו תחנות"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (דוגמה: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"רשימת תחנות"</string>
@@ -175,10 +175,10 @@
     <string name="message_068" formatted="false">"הסר את הלוגו"</string>
     <string name="message_069" formatted="false">"לוגו אוטומטי בהתבסס על שם התחנה"</string>
     <string name="message_070" formatted="false">"הלוגו הוסר"</string>
-    <string name="message_071" formatted="false">"הפעלת לוגו אוטומטי"</string>
-    <string name="message_072" formatted="false">"הלוגו השתנה"</string>
+    <string name="message_071" formatted="false">"בחירת לוגו אוטומטית הופעלה"</string>
+    <string name="message_072" formatted="false">"הלוגו שונה"</string>
     <string name="message_073" formatted="false">"לא נמצאה במכשיר אפליקציה לבחירת תמונה"</string>
-    <string name="message_074" formatted="false">"להוריד את התחנה הזו מהאהובים?"</string>
+    <string name="message_074" formatted="false">"להסיר את התחנה מהמועדפים?"</string>
     <string name="message_075" formatted="false">"מחיקה"</string>
     <string name="message_076" formatted="false">"דוגמה: Radio Nova"</string>
     <string name="message_077" formatted="false">"שמירה"</string>
@@ -192,12 +192,12 @@
     <string name="message_085" formatted="false">"מחפש תדר"</string>
     <string name="message_086" formatted="false">"מתנגן"</string>
     <string name="message_087" formatted="false">"מחפש תחנות…"</string>
-    <string name="message_088" formatted="false">"סרקו כדי לסדר מחדש תחנות"</string>
+    <string name="message_088" formatted="false">"גררו כדי לשנות את סדר התחנות"</string>
     <string name="message_089" formatted="false">"סדר התחנות נשמר"</string>
     <string name="message_090" formatted="false">"מצב תצוגה מקדימה"</string>
     <string name="message_091" formatted="false">"מועדפים"</string>
     <string name="message_092" formatted="false">"תחנות מועדפות שנשמרו ב־Radio+\u200E"</string>
-    <string name="message_093" formatted="false">"כל התחנות נמצאו"</string>
+    <string name="message_093" formatted="false">"כל התחנות שנמצאו"</string>
     <string name="message_094" formatted="false">"ניגון רדיו ברקע"</string>
     <string name="message_095" formatted="false">"הרדיו ממשיך לנגן כאשר התוכנית נמצאת ברקע"</string>
     <string name="message_096" formatted="false">"תחנה קודמת"</string>
@@ -225,7 +225,7 @@
     <string name="message_118" formatted="false">"עדיין אין מועדפים"</string>
     <string name="station_logo_library">"לוגואים בתוך (%1$d)"</string>
     <string name="station_logo_image_hint">"PNG, JPG, WebP · דוגמה: 400 × 240 px"</string>
-    <string name="support_log_saved">"יומן השירות נשמר. אתה יכול לשלוח את הקובץ למפתח."</string>
+    <string name="support_log_saved">"יומן התמיכה נשמר. אפשר לשלוח את הקובץ למפתח."</string>
     <string name="support_log_save_failed">"לא ניתן לשמור את יומן התמיכה"</string>
     <string name="support_log_export">"ייצוא יומן תמיכה"</string>
     <string name="support_log_title">"יומן תמיכה"</string>

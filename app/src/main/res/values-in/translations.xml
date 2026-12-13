@@ -18,7 +18,7 @@
     <string name="steering_service_name">"Radio+ · Tombol kemudi"</string>
     <string name="steering_open_settings">"Buka setelan Android"</string>
     <string name="steering_settings_unavailable">"Buka Aksesibilitas di setelan Android."</string>
-    <string name="steering_permission_description">"Jika aplikasi radio asli merespon tombol-tombol roda kemudi, aktifkan layanan Radio+ di pengaturan aksesibilitas Android. Layanan pilihan ini hanya mengendalikan tombol berikutnya, sebelumnya, diam dan mainkan ketika Radio+ terlihat. Ini tidak membaca layar atau teks yang Anda ketik. Ini tidak mengontrol aplikasi lain atau tombol volume. Tidak bisa mengarahkan tombol yang ditangkap oleh firmware mobil. Pada Android 13 Anda mungkin pertama-tama perlu untuk mengizinkan pengaturan terbatas di menu informasi aplikasi. Aktifkan layanan ini hanya saat mobil diparkir."</string>
+    <string name="steering_permission_description">"Jika tombol kemudi mengontrol radio bawaan, aktifkan layanan tombol kemudi Radio+ di setelan Aksesibilitas Android. Layanan opsional ini hanya menangani tombol Berikutnya, Sebelumnya, Bisukan, dan Putar saat Radio+ terlihat di layar. Layanan ini tidak membaca isi layar atau teks yang Anda ketik dan tidak mengontrol aplikasi lain atau tombol volume. Perintah tombol yang dicegat firmware mobil tidak dapat dialihkan. Di Android 13, Anda mungkin perlu mengizinkan setelan terbatas terlebih dahulu di menu info aplikasi. Aktifkan layanan ini hanya saat mobil diparkir."</string>
     <string name="settings_close">"Tutup"</string>
     <string name="settings_radio">"Radio"</string>
     <string name="settings_general">"Umum"</string>
@@ -26,7 +26,7 @@
     <string name="settings_playback_hint">"Pilih bagaimana radio dimulai dan mencari stasiun."</string>
     <string name="settings_auto_start_hint">"Jalankan Radio+ saat perangkat menyala atau aktif kembali."</string>
     <string name="settings_radio_text">"Tampilkan teks radio RDS"</string>
-    <string name="settings_radio_text_hint">"Teks muncul jika radio mendukungnya dan stasiun menyiarkan itu."</string>
+    <string name="settings_radio_text_hint">"Teks muncul jika radio mendukung fitur ini dan stasiun menyiarkan teks."</string>
     <string name="settings_general_hint">"Sesuaikan aplikasi."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>
@@ -80,8 +80,8 @@
     <string name="about_support">"Suka Radio+? Jika ingin mendukung pengembangan, Anda bisa mentraktir pengembang secangkir kopi melalui Ko-fi."</string>
     <string name="about_open_kofi">"Buka Ko-fi"</string>
     <string name="about_browser_unavailable">"Tidak dapat membuka tautan. Periksa bahwa peramban telah terinstal."</string>
-    <string name="wheel_field_start">"Mulai rekaman pada layar radio (60 s)"</string>
-    <string name="wheel_field_stop">"Hentikan rekaman pada layar radio"</string>
+    <string name="wheel_field_start">"Uji tombol kemudi (60 detik)"</string>
+    <string name="wheel_field_stop">"Hentikan uji tombol"</string>
     <string name="wheel_field_help">"Parkirkan mobil terlebih dahulu. Tekan tombol berikutnya atau sebelumnya di Favorit atau Stasiun. Rekaman 60 detik disimpan di memori hingga digantikan oleh tes baru. Sebelum menutup Radio+, simpan rekaman melalui\nSetelan → Umum → Pemecahan masalah → Ekspor log dukungan"</string>
     <string name="help_title">"Pemecahan masalah"</string>
     <string name="help_hint">"Uji tombol dan informasi radio."</string>
@@ -106,8 +106,8 @@
     <string name="message_000" formatted="false">"Stasiun saya"</string>
     <string name="message_001" formatted="false">"Ganti nama "</string>
     <string name="message_002" formatted="false">"Kosong"</string>
-    <string name="message_003" formatted="false">", Stasiun Favorit."</string>
-    <string name="message_004" formatted="false">", Tidak ada di Favorit."</string>
+    <string name="message_003" formatted="false">", stasiun favorit."</string>
+    <string name="message_004" formatted="false">", bukan favorit."</string>
     <string name="message_005" formatted="false">" Tekan untuk mendengarkan dan beri nama stasiun."</string>
     <string name="message_006" formatted="false">" Tekan dan tahan untuk mengedit."</string>
     <string name="message_007" formatted="false">"Logo sendiri disimpan"</string>
@@ -155,7 +155,7 @@
     <string name="message_048" formatted="false">"Penamaan dihentikan. Stasiun yang ditemukan telah disimpan."</string>
     <string name="message_049" formatted="false">"Pencarian selesai • Stasiun: %d • Baru: %d"</string>
     <string name="message_050" formatted="false">"Pencarian selesai. Daftar stasiun tidak dapat dibaca."</string>
-    <string name="message_051" formatted="false">"Pencarian selesai • Belum ada stasiun ditemukan"</string>
+    <string name="message_051" formatted="false">"Pencarian selesai • Tidak ada stasiun yang ditemukan"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Contoh: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"Daftar stasiun"</string>
@@ -166,19 +166,19 @@
     <string name="message_059" formatted="false">"Tambahkan ke favorit"</string>
     <string name="message_060" formatted="false">"Ganti nama"</string>
     <string name="message_061" formatted="false">"Ubah logo"</string>
-    <string name="message_062" formatted="false">"Urus ulang stasiun favorit"</string>
-    <string name="message_063" formatted="false">"Urus ulang stasiun radio"</string>
-    <string name="message_064" formatted="false">"Ditambahkan ke Favorit"</string>
-    <string name="message_065" formatted="false">"Dibuang dari favorit"</string>
+    <string name="message_062" formatted="false">"Atur ulang urutan favorit"</string>
+    <string name="message_063" formatted="false">"Atur ulang urutan stasiun"</string>
+    <string name="message_064" formatted="false">"Ditambahkan ke favorit"</string>
+    <string name="message_065" formatted="false">"Dihapus dari favorit"</string>
     <string name="message_066" formatted="false">"Logo stasiun"</string>
     <string name="message_067" formatted="false">"Pilih logo sendiri dari perangkat…"</string>
-    <string name="message_068" formatted="false">"Buang logo"</string>
+    <string name="message_068" formatted="false">"Hapus logo"</string>
     <string name="message_069" formatted="false">"Logo otomatis berdasarkan nama stasiun"</string>
     <string name="message_070" formatted="false">"Logo dihapus"</string>
     <string name="message_071" formatted="false">"Logo otomatis diaktifkan"</string>
-    <string name="message_072" formatted="false">"Logo berubah"</string>
-    <string name="message_073" formatted="false">"Tidak ada pemilih gambar ditemukan pada perangkat"</string>
-    <string name="message_074" formatted="false">"Buang stasiun ini dari favorit?"</string>
+    <string name="message_072" formatted="false">"Logo diubah"</string>
+    <string name="message_073" formatted="false">"Tidak ada aplikasi untuk memilih gambar di perangkat ini"</string>
+    <string name="message_074" formatted="false">"Hapus stasiun ini dari favorit?"</string>
     <string name="message_075" formatted="false">"Hapus"</string>
     <string name="message_076" formatted="false">"Contoh: Radio Nova"</string>
     <string name="message_077" formatted="false">"Simpan"</string>
@@ -197,7 +197,7 @@
     <string name="message_090" formatted="false">"Mode pratinjau"</string>
     <string name="message_091" formatted="false">"Favorit"</string>
     <string name="message_092" formatted="false">"Stasiun favorit disimpan di Radio+"</string>
-    <string name="message_093" formatted="false">"Semua stasiun ditemukan"</string>
+    <string name="message_093" formatted="false">"Semua stasiun yang ditemukan"</string>
     <string name="message_094" formatted="false">"Putar radio di latar belakang"</string>
     <string name="message_095" formatted="false">"Radio terus dimainkan ketika aplikasi berada di latar belakang"</string>
     <string name="message_096" formatted="false">"Stasiun sebelumnya"</string>
@@ -231,7 +231,7 @@
     <string name="support_log_title">"Log dukungan"</string>
     <string name="support_log_description">"File ini berisi versi, profil radio, perintah penyetelan, status teknis, dan letak kesalahan dalam aplikasi. Tidak ada nama, data lokasi, atau log Android lengkap. Anda memilih tempat menyimpan file dan kepada siapa file dikirim."</string>
     <string name="support_log_picker_unavailable">"Pemilih dokumen tidak tersedia"</string>
-    <string name="reglink_pause_stock">"Gunakan kontrol radio asli untuk menghentikan pemutaran."</string>
+    <string name="reglink_pause_stock">"Gunakan kontrol radio bawaan untuk menjeda pemutaran."</string>
     <string name="reglink_pause_unavailable">"Jeda tidak tersedia dalam tes Reglink ini. Gunakan kontrol radio asli."</string>
     <string name="reglink_start_stock">"Mulai aplikasi radio asli terlebih dahulu dan biarkan berjalan di latar belakang."</string>
     <string name="language_automatic">"Otomatis"</string>

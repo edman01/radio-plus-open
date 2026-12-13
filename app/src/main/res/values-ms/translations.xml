@@ -18,7 +18,7 @@
     <string name="steering_service_name">"Radio+ · Butang stereng"</string>
     <string name="steering_open_settings">"Buka tetapan Android"</string>
     <string name="steering_settings_unavailable">"Buka Kebolehcapaian dalam tetapan Android."</string>
-    <string name="steering_permission_description">"Jika aplikasi radio asal menjawab butang roda kawalan, aktifkan perkhidmatan Radio+ dalam tetapan kebolehcapaian Android. Servis opsyenal ini hanya mengendali butang seterusnya, sebelumnya, diam dan main apabila Radio+ kelihatan. Ia tidak membaca skrin atau teks yang anda taip. Ia tidak mengawal aplikasi lain atau butang volum. Ia tak boleh mengarahkan semula butang yang dihalang oleh firmware kereta. Pada Android 13 anda mungkin perlu membenarkan tetapan terhad pada menu maklumat aplikasi. Aktifkan perkhidmatan ini hanya apabila kereta diparkir."</string>
+    <string name="steering_permission_description">"Jika radio asal bertindak balas apabila butang stereng ditekan, aktifkan perkhidmatan butang stereng Radio+ dalam tetapan Kebolehcapaian Android. Perkhidmatan pilihan ini hanya mengendalikan butang Seterusnya, Sebelumnya, Redam dan Main semasa Radio+ dipaparkan. Perkhidmatan ini tidak membaca kandungan skrin atau teks yang ditaip dan tidak mengawal aplikasi lain atau butang kelantangan. Arahan butang yang dipintas oleh perisian tegar kereta tidak boleh dialihkan. Pada Android 13, anda mungkin perlu membenarkan tetapan terhad dalam menu maklumat aplikasi terlebih dahulu. Aktifkan perkhidmatan ini hanya apabila kereta diparkir."</string>
     <string name="settings_close">"Tutup"</string>
     <string name="settings_radio">"Radio"</string>
     <string name="settings_general">"Umum"</string>
@@ -80,8 +80,8 @@
     <string name="about_support">"Suka Radio+? Jika anda ingin menyokong pembangunan, anda boleh belanja pembangun secawan kopi melalui Ko-fi."</string>
     <string name="about_open_kofi">"Buka Ko-fi"</string>
     <string name="about_browser_unavailable">"Tidak dapat membuka pautan. Semak bahawa pelayar telah dipasang."</string>
-    <string name="wheel_field_start">"Mulakan rakaman pada skrin radio (60 s)"</string>
-    <string name="wheel_field_stop">"Hentikan rakaman pada skrin radio"</string>
+    <string name="wheel_field_start">"Ujian butang stereng (60 saat)"</string>
+    <string name="wheel_field_stop">"Hentikan ujian butang"</string>
     <string name="wheel_field_help">"Letakkan kereta di tempat letak kereta dahulu. Tekan butang seterusnya atau sebelumnya dalam Kegemaran atau Stesen. Rakaman 60 saat kekal dalam memori sehingga digantikan oleh ujian baharu. Sebelum menutup Radio+, simpan rakaman melalui\nTetapan → Umum → Penyelesaian masalah → Eksport log sokongan"</string>
     <string name="help_title">"Penyelesaian masalah"</string>
     <string name="help_hint">"Ujian butang dan maklumat radio."</string>
@@ -106,8 +106,8 @@
     <string name="message_000" formatted="false">"Stesen saya"</string>
     <string name="message_001" formatted="false">"Namakan semula "</string>
     <string name="message_002" formatted="false">"Kosong"</string>
-    <string name="message_003" formatted="false">", Stesen Kegemaran."</string>
-    <string name="message_004" formatted="false">", Tidak dalam kegemaran."</string>
+    <string name="message_003" formatted="false">", stesen kegemaran."</string>
+    <string name="message_004" formatted="false">", bukan stesen kegemaran."</string>
     <string name="message_005" formatted="false">" Tekan untuk mendengar dan beri nama stesen."</string>
     <string name="message_006" formatted="false">" Tekan dan tahan untuk sunting."</string>
     <string name="message_007" formatted="false">"Logo tersendiri disimpan"</string>
@@ -155,7 +155,7 @@
     <string name="message_048" formatted="false">"Penamaan dihentikan. Stesen yang ditemui telah disimpan."</string>
     <string name="message_049" formatted="false">"Carian selesai • Stesen: %d • Baharu: %d"</string>
     <string name="message_050" formatted="false">"Carian selesai. Senarai stesen tidak dapat dibaca."</string>
-    <string name="message_051" formatted="false">"Carian selesai • Belum ada stesen ditemui"</string>
+    <string name="message_051" formatted="false">"Carian selesai • Tiada stesen ditemui"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Contoh: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"Senarai stesen"</string>
@@ -166,10 +166,10 @@
     <string name="message_059" formatted="false">"Tambah ke kegemaran"</string>
     <string name="message_060" formatted="false">"Namakan semula"</string>
     <string name="message_061" formatted="false">"Ubah logo"</string>
-    <string name="message_062" formatted="false">"Isih semula stesen kegemaran"</string>
+    <string name="message_062" formatted="false">"Susun semula kegemaran"</string>
     <string name="message_063" formatted="false">"Susun semula stesen radio"</string>
     <string name="message_064" formatted="false">"Ditambah ke kegemaran"</string>
-    <string name="message_065" formatted="false">"Dibuang dari kegemaran"</string>
+    <string name="message_065" formatted="false">"Dialih keluar daripada kegemaran"</string>
     <string name="message_066" formatted="false">"Logo stesen"</string>
     <string name="message_067" formatted="false">"Pilih logo tersendiri dari peranti…"</string>
     <string name="message_068" formatted="false">"Buang logo"</string>
@@ -178,7 +178,7 @@
     <string name="message_071" formatted="false">"Logo automatik dihidupkan"</string>
     <string name="message_072" formatted="false">"Logo diubah"</string>
     <string name="message_073" formatted="false">"Tiada pemilih imej ditemui pada peranti"</string>
-    <string name="message_074" formatted="false">"Buang stesen ini dari kegemaran?"</string>
+    <string name="message_074" formatted="false">"Alih keluar stesen ini daripada kegemaran?"</string>
     <string name="message_075" formatted="false">"Padam"</string>
     <string name="message_076" formatted="false">"Contoh: Radio Nova"</string>
     <string name="message_077" formatted="false">"Simpan"</string>
@@ -197,7 +197,7 @@
     <string name="message_090" formatted="false">"Mod Pralihat"</string>
     <string name="message_091" formatted="false">"Kegemaran"</string>
     <string name="message_092" formatted="false">"Stesen kegemaran disimpan dalam Radio+"</string>
-    <string name="message_093" formatted="false">"Semua stesen ditemui"</string>
+    <string name="message_093" formatted="false">"Semua stesen yang ditemui"</string>
     <string name="message_094" formatted="false">"Main radio di latar belakang"</string>
     <string name="message_095" formatted="false">"Radio terus dimainkan bila aplikasi berada di latarbelakang"</string>
     <string name="message_096" formatted="false">"Stesen sebelumnya"</string>
@@ -225,11 +225,11 @@
     <string name="message_118" formatted="false">"Belum ada kegemaran"</string>
     <string name="station_logo_library">"Logo terbenam (%1$d)"</string>
     <string name="station_logo_image_hint">"PNG, JPG, WebP · Contoh: 400 × 240 px"</string>
-    <string name="support_log_saved">"Log sokongan telah disimpan. Anda boleh menghantar fail ke pemaju."</string>
+    <string name="support_log_saved">"Log sokongan telah disimpan. Anda boleh menghantar fail ini kepada pembangun."</string>
     <string name="support_log_save_failed">"Tidak dapat menyimpan log sokongan"</string>
     <string name="support_log_export">"Eksport log sokongan"</string>
     <string name="support_log_title">"Log sokongan"</string>
-    <string name="support_log_description">"Fail mengandungi versi, profil radio, arahan penyuntingan, status teknikal dan perincian di mana aplikasi terjatuh. Ia tidak mengandungi nama, data lokasi atau log Android penuh. Anda memutuskan di mana untuk menyimpan fail dan siapa untuk menghantarnya."</string>
+    <string name="support_log_description">"Fail ini mengandungi versi, profil radio, arahan penalaan, status teknikal dan maklumat tentang bahagian aplikasi yang mengalami ranap. Nama, data lokasi dan log penuh Android tidak disertakan. Anda memilih tempat untuk menyimpan fail dan penerimanya."</string>
     <string name="support_log_picker_unavailable">"Pemilih dokumen tidak tersedia"</string>
     <string name="reglink_pause_stock">"Guna kawalan radio asal untuk jeda main balik."</string>
     <string name="reglink_pause_unavailable">"Jeda tidak tersedia dalam ujian Reglink ini. Guna kawalan radio asal."</string>

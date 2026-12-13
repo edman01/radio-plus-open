@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="wheel_field_start">Rejestruj na ekranie radia (60 s)</string>
-    <string name="wheel_field_stop">Zakończ rejestrowanie</string>
+    <string name="wheel_field_start">Test przycisków na kierownicy (60 s)</string>
+    <string name="wheel_field_stop">Zakończ test przycisków</string>
     <string name="wheel_field_help">Na postoju naciśnij Dalej lub Wstecz w ulubionych albo na liście stacji. Nagranie trwające 60 sekund pozostaje w pamięci, a nowy test go zastępuje. Przed zamknięciem Radio+ wyeksportuj dziennik w Ustawienia → Ogólne → Diagnostyka.</string>
     <string name="help_title">Diagnostyka</string>
     <string name="help_hint">Test przycisków kierownicy i informacje o radiu.</string>

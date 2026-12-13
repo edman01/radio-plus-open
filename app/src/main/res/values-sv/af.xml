@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="af_title">Alternativa frekvenser (AF)</string>
-    <string name="af_hint">Låt radion byta till en starkare FM-frekvens för samma station.</string>
+    <string name="af_hint">Byt till en annan FM-frekvens för samma station om signalen är starkare där.</string>
     <string name="af_factory">Öppna originalradion för att ändra AF där.</string>
     <string name="af_failed">Radion bekräftade inte AF-inställningen.</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="wheel_field_start">Registrera på radioskärmen (60 s)</string>
-    <string name="wheel_field_stop">Avsluta registreringen</string>
+    <string name="wheel_field_start">Testa rattknapparna (60 s)</string>
+    <string name="wheel_field_stop">Avsluta knapptestet</string>
     <string name="wheel_field_help">Parkera bilen. Tryck på Nästa eller Föregående i Favoriter eller Stationslistan. Inspelningen på 60 sekunder sparas i minnet och ersätts av ett nytt test. Exportera felsökningsloggen under Inställningar → Allmänt → Felsökning innan du stänger Radio+.</string>
     <string name="help_title">Felsökning</string>
     <string name="help_hint">Test av rattknapparna och information om radion.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="wheel_field_start">"Rögzítés a rádió képernyőjén (60 mp)"</string>
-    <string name="wheel_field_stop">"Rögzítés leállítása a rádió képernyőjén"</string>
+    <string name="wheel_field_start">"Kormánygombok tesztje (60 mp)"</string>
+    <string name="wheel_field_stop">"Gombteszt leállítása"</string>
     <string name="wheel_field_help">"Parkolás után nyomd meg a Következő vagy az Előző gombot a Kedvencek vagy az Állomások nézetben. A 60 másodperces napló a következő tesztig a memóriában marad. A Radio+ bezárása előtt mentsd el a Beállítások → Általános → Hibaelhárítás → Napló exportálása menüben."</string>
     <string name="help_title">"Hibaelhárítás"</string>
     <string name="help_hint">"Gombteszt és rádióadatok."</string>

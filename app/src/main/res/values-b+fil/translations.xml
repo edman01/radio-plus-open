@@ -80,8 +80,8 @@
     <string name="about_support">"Gusto mo ba ang Radio+? Kung nais mong suportahan ang pagbuo nito, maaari mong ilibre ng kape ang developer sa Ko-fi."</string>
     <string name="about_open_kofi">"Buksan ang Ko-fi"</string>
     <string name="about_browser_unavailable">"Hindi ma-access ang link. Tingnan kung naka-install ang isang browser."</string>
-    <string name="wheel_field_start">"Mag-record sa screen ng radyo (60 s)"</string>
-    <string name="wheel_field_stop">"Ihinto ang pag-record sa screen ng radyo"</string>
+    <string name="wheel_field_start">"Subukan ang mga pindutan sa manibela (60 s)"</string>
+    <string name="wheel_field_stop">"Itigil ang pagsubok sa mga pindutan"</string>
     <string name="wheel_field_help">"Iparada muna ang sasakyan. Pindutin ang Susunod o Nakaraan sa mga paborito o listahan ng istasyon. Mananatili sa memorya ang 60 segundong tala hanggang sa susunod na pagsubok. Bago isara ang Radio+, i-save ito sa\nMga setting → Pangkalahatan → Paglutas ng problema → I-export ang log ng suporta"</string>
     <string name="help_title">"Paglutas ng problema"</string>
     <string name="help_hint">"Pagsubok ng mga pindutan at impormasyon tungkol sa radyo."</string>

@@ -80,8 +80,8 @@
     <string name="about_support">"Radio+가 마음에 드시나요? 개발을 응원하고 싶다면 Ko-fi에서 개발자에게 커피 한 잔을 선물할 수 있습니다."</string>
     <string name="about_open_kofi">"Ko-fi 열기"</string>
     <string name="about_browser_unavailable">"링크를 열 수 없습니다. 브라우저가 설치되어 있는지 확인합니다."</string>
-    <string name="wheel_field_start">"라디오 화면에서 버튼 기록 시작 (60초)"</string>
-    <string name="wheel_field_stop">"라디오 화면에서 버튼 기록 중지"</string>
+    <string name="wheel_field_start">"스티어링 휠 버튼 테스트(60초)"</string>
+    <string name="wheel_field_stop">"버튼 테스트 중지"</string>
     <string name="wheel_field_help">"먼저 주차하세요. 즐겨찾기 또는 방송국에서 다음이나 이전 버튼을 누르세요. 60초간의 기록은 메모리에 남아 있다가 다음 테스트 때 덮어씁니다. Radio+를 닫기 전에 다음 메뉴에서 저장하세요.\n설정 → 일반 → 문제 해결 → 지원 로그 내보내기"</string>
     <string name="help_title">"문제 해결"</string>
     <string name="help_hint">"버튼 테스트 및 라디오 정보."</string>
@@ -106,7 +106,7 @@
     <string name="message_000" formatted="false">"내 방송국"</string>
     <string name="message_001" formatted="false">"이름 변경 "</string>
     <string name="message_002" formatted="false">"비어 있음"</string>
-    <string name="message_003" formatted="false">", 좋아하는 방송국."</string>
+    <string name="message_003" formatted="false">", 즐겨찾기에 있음."</string>
     <string name="message_004" formatted="false">", 즐겨찾기에 없음."</string>
     <string name="message_005" formatted="false">" 살짝 눌러 듣고 방송국 이름을 지정하십시오."</string>
     <string name="message_006" formatted="false">" 편집하려면 길게 누르십시오."</string>
@@ -155,7 +155,7 @@
     <string name="message_048" formatted="false">"방송국 이름 지정이 중단되었습니다. 찾은 방송국이 저장되었습니다."</string>
     <string name="message_049" formatted="false">"검색 완료됨 • 방송국: %d • 신규: %d"</string>
     <string name="message_050" formatted="false">"검색이 완료되었습니다. 방송국 목록을 읽을 수 없습니다."</string>
-    <string name="message_051" formatted="false">"검색 완료됨 • 아직 방송국을 찾지 못했습니다"</string>
+    <string name="message_051" formatted="false">"검색 완료 • 방송국을 찾을 수 없습니다"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (예제: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"방송국 목록"</string>
@@ -166,16 +166,16 @@
     <string name="message_059" formatted="false">"즐겨찾기에 추가"</string>
     <string name="message_060" formatted="false">"이름 변경"</string>
     <string name="message_061" formatted="false">"로고 변경"</string>
-    <string name="message_062" formatted="false">"즐겨찾기 방송국 재정렬하기"</string>
-    <string name="message_063" formatted="false">"라디오 방송국 재정렬"</string>
+    <string name="message_062" formatted="false">"즐겨찾기 순서 변경"</string>
+    <string name="message_063" formatted="false">"방송국 순서 변경"</string>
     <string name="message_064" formatted="false">"즐겨찾기에 추가됨"</string>
     <string name="message_065" formatted="false">"즐겨찾기에서 제거됨"</string>
     <string name="message_066" formatted="false">"방송국 로고"</string>
     <string name="message_067" formatted="false">"장치에서 사용자 지정 로고 선택…"</string>
     <string name="message_068" formatted="false">"로고 제거"</string>
-    <string name="message_069" formatted="false">"방송국 이름을 기반으로 자동 로고"</string>
+    <string name="message_069" formatted="false">"방송국 이름으로 로고 자동 선택"</string>
     <string name="message_070" formatted="false">"로고 제거됨"</string>
-    <string name="message_071" formatted="false">"자동 로고 사용됨"</string>
+    <string name="message_071" formatted="false">"로고 자동 선택이 켜졌습니다"</string>
     <string name="message_072" formatted="false">"로고 변경됨"</string>
     <string name="message_073" formatted="false">"장치에서 이미지 선택기를 찾을 수 없음"</string>
     <string name="message_074" formatted="false">"즐겨찾기에서 이 방송국을 제거하시겠습니까?"</string>
@@ -192,12 +192,12 @@
     <string name="message_085" formatted="false">"주파수 검색"</string>
     <string name="message_086" formatted="false">"재생 중"</string>
     <string name="message_087" formatted="false">"방송국 검색…"</string>
-    <string name="message_088" formatted="false">"방송국을 재정렬하려면 드래그하십시오."</string>
+    <string name="message_088" formatted="false">"드래그하여 방송국 순서 변경"</string>
     <string name="message_089" formatted="false">"방송국 순서 저장됨"</string>
     <string name="message_090" formatted="false">"미리 보기 모드"</string>
     <string name="message_091" formatted="false">"즐겨찾기"</string>
     <string name="message_092" formatted="false">"Radio+에 저장된 좋아하는 방송국"</string>
-    <string name="message_093" formatted="false">"모든 방송국 찾음"</string>
+    <string name="message_093" formatted="false">"검색된 모든 방송국"</string>
     <string name="message_094" formatted="false">"백그라운드에서 라디오 재생"</string>
     <string name="message_095" formatted="false">"앱이 백그라운드에 있을 때도 라디오가 계속 재생됩니다."</string>
     <string name="message_096" formatted="false">"이전 방송국"</string>

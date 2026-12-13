@@ -75,7 +75,7 @@
     <string name="message_071" formatted="false">"Automatisches Logo aktiviert"</string>
     <string name="message_072" formatted="false">"Logo geändert"</string>
     <string name="message_073" formatted="false">"Keine Bildauswahl auf dem Gerät gefunden"</string>
-    <string name="message_074" formatted="false">"Favoriten entfernen?"</string>
+    <string name="message_074" formatted="false">"Aus Favoriten entfernen?"</string>
     <string name="message_075" formatted="false">"Löschen"</string>
     <string name="message_076" formatted="false">"Zum Beispiel Radio Nova"</string>
     <string name="message_077" formatted="false">"Speichern"</string>
@@ -124,7 +124,7 @@
     <string name="stations_empty">"Noch keine Sender gefunden.\nAutomatischen Suchlauf im Menü „Abstimmung“ starten."</string>
     <string name="favorites_empty">"Noch keine Favoriten.\nSender in der Senderliste gedrückt halten und „Zu Favoriten hinzufügen“ wählen."</string>
     <string name="content_edit">"Sender umbenennen"</string>
-    <string name="content_delete">"Favoriten entfernen"</string>
+    <string name="content_delete">"Aus Favoriten entfernen"</string>
     <string name="content_add_favorite">"Zu Favoriten hinzufügen"</string>
     <string name="content_remove_favorite">"Aus Favoriten entfernen"</string>
     <string name="content_seek_down">"Nächsten Sender auf niedrigerer Frequenz suchen"</string>

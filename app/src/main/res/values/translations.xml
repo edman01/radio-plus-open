@@ -126,7 +126,7 @@
     <string name="support_log_save_failed">Could not save the support log</string>
     <string name="support_log_export">Export support log</string>
     <string name="support_log_title">Support log</string>
-    <string name="support_log_description">The file contains the version, radio profile, tuning commands, technical states and app crash locations. No names, location or full Android log. You choose where to save and send it.</string>
+    <string name="support_log_description">The file includes the app version, radio profile, tuning commands, technical status and where in the code a crash occurred. It excludes names, location data and the full Android log. You choose where to save the file and who to send it to.</string>
     <string name="support_log_picker_unavailable">Document picker is unavailable</string>
     <string name="reglink_pause_stock">Use the stock radio controls to pause.</string>
     <string name="reglink_pause_unavailable">Pause is unavailable in this Reglink test. Use the stock radio controls.</string>

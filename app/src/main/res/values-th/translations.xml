@@ -26,7 +26,7 @@
     <string name="settings_playback_hint">"เลือกวิธีการที่วิทยุจะเริ่มและค้นหาสถานี"</string>
     <string name="settings_auto_start_hint">"เปิด Radio+ เมื่อเครื่องเริ่มทำงานหรือตื่นจากโหมดพัก"</string>
     <string name="settings_radio_text">"แสดงข้อความวิทยุ RDS"</string>
-    <string name="settings_radio_text_hint">"ข้อความจะปรากฏขึ้น ถ้าวิทยุรองรับมัน และสถานีออกอากาศมัน"</string>
+    <string name="settings_radio_text_hint">"ข้อความจะแสดงเมื่อเครื่องรับรองรับฟังก์ชันนี้และสถานีส่งข้อความมา"</string>
     <string name="settings_general_hint">"ปรับแต่งแอปตามต้องการ"</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>
@@ -80,8 +80,8 @@
     <string name="about_support">"ชอบ Radio+ ไหม หากต้องการสนับสนุนการพัฒนา คุณสามารถเลี้ยงกาแฟนักพัฒนาผ่าน Ko-fi ได้"</string>
     <string name="about_open_kofi">"เปิด Ko-fi"</string>
     <string name="about_browser_unavailable">"ไม่สามารถเปิดลิงก์ได้ ตรวจสอบว่ามีการติดตั้งเบราว์เซอร์หรือไม่"</string>
-    <string name="wheel_field_start">"เริ่มบันทึกบนจอวิทยุ (60 s)"</string>
-    <string name="wheel_field_stop">"หยุดบันทึกบนจอวิทยุ"</string>
+    <string name="wheel_field_start">"ทดสอบปุ่มบนพวงมาลัย (60 วินาที)"</string>
+    <string name="wheel_field_stop">"หยุดทดสอบปุ่ม"</string>
     <string name="wheel_field_help">"โปรดจอดรถก่อน กดปุ่มถัดไปหรือก่อนหน้าในรายการโปรดหรือสถานี ข้อมูลทดสอบ 60 วินาทีจะอยู่ในหน่วยความจำจนกว่าจะถูกแทนที่ด้วยการทดสอบใหม่ ก่อนปิด Radio+ ให้บันทึกข้อมูลที่\nการตั้งค่า → ทั่วไป → การแก้ไขปัญหา → ส่งออกบันทึกการสนับสนุน"</string>
     <string name="help_title">"การแก้ไขปัญหา"</string>
     <string name="help_hint">"ทดสอบปุ่มและข้อมูลวิทยุ"</string>
@@ -110,7 +110,7 @@
     <string name="message_004" formatted="false">", ไม่ได้อยู่ในรายการโปรด."</string>
     <string name="message_005" formatted="false">" คลิกเพื่อฟังและตั้งชื่อสถานี"</string>
     <string name="message_006" formatted="false">" กดและกดไว้เพื่อแก้ไข"</string>
-    <string name="message_007" formatted="false">"บันทึกโลโก้ที่กำหนดเอง"</string>
+    <string name="message_007" formatted="false">"บันทึกโลโก้ที่กำหนดเองแล้ว"</string>
     <string name="message_008" formatted="false">"ใช้ภาพนี้เป็นโลโก้ไม่ได้"</string>
     <string name="message_009" formatted="false">"ยังไม่มีสถานีโปรด"</string>
     <string name="message_010" formatted="false">"LOCAL · เฉพาะสัญญาณแรง"</string>
@@ -128,9 +128,9 @@
     <string name="message_021" formatted="false">"หยุดการตั้งชื่อสถานี"</string>
     <string name="message_022" formatted="false">"สถานีที่ปรับให้เข้ากับสถานีอื่นจะถูกบันทึกไว้ในรายการสถานี"</string>
     <string name="message_023" formatted="false">"LOCAL · เฉพาะสัญญาณแรง"</string>
-    <string name="message_024" formatted="false">"◀  ค้นหาความถี่ต่ำ"</string>
+    <string name="message_024" formatted="false">"◀  ค้นหาความถี่ที่ต่ำกว่า"</string>
     <string name="message_025" formatted="false">"ค้นหาความถี่ที่สูงกว่า  ▶"</string>
-    <string name="message_026" formatted="false">"กำลังค้นหาในความถี่ต่ำ…"</string>
+    <string name="message_026" formatted="false">"กำลังค้นหาที่ความถี่ต่ำกว่า…"</string>
     <string name="message_027" formatted="false">"กำลังค้นหาในความถี่ที่สูงขึ้น…"</string>
     <string name="message_028" formatted="false">"จูนด้วยตนเอง"</string>
     <string name="message_029" formatted="false">"จูน"</string>
@@ -155,7 +155,7 @@
     <string name="message_048" formatted="false">"การตั้งชื่อสถานีหยุด สถานีที่พบได้ถูกบันทึกไว้แล้ว"</string>
     <string name="message_049" formatted="false">"ค้นหาเสร็จสมบูรณ์แล้ว • สถานี: %d • ใหม่: %d"</string>
     <string name="message_050" formatted="false">"ค้นหาเสร็จสมบูรณ์แล้ว ไม่สามารถอ่านรายการสถานีได้"</string>
-    <string name="message_051" formatted="false">"ค้นหาเสร็จสมบูรณ์แล้ว • ยังไม่พบสถานี"</string>
+    <string name="message_051" formatted="false">"ค้นหาเสร็จแล้ว • ไม่พบสถานี"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (ตัวอย่าง: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"รายชื่อสถานี"</string>
@@ -169,14 +169,14 @@
     <string name="message_062" formatted="false">"จัดเรียงสถานีโปรดใหม่"</string>
     <string name="message_063" formatted="false">"จัดเรียงสถานีวิทยุใหม่"</string>
     <string name="message_064" formatted="false">"เพิ่มไปยังรายการโปรด"</string>
-    <string name="message_065" formatted="false">"ถูกเอาออกจากรายการโปรด"</string>
+    <string name="message_065" formatted="false">"นำออกจากรายการโปรดแล้ว"</string>
     <string name="message_066" formatted="false">"โลโก้สถานี"</string>
     <string name="message_067" formatted="false">"เลือกโลโก้ที่กำหนดเองจากอุปกรณ์…"</string>
     <string name="message_068" formatted="false">"ลบโลโก้"</string>
     <string name="message_069" formatted="false">"โลโก้อัตโนมัติที่ใช้ชื่อสถานี"</string>
-    <string name="message_070" formatted="false">"ลบโลโก้ออก"</string>
-    <string name="message_071" formatted="false">"เปิดใช้โลโก้อัตโนมัติ"</string>
-    <string name="message_072" formatted="false">"เปลี่ยนโลโก้"</string>
+    <string name="message_070" formatted="false">"ลบโลโก้แล้ว"</string>
+    <string name="message_071" formatted="false">"เปิดใช้โลโก้อัตโนมัติแล้ว"</string>
+    <string name="message_072" formatted="false">"เปลี่ยนโลโก้แล้ว"</string>
     <string name="message_073" formatted="false">"ไม่มีตัวเลือกภาพบนอุปกรณ์"</string>
     <string name="message_074" formatted="false">"ลบสถานีนี้ออกจากรายการโปรดหรือไม่?"</string>
     <string name="message_075" formatted="false">"ลบ"</string>
@@ -197,7 +197,7 @@
     <string name="message_090" formatted="false">"โหมดแสดงตัวอย่าง"</string>
     <string name="message_091" formatted="false">"รายการโปรด"</string>
     <string name="message_092" formatted="false">"สถานีโปรดที่บันทึกไว้ใน Radio+"</string>
-    <string name="message_093" formatted="false">"พบสถานีทั้งหมด"</string>
+    <string name="message_093" formatted="false">"สถานีทั้งหมดที่พบ"</string>
     <string name="message_094" formatted="false">"การเล่นวิทยุในพื้นหลัง"</string>
     <string name="message_095" formatted="false">"วิทยุจะเล่นต่อไปเมื่อแอพพลิเคชั่นอยู่ในภายหลัง"</string>
     <string name="message_096" formatted="false">"สถานีก่อนหน้า"</string>
@@ -225,14 +225,14 @@
     <string name="message_118" formatted="false">"ยังไม่มีสถานีโปรด"</string>
     <string name="station_logo_library">"โลโก้ที่ติดตั้งไว้ (%1$d)"</string>
     <string name="station_logo_image_hint">"PNG, JPG, WebP · ตัวอย่าง: 400 × 240 px"</string>
-    <string name="support_log_saved">"ปูมบันทึกการสนับสนุนได้ถูกบันทึกไว้แล้ว คุณสามารถส่งแฟ้มไปยังผู้พัฒนาได้"</string>
-    <string name="support_log_save_failed">"ไม่สามารถบันทึกปูมบันทึกการสนับสนุนได้"</string>
+    <string name="support_log_saved">"บันทึกข้อมูลสำหรับการสนับสนุนแล้ว คุณส่งไฟล์ให้ผู้พัฒนาได้"</string>
+    <string name="support_log_save_failed">"บันทึกข้อมูลสำหรับการสนับสนุนไม่ได้"</string>
     <string name="support_log_export">"ส่งออกบันทึกการสนับสนุน"</string>
     <string name="support_log_title">"บันทึกการสนับสนุน"</string>
-    <string name="support_log_description">"แฟ้มนี้มีข้อมูลเกี่ยวกับรุ่น, โปรไฟล์วิทยุ, คำสั่งปรับตั้ง, สถานะทางเทคนิค และรายละเอียดของที่ที่แอพพลิเคชันล้มเหลว มันไม่มีชื่อ ข้อมูลที่อยู่ หรือบันทึกของแอนดรอยด์ คุณตัดสินใจเองว่าจะเก็บไฟล์ไว้ที่ไหน และส่งไปให้ใคร"</string>
+    <string name="support_log_description">"ไฟล์นี้มีข้อมูลเวอร์ชัน โปรไฟล์วิทยุ คำสั่งจูนความถี่ สถานะทางเทคนิค และจุดที่แอปขัดข้อง ไม่มีชื่อ ข้อมูลตำแหน่งที่ตั้ง หรือบันทึกทั้งหมดของ Android คุณเลือกได้ว่าจะบันทึกไฟล์ไว้ที่ไหนและส่งให้ใคร"</string>
     <string name="support_log_picker_unavailable">"ไม่สามารถใช้ตัวเลือกเอกสารได้"</string>
-    <string name="reglink_pause_stock">"ใช้การควบคุมวิทยุดั้งเดิมเพื่อหยุดเล่น"</string>
+    <string name="reglink_pause_stock">"ใช้ปุ่มควบคุมของวิทยุเดิมเพื่อหยุดเล่นชั่วคราว"</string>
     <string name="reglink_pause_unavailable">"ไม่มีตัวเลือกหยุดชั่วคราวในการทดสอบ Reglink นี้ ใช้การควบคุมวิทยุดั้งเดิม"</string>
-    <string name="reglink_start_stock">"เริ่มแอพวิทยุตัวเดิมก่อน และปล่อยให้มันทำงานในเบื้องหลัง"</string>
+    <string name="reglink_start_stock">"เปิดแอปวิทยุเดิมก่อนแล้วปล่อยให้แอปทำงานในเบื้องหลัง"</string>
     <string name="language_automatic">"อัตโนมัติ"</string>
 </resources>

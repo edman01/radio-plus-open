@@ -26,7 +26,7 @@
     <string name="settings_playback_hint">"Odaberite kako se radio pokreće i traži stanice."</string>
     <string name="settings_auto_start_hint">"Pokreni Radio+ kada se uređaj pokrene ili probudi."</string>
     <string name="settings_radio_text">"Prikaži RDS RadioText"</string>
-    <string name="settings_radio_text_hint">"Tekst se pojavljuje ako radio podrži i stanica ga emituje."</string>
+    <string name="settings_radio_text_hint">"Tekst se prikazuje ako ga radio podržava, a stanica emituje."</string>
     <string name="settings_general_hint">"Prilagodite aplikaciju."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>
@@ -80,8 +80,8 @@
     <string name="about_support">"Sviđa vam se Radio+? Ako želite da podržite razvoj, možete častiti programera kafom preko platforme Ko-fi."</string>
     <string name="about_open_kofi">"Otvori Ko-fi"</string>
     <string name="about_browser_unavailable">"Ne mogu da otvorim link. Proverite da li je instaliran pregledač."</string>
-    <string name="wheel_field_start">"Početi snimanje na ekranu radio-prijemnika (60 s)"</string>
-    <string name="wheel_field_stop">"Zaustavi snimanje na ekranu radija"</string>
+    <string name="wheel_field_start">"Provera dugmadi na volanu (60 s)"</string>
+    <string name="wheel_field_stop">"Zaustavi proveru dugmadi"</string>
     <string name="wheel_field_help">"Prvo parkirajte vozilo. U omiljenim stanicama ili na listi stanica pritisnite dugme za sledeću ili prethodnu stanicu. Snimak od 60 sekundi ostaje u memoriji do novog testa. Pre zatvaranja aplikacije Radio+ sačuvajte ga u meniju\nPostavke → Opšte → Rešavanje problema → Izvezi dnevnik za podršku"</string>
     <string name="help_title">"Rešavanje problema"</string>
     <string name="help_hint">"Provera dugmadi i informacije o radiju."</string>
@@ -106,12 +106,12 @@
     <string name="message_000" formatted="false">"Moja stanica"</string>
     <string name="message_001" formatted="false">"Preimenuj "</string>
     <string name="message_002" formatted="false">"Prazna"</string>
-    <string name="message_003" formatted="false">", Omiljena stanica."</string>
-    <string name="message_004" formatted="false">", Nema u favoritima."</string>
+    <string name="message_003" formatted="false">", omiljena stanica."</string>
+    <string name="message_004" formatted="false">", nije među omiljenima."</string>
     <string name="message_005" formatted="false">" Dodirni da slušaš i da imenuješ stanicu."</string>
     <string name="message_006" formatted="false">" Pritisni i drži za uređivanje."</string>
-    <string name="message_007" formatted="false">"Prilagođen logo sačuvan"</string>
-    <string name="message_008" formatted="false">"Ne mogu da koristim ovu sliku kao logo"</string>
+    <string name="message_007" formatted="false">"Prilagođeni logo je sačuvan"</string>
+    <string name="message_008" formatted="false">"Ova slika se ne može koristiti kao logo"</string>
     <string name="message_009" formatted="false">"Još nema omiljenih stanica"</string>
     <string name="message_010" formatted="false">"LOCAL · Samo jake stanice"</string>
     <string name="message_011" formatted="false">"DX · I slabe stanice"</string>
@@ -148,14 +148,14 @@
     <string name="message_041" formatted="false">"Radio ne odgovara. Automatsko pretraživanje nije pokrenuto."</string>
     <string name="message_042" formatted="false">"Nije mogao da pokrene automatsku pretragu"</string>
     <string name="message_043" formatted="false">"Pretraživam ceo frekventni opseg…"</string>
-    <string name="message_044" formatted="false">"Automatska pretraga je otkazana pre nego što je počelaQShortcut"</string>
-    <string name="message_045" formatted="false">"Pretraga je zaustavljenaQShortcut • Sačuvane: %d • Nove: %d"</string>
+    <string name="message_044" formatted="false">"Automatska pretraga je otkazana pre nego što je počela"</string>
+    <string name="message_045" formatted="false">"Pretraga je zaustavljena • Sačuvane: %d • Nove: %d"</string>
     <string name="message_046" formatted="false">"Imenovanje stanica %d/%d…"</string>
     <string name="message_047" formatted="false">"Imenovanje stanica je zaustavljeno"</string>
     <string name="message_048" formatted="false">"Imenovanje stanica je zaustavljeno. Nađene stanice su sačuvane."</string>
     <string name="message_049" formatted="false">"Pretraga završena • Stanice: %d • Nove: %d"</string>
     <string name="message_050" formatted="false">"Pretraga završena. Ne mogu da pročitam listu stanica."</string>
-    <string name="message_051" formatted="false">"Pretraga završena • Još nema pronađenih stanica"</string>
+    <string name="message_051" formatted="false">"Pretraga završena • Nije pronađena nijedna stanica"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Primer: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"Lista stanica"</string>
@@ -166,18 +166,18 @@
     <string name="message_059" formatted="false">"Dodaj u omiljene"</string>
     <string name="message_060" formatted="false">"Preimenuj"</string>
     <string name="message_061" formatted="false">"Promeni logo"</string>
-    <string name="message_062" formatted="false">"Redaktiraj redosled omiljenih stanica"</string>
-    <string name="message_063" formatted="false">"Redaktiraj radio stanice"</string>
+    <string name="message_062" formatted="false">"Promeni redosled omiljenih"</string>
+    <string name="message_063" formatted="false">"Promeni redosled stanica"</string>
     <string name="message_064" formatted="false">"Dodato u omiljene"</string>
     <string name="message_065" formatted="false">"Uklonjeno iz omiljenih"</string>
     <string name="message_066" formatted="false">"Logo stanice"</string>
     <string name="message_067" formatted="false">"Izaberite sopstveni logo sa uređaja…"</string>
     <string name="message_068" formatted="false">"Ukloni logo"</string>
     <string name="message_069" formatted="false">"Automatski logo zasnovan na imenu stanice"</string>
-    <string name="message_070" formatted="false">"Logo je uklonjeno"</string>
+    <string name="message_070" formatted="false">"Logo je uklonjen"</string>
     <string name="message_071" formatted="false">"Automatski logo je uključen"</string>
-    <string name="message_072" formatted="false">"Logo je promenjeno"</string>
-    <string name="message_073" formatted="false">"Ne pronađen je birač slika na uređaju"</string>
+    <string name="message_072" formatted="false">"Logo je promenjen"</string>
+    <string name="message_073" formatted="false">"Na uređaju nije pronađena aplikacija za izbor slike"</string>
     <string name="message_074" formatted="false">"Ukloniti ovu stanicu iz omiljenih?"</string>
     <string name="message_075" formatted="false">"Izbriši"</string>
     <string name="message_076" formatted="false">"Primer: Radio Nova"</string>
@@ -197,7 +197,7 @@
     <string name="message_090" formatted="false">"Pregled"</string>
     <string name="message_091" formatted="false">"Omiljene"</string>
     <string name="message_092" formatted="false">"Omiljene stanice sačuvane u Radio+"</string>
-    <string name="message_093" formatted="false">"Pronađene su sve stanice"</string>
+    <string name="message_093" formatted="false">"Sve pronađene stanice"</string>
     <string name="message_094" formatted="false">"Reprodukcija radio-stanice u pozadini"</string>
     <string name="message_095" formatted="false">"Radio nastavlja da se svira kada je aplikacija u pozadini"</string>
     <string name="message_096" formatted="false">"Prethodna stanica"</string>
@@ -225,14 +225,14 @@
     <string name="message_118" formatted="false">"Još nema omiljenih stanica"</string>
     <string name="station_logo_library">"Ugrađeni logoovi (%1$d)"</string>
     <string name="station_logo_image_hint">"PNG, JPG, WebP · Primer: 400 × 240 px"</string>
-    <string name="support_log_saved">"Dnevnik podrške je sačuvan. Možete da pošaljete fajl programeru."</string>
-    <string name="support_log_save_failed">"Ne mogu da sačuvam dnevnik podrške"</string>
+    <string name="support_log_saved">"Dnevnik za podršku je sačuvan. Datoteku možete poslati programeru."</string>
+    <string name="support_log_save_failed">"Nije moguće sačuvati dnevnik za podršku"</string>
     <string name="support_log_export">"Izvezi dnevnik za podršku"</string>
     <string name="support_log_title">"Dnevnik za podršku"</string>
     <string name="support_log_description">"Datoteka sadrži verziju, profil radija, komande za podešavanje, tehničke podatke i mesta pada u aplikaciji. Ne sadrži imena, lokaciju niti ceo Android dnevnik. Sami birate gde ćete je sačuvati i kome ćete je poslati."</string>
     <string name="support_log_picker_unavailable">"Birač dokumenata nije dostupan"</string>
-    <string name="reglink_pause_stock">"Koristi originalne radio kontrole za pauziranje reprodukcije."</string>
-    <string name="reglink_pause_unavailable">"Pauza nije dostupna u ovom testu Reglinka. Koristi originalne radio kontrole."</string>
-    <string name="reglink_start_stock">"Prvo pokrenite originalnu radio aplikaciju i ostavljajte je da radi u pozadini."</string>
+    <string name="reglink_pause_stock">"Za pauzu koristite kontrole fabričkog radija."</string>
+    <string name="reglink_pause_unavailable">"Pauza nije dostupna u ovom Reglink testu. Koristite kontrole fabričkog radija."</string>
+    <string name="reglink_start_stock">"Prvo pokrenite fabričku aplikaciju za radio i ostavite je da radi u pozadini."</string>
     <string name="language_automatic">"Automatski"</string>
 </resources>

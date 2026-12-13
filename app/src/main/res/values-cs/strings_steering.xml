@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="wheel_field_start">Zaznamenat na obrazovce rádia (60 s)</string>
-    <string name="wheel_field_stop">Ukončit záznam</string>
+    <string name="wheel_field_start">Test tlačítek na volantu (60 s)</string>
+    <string name="wheel_field_stop">Ukončit test tlačítek</string>
     <string name="wheel_field_help">V zaparkovaném autě stiskněte Další nebo Předchozí v oblíbených nebo v seznamu stanic. Záznam v délce 60 sekund zůstává v paměti a nový test ho nahradí. Před zavřením Radio+ exportujte protokol v Nastavení → Obecné → Řešení potíží.</string>
     <string name="help_title">Řešení potíží</string>
     <string name="help_hint">Test tlačítek na volantu a informace o rádiu.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="wheel_field_start">"Înregistrează pe ecranul radioului (60 s)"</string>
-    <string name="wheel_field_stop">"Oprește înregistrarea pe ecranul radioului"</string>
+    <string name="wheel_field_start">"Testarea butoanelor de pe volan (60 s)"</string>
+    <string name="wheel_field_stop">"Oprește testul butoanelor"</string>
     <string name="wheel_field_help">"Cu mașina parcată, apasă Următor sau Anterior în Favorite sau Posturi. Înregistrarea de 60 de secunde rămâne în memorie până la următorul test. Înainte de a închide Radio+, salveaz-o din Setări → General → Depanare → Exportă jurnalul de asistență."</string>
     <string name="help_title">"Depanare"</string>
     <string name="help_hint">"Testarea butoanelor și informații despre radio."</string>

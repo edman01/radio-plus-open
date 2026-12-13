@@ -18,7 +18,7 @@
     <string name="steering_service_name">"Radio+ · Roolinupud"</string>
     <string name="steering_open_settings">"Ava Androidi seaded"</string>
     <string name="steering_settings_unavailable">"Avage Androidi seadetes jaotis „Juurdepääsetavus“."</string>
-    <string name="steering_permission_description">"Kui algne raadio rakendus reageerib rooli nuppudele, siis lubage teenus Radio+ Androidi hõlbustusfunktsioonide seadetes. See lisateenus käsitleb ainult järgmise, eelmise, vaigistuse ja esituse nuppe, kui Radio+ on nähtav. See ei loe ekraani ega teksti, mida sisestate. See ei kontrolli teisi rakendusi või helitugevuse nupud. See ei saa ümber suunata nuppe, mida auto püsivara on pealt kuulanud. Android 13-s võib teil esmalt olla vaja lubada rakenduse teabe menüüs piiratud sätted. Luba teenus ainult siis, kui auto on pargitud."</string>
+    <string name="steering_permission_description">"Kui roolinupud juhivad tehase raadiot, lubage Androidi juurdepääsetavuse seadetes rakenduse Radio+ roolinuppude teenus. See valikuline teenus töötleb ainult järgmise ja eelmise jaama, vaigistamise ning esituse nupuvajutusi, kui Radio+ on ekraanil. Teenus ei loe ekraani sisu ega sisestatud teksti ega juhi teisi rakendusi või helitugevuse nuppe. Auto püsivara hõivatud nupuvajutusi ei saa ümber suunata. Android 13 puhul võib olla vaja esmalt lubada rakenduse teabe menüüs piiratud seaded. Lubage teenus ainult siis, kui auto on pargitud."</string>
     <string name="settings_close">"Sulge"</string>
     <string name="settings_radio">"Raadio"</string>
     <string name="settings_general">"Üldine"</string>
@@ -80,8 +80,8 @@
     <string name="about_support">"Kas sulle meeldib Radio+? Soovi korral saad arendust toetada ja arendajale Ko-fi kaudu kohvi osta."</string>
     <string name="about_open_kofi">"Ava Ko-fi"</string>
     <string name="about_browser_unavailable">"Linki ei saa avada. Kontrollige, kas brauser on installitud."</string>
-    <string name="wheel_field_start">"Salvestamise alustamine raadioekraanil (60 s)"</string>
-    <string name="wheel_field_stop">"Salvestamise peatamine raadioekraanil"</string>
+    <string name="wheel_field_start">"Roolinuppude test (60 s)"</string>
+    <string name="wheel_field_stop">"Lõpeta roolinuppude test"</string>
     <string name="wheel_field_help">"Pargi esmalt auto. Vajuta lemmikutes või jaamade loendis järgmise või eelmise jaama nuppu. 60 sekundi pikkune salvestis jääb mällu kuni uue testini. Enne Radio+ sulgemist salvesta see menüüs\nSeaded → Üldine → Tõrkeotsing → Ekspordi tugilogi"</string>
     <string name="help_title">"Tõrkeotsing"</string>
     <string name="help_hint">"Nuppude test ja raadio teave."</string>
@@ -106,8 +106,8 @@
     <string name="message_000" formatted="false">"Minu jaam"</string>
     <string name="message_001" formatted="false">"Nimeta ümber "</string>
     <string name="message_002" formatted="false">"Tühi"</string>
-    <string name="message_003" formatted="false">", Lemmikjaam."</string>
-    <string name="message_004" formatted="false">", Ei ole lemmikute hulgas."</string>
+    <string name="message_003" formatted="false">", lemmikjaam."</string>
+    <string name="message_004" formatted="false">", ei ole lemmikute hulgas."</string>
     <string name="message_005" formatted="false">" Puudutage kuulata ja nimetada jaam."</string>
     <string name="message_006" formatted="false">" Vajutage ja hoidke redigeerimiseks."</string>
     <string name="message_007" formatted="false">"Kohandatud logo salvestatud"</string>
@@ -155,7 +155,7 @@
     <string name="message_048" formatted="false">"Jaamade nimetamine peatati. Leitud jaamad salvestati."</string>
     <string name="message_049" formatted="false">"Otsing on lõppenud • Jaamad: %d • Uued: %d"</string>
     <string name="message_050" formatted="false">"Otsing lõpetatud. Jaama nimekirja ei saa lugeda."</string>
-    <string name="message_051" formatted="false">"Otsing on lõppenud • Jaamu pole veel leitud"</string>
+    <string name="message_051" formatted="false">"Otsing lõpetatud • Jaamu ei leitud"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Näide: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"Jaamade loend"</string>
@@ -166,8 +166,8 @@
     <string name="message_059" formatted="false">"Lisa lemmikutesse"</string>
     <string name="message_060" formatted="false">"Nimeta ümber"</string>
     <string name="message_061" formatted="false">"Muuda logo"</string>
-    <string name="message_062" formatted="false">"Lemmikjaamade ümberkorraldamine"</string>
-    <string name="message_063" formatted="false">"Raadiojaamade ümberkorraldamine"</string>
+    <string name="message_062" formatted="false">"Muuda lemmikute järjekorda"</string>
+    <string name="message_063" formatted="false">"Muuda jaamade järjekorda"</string>
     <string name="message_064" formatted="false">"Lisatud lemmikutesse"</string>
     <string name="message_065" formatted="false">"Eemaldatud lemmikutest"</string>
     <string name="message_066" formatted="false">"Jaama logo"</string>
@@ -176,7 +176,7 @@
     <string name="message_069" formatted="false">"Automaatne logo, mis põhineb jaama nimel"</string>
     <string name="message_070" formatted="false">"Logo eemaldatud"</string>
     <string name="message_071" formatted="false">"Automaatne logo lubatud"</string>
-    <string name="message_072" formatted="false">"Logo on muutunud"</string>
+    <string name="message_072" formatted="false">"Logo muudetud"</string>
     <string name="message_073" formatted="false">"Seadmest pildivalijat ei leitud"</string>
     <string name="message_074" formatted="false">"Eemalda see jaam lemmikutest?"</string>
     <string name="message_075" formatted="false">"Kustuta"</string>
@@ -197,7 +197,7 @@
     <string name="message_090" formatted="false">"Eelvaate režiim"</string>
     <string name="message_091" formatted="false">"Lemmikud"</string>
     <string name="message_092" formatted="false">"Radio+ lemmikjaamad"</string>
-    <string name="message_093" formatted="false">"Kõik jaamad leitud"</string>
+    <string name="message_093" formatted="false">"Kõik leitud jaamad"</string>
     <string name="message_094" formatted="false">"Raadio esitamine taustal"</string>
     <string name="message_095" formatted="false">"Raadio jätkab mängimist, kui rakendus on taustal"</string>
     <string name="message_096" formatted="false">"Eelmine jaam"</string>
@@ -231,8 +231,8 @@
     <string name="support_log_title">"Tugilogi"</string>
     <string name="support_log_description">"Fail sisaldab versiooni, raadio profiili, häälestuskäske, tehnilisi olekuid ja tõrke asukohti rakenduses. See ei sisalda nimesid, asukohaandmeid ega Androidi täielikku logi. Sina otsustad, kuhu fail salvestada ja kellele see saata."</string>
     <string name="support_log_picker_unavailable">"Dokumendivalija pole saadaval"</string>
-    <string name="reglink_pause_stock">"Kasutage esituse peatamiseks algseid raadio juhtelemente."</string>
-    <string name="reglink_pause_unavailable">"Pause pole selles Reglink testis saadaval. Kasuta originaalseid raadio juhtseadeid."</string>
-    <string name="reglink_start_stock">"Alusta originaal raadio app esimene ja jätke see töötab taustal."</string>
+    <string name="reglink_pause_stock">"Taasesituse peatamiseks kasutage algse raadio nuppe."</string>
+    <string name="reglink_pause_unavailable">"Selles Reglinki testis ei saa taasesitust peatada. Kasutage algse raadio nuppe."</string>
+    <string name="reglink_start_stock">"Käivitage esmalt algne raadiorakendus ja jätke see taustal tööle."</string>
     <string name="language_automatic">"Automaatne"</string>
 </resources>

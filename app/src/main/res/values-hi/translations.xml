@@ -80,8 +80,8 @@
     <string name="about_support">"क्या आपको Radio+ पसंद है? अगर आप इसके विकास में मदद करना चाहें, तो Ko-fi पर डेवलपर को एक कॉफ़ी दे सकते हैं।"</string>
     <string name="about_open_kofi">"Ko-fi खोलें"</string>
     <string name="about_browser_unavailable">"लिंक खोलने में अक्षम. जाँचें कि ब्राउज़र संस्थापित है."</string>
-    <string name="wheel_field_start">"रेडियो स्क्रीन पर रिकॉर्डिंग प्रारंभ करें (60 s)"</string>
-    <string name="wheel_field_stop">"रेडियो स्क्रीन पर रिकॉर्डिंग रोकें"</string>
+    <string name="wheel_field_start">"स्टीयरिंग व्हील के बटनों की जाँच (60 सेकंड)"</string>
+    <string name="wheel_field_stop">"बटनों की जाँच रोकें"</string>
     <string name="wheel_field_help">"पहले गाड़ी पार्क करें। पसंदीदा या स्टेशन सूची में अगला या पिछला बटन दबाएँ। 60 सेकंड की रिकॉर्डिंग अगले परीक्षण तक मेमोरी में रहती है। Radio+ बंद करने से पहले इस मेन्यू से इसे सेव करें।\nसेटिंग → सामान्य → समस्या निवारण → सहायता लॉग एक्सपोर्ट करें"</string>
     <string name="help_title">"समस्या निवारण"</string>
     <string name="help_hint">"बटनों की जाँच और रेडियो की जानकारी।"</string>
@@ -106,12 +106,12 @@
     <string name="message_000" formatted="false">"मेरा स्टेशन"</string>
     <string name="message_001" formatted="false">"नाम बदलें "</string>
     <string name="message_002" formatted="false">"खाली"</string>
-    <string name="message_003" formatted="false">", पसंदीदा स्टेशन."</string>
-    <string name="message_004" formatted="false">", पसंदीदा में नहीं."</string>
+    <string name="message_003" formatted="false">", पसंदीदा स्टेशन।"</string>
+    <string name="message_004" formatted="false">", पसंदीदा में नहीं है।"</string>
     <string name="message_005" formatted="false">" इसका नामकरण और नामकरण के लिए एक समिति बनाई गई।"</string>
     <string name="message_006" formatted="false">" संपादन के लिए दबाएँ और पकड़ें."</string>
-    <string name="message_007" formatted="false">"मनपसंद लोगो सहेजा गया"</string>
-    <string name="message_008" formatted="false">"इस छवि को लोगो के रूप में प्रयोग नहीं कर सकता"</string>
+    <string name="message_007" formatted="false">"कस्टम लोगो सहेजा गया"</string>
+    <string name="message_008" formatted="false">"इस तस्वीर को लोगो के रूप में इस्तेमाल नहीं किया जा सका"</string>
     <string name="message_009" formatted="false">"अभी कोई पसंदीदा स्टेशन नहीं है"</string>
     <string name="message_010" formatted="false">"LOCAL · सिर्फ़ तेज़ सिग्नल"</string>
     <string name="message_011" formatted="false">"DX · कमज़ोर सिग्नल भी"</string>
@@ -149,13 +149,13 @@
     <string name="message_042" formatted="false">"स्वचालित खोज प्रारंभ नहीं कर सका"</string>
     <string name="message_043" formatted="false">"पूरे आवृत्ति सीमा में ढूंढ रहा है…"</string>
     <string name="message_044" formatted="false">"स्वचालित खोज प्रारंभ होने से पहले रद्द कर दिया गया था"</string>
-    <string name="message_045" formatted="false">"खोज रोक दिया गया • सेव किए गए: %d • नए: %d"</string>
+    <string name="message_045" formatted="false">"खोज रोकी गई • सहेजे गए: %d • नए: %d"</string>
     <string name="message_046" formatted="false">"स्टेशनों को नाम दिए जा रहे हैं %d/%d…"</string>
     <string name="message_047" formatted="false">"स्टेशनों को नाम देना रोक दिया गया"</string>
     <string name="message_048" formatted="false">"नाम देना रोक दिया गया। मिले हुए स्टेशन सहेज लिए गए हैं।"</string>
-    <string name="message_049" formatted="false">"खोज पूरा • स्टेशन: %d • नए: %d"</string>
+    <string name="message_049" formatted="false">"खोज पूरी हुई • स्टेशन: %d • नए: %d"</string>
     <string name="message_050" formatted="false">"खोज पूर्ण. स्टेशन सूची पढ़ी नहीं जा सकी."</string>
-    <string name="message_051" formatted="false">"खोज पूरा • अभी कोई स्टेशन नहीं मिला"</string>
+    <string name="message_051" formatted="false">"खोज पूरी हुई • कोई स्टेशन नहीं मिला"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (उदाहरण: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"स्टेशन सूची"</string>
@@ -166,19 +166,19 @@
     <string name="message_059" formatted="false">"पसंदीदा में जोड़ें"</string>
     <string name="message_060" formatted="false">"नाम बदलें"</string>
     <string name="message_061" formatted="false">"लोगो बदलें"</string>
-    <string name="message_062" formatted="false">"पसंदीदा स्टेशनों को फिर से अनुक्रमित करें"</string>
-    <string name="message_063" formatted="false">"रेडियो स्टेशनों को फिर से अनुक्रमित करें"</string>
+    <string name="message_062" formatted="false">"पसंदीदा स्टेशनों का क्रम बदलें"</string>
+    <string name="message_063" formatted="false">"स्टेशनों का क्रम बदलें"</string>
     <string name="message_064" formatted="false">"पसंदीदा में जोड़ा गया"</string>
     <string name="message_065" formatted="false">"पसंदीदा से हटाया गया"</string>
     <string name="message_066" formatted="false">"स्टेशन का लोगो"</string>
-    <string name="message_067" formatted="false">"उपकरण से मनपसंद लोगो चुनें…"</string>
+    <string name="message_067" formatted="false">"डिवाइस से कस्टम लोगो जोड़ें…"</string>
     <string name="message_068" formatted="false">"लोगो हटाएँ"</string>
     <string name="message_069" formatted="false">"स्टेशन नाम के आधार पर स्वचालित लोगो"</string>
     <string name="message_070" formatted="false">"लोगो हटाया गया"</string>
-    <string name="message_071" formatted="false">"स्वचालित लोगो सक्षम करें"</string>
-    <string name="message_072" formatted="false">"लोगो बदल गया"</string>
+    <string name="message_071" formatted="false">"लोगो का अपने आप चयन चालू है"</string>
+    <string name="message_072" formatted="false">"लोगो बदल दिया गया"</string>
     <string name="message_073" formatted="false">"उपकरण पर कोई छवि चयनक नहीं मिला"</string>
-    <string name="message_074" formatted="false">"पसंदीदा से इस स्टेशन को मिटाएं?"</string>
+    <string name="message_074" formatted="false">"इस स्टेशन को पसंदीदा से हटाएँ?"</string>
     <string name="message_075" formatted="false">"मिटाएँ"</string>
     <string name="message_076" formatted="false">"उदाहरण: Radio Nova"</string>
     <string name="message_077" formatted="false">"सेव करें"</string>
@@ -188,16 +188,16 @@
     <string name="message_081" formatted="false">"तैयार"</string>
     <string name="message_082" formatted="false">"स्वचालित खोज के लिए तैयार"</string>
     <string name="message_083" formatted="false">"अपने आप खोजें"</string>
-    <string name="message_084" formatted="false">"स्टेशनों के लिए खोज रहा है"</string>
-    <string name="message_085" formatted="false">"आवृत्ति के लिए खोज"</string>
+    <string name="message_084" formatted="false">"स्टेशन खोजे जा रहे हैं"</string>
+    <string name="message_085" formatted="false">"फ़्रीक्वेंसी खोजी जा रही है"</string>
     <string name="message_086" formatted="false">"चल रहा है"</string>
     <string name="message_087" formatted="false">"स्टेशनों के लिए खोज रहा है…"</string>
-    <string name="message_088" formatted="false">"स्टेशनों को फिर से अनुक्रमित करने के लिए खींचें"</string>
+    <string name="message_088" formatted="false">"स्टेशनों का क्रम बदलने के लिए खींचें"</string>
     <string name="message_089" formatted="false">"स्टेशनों का क्रम सहेजा गया"</string>
     <string name="message_090" formatted="false">"पूर्वावलोकन मोड"</string>
     <string name="message_091" formatted="false">"पसंदीदा"</string>
     <string name="message_092" formatted="false">"पसंदीदा स्टेशन Radio+ में सहेजे गए"</string>
-    <string name="message_093" formatted="false">"सभी स्टेशन मिले"</string>
+    <string name="message_093" formatted="false">"सभी मिले हुए स्टेशन"</string>
     <string name="message_094" formatted="false">"पृष्ठभूमि में रेडियो प्लेबैक"</string>
     <string name="message_095" formatted="false">"जब अनुप्रयोग पृष्ठभूमि में हो तो रेडियो बजाना जारी रखता है"</string>
     <string name="message_096" formatted="false">"पिछला स्टेशन"</string>
@@ -225,14 +225,14 @@
     <string name="message_118" formatted="false">"अभी कोई पसंदीदा स्टेशन नहीं है"</string>
     <string name="station_logo_library">"अंतर्निर्मित लोगो (%1$d)"</string>
     <string name="station_logo_image_hint">"PNG, JPG, WebP · उदाहरण: 400 × 240 px"</string>
-    <string name="support_log_saved">"समर्थन लॉग सहेजा गया है. आप फ़ाइल को डेवलपर को भेज सकते हैं."</string>
-    <string name="support_log_save_failed">"समर्थन लॉग को सहेजने में अक्षम"</string>
+    <string name="support_log_saved">"सहायता लॉग सहेज लिया गया है। आप फ़ाइल डेवलपर को भेज सकते हैं।"</string>
+    <string name="support_log_save_failed">"सहायता लॉग सहेजा नहीं जा सका"</string>
     <string name="support_log_export">"सहायता लॉग एक्सपोर्ट करें"</string>
     <string name="support_log_title">"सहायता लॉग"</string>
-    <string name="support_log_description">"फ़ाइल में संस्करण, रेडियो प्रोफ़ाइल, ट्यूनिंग आज्ञाएं, तकनीकी स्थिति और ऐप क्रैश होने की जगह के विवरण शामिल हैं। इसमें कोई नाम, स्थान डेटा या पूर्ण एंड्रॉइड लॉग नहीं है। आप फ़ाइल को कहाँ सहेजना है और इसे किसको भेजना है इसका निर्णय लेते हैं."</string>
+    <string name="support_log_description">"फ़ाइल में वर्शन, रेडियो प्रोफ़ाइल, ट्यूनिंग कमांड, तकनीकी स्थिति और ऐप के किस हिस्से में क्रैश हुआ, इसकी जानकारी होती है। इसमें नाम, स्थान की जानकारी या Android का पूरा लॉग शामिल नहीं है। आप तय करते हैं कि फ़ाइल कहाँ सहेजनी है और किसे भेजनी है।"</string>
     <string name="support_log_picker_unavailable">"दस्तावेज़ चुनने का विकल्प उपलब्ध नहीं है"</string>
-    <string name="reglink_pause_stock">"प्लेबैक ठहराने के लिए मूल रेडियो नियंत्रण का उपयोग करें."</string>
+    <string name="reglink_pause_stock">"प्लेबैक रोकने के लिए मूल रेडियो के पॉज़ बटन का इस्तेमाल करें।"</string>
     <string name="reglink_pause_unavailable">"इस Reglink परीक्षण में पॉज़ की सुविधा उपलब्ध नहीं है। मूल रेडियो के कंट्रोल इस्तेमाल करें।"</string>
-    <string name="reglink_start_stock">"मूल रेडियो अनुप्रयोग को पहले प्रारंभ करें और इसे पृष्ठभूमि में चलने दें."</string>
+    <string name="reglink_start_stock">"पहले मूल रेडियो ऐप खोलें और उसे बैकग्राउंड में चलने दें।"</string>
     <string name="language_automatic">"स्वचालित"</string>
 </resources>

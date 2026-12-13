@@ -4,7 +4,7 @@
     <string name="stations_empty">"Zatiaľ sa nenašli žiadne stanice.\nSpustite automatické vyhľadávanie v ponuke Ladenie."</string>
     <string name="favorites_empty">"Zatiaľ nemáte obľúbené stanice.\nPodržte stanicu v zozname a vyberte Pridať medzi obľúbené."</string>
     <string name="content_edit">"Premenovať stanicu"</string>
-    <string name="content_delete">"Odstrániť obľúbenú stanicu"</string>
+    <string name="content_delete">"Odstrániť z obľúbených"</string>
     <string name="content_add_favorite">"Pridať medzi obľúbené"</string>
     <string name="content_remove_favorite">"Odstrániť z obľúbených"</string>
     <string name="content_seek_down">"Nájsť ďalšiu stanicu na nižšej frekvencii"</string>

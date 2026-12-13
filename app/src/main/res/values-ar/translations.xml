@@ -80,8 +80,8 @@
     <string name="about_support">"هل يعجبك Radio+\u200E؟ يمكنك دعم تطويره إن رغبت بشراء فنجان قهوة للمطوّر عبر Ko-fi."</string>
     <string name="about_open_kofi">"فتح Ko-fi"</string>
     <string name="about_browser_unavailable">"لا يمكن فتح الرابط. تحقق من أن المتصفح مركّب."</string>
-    <string name="wheel_field_start">"بدء التسجيل على شاشة الراديو (60 ثانية)"</string>
-    <string name="wheel_field_stop">"إيقاف التسجيل على شاشة الراديو"</string>
+    <string name="wheel_field_start">"اختبار أزرار المقود (60 ثانية)"</string>
+    <string name="wheel_field_stop">"إيقاف اختبار الأزرار"</string>
     <string name="wheel_field_help">"اركن السيارة أولًا. اضغط على زر التالي أو السابق في المفضلة أو المحطات. يبقى تسجيل الاختبار البالغ 60 ثانية في الذاكرة إلى أن يستبدله اختبار جديد. قبل إغلاق Radio+\u200E احفظه من\nالإعدادات ← عام ← استكشاف الأخطاء وإصلاحها ← تصدير سجل الدعم"</string>
     <string name="help_title">"استكشاف الأخطاء وإصلاحها"</string>
     <string name="help_hint">"اختبار الأزرار ومعلومات الراديو."</string>
@@ -106,12 +106,12 @@
     <string name="message_000" formatted="false">"محطتي"</string>
     <string name="message_001" formatted="false">"تغيير الاسم "</string>
     <string name="message_002" formatted="false">"فارغ"</string>
-    <string name="message_003" formatted="false">", المحطة المفضلة."</string>
-    <string name="message_004" formatted="false">", غير مفضل."</string>
+    <string name="message_003" formatted="false">"، محطة مفضلة."</string>
+    <string name="message_004" formatted="false">"، ليست ضمن المفضلة."</string>
     <string name="message_005" formatted="false">" انقر للاستماع واسم المحطة."</string>
     <string name="message_006" formatted="false">" اضغط وابق عليه لتحرير."</string>
-    <string name="message_007" formatted="false">"الشعار المخصص الذي تم حفظه"</string>
-    <string name="message_008" formatted="false">"لا يمكن استخدام هذه الصورة كرمز"</string>
+    <string name="message_007" formatted="false">"تم حفظ الشعار المخصّص"</string>
+    <string name="message_008" formatted="false">"تعذّر استخدام هذه الصورة كشعار"</string>
     <string name="message_009" formatted="false">"لا توجد محطات مفضلة بعد"</string>
     <string name="message_010" formatted="false">"LOCAL · المحطات القوية فقط"</string>
     <string name="message_011" formatted="false">"DX · يشمل المحطات الضعيفة"</string>
@@ -128,8 +128,8 @@
     <string name="message_021" formatted="false">"إيقاف تسمية المحطات"</string>
     <string name="message_022" formatted="false">"المحطات المحددة مسبقا تخزن في قائمة المحطات."</string>
     <string name="message_023" formatted="false">"LOCAL · المحطات القوية فقط"</string>
-    <string name="message_024" formatted="false">"▶  البحث عن الترددات المنخفضة"</string>
-    <string name="message_025" formatted="false">"البحث عن ترددات أعلى  ◀"</string>
+    <string name="message_024" formatted="false">"▶  ابحث عن تردد أقل"</string>
+    <string name="message_025" formatted="false">"ابحث عن تردد أعلى  ◀"</string>
     <string name="message_026" formatted="false">"البحث على تردد أقل…"</string>
     <string name="message_027" formatted="false">"البحث على تردد أعلى…"</string>
     <string name="message_028" formatted="false">"توليف يدوي"</string>
@@ -149,13 +149,13 @@
     <string name="message_042" formatted="false">"لم يكن بالإمكان بدء البحث الآلي"</string>
     <string name="message_043" formatted="false">"البحث في كامل نطاق الترددات…"</string>
     <string name="message_044" formatted="false">"ألغي البحث التلقائي قبل أن يبدأ"</string>
-    <string name="message_045" formatted="false">"توقفت عملية البحث • محفوظة: %d • جديدة: %d"</string>
+    <string name="message_045" formatted="false">"توقف البحث • المحطات المحفوظة: %d • الجديدة: %d"</string>
     <string name="message_046" formatted="false">"تعيين أسماء المحطات %d/%d…"</string>
     <string name="message_047" formatted="false">"توقفت تسمية المحطات"</string>
     <string name="message_048" formatted="false">"توقفت تسمية المحطات، وتم حفظ المحطات التي تم العثور عليها."</string>
-    <string name="message_049" formatted="false">"تم إنجاز البحث • المحطات: %d • جديدة: %d"</string>
+    <string name="message_049" formatted="false">"اكتمل البحث • المحطات: %d • الجديدة: %d"</string>
     <string name="message_050" formatted="false">"تم إنجاز البحث، لم يكن من الممكن قراءة قائمة المحطات."</string>
-    <string name="message_051" formatted="false">"تم إنجاز البحث • لم يتم العثور على محطات بعد"</string>
+    <string name="message_051" formatted="false">"اكتمل البحث • لم يتم العثور على محطات"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (مثال: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"قائمة المحطات"</string>
@@ -171,12 +171,12 @@
     <string name="message_064" formatted="false">"تمت الإضافة إلى المفضلة"</string>
     <string name="message_065" formatted="false">"تمت الإزالة من المفضلة"</string>
     <string name="message_066" formatted="false">"شعار المحطة"</string>
-    <string name="message_067" formatted="false">"اختار شعاراً مخصصاً من الجهاز…"</string>
+    <string name="message_067" formatted="false">"إضافة شعار مخصّص من الجهاز…"</string>
     <string name="message_068" formatted="false">"إزالة الشعار"</string>
-    <string name="message_069" formatted="false">"الشعار الآلي استنادا إلى اسم المحطة"</string>
+    <string name="message_069" formatted="false">"اختيار الشعار تلقائيًا حسب اسم المحطة"</string>
     <string name="message_070" formatted="false">"تمت إزالة الشعار"</string>
-    <string name="message_071" formatted="false">"تمكين الشعار التلقائي"</string>
-    <string name="message_072" formatted="false">"تغيير الشعار"</string>
+    <string name="message_071" formatted="false">"تم تفعيل اختيار الشعار تلقائيًا"</string>
+    <string name="message_072" formatted="false">"تم تغيير الشعار"</string>
     <string name="message_073" formatted="false">"لا يوجد تطبيق لاختيار الصور على الجهاز"</string>
     <string name="message_074" formatted="false">"هل تريد إزالة هذه المحطة من المفضلة؟"</string>
     <string name="message_075" formatted="false">"حذف"</string>
@@ -231,8 +231,8 @@
     <string name="support_log_title">"سجل الدعم"</string>
     <string name="support_log_description">"يحتوي الملف على الإصدار وملف تعريف الراديو وأوامر التوليف والحالات التقنية ومواضع الأعطال في التطبيق. لا يتضمن أسماء أو بيانات موقع أو سجل Android الكامل. تختار بنفسك مكان حفظه والجهة التي ترسله إليها."</string>
     <string name="support_log_picker_unavailable">"أداة اختيار المستندات غير متاحة"</string>
-    <string name="reglink_pause_stock">"استخدم التحكمات الإذاعية الأصلية لتعليق التشغيل."</string>
-    <string name="reglink_pause_unavailable">"التوقف غير متاح في هذا اختبار Reglink. استخدم التحكمات الراديو الأصلية."</string>
-    <string name="reglink_start_stock">"إبدأ تطبيق الراديو الأصلي أولاً ودعيه يعمل في الخلفية."</string>
+    <string name="reglink_pause_stock">"استخدم أزرار الراديو الأصلي لإيقاف التشغيل مؤقتًا."</string>
+    <string name="reglink_pause_unavailable">"الإيقاف المؤقت غير متاح في اختبار Reglink هذا. استخدم أزرار الراديو الأصلي."</string>
+    <string name="reglink_start_stock">"شغّل تطبيق الراديو الأصلي أولًا واتركه يعمل في الخلفية."</string>
     <string name="language_automatic">"تلقائي"</string>
 </resources>

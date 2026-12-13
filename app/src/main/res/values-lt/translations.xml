@@ -80,8 +80,8 @@
     <string name="about_support">"Patinka „Radio+“? Jei norite paremti kūrimą, galite pavaišinti kūrėją kava per „Ko-fi“."</string>
     <string name="about_open_kofi">"Atidaryti Ko-fi"</string>
     <string name="about_browser_unavailable">"Nepavyko atidaryti nuorodos. Patikrinkite, ar įdiegta naršyklė."</string>
-    <string name="wheel_field_start">"Pradėkite įrašinėti radijo ekrane (60 s)"</string>
-    <string name="wheel_field_stop">"Sustabdykite įrašymą radijo ekrane"</string>
+    <string name="wheel_field_start">"Vairo mygtukų patikra (60 sek.)"</string>
+    <string name="wheel_field_stop">"Stabdyti mygtukų patikrą"</string>
     <string name="wheel_field_help">"Pirmiausia pastatykite automobilį. Mėgstamų arba visų stočių sąraše paspauskite kitos arba ankstesnės stoties mygtuką. 60 sekundžių įrašas lieka atmintyje iki kito bandymo. Prieš užverdami „Radio+“ išsaugokite jį meniu\nNustatymai → Bendrieji → Trikčių šalinimas → Eksportuoti pagalbos žurnalą"</string>
     <string name="help_title">"Trikčių šalinimas"</string>
     <string name="help_hint">"Mygtukų patikra ir radijo informacija."</string>
@@ -106,11 +106,11 @@
     <string name="message_000" formatted="false">"Mano stotis"</string>
     <string name="message_001" formatted="false">"Pervadinti "</string>
     <string name="message_002" formatted="false">"Tuščia"</string>
-    <string name="message_003" formatted="false">", Mėgstamiausia stotis."</string>
-    <string name="message_004" formatted="false">", Ne mėgstamiausiuose."</string>
+    <string name="message_003" formatted="false">", mėgstama stotis."</string>
+    <string name="message_004" formatted="false">", nėra tarp mėgstamų stočių."</string>
     <string name="message_005" formatted="false">" Palieskite, kad klausytumėte ir pavadintumėte stotį."</string>
     <string name="message_006" formatted="false">" Paspauskite ir palaikykite, kad redaguotumėte."</string>
-    <string name="message_007" formatted="false">"Custom logo išsaugotas"</string>
+    <string name="message_007" formatted="false">"Pasirinktinis logotipas išsaugotas"</string>
     <string name="message_008" formatted="false">"Negalima naudoti šio paveikslėlio kaip logotipo"</string>
     <string name="message_009" formatted="false">"Dar nėra mėgstamų stočių"</string>
     <string name="message_010" formatted="false">"LOCAL · Tik stiprios stotys"</string>
@@ -155,7 +155,7 @@
     <string name="message_048" formatted="false">"Stočių pavadinimų suteikimas sustabdytas. Rastos stotys buvo išsaugotos."</string>
     <string name="message_049" formatted="false">"Paieška baigta • Stotys: %d • Naujos: %d"</string>
     <string name="message_050" formatted="false">"Paieška baigta. Nepavyko nuskaityti stočių sąrašo."</string>
-    <string name="message_051" formatted="false">"Paieška baigta • Stočių dar nerasta"</string>
+    <string name="message_051" formatted="false">"Paieška baigta • Stočių nerasta"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Pavyzdys: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"Stočių sąrašas"</string>
@@ -166,19 +166,19 @@
     <string name="message_059" formatted="false">"Pridėti prie mėgstamų"</string>
     <string name="message_060" formatted="false">"Pervadinti"</string>
     <string name="message_061" formatted="false">"Pakeisti logotipą"</string>
-    <string name="message_062" formatted="false">"Mėgstamiausių stočių pertvarkymas"</string>
-    <string name="message_063" formatted="false">"Radijo stočių pertvarkymas"</string>
-    <string name="message_064" formatted="false">"Pridėta prie mėgstamiausių"</string>
-    <string name="message_065" formatted="false">"Pašalintas iš mėgstamiausių"</string>
+    <string name="message_062" formatted="false">"Keisti mėgstamų stočių tvarką"</string>
+    <string name="message_063" formatted="false">"Keisti stočių tvarką"</string>
+    <string name="message_064" formatted="false">"Pridėta prie mėgstamų stočių"</string>
+    <string name="message_065" formatted="false">"Pašalinta iš mėgstamų stočių"</string>
     <string name="message_066" formatted="false">"Stoties logotipas"</string>
-    <string name="message_067" formatted="false">"Pasirinkite pasirinktinį logotipą iš įrenginio…"</string>
+    <string name="message_067" formatted="false">"Pridėti logotipą iš įrenginio…"</string>
     <string name="message_068" formatted="false">"Pašalinti logotipą"</string>
     <string name="message_069" formatted="false">"Automatinis logotipas pagal stoties pavadinimą"</string>
     <string name="message_070" formatted="false">"Logotipas pašalintas"</string>
     <string name="message_071" formatted="false">"Automatinis logotipas įjungtas"</string>
-    <string name="message_072" formatted="false">"Logotipas pasikeitė"</string>
+    <string name="message_072" formatted="false">"Logotipas pakeistas"</string>
     <string name="message_073" formatted="false">"Įrenginyje nerastas vaizdo parinkiklis"</string>
-    <string name="message_074" formatted="false">"Pašalinti šią stotį iš mėgstamiausių?"</string>
+    <string name="message_074" formatted="false">"Pašalinti šią stotį iš mėgstamų stočių?"</string>
     <string name="message_075" formatted="false">"Ištrinti"</string>
     <string name="message_076" formatted="false">"Pavyzdys: Radio Nova"</string>
     <string name="message_077" formatted="false">"Išsaugoti"</string>
@@ -197,7 +197,7 @@
     <string name="message_090" formatted="false">"Peržiūros režimas"</string>
     <string name="message_091" formatted="false">"Mėgstamos"</string>
     <string name="message_092" formatted="false">"Mėgstamiausios stotys, išsaugotos programoje „Radio+“"</string>
-    <string name="message_093" formatted="false">"Rastos visos stotys"</string>
+    <string name="message_093" formatted="false">"Visos rastos stotys"</string>
     <string name="message_094" formatted="false">"Radijo atkūrimas fone"</string>
     <string name="message_095" formatted="false">"Radijas ir toliau žaidžia, kai programa yra fone"</string>
     <string name="message_096" formatted="false">"Ankstesnė stotis"</string>
@@ -225,14 +225,14 @@
     <string name="message_118" formatted="false">"Dar nėra mėgstamų stočių"</string>
     <string name="station_logo_library">"Įmontuoti logotipai (%1$d)"</string>
     <string name="station_logo_image_hint">"PNG, JPG, WebP · Pavyzdys: 400 × 240 px"</string>
-    <string name="support_log_saved">"Palaikymo žurnalas buvo išsaugotas. Galite nusiųsti failą kūrėjams."</string>
-    <string name="support_log_save_failed">"Nepavyksta įrašyti palaikymo žurnalo"</string>
+    <string name="support_log_saved">"Pagalbos žurnalas išsaugotas. Failą galite nusiųsti kūrėjui."</string>
+    <string name="support_log_save_failed">"Nepavyko išsaugoti pagalbos žurnalo"</string>
     <string name="support_log_export">"Eksportuoti pagalbos žurnalą"</string>
     <string name="support_log_title">"Pagalbos žurnalas"</string>
     <string name="support_log_description">"Faile yra versija, radijo profilis, derinimo komandos, techniniai duomenys ir programėlės strigčių vietos. Jame nėra vardų, vietos duomenų ar viso „Android“ žurnalo. Jūs pasirenkate, kur failą išsaugoti ir kam siųsti."</string>
     <string name="support_log_picker_unavailable">"Dokumentų pasirinkimas nepasiekiamas"</string>
-    <string name="reglink_pause_stock">"Naudokite originalų radijo valdiklius pristabdyti atkūrimą."</string>
-    <string name="reglink_pause_unavailable">"Šiame Reglink teste pauzės nėra. Naudokite originalius radijo valdiklius."</string>
-    <string name="reglink_start_stock">"Pradėti originalų radijo programą pirmiausia ir palikti jį veikia fone."</string>
+    <string name="reglink_pause_stock">"Norėdami pristabdyti atkūrimą, naudokite gamyklinio radijo valdiklius."</string>
+    <string name="reglink_pause_unavailable">"Šiame „Reglink“ bandyme pristabdyti negalima. Naudokite gamyklinio radijo valdiklius."</string>
+    <string name="reglink_start_stock">"Pirmiausia paleiskite gamyklinę radijo programėlę ir palikite ją veikti fone."</string>
     <string name="language_automatic">"Automatiškai"</string>
 </resources>

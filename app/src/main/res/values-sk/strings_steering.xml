@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="wheel_field_start">"Záznam na obrazovke rádia (60 s)"</string>
-    <string name="wheel_field_stop">"Zastaviť záznam na obrazovke rádia"</string>
+    <string name="wheel_field_start">"Test tlačidiel na volante (60 s)"</string>
+    <string name="wheel_field_stop">"Ukončiť test tlačidiel"</string>
     <string name="wheel_field_help">"Zaparkujte a v časti Obľúbené alebo Stanice stlačte tlačidlo Ďalej alebo Späť. Záznam trvá 60 sekúnd a zostane v pamäti, kým ho nenahradí nový test. Pred zatvorením Radio+ ho uložte cez Nastavenia → Všeobecné → Riešenie problémov → Exportovať denník pre podporu."</string>
     <string name="help_title">"Riešenie problémov"</string>
     <string name="help_hint">"Test tlačidiel a informácie o rádiu."</string>

@@ -80,8 +80,8 @@
     <string name="about_support">"Vam je Radio+ všeč? Če želite podpreti razvoj, lahko razvijalcu prek Ko-fi plačate kavo."</string>
     <string name="about_open_kofi">"Odpri Ko-fi"</string>
     <string name="about_browser_unavailable">"Povezave ni mogoče odpreti. Preverite, ali je nameščen brskalnik."</string>
-    <string name="wheel_field_start">"Začnite snemati na radijskem zaslonu (60 s)"</string>
-    <string name="wheel_field_stop">"Ustavite snemanje na radijskem zaslonu"</string>
+    <string name="wheel_field_start">"Preizkus gumbov na volanu (60 s)"</string>
+    <string name="wheel_field_stop">"Ustavi preizkus gumbov"</string>
     <string name="wheel_field_help">"Najprej parkirajte vozilo. Med priljubljenimi ali na seznamu postaj pritisnite tipko za naslednjo ali prejšnjo postajo. Posnetek 60-sekundnega preizkusa ostane v pomnilniku do novega preizkusa. Preden zaprete Radio+, ga shranite v meniju\nNastavitve → Splošno → Odpravljanje težav → Izvozi dnevnik za podporo"</string>
     <string name="help_title">"Odpravljanje težav"</string>
     <string name="help_hint">"Preizkus gumbov in podatki o radiu."</string>
@@ -106,8 +106,8 @@
     <string name="message_000" formatted="false">"Moja postaja"</string>
     <string name="message_001" formatted="false">"Preimenuj "</string>
     <string name="message_002" formatted="false">"Prazno"</string>
-    <string name="message_003" formatted="false">", Najljubša postaja."</string>
-    <string name="message_004" formatted="false">", Ni v priljubljenih."</string>
+    <string name="message_003" formatted="false">", priljubljena postaja."</string>
+    <string name="message_004" formatted="false">", ni med priljubljenimi."</string>
     <string name="message_005" formatted="false">" Tapnite, da poslušate in poimenujete postajo."</string>
     <string name="message_006" formatted="false">" Pritisnite in pridržite za urejanje."</string>
     <string name="message_007" formatted="false">"Logotip po meri shranjen"</string>
@@ -155,7 +155,7 @@
     <string name="message_048" formatted="false">"Poimenovanje postaj je ustavljeno. Najdene postaje so shranjene."</string>
     <string name="message_049" formatted="false">"Iskanje je končano • Postaje: %d • Nove: %d"</string>
     <string name="message_050" formatted="false">"Iskanje končano. Seznama postaj ni bilo mogoče prebrati."</string>
-    <string name="message_051" formatted="false">"Iskanje je končano • Najdena ni še nobena postaja"</string>
+    <string name="message_051" formatted="false">"Iskanje končano • Nobena postaja ni bila najdena"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Primer: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"Seznam postaj"</string>
@@ -166,8 +166,8 @@
     <string name="message_059" formatted="false">"Dodaj med priljubljene"</string>
     <string name="message_060" formatted="false">"Preimenuj"</string>
     <string name="message_061" formatted="false">"Spremeni logotip"</string>
-    <string name="message_062" formatted="false">"Prerazporeditev priljubljenih postaj"</string>
-    <string name="message_063" formatted="false">"Prerazporeditev radijskih postaj"</string>
+    <string name="message_062" formatted="false">"Preuredi priljubljene"</string>
+    <string name="message_063" formatted="false">"Preuredi postaje"</string>
     <string name="message_064" formatted="false">"Dodano med priljubljene"</string>
     <string name="message_065" formatted="false">"Odstranjeno iz priljubljenih"</string>
     <string name="message_066" formatted="false">"Logotip postaje"</string>
@@ -197,7 +197,7 @@
     <string name="message_090" formatted="false">"Način predogleda"</string>
     <string name="message_091" formatted="false">"Priljubljene"</string>
     <string name="message_092" formatted="false">"Priljubljene postaje, shranjene v aplikaciji Radio+"</string>
-    <string name="message_093" formatted="false">"Najdene vse postaje"</string>
+    <string name="message_093" formatted="false">"Vse najdene postaje"</string>
     <string name="message_094" formatted="false">"Predvajanje radia v ozadju"</string>
     <string name="message_095" formatted="false">"Radio še naprej predvaja, ko je aplikacija v ozadju"</string>
     <string name="message_096" formatted="false">"Prejšnja postaja"</string>
@@ -225,14 +225,14 @@
     <string name="message_118" formatted="false">"Ni še priljubljenih postaj"</string>
     <string name="station_logo_library">"Vgrajeni logotipi (%1$d)"</string>
     <string name="station_logo_image_hint">"PNG, JPG, WebP · Primer: 400 × 240 px"</string>
-    <string name="support_log_saved">"Dnevnik podpore je bil shranjen. Datoteko lahko pošljete razvijalcu."</string>
-    <string name="support_log_save_failed">"Dnevnika podpore ni mogoče shraniti"</string>
+    <string name="support_log_saved">"Dnevnik za podporo je shranjen. Datoteko lahko pošljete razvijalcu."</string>
+    <string name="support_log_save_failed">"Dnevnika za podporo ni mogoče shraniti"</string>
     <string name="support_log_export">"Izvozi dnevnik za podporo"</string>
     <string name="support_log_title">"Dnevnik za podporo"</string>
-    <string name="support_log_description">"Datoteka vsebuje različico, radijski profil, ukaze za iskanje, tehnično stanje in podrobnosti o tem, kje se je aplikacija zrušila. Ne vsebuje imen, podatkov o lokaciji ali polno Android dnevnik. Sami se odločite, kam želite shraniti datoteko in komu jo želite poslati."</string>
+    <string name="support_log_description">"Datoteka vsebuje različico, radijski profil, ukaze za uglaševanje, tehnična stanja in podatke o tem, kje v aplikaciji je prišlo do zrušitve. Ne vsebuje imen, podatkov o lokaciji ali celotnega dnevnika sistema Android. Sami izberete, kam jo shranite in komu jo pošljete."</string>
     <string name="support_log_picker_unavailable">"Izbirnik dokumentov ni na voljo"</string>
-    <string name="reglink_pause_stock">"Uporabite izvirne radijske kontrole za premor predvajanja."</string>
-    <string name="reglink_pause_unavailable">"V tem Reglink testu ni na voljo možnost začasne prekinitve. Uporabite originalne radijske kontrole."</string>
-    <string name="reglink_start_stock">"Zaženite prvotno radio aplikacijo najprej in pustite, da deluje v ozadju."</string>
+    <string name="reglink_pause_stock">"Za premor uporabite gumbe tovarniškega radia."</string>
+    <string name="reglink_pause_unavailable">"V tem preizkusu Reglink premor ni na voljo. Uporabite gumbe tovarniškega radia."</string>
+    <string name="reglink_start_stock">"Najprej zaženite tovarniško aplikacijo za radio in jo pustite delovati v ozadju."</string>
     <string name="language_automatic">"Samodejno"</string>
 </resources>

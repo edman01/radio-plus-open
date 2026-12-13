@@ -18,7 +18,7 @@
     <string name="steering_service_name">"Radio+ · Rattknapper"</string>
     <string name="steering_open_settings">"Åpne Android-innstillinger"</string>
     <string name="steering_settings_unavailable">"Åpne Tilgjengelighet i Android-innstillingene."</string>
-    <string name="steering_permission_description">"Hvis den opprinnelige radioappen reagerer på rattknappene, aktiverer du Radio+-tjenesten i Androids tilgjengelighetsinnstillinger. Denne valgfrie tjenesten håndterer bare neste, forrige, mute og play-knappene når Radio+ er synlig. Den leser ikke skjermen eller teksten du skriver. Det kontrollerer ikke andre programmer eller volumknappene. Det kan ikke omdirigere knapper fanget opp av bilens fastvare. På Android 13 må du kanskje først tillate begrensede innstillinger i appinformasjonsmenyen. Aktiver tjenesten bare når bilen er parkert."</string>
+    <string name="steering_permission_description">"Hvis den opprinnelige radioen reagerer på rattknappene, kan du slå på Radio+-tjenesten i tilgjengelighetsinnstillingene i Android. Denne valgfrie tjenesten håndterer bare knappene Neste, Forrige, Demp og Spill av mens Radio+ vises. Den leser verken innholdet på skjermen eller teksten du skriver, og styrer ikke andre apper eller volumknappene. Tastetrykk som fanges opp av bilens fastvare, kan ikke omdirigeres. På Android 13 må du kanskje først tillate begrensede innstillinger under Appinformasjon. Slå bare på tjenesten når bilen er parkert."</string>
     <string name="settings_close">"Lukk"</string>
     <string name="settings_radio">"Radio"</string>
     <string name="settings_general">"Generelt"</string>
@@ -26,7 +26,7 @@
     <string name="settings_playback_hint">"Velg hvordan radioen starter og søker etter stasjoner."</string>
     <string name="settings_auto_start_hint">"Start Radio+ når enheten starter eller vekkes."</string>
     <string name="settings_radio_text">"Vis RDS-radiotekst"</string>
-    <string name="settings_radio_text_hint">"Teksten vises hvis radioen støtter det og stasjonen sender det."</string>
+    <string name="settings_radio_text_hint">"Teksten vises hvis radioen støtter funksjonen og stasjonen sender tekst."</string>
     <string name="settings_general_hint">"Tilpass appen."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>
@@ -53,7 +53,7 @@
     <string name="action_auto_store">"Stasjonssøk"</string>
     <string name="content_tuning">"Velg automatisk søk eller manuell innstilling"</string>
     <string name="tuning_automatic">"Automatisk søk"</string>
-    <string name="tuning_manual">"Manuelt søk"</string>
+    <string name="tuning_manual">"Manuell innstilling"</string>
     <string name="action_band_short">"FM"</string>
     <string name="content_switch_band">"Bytt bånd · %1$s"</string>
     <string name="action_stations">"Stasjoner"</string>
@@ -80,8 +80,8 @@
     <string name="about_support">"Liker du Radio+? Hvis du vil støtte utviklingen, kan du spandere en kaffe på utvikleren via Ko-fi."</string>
     <string name="about_open_kofi">"Åpne Ko-fi"</string>
     <string name="about_browser_unavailable">"Kan ikke åpne lenken. Kontroller at en nettleser er installert."</string>
-    <string name="wheel_field_start">"Start opptak på radioskjermen (60 s)"</string>
-    <string name="wheel_field_stop">"Stopp opptak på radioskjermen"</string>
+    <string name="wheel_field_start">"Test av rattknapper (60 s)"</string>
+    <string name="wheel_field_stop">"Stopp knappetesten"</string>
     <string name="wheel_field_help">"Parker bilen først. Trykk på Neste eller Forrige i Favoritter eller Stasjoner. Opptaket på 60 sekunder blir i minnet til en ny test erstatter det. Før du lukker Radio+, lagrer du det under\nInnstillinger → Generelt → Feilsøking → Eksporter støttelogg"</string>
     <string name="help_title">"Feilsøking"</string>
     <string name="help_hint">"Knappetest og radioinformasjon."</string>
@@ -106,8 +106,8 @@
     <string name="message_000" formatted="false">"Min stasjon"</string>
     <string name="message_001" formatted="false">"Gi nytt navn "</string>
     <string name="message_002" formatted="false">"Tom"</string>
-    <string name="message_003" formatted="false">", Favorittstasjon."</string>
-    <string name="message_004" formatted="false">", Ikke i favoritter."</string>
+    <string name="message_003" formatted="false">", favorittstasjon."</string>
+    <string name="message_004" formatted="false">", ikke blant favorittene."</string>
     <string name="message_005" formatted="false">" Trykk for å lytte og gi stasjonen et navn."</string>
     <string name="message_006" formatted="false">" Trykk og hold for å redigere."</string>
     <string name="message_007" formatted="false">"Tilpasset logo lagret"</string>
@@ -130,9 +130,9 @@
     <string name="message_023" formatted="false">"LOCAL · Kun sterke stasjoner"</string>
     <string name="message_024" formatted="false">"◀  Søk lavere frekvenser"</string>
     <string name="message_025" formatted="false">"Søk høyere frekvenser  ▶"</string>
-    <string name="message_026" formatted="false">"Søke på en lavere frekvens…"</string>
-    <string name="message_027" formatted="false">"Søke på en høyere frekvens…"</string>
-    <string name="message_028" formatted="false">"Manuelt søk"</string>
+    <string name="message_026" formatted="false">"Søker på en lavere frekvens…"</string>
+    <string name="message_027" formatted="false">"Søker på en høyere frekvens…"</string>
+    <string name="message_028" formatted="false">"Manuell innstilling"</string>
     <string name="message_029" formatted="false">"Still inn"</string>
     <string name="message_030" formatted="false">"Vent til radioinformasjonen lastes inn"</string>
     <string name="message_031" formatted="false">"Stasjonssøk "</string>
@@ -155,7 +155,7 @@
     <string name="message_048" formatted="false">"Stasjonsnavngivning stoppet. Stasjonene som ble funnet ble lagret."</string>
     <string name="message_049" formatted="false">"Søket fullført • Stasjoner: %d • Nye: %d"</string>
     <string name="message_050" formatted="false">"Søket fullført. Kan ikke lese stasjonslista."</string>
-    <string name="message_051" formatted="false">"Søket fullført • Ingen stasjoner funnet ennå"</string>
+    <string name="message_051" formatted="false">"Søk fullført • Ingen stasjoner funnet"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Eksempel: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"Stasjonsliste"</string>
@@ -173,7 +173,7 @@
     <string name="message_066" formatted="false">"Stasjonslogo"</string>
     <string name="message_067" formatted="false">"Velg en tilpasset logo fra enheten…"</string>
     <string name="message_068" formatted="false">"Fjern logo"</string>
-    <string name="message_069" formatted="false">"Automatisk logo basert på stasjonen navn"</string>
+    <string name="message_069" formatted="false">"Automatisk logo basert på stasjonens navn"</string>
     <string name="message_070" formatted="false">"Logo fjernet"</string>
     <string name="message_071" formatted="false">"Automatisk logo slått på"</string>
     <string name="message_072" formatted="false">"Logo endret"</string>
@@ -197,7 +197,7 @@
     <string name="message_090" formatted="false">"Forhåndsvisningsmodus"</string>
     <string name="message_091" formatted="false">"Favoritter"</string>
     <string name="message_092" formatted="false">"Favorittstasjoner lagret i Radio+"</string>
-    <string name="message_093" formatted="false">"Alle stasjoner funnet"</string>
+    <string name="message_093" formatted="false">"Alle stasjoner som ble funnet"</string>
     <string name="message_094" formatted="false">"Radioavspilling i bakgrunnen"</string>
     <string name="message_095" formatted="false">"Radioen fortsetter å spille når appen er i bakgrunnen"</string>
     <string name="message_096" formatted="false">"Forrige stasjon"</string>
@@ -232,7 +232,7 @@
     <string name="support_log_description">"Filen inneholder versjon, radioprofil, tuningkommandoer, teknisk status og detaljer om hvor appen krasjet. Den inneholder ingen navn, stedsdata eller full Android-logg. Du bestemmer hvor du vil lagre filen og hvem du vil sende den til."</string>
     <string name="support_log_picker_unavailable">"Dokumentvelgeren er ikke tilgjengelig"</string>
     <string name="reglink_pause_stock">"Bruk de opprinnelige radiokontrollene til å pause avspillingen."</string>
-    <string name="reglink_pause_unavailable">"Pause er ikke tilgjengelig i denne Reglink- testen. Bruk de opprinnelige radiokontrollene."</string>
+    <string name="reglink_pause_unavailable">"Pause er ikke tilgjengelig i denne Reglink-testen. Bruk knappene på den opprinnelige radioen."</string>
     <string name="reglink_start_stock">"Start den opprinnelige radioappen først og la den kjøre i bakgrunnen."</string>
     <string name="language_automatic">"Automatisk"</string>
 </resources>

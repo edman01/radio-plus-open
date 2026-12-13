@@ -5,7 +5,7 @@
     <string name="steering_service_name">Radio+ rattipainikkeet</string>
     <string name="steering_open_settings">Avaa Android-asetukset</string>
     <string name="steering_settings_unavailable">Avaa Android-asetusten Esteettömyys.</string>
-    <string name="steering_permission_description">Jos painikkeet ohjautuvat vakioradioon, ota Radio+ rattipainikkeet käyttöön Androidin esteettömyysasetuksissa. Tämä valinnainen palvelu käsittelee seuraava-, edellinen- ja mykistys/toistonäppäimet vain Radio+:n ollessa näkyvissä. Se ei lue näytön sisältöä eikä käsittele kirjoitettavaa tekstiä. Muita sovelluksia tai äänenvoimakkuuden +/−-painikkeita ei ohjata. Auton firmwaren suoraan käsittelemiä näppäimiä ei voi ohjata tällä tavalla. Android 13:ssa voit joutua ensin sallimaan rajoitetut asetukset sovellustietojen valikosta. Ota käyttöön vain auton ollessa pysäköitynä.</string>
+    <string name="steering_permission_description">Jos rattipainikkeet ohjaavat vakioradiota, voit ottaa Radio+:n rattipainikepalvelun käyttöön Androidin esteettömyysasetuksissa. Valinnainen palvelu käsittelee vain asemanvaihto-, mykistys- ja toistopainikkeiden painalluksia, kun Radio+ näkyy näytöllä. Se ei lue näytön sisältöä tai kirjoittamaasi tekstiä eikä ohjaa muita sovelluksia tai äänenvoimakkuutta. Palvelu ei voi välittää painalluksia, jotka auton laiteohjelmisto käsittelee itse. Android 13:ssa sinun on ehkä ensin sallittava rajoitetut asetukset sovelluksen tiedoissa. Ota palvelu käyttöön vain auton ollessa pysäköitynä.</string>
     <string name="settings_close">Sulje</string>
     <string name="settings_radio">Radio</string>
     <string name="settings_general">Yleiset</string>

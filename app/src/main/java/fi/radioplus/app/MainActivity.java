@@ -879,8 +879,8 @@ public final class MainActivity extends Activity implements
     private void exportSupportLog() {
         showCarDialog(new AlertDialog.Builder(this)
                 .setTitle(tr("Vianmääritysloki", "Support log"))
-                .setMessage(tr("Tiedosto sisältää version, radioprofiilin, virityskomennot, tekniset tilat ja mahdollisen kaatumisen koodipaikat. Ei nimiä, sijaintia tai koko Android-lokia. Tallennat ja lähetät tiedoston itse.",
-                        "The file contains the version, radio profile, tuning commands, technical states and app crash locations. No names, location or full Android log. You choose where to save and send it."))
+                .setMessage(tr("Tiedostossa on sovelluksen versio, radioprofiili, virityskomennot, tekniset tilatiedot ja tiedot siitä, missä kohdassa koodia sovellus kaatui. Se ei sisällä nimiä, sijaintitietoja eikä koko Android-lokia. Valitset itse, minne tallennat tiedoston ja kenelle lähetät sen.",
+                        "The file includes the app version, radio profile, tuning commands, technical status and where in the code a crash occurred. It excludes names, location data and the full Android log. You choose where to save the file and who to send it to."))
                 .setNegativeButton(tr("Peruuta", "Cancel"), null)
                 .setPositiveButton(tr("Tallenna", "Save"), (ignored, which) -> {
                     try {
@@ -1133,7 +1133,7 @@ public final class MainActivity extends Activity implements
             return;
         }
         if (autoScanStopRequested) {
-            toast(tr("Automaattihakua pysäytetään…", "Stopping automatic scan…"));
+            toast(tr("Pysäytetään automaattihakua…", "Stopping automatic scan…"));
             return;
         }
         if (autoScanRequested || (currentState != null && currentState.autoScanning)) {
@@ -1229,7 +1229,7 @@ public final class MainActivity extends Activity implements
                 "LOCAL strong stations"
         ));
         manualDxChoice = createManualChoice(tr(
-                "DX myös heikot",
+                "DX myös heikot asemat",
                 "DX weak stations too"
         ));
         manualLocalChoice.setEnabled(RadioApiFactory.selectedSupportsLocalMode());
@@ -2776,7 +2776,7 @@ public final class MainActivity extends Activity implements
                 : (!state.rdsName.isEmpty()
                 ? state.rdsName
                 : (manualTuneKey.equals(state.band + ":" + state.frequency)
-                ? tr("Manuaaliviritys", "Manual tuning")
+                ? tr("Manuaalinen viritys", "Manual tuning")
                 : formatFrequency(state.band, state.frequency)));
         stationText.setText(displayName.toUpperCase(Locale.getDefault()));
 
@@ -3308,7 +3308,7 @@ public final class MainActivity extends Activity implements
         favoritesList.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
         highlightFavoriteReorderCard();
         toast(tr(
-                "Järjestä kanavia vetämällä",
+                "Järjestä asemia vetämällä",
                 "Drag to reorder stations"
         ));
     }
@@ -3410,7 +3410,7 @@ public final class MainActivity extends Activity implements
         }
         refreshFavorites();
         if (announce) {
-            toast(tr("Kanavajärjestys tallennettu", "Station order saved"));
+            toast(tr("Asemajärjestys tallennettu", "Station order saved"));
         }
     }
 

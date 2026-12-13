@@ -32,7 +32,7 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Автостарт"</string>
     <string name="settings_language">"Език"</string>
-    <string name="settings_sensitivity">"Чувствителност"</string>
+    <string name="settings_sensitivity">"Чувствителност на търсенето"</string>
     <string name="settings_local">"Само силни станции"</string>
     <string name="settings_dx">"И слаби станции"</string>
     <string name="settings_unknown">"Недостъпно"</string>
@@ -80,8 +80,8 @@
     <string name="about_support">"Харесвате ли Radio+? Ако желаете да подкрепите разработката, можете да почерпите разработчика с кафе чрез Ko-fi."</string>
     <string name="about_open_kofi">"Отвори Ko-fi"</string>
     <string name="about_browser_unavailable">"Не може да отворите връзката. Проверете дали е инсталиран браузър."</string>
-    <string name="wheel_field_start">"Започнете записа на екрана на радиото (60 s)"</string>
-    <string name="wheel_field_stop">"Спиране на записа на екрана на радиото"</string>
+    <string name="wheel_field_start">"Тест на бутоните на волана (60 сек.)"</string>
+    <string name="wheel_field_stop">"Спри теста на бутоните"</string>
     <string name="wheel_field_help">"За да започнете теста, първо паркирайте. В „Любими“ или „Станции“ натиснете бутона за следваща или предишна станция. 60-секундният запис остава в паметта до нов тест. Преди да затворите Radio+, го запазете от\nНастройки → Общи → Отстраняване на проблеми → Експортирай дневника"</string>
     <string name="help_title">"Отстраняване на проблеми"</string>
     <string name="help_hint">"Тест на бутоните и информация за радиото."</string>
@@ -106,11 +106,11 @@
     <string name="message_000" formatted="false">"Моята станция"</string>
     <string name="message_001" formatted="false">"Преименувай "</string>
     <string name="message_002" formatted="false">"Празна"</string>
-    <string name="message_003" formatted="false">", Любима станция."</string>
-    <string name="message_004" formatted="false">", Не е в любими."</string>
+    <string name="message_003" formatted="false">", любима станция."</string>
+    <string name="message_004" formatted="false">", не е в любими."</string>
     <string name="message_005" formatted="false">" Докоснете, за да слушате и да дадете име на станцията."</string>
     <string name="message_006" formatted="false">" Натиснете и задръжте, за да редактирате."</string>
-    <string name="message_007" formatted="false">"Персонализирано лого запазено"</string>
+    <string name="message_007" formatted="false">"Персонализираното лого е запазено"</string>
     <string name="message_008" formatted="false">"Не може да използвате това изображение като лого"</string>
     <string name="message_009" formatted="false">"Все още няма любими"</string>
     <string name="message_010" formatted="false">"LOCAL · Само силни станции"</string>
@@ -166,16 +166,16 @@
     <string name="message_059" formatted="false">"Добави в любими"</string>
     <string name="message_060" formatted="false">"Преименувай"</string>
     <string name="message_061" formatted="false">"Промяна на лого"</string>
-    <string name="message_062" formatted="false">"Пренареждане на любимите станции"</string>
-    <string name="message_063" formatted="false">"Пренареждане на радиостанции"</string>
-    <string name="message_064" formatted="false">"Добавен към любими"</string>
-    <string name="message_065" formatted="false">"Премахнат от любими"</string>
+    <string name="message_062" formatted="false">"Пренареди любимите"</string>
+    <string name="message_063" formatted="false">"Пренареди станциите"</string>
+    <string name="message_064" formatted="false">"Добавено в любими"</string>
+    <string name="message_065" formatted="false">"Премахнато от любими"</string>
     <string name="message_066" formatted="false">"Лого на станцията"</string>
     <string name="message_067" formatted="false">"Изберете персонализирано лого от устройството…"</string>
     <string name="message_068" formatted="false">"Премахване на лого"</string>
     <string name="message_069" formatted="false">"Автоматично лого на базата на името на станцията"</string>
     <string name="message_070" formatted="false">"Логото е премахнато"</string>
-    <string name="message_071" formatted="false">"Автоматично лого разрешено"</string>
+    <string name="message_071" formatted="false">"Автоматичното лого е включено"</string>
     <string name="message_072" formatted="false">"Логото е променено"</string>
     <string name="message_073" formatted="false">"Не е намерен селектор на изображения на устройството"</string>
     <string name="message_074" formatted="false">"Премахване на тази станция от любими?"</string>
@@ -197,7 +197,7 @@
     <string name="message_090" formatted="false">"Режим на преглед"</string>
     <string name="message_091" formatted="false">"Любими"</string>
     <string name="message_092" formatted="false">"Любими станции, запазени в Radio+"</string>
-    <string name="message_093" formatted="false">"Всички станции намерени"</string>
+    <string name="message_093" formatted="false">"Всички намерени станции"</string>
     <string name="message_094" formatted="false">"Възпроизвеждане на радио във фонов режим"</string>
     <string name="message_095" formatted="false">"Радиото продължава да играе, когато приложението е във фонов режим"</string>
     <string name="message_096" formatted="false">"Предишна станция"</string>
@@ -225,13 +225,13 @@
     <string name="message_118" formatted="false">"Все още няма любими"</string>
     <string name="station_logo_library">"Вградени лога (%1$d)"</string>
     <string name="station_logo_image_hint">"PNG, JPG, WebP · Пример: 400 × 240 px"</string>
-    <string name="support_log_saved">"Регистрационният файл за поддръжка е запазен. Можете да изпратите файла на разработчика."</string>
-    <string name="support_log_save_failed">"Не може да се запише регистрационния файл за поддръжка"</string>
+    <string name="support_log_saved">"Дневникът за поддръжка е запазен. Можете да изпратите файла на разработчика."</string>
+    <string name="support_log_save_failed">"Дневникът за поддръжка не можа да бъде запазен"</string>
     <string name="support_log_export">"Експортирай дневника"</string>
     <string name="support_log_title">"Дневник за поддръжка"</string>
     <string name="support_log_description">"Файлът съдържа версията, профила на радиото, командите за настройка, техническите състояния и данни за мястото на срива в приложението. Не съдържа имена, местоположение или пълния дневник на Android. Вие избирате къде да го запазите и изпратите."</string>
     <string name="support_log_picker_unavailable">"Няма достъпен инструмент за избор на документи"</string>
-    <string name="reglink_pause_stock">"Използвайте оригиналните радио контроли, за да спрете възпроизвеждането."</string>
+    <string name="reglink_pause_stock">"За пауза използвайте бутоните на фабричното радио."</string>
     <string name="reglink_pause_unavailable">"В този тест на Reglink няма пауза. Използвайте бутоните на фабричното радио."</string>
     <string name="reglink_start_stock">"Стартирайте първо оригиналното приложение за радио и го оставете да работи във фонов режим."</string>
     <string name="language_automatic">"Автоматично"</string>

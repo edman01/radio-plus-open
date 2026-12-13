@@ -4,7 +4,7 @@
     <string name="stations_empty">"Станцій ще не знайдено.\nЗапустіть автоматичний пошук у меню «Пошук»."</string>
     <string name="favorites_empty">"Обраних станцій ще немає.\nНатисніть і утримуйте станцію у списку та виберіть «Додати до обраного»."</string>
     <string name="content_edit">"Перейменувати станцію"</string>
-    <string name="content_delete">"Вилучити обрану станцію"</string>
+    <string name="content_delete">"Вилучити з обраного"</string>
     <string name="content_add_favorite">"Додати до обраного"</string>
     <string name="content_remove_favorite">"Вилучити з обраного"</string>
     <string name="content_seek_down">"Знайти наступну станцію на нижчій частоті"</string>

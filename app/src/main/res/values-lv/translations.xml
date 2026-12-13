@@ -18,7 +18,7 @@
     <string name="steering_service_name">"Radio+ · Stūres pogas"</string>
     <string name="steering_open_settings">"Atvērt Android iestatījumus"</string>
     <string name="steering_settings_unavailable">"Android iestatījumos atveriet sadaļu “Pieejamība”."</string>
-    <string name="steering_permission_description">"Ja oriģinālā radio lietotne reaģē uz stūres rata pogām, iespējojiet pakalpojumu Radio+ Android pieejamības iestatījumos. Šis papildu pakalpojums apstrādā tikai nākamo, iepriekšējo, klusēšanas un atskaņošanas pogas, kad Radio+ ir redzams. Tas nenolasa ekrānu vai tekstu, ko jūs rakstāt. Tas nekontrolē citas lietotnes vai skaļuma pogas. Tas nevar novirzīt pogas, ko pārtver automašīnas programmaparatūra. Android 13 operētājsistēmā, iespējams, vispirms būs jāatļauj ierobežoti iestatījumi lietotnes informācijas izvēlnē. Iespējojiet šo pakalpojumu tikai tad, kad auto ir novietots stāvvietā."</string>
+    <string name="steering_permission_description">"Ja uz stūres pogām reaģē rūpnīcas radio, Android pieejamības iestatījumos ieslēdziet Radio+ stūres pogu pakalpojumu. Šis papildu pakalpojums apstrādā tikai nākamās un iepriekšējās stacijas, skaņas izslēgšanas un atskaņošanas pogu nospiešanu, kamēr ekrānā ir redzama lietotne Radio+. Tas nenolasa ekrāna saturu vai ievadīto tekstu un nevada citas lietotnes vai skaļuma pogas. Nevar pāradresēt pogu komandas, ko pārtver automašīnas aparātprogrammatūra. Sistēmā Android 13 vispirms var būt nepieciešams lietotnes informācijas izvēlnē atļaut ierobežotos iestatījumus. Ieslēdziet pakalpojumu tikai tad, kad auto ir novietots stāvvietā."</string>
     <string name="settings_close">"Aizvērt"</string>
     <string name="settings_radio">"Radio"</string>
     <string name="settings_general">"Vispārīgi"</string>
@@ -80,8 +80,8 @@
     <string name="about_support">"Vai jums patīk Radio+? Ja vēlaties atbalstīt izstrādi, vietnē Ko-fi varat uzsaukt izstrādātājam kafiju."</string>
     <string name="about_open_kofi">"Atvērt Ko-fi"</string>
     <string name="about_browser_unavailable">"Nevar atvērt saiti. Pārbaudiet, vai ir instalēta pārlūkprogramma."</string>
-    <string name="wheel_field_start">"Sākt ierakstīšanu radio ekrānā (60 s)"</string>
-    <string name="wheel_field_stop">"Ieraksta apturēšana radio ekrānā"</string>
+    <string name="wheel_field_start">"Stūres pogu pārbaude (60 s)"</string>
+    <string name="wheel_field_stop">"Apturēt pogu pārbaudi"</string>
     <string name="wheel_field_help">"Vispirms novietojiet auto stāvvietā. Izlasē vai staciju sarakstā nospiediet nākamās vai iepriekšējās stacijas pogu. 60 sekunžu ieraksts paliek atmiņā līdz nākamajam testam. Pirms Radio+ aizvēršanas saglabājiet to izvēlnē\nIestatījumi → Vispārīgi → Problēmu novēršana → Eksportēt atbalsta žurnālu"</string>
     <string name="help_title">"Problēmu novēršana"</string>
     <string name="help_hint">"Pogu pārbaude un radio informācija."</string>
@@ -106,12 +106,12 @@
     <string name="message_000" formatted="false">"Mana stacija"</string>
     <string name="message_001" formatted="false">"Pārdēvēt "</string>
     <string name="message_002" formatted="false">"Tukša"</string>
-    <string name="message_003" formatted="false">", Iecienītākā stacija."</string>
-    <string name="message_004" formatted="false">", Nav favorītiem."</string>
+    <string name="message_003" formatted="false">", ir izlasē."</string>
+    <string name="message_004" formatted="false">", nav izlasē."</string>
     <string name="message_005" formatted="false">" Pieskarieties, lai klausītos un nosauktu staciju."</string>
     <string name="message_006" formatted="false">" Nospiediet un turiet, lai rediģētu."</string>
     <string name="message_007" formatted="false">"Pielāgots logotips saglabāts"</string>
-    <string name="message_008" formatted="false">"Šo attēlu nevar izmantot kā logo"</string>
+    <string name="message_008" formatted="false">"Šo attēlu nevar izmantot kā logotipu"</string>
     <string name="message_009" formatted="false">"Izlasē vēl nav staciju"</string>
     <string name="message_010" formatted="false">"LOCAL · Tikai stiprs signāls"</string>
     <string name="message_011" formatted="false">"DX · Arī vājš signāls"</string>
@@ -155,7 +155,7 @@
     <string name="message_048" formatted="false">"Nosaukumu piešķiršana apturēta. Atrastās stacijas ir saglabātas."</string>
     <string name="message_049" formatted="false">"Meklēšana pabeigta • Stacijas: %d • Jaunas: %d"</string>
     <string name="message_050" formatted="false">"Meklēšana pabeigta. Nevar nolasīt staciju sarakstu."</string>
-    <string name="message_051" formatted="false">"Meklēšana pabeigta • Vēl nav atrasta neviena stacija"</string>
+    <string name="message_051" formatted="false">"Meklēšana pabeigta • Nav atrasta neviena stacija"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Piemērs: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"Staciju saraksts"</string>
@@ -166,13 +166,13 @@
     <string name="message_059" formatted="false">"Pievienot izlasei"</string>
     <string name="message_060" formatted="false">"Pārdēvēt"</string>
     <string name="message_061" formatted="false">"Mainīt logotipu"</string>
-    <string name="message_062" formatted="false">"Iecienīto staciju pārkārtošana"</string>
-    <string name="message_063" formatted="false">"Radiostaciju pārkārtošana"</string>
+    <string name="message_062" formatted="false">"Mainīt izlases secību"</string>
+    <string name="message_063" formatted="false">"Mainīt staciju secību"</string>
     <string name="message_064" formatted="false">"Pievienots izlasei"</string>
     <string name="message_065" formatted="false">"Noņemts no izlases"</string>
     <string name="message_066" formatted="false">"Stacijas logotips"</string>
     <string name="message_067" formatted="false">"Izvēlieties pielāgotu logotipu no ierīces…"</string>
-    <string name="message_068" formatted="false">"Noņemt logo"</string>
+    <string name="message_068" formatted="false">"Noņemt logotipu"</string>
     <string name="message_069" formatted="false">"Automātiskais logotips, pamatojoties uz stacijas nosaukumu"</string>
     <string name="message_070" formatted="false">"Logotips noņemts"</string>
     <string name="message_071" formatted="false">"Automātiskais logotips iespējots"</string>
@@ -197,7 +197,7 @@
     <string name="message_090" formatted="false">"Priekšskatījuma režīms"</string>
     <string name="message_091" formatted="false">"Izlase"</string>
     <string name="message_092" formatted="false">"Iecienītākās stacijas, kas saglabātas Radio+"</string>
-    <string name="message_093" formatted="false">"Visas stacijas atrastas"</string>
+    <string name="message_093" formatted="false">"Visas atrastās stacijas"</string>
     <string name="message_094" formatted="false">"Radio atskaņošana fonā"</string>
     <string name="message_095" formatted="false">"Radio turpina spēlēt, kad app ir fonā"</string>
     <string name="message_096" formatted="false">"Iepriekšējā stacija"</string>
@@ -229,10 +229,10 @@
     <string name="support_log_save_failed">"Nevar saglabāt atbalsta žurnālu"</string>
     <string name="support_log_export">"Eksportēt atbalsta žurnālu"</string>
     <string name="support_log_title">"Atbalsta žurnāls"</string>
-    <string name="support_log_description">"Fails satur versiju, radio profilu, noskaņošanas komandas, tehnisko statusu un informāciju par to, kur app crashed. Tas nesatur vārdus, atrašanās vietas datus vai pilnu Android žurnālu. Jūs izlemjat, kur saglabāt failu un kam to nosūtīt."</string>
+    <string name="support_log_description">"Failā ir iekļauta versija, radio profils, regulēšanas komandas, tehniskie stāvokļi un informācija par to, kurā lietotnes daļā notika avārija. Tajā nav personvārdu, atrašanās vietas datu vai pilna Android žurnāla. Jūs izvēlaties, kur failu saglabāt un kam to nosūtīt."</string>
     <string name="support_log_picker_unavailable">"Dokumentu atlasītājs nav pieejams"</string>
-    <string name="reglink_pause_stock">"Izmantojiet oriģinālo radio vadības, lai apturētu atskaņošanu."</string>
-    <string name="reglink_pause_unavailable">"Pause nav pieejams šajā Reglink testā. Izmantojiet oriģinālo radio vadību."</string>
-    <string name="reglink_start_stock">"Sākt sākotnējo radio app pirmo un atstāt to darbojas fonā."</string>
+    <string name="reglink_pause_stock">"Lai pauzētu atskaņošanu, izmantojiet oriģinālā radio pogas."</string>
+    <string name="reglink_pause_unavailable">"Šajā Reglink testā pauze nav pieejama. Izmantojiet oriģinālā radio pogas."</string>
+    <string name="reglink_start_stock">"Vispirms palaidiet oriģinālo radio lietotni un atstājiet to darboties fonā."</string>
     <string name="language_automatic">"Automātiski"</string>
 </resources>

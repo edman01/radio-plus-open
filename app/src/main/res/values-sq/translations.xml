@@ -18,7 +18,7 @@
     <string name="steering_service_name">"Radio+ · Butonat e timonit"</string>
     <string name="steering_open_settings">"Hap cilësimet e Android"</string>
     <string name="steering_settings_unavailable">"Hap seksionin Aksesueshmëria te cilësimet e Android."</string>
-    <string name="steering_permission_description">"Nëse aplikimi origjinal i radios u përgjigjet butonave të volantit, aktivizo shërbimin Radio+ në rregullimet e açesibilitetit të Android. Ky shërbim opcional trajton vetëm butonat e mëparshëm, të ardhshëm, të heshtur dhe të riprodhuar kur Radio+ është i dukshëm. Nuk lexon ekranin apo tekstin që shkruan. Nuk kontrollon aplikativë të tjerë apo butonat e volumit. Nuk mund të ridrejtoj butonat e ndërprerë nga firmware-i i makinës. Në Android 13 mund të duhet së pari të lejohen rregullimet e kufizuara në menunë e informacioneve të aplikimit. Aktivizojeni këtë shërbim vetëm kur makina është e parkuar."</string>
+    <string name="steering_permission_description">"Nëse radioja origjinale reagon ndaj butonave në timon, aktivizo shërbimin e butonave të timonit të Radio+ te cilësimet e aksesueshmërisë në Android. Ky shërbim opsional trajton vetëm komandat për stacionin tjetër dhe të mëparshëm, heshtjen dhe luajtjen, vetëm kur Radio+ shfaqet në ekran. Nuk lexon përmbajtjen e ekranit ose tekstin që shkruan dhe nuk kontrollon aplikacione të tjera apo butonat e volumit. Nuk mund t’i ridrejtojë komandat e kapura nga firmware-i i makinës. Në Android 13 mund të duhet të lejosh fillimisht cilësimet e kufizuara te informacioni i aplikacionit. Aktivizoje këtë shërbim vetëm kur makina është e parkuar."</string>
     <string name="settings_close">"Mbyll"</string>
     <string name="settings_radio">"Radio"</string>
     <string name="settings_general">"Të përgjithshme"</string>
@@ -26,7 +26,7 @@
     <string name="settings_playback_hint">"Zgjidh si radioja fillon dhe kërkon stacionet."</string>
     <string name="settings_auto_start_hint">"Nis Radio+ kur pajisja ndizet ose del nga gjumi."</string>
     <string name="settings_radio_text">"Shfaq tekstin e radios RDS"</string>
-    <string name="settings_radio_text_hint">"Teksti shfaqet nëse radioja e mbështet atë dhe stacioni e transmeton atë."</string>
+    <string name="settings_radio_text_hint">"Teksti shfaqet nëse radioja e mbështet këtë funksion dhe stacioni transmeton tekst."</string>
     <string name="settings_general_hint">"Përshtatni aplikacionin."</string>
     <string name="settings_finnish">"Suomi"</string>
     <string name="settings_english">"English"</string>
@@ -80,8 +80,8 @@
     <string name="about_support">"Ju pëlqen Radio+? Nëse dëshironi të mbështetni zhvillimin, mund t’i ofroni zhvilluesit një kafe përmes Ko-fi."</string>
     <string name="about_open_kofi">"Hap Ko-fi"</string>
     <string name="about_browser_unavailable">"E pamundur hapja e lidhjes. Kontrollo që një shfletues është instaluar."</string>
-    <string name="wheel_field_start">"Fillo regjistrimin në ekranin e radios (60 s)"</string>
-    <string name="wheel_field_stop">"Ndalo regjistrimin në ekranin e radios"</string>
+    <string name="wheel_field_start">"Testi i butonave në timon (60 sek.)"</string>
+    <string name="wheel_field_stop">"Ndalo testin e butonave"</string>
     <string name="wheel_field_help">"Parkoni makinën më parë. Te stacionet ose të preferuarat shtypni butonin për stacionin tjetër ose të mëparshëm. Regjistrimi prej 60 sekondash mbetet në kujtesë deri në testin e ri. Para se të mbyllni Radio+, ruajeni te\nCilësimet → Të përgjithshme → Zgjidhja e problemeve → Eksporto regjistrin e mbështetjes"</string>
     <string name="help_title">"Zgjidhja e problemeve"</string>
     <string name="help_hint">"Testi i butonave dhe informacion për radion."</string>
@@ -106,12 +106,12 @@
     <string name="message_000" formatted="false">"Stacioni im"</string>
     <string name="message_001" formatted="false">"Riemërto "</string>
     <string name="message_002" formatted="false">"Bosh"</string>
-    <string name="message_003" formatted="false">", Stacioni i preferuar."</string>
-    <string name="message_004" formatted="false">", Jo në të preferuarit."</string>
+    <string name="message_003" formatted="false">", stacion i preferuar."</string>
+    <string name="message_004" formatted="false">", nuk është te të preferuarat."</string>
     <string name="message_005" formatted="false">" Prek për të dëgjuar dhe emëro stacionin."</string>
     <string name="message_006" formatted="false">" Shtyp dhe mbaj për të ndryshuar."</string>
-    <string name="message_007" formatted="false">"Logo e personalizuar"</string>
-    <string name="message_008" formatted="false">"E pamundur përdorimi i kësaj figure si logo"</string>
+    <string name="message_007" formatted="false">"Logoja e personalizuar u ruajt"</string>
+    <string name="message_008" formatted="false">"Ky imazh nuk mund të përdoret si logo"</string>
     <string name="message_009" formatted="false">"Ende nuk ka stacione të preferuara"</string>
     <string name="message_010" formatted="false">"LOCAL · Vetëm sinjal i fortë"</string>
     <string name="message_011" formatted="false">"DX · Edhe sinjal i dobët"</string>
@@ -128,7 +128,7 @@
     <string name="message_021" formatted="false">"Ndalo caktimin e emrave të stacioneve"</string>
     <string name="message_022" formatted="false">"Stacionet e rregulluara ruhen në listën e stacioneve."</string>
     <string name="message_023" formatted="false">"LOCAL · Vetëm sinjal i fortë"</string>
-    <string name="message_024" formatted="false">"◀  Kërko në frekuenca më të ulta"</string>
+    <string name="message_024" formatted="false">"◀  Kërko në frekuenca më të ulëta"</string>
     <string name="message_025" formatted="false">"Kërko në frekuenca më të larta  ▶"</string>
     <string name="message_026" formatted="false">"Duke kërkuar në një frekuencë më të ulët…"</string>
     <string name="message_027" formatted="false">"Duke kërkuar në një frekuencë më të lartë…"</string>
@@ -155,7 +155,7 @@
     <string name="message_048" formatted="false">"Caktimi i emrave u ndal. Stacionet e gjetura u ruajtën."</string>
     <string name="message_049" formatted="false">"Kërkimi përfundoi • Stacionet: %d • Të reja: %d"</string>
     <string name="message_050" formatted="false">"Kërkimi përfundoi. Lista e stacioneve nuk mund të lexohet."</string>
-    <string name="message_051" formatted="false">"Kërkimi përfundoi • Ende nuk u gjet asnjë stacion"</string>
+    <string name="message_051" formatted="false">"Kërkimi përfundoi • Nuk u gjet asnjë stacion"</string>
     <string name="message_052" formatted="false">"FM · 87.5–108.0 MHz (Shembull: 101.7)"</string>
     <string name="message_053" formatted="false">"AM · 522–1620 kHz"</string>
     <string name="message_054" formatted="false">"Lista e stacioneve"</string>
@@ -165,20 +165,20 @@
     <string name="message_058" formatted="false">"Hiq nga të preferuarat"</string>
     <string name="message_059" formatted="false">"Shto te të preferuarat"</string>
     <string name="message_060" formatted="false">"Riemërto"</string>
-    <string name="message_061" formatted="false">"Ndrysho logo"</string>
-    <string name="message_062" formatted="false">"Rirendosi stacionet e preferuara"</string>
-    <string name="message_063" formatted="false">"Rirendosi stacionet radio"</string>
-    <string name="message_064" formatted="false">"Shto në të preferuarit"</string>
-    <string name="message_065" formatted="false">"Hiq nga të preferuarit"</string>
+    <string name="message_061" formatted="false">"Ndrysho logon"</string>
+    <string name="message_062" formatted="false">"Rirendit të preferuarat"</string>
+    <string name="message_063" formatted="false">"Rirendit stacionet"</string>
+    <string name="message_064" formatted="false">"U shtua te të preferuarat"</string>
+    <string name="message_065" formatted="false">"U hoq nga të preferuarat"</string>
     <string name="message_066" formatted="false">"Logoja e stacionit"</string>
     <string name="message_067" formatted="false">"Zgjidh një logo të personalizuar nga pajisja…"</string>
-    <string name="message_068" formatted="false">"Hiq logo"</string>
+    <string name="message_068" formatted="false">"Hiq logon"</string>
     <string name="message_069" formatted="false">"Logo automatike e bazuar në emrin e stacionit"</string>
     <string name="message_070" formatted="false">"Logoja u hoq"</string>
     <string name="message_071" formatted="false">"Logo automatike e aktivizuar"</string>
     <string name="message_072" formatted="false">"Logoja ndryshoi"</string>
-    <string name="message_073" formatted="false">"Asnjë zgjedhës figurë nuk u gjet në dispozitiv"</string>
-    <string name="message_074" formatted="false">"Hiq këtë stacion nga të preferuarit?"</string>
+    <string name="message_073" formatted="false">"Nuk u gjet asnjë aplikacion për të zgjedhur imazhe në pajisje"</string>
+    <string name="message_074" formatted="false">"Ta heq këtë stacion nga të preferuarat?"</string>
     <string name="message_075" formatted="false">"Fshi"</string>
     <string name="message_076" formatted="false">"Shembull: Radio Nova"</string>
     <string name="message_077" formatted="false">"Ruaj"</string>
@@ -192,12 +192,12 @@
     <string name="message_085" formatted="false">"Duke kërkuar"</string>
     <string name="message_086" formatted="false">"Po luhet"</string>
     <string name="message_087" formatted="false">"Duke kërkuar për stacione…"</string>
-    <string name="message_088" formatted="false">"Tërhiq për të rirendësuar stacionet"</string>
+    <string name="message_088" formatted="false">"Tërhiq për të ndryshuar renditjen e stacioneve"</string>
     <string name="message_089" formatted="false">"Renditja e stacioneve u ruajt"</string>
     <string name="message_090" formatted="false">"Modë parashikimi"</string>
     <string name="message_091" formatted="false">"Të preferuarat"</string>
     <string name="message_092" formatted="false">"Stacionet e preferuara të ruajtura në Radio+"</string>
-    <string name="message_093" formatted="false">"Të gjithë stacionet e gjetur"</string>
+    <string name="message_093" formatted="false">"Të gjitha stacionet e gjetura"</string>
     <string name="message_094" formatted="false">"Luaj radion në sfond"</string>
     <string name="message_095" formatted="false">"Radioja vazhdon të luhet kur aplikimi është në sfond"</string>
     <string name="message_096" formatted="false">"Stacioni i mëparshëm"</string>
@@ -225,14 +225,14 @@
     <string name="message_118" formatted="false">"Ende nuk ka stacione të preferuara"</string>
     <string name="station_logo_library">"Logo të ndërlidhura (%1$d)"</string>
     <string name="station_logo_image_hint">"PNG, JPG, WebP · Shembull: 400 × 240 px"</string>
-    <string name="support_log_saved">"Regjistrimi i mbështetjes është ruajtur. Mund t’i dërgoni file zhvilluesit."</string>
-    <string name="support_log_save_failed">"E pamundur ruajtja e log të mbështetjes"</string>
+    <string name="support_log_saved">"Regjistri i mbështetjes u ruajt. Mund t’ia dërgosh skedarin zhvilluesit."</string>
+    <string name="support_log_save_failed">"Regjistri i mbështetjes nuk u ruajt"</string>
     <string name="support_log_export">"Eksporto regjistrin e mbështetjes"</string>
     <string name="support_log_title">"Regjistri i mbështetjes"</string>
-    <string name="support_log_description">"Dosja përmban versionin, profilin e radios, komandat e rregullimit, gjendjen teknike dhe hollësirat se ku u rrëzua aplikimi. Nuk përmban emra, të dhëna të pozicionit apo log të plotë të Android. Ti vendos ku ta ruash dosjen dhe kujt t’ia dërgosh."</string>
+    <string name="support_log_description">"Skedari përmban versionin, profilin e radios, komandat e sintonizimit, gjendjet teknike dhe të dhëna për pjesën e aplikacionit ku ndodhi defekti. Nuk përmban emra, të dhëna vendndodhjeje ose regjistrin e plotë të Android. Ti zgjedh ku ta ruash skedarin dhe kujt t’ia dërgosh."</string>
     <string name="support_log_picker_unavailable">"Zgjedhësi i dokumenteve nuk është i disponueshëm"</string>
     <string name="reglink_pause_stock">"Përdor kontrollin origjinal të radios për të pezulluar riprodhimin."</string>
     <string name="reglink_pause_unavailable">"Pauza nuk është në dispozicion në këtë test Reglink. Përdor kontrollet origjinale të radios."</string>
-    <string name="reglink_start_stock">"Fillo aplikimin origjinal të radios së pari dhe lëre të ecë në sfond."</string>
+    <string name="reglink_start_stock">"Hap fillimisht aplikacionin origjinal të radios dhe lëre të punojë në sfond."</string>
     <string name="language_automatic">"Automatikisht"</string>
 </resources>

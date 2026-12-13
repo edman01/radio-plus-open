@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="wheel_field_start">Gravar no ecrã do rádio (60 s)</string>
-    <string name="wheel_field_stop">Parar gravação</string>
+    <string name="wheel_field_start">Teste dos botões do volante (60 s)</string>
+    <string name="wheel_field_stop">Parar o teste dos botões</string>
     <string name="wheel_field_help">Com o carro estacionado, prima Seguinte ou Anterior nos favoritos ou na lista de estações. A gravação de 60 segundos fica na memória e um novo teste substitui o anterior. Antes de fechar o Radio+, exporte o registo em Definições → Geral → Resolução de problemas.</string>
     <string name="help_title">Resolução de problemas</string>
     <string name="help_hint">Teste dos botões do volante e informações do rádio.</string>

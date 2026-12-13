@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="wheel_field_start">"Запис на екрані радіо (60 с)"</string>
-    <string name="wheel_field_stop">"Зупинити запис на екрані радіо"</string>
+    <string name="wheel_field_start">"Перевірка кнопок на кермі (60 с)"</string>
+    <string name="wheel_field_stop">"Зупинити перевірку кнопок"</string>
     <string name="wheel_field_help">"Припаркуйте авто. У розділі «Обране» або «Станції» натисніть кнопку переходу до наступної або попередньої станції. Запис за 60 секунд зберігається в пам’яті до наступного тесту. Перед закриттям Radio+ збережіть його в меню «Налаштування → Загальні → Усунення несправностей → Експортувати журнал для підтримки»."</string>
     <string name="help_title">"Усунення несправностей"</string>
     <string name="help_hint">"Перевірка кнопок і відомості про радіо."</string>
