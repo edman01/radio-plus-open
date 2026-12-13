@@ -48,6 +48,21 @@
             </intent-filter>
         </activity>
 
+        <!-- Independent task and process. Never bind a tuner to view a saved report. -->
+        <activity
+            android:name=".SupportReportActivity"
+            android:enabled="${reportEnabled}"
+            android:exported="true"
+            android:label="@string/report_launcher"
+            android:launchMode="singleTask"
+            android:process=":report"
+            android:taskAffinity="${applicationId}.report">
+            <intent-filter android:priority="-1">
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <activity
             android:name=".StationWidgetConfigureActivity"
             android:excludeFromRecents="true"

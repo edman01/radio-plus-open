@@ -73,7 +73,7 @@ final class RadioMetadataReader {
     private final RdsEventCache eventCache = new RdsEventCache();
 
     synchronized Metadata read() {
-        if (!ensureInitialized()) {
+        if (!ensureInitialized() || getRadioInfo == null || frequencyField == null) {
             return null;
         }
         try {
@@ -83,9 +83,9 @@ final class RadioMetadataReader {
             }
             int frequency = frequencyField.getInt(info);
             eventCache.onFrequencyObserved(frequency);
-            String rdsState = stringValue(rdsStateField.get(info));
-            String snapshotStationName = stringValue(stationNameField.get(info));
-            String snapshotRadioText = stringValue(radioTextField.get(info));
+            String rdsState = fieldText(rdsStateField, info);
+            String snapshotStationName = fieldText(stationNameField, info);
+            String snapshotRadioText = fieldText(radioTextField, info);
             String eventStationName = eventCache.stationName(frequency);
             String eventRadioText = eventCache.radioText(frequency);
             return new Metadata(
@@ -94,7 +94,7 @@ final class RadioMetadataReader {
                             ? snapshotStationName
                             : eventStationName,
                     HcnRadioText.displayCandidate(eventRadioText, snapshotRadioText),
-                    stringValue(programTypeField.get(info)),
+                    fieldText(programTypeField, info),
                     rdsEnabled(rdsState) || eventCache.rdsAvailable(frequency)
             );
         } catch (ReflectiveOperationException | RuntimeException error) {
@@ -105,7 +105,7 @@ final class RadioMetadataReader {
     }
 
     synchronized int[] readPresets(int band) {
-        if (!ensureInitialized() || band < 0 || band >= BAND_NAMES.length) {
+        if (!ensureInitialized() || getPreset == null || band < 0 || band >= BAND_NAMES.length) {
             return new int[0];
         }
         try {
@@ -141,16 +141,15 @@ final class RadioMetadataReader {
         }
     }
 
-    synchronized boolean isAvailable() {
-        return ensureInitialized();
+    synchronized boolean canReadPresets() {
+        return ensureInitialized() && getPreset != null;
     }
 
     private synchronized boolean ensureInitialized() {
         if (available) {
-            long now = android.os.SystemClock.elapsedRealtime();
             if (radioEventListener == null
                     && eventListenerClass != null
-                    && now - lastEventListenerAttempt >= INITIALIZATION_RETRY_MS) {
+                    && android.os.SystemClock.elapsedRealtime() - lastEventListenerAttempt >= INITIALIZATION_RETRY_MS) {
                 registerEventListener(eventListenerClass);
             }
             return true;
@@ -163,39 +162,14 @@ final class RadioMetadataReader {
         lastInitializationAttempt = now;
         try {
             Class<?> playerClass = Class.forName("android.radio.RadioPlayer");
-            Class<?> infoClass = Class.forName("android.radio.RadioInfo");
-            bandClass = Class.forName("android.radio.RadioPlayer$BAND");
-
             Method factory = playerClass.getMethod("getRadioPlayer");
-            getRadioInfo = playerClass.getMethod("getRadioInfo");
-            getPreset = playerClass.getMethod("getPreset", bandClass);
-            Class<?> listenerClass = Class.forName(
-                    "android.radio.RadioPlayer$OnEventListener"
-            );
-            eventListenerClass = listenerClass;
-            setOnEventListener = playerClass.getMethod(
-                    "setOnEventListener",
-                    listenerClass
-            );
-            try {
-                setUibandIndexFreq = playerClass.getMethod(
-                        "setUibandIndexFreq",
-                        bandClass,
-                        int.class,
-                        int.class
-                );
-            } catch (NoSuchMethodException ignored) {
-                setUibandIndexFreq = null;
-            }
-            frequencyField = infoClass.getField("mFreq");
-            stationNameField = infoClass.getField("mPSname");
-            radioTextField = infoClass.getField("mRTtype");
-            programTypeField = infoClass.getField("mPTYtype");
-            rdsStateField = infoClass.getField("mRDSstate");
-            radioPlayer = factory.invoke(null);
-            available = radioPlayer != null;
-            if (available) {
-                registerEventListener(listenerClass);
+            Object player = factory.invoke(null);
+            if (player != null) {
+                configurePlayer(player, playerClass, optionalClass("android.radio.RadioInfo"),
+                        optionalClass("android.radio.RadioPlayer$BAND"),
+                        optionalClass("android.radio.RadioPlayer$OnEventListener"));
+                if (eventListenerClass != null) registerEventListener(eventListenerClass);
+                SupportTestLog.event(SupportTestLog.Event.HCN_FEATURES, featureMask(), 0);
                 failureLogged = false;
                 Log.i(TAG, "Junsun RadioPlayer -metatietosilta käytettävissä");
             }
@@ -204,6 +178,55 @@ final class RadioMetadataReader {
             logFailure("Junsun RadioPlayer -rajapintaa ei ole tässä laitteessa", error);
         }
         return available;
+    }
+
+    // Keep presets available on older HCN frameworks even if the ROM omits
+    // part of RadioInfo or has no asynchronous RDS listener.
+    void configurePlayer(Object player, Class<?> type, Class<?> info, Class<?> band, Class<?> events) {
+        radioPlayer = player;
+        bandClass = band;
+        getPreset = band == null || !band.isEnum() ? null : method(type, "getPreset", band);
+        if (getPreset != null && getPreset.getReturnType() != int[].class) getPreset = null;
+        setUibandIndexFreq = band == null || !band.isEnum() ? null
+                : method(type, "setUibandIndexFreq", band, int.class, int.class);
+        getRadioInfo = method(type, "getRadioInfo");
+        frequencyField = field(info, "mFreq");
+        if (frequencyField != null && frequencyField.getType() != int.class) frequencyField = null;
+        stationNameField = field(info, "mPSname");
+        radioTextField = field(info, "mRTtype");
+        programTypeField = field(info, "mPTYtype");
+        rdsStateField = field(info, "mRDSstate");
+        setOnEventListener = events == null || !events.isInterface() || frequencyField == null
+                ? null : method(type, "setOnEventListener", events);
+        eventListenerClass = setOnEventListener == null ? null : events;
+        available = true;
+    }
+
+    int featureMask() {
+        return (getPreset != null ? 1 : 0)
+                | (getRadioInfo != null && frequencyField != null ? 2 : 0)
+                | (stationNameField != null ? 4 : 0) | (radioTextField != null ? 8 : 0)
+                | (radioEventListener != null ? 16 : 0);
+    }
+
+    private static Class<?> optionalClass(String name) {
+        try { return Class.forName(name); }
+        catch (ClassNotFoundException | LinkageError | SecurityException unavailable) { return null; }
+    }
+
+    private static Method method(Class<?> type, String name, Class<?>... arguments) {
+        try { return type.getMethod(name, arguments); }
+        catch (NoSuchMethodException | LinkageError | SecurityException unavailable) { return null; }
+    }
+
+    private static Field field(Class<?> type, String name) {
+        if (type == null) return null;
+        try { return type.getField(name); }
+        catch (NoSuchFieldException | LinkageError | SecurityException unavailable) { return null; }
+    }
+
+    private static String fieldText(Field field, Object info) throws IllegalAccessException {
+        return field == null ? "" : stringValue(field.get(info));
     }
 
     private synchronized void invalidate() {
@@ -217,26 +240,11 @@ final class RadioMetadataReader {
     private void registerEventListener(Class<?> listenerClass) {
         lastEventListenerAttempt = android.os.SystemClock.elapsedRealtime();
         try {
-            radioEventListener = Proxy.newProxyInstance(
-                    listenerClass.getClassLoader(),
-                    new Class<?>[]{listenerClass},
-                    (proxy, method, arguments) -> {
-                        if ("onEvent".equals(method.getName())
-                                && arguments != null
-                                && arguments.length == 2
-                                && arguments[0] instanceof Integer) {
-                            if (arguments[1] instanceof String) {
-                                recordStringEvent(
-                                        (Integer) arguments[0],
-                                        (String) arguments[1]
-                                );
-                            } else if (arguments[1] != null) {
-                                recordRadioInfoEvent(arguments[1]);
-                            }
-                        }
-                        return null;
-                    }
-            );
+            radioEventListener = eventListener(listenerClass);
+            if (radioEventListener == null) {
+                eventListenerClass = null; // Unknown return contract. Keep polling instead.
+                return;
+            }
             setOnEventListener.invoke(radioPlayer, radioEventListener);
             eventListenerFailureLogged = false;
         } catch (ReflectiveOperationException | LinkageError | RuntimeException error) {
@@ -250,6 +258,32 @@ final class RadioMetadataReader {
                 );
             }
         }
+    }
+
+    Object eventListener(Class<?> type) {
+        // A proxy that returns null for hashCode/equals crashes when the ROM
+        // stores or removes listeners in a collection. Do not guess OEM results.
+        for (Method method : type.getMethods()) {
+            if (method.getDeclaringClass() != Object.class
+                    && !java.lang.reflect.Modifier.isStatic(method.getModifiers())
+                    && method.getReturnType().isPrimitive() && method.getReturnType() != void.class)
+                return null;
+        }
+        return Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, (proxy, method, args) -> {
+            if (method.getDeclaringClass() == Object.class) {
+                switch (method.getName()) {
+                    case "hashCode": return System.identityHashCode(proxy);
+                    case "equals": return proxy == args[0];
+                    case "toString": return "Radio+ HCN listener";
+                }
+            }
+            if ("onEvent".equals(method.getName()) && args != null && args.length == 2
+                    && args[0] instanceof Integer) {
+                if (args[1] instanceof String) recordStringEvent((Integer) args[0], (String) args[1]);
+                else if (args[1] != null) recordRadioInfoEvent(args[1]);
+            }
+            return null;
+        });
     }
 
     private synchronized void recordStringEvent(int event, String value) {
@@ -275,18 +309,15 @@ final class RadioMetadataReader {
     }
 
     private synchronized void recordRadioInfoEvent(Object info) {
-        if (frequencyField == null
-                || stationNameField == null
-                || radioTextField == null
-                || rdsStateField == null) {
+        if (frequencyField == null) {
             return;
         }
         try {
             eventCache.recordSnapshot(
                     frequencyField.getInt(info),
-                    stringValue(stationNameField.get(info)),
-                    stringValue(radioTextField.get(info)),
-                    stringValue(rdsStateField.get(info))
+                    fieldText(stationNameField, info),
+                    fieldText(radioTextField, info),
+                    fieldText(rdsStateField, info)
             );
         } catch (ReflectiveOperationException | RuntimeException error) {
             if (!eventListenerFailureLogged) {

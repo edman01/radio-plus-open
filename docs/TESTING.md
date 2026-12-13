@@ -4,6 +4,32 @@ For results on real head units, see [tested firmware and owner reports](COMPATIB
 
 ## Known issues
 
+### Radio+ closes on startup or audio cuts out
+
+Park before testing. Keep the app installed and leave its data intact until
+you have saved the log. In Community Betas 8 and 9 open **Settings → General →
+Troubleshooting → Export support log**. In Beta 6 use **General → About app**.
+
+The following changes are in the source after Beta 9, in builds with support
+logging enabled.
+
+1. If Radio+ closes too quickly, open **Radio+ report** in the app list.
+   It belongs to the same installation and reads the saved log without starting
+   the tuner. After an uncaught Java exception, launching Radio+ again also
+   offers this screen once. Some car launchers hide secondary icons.
+2. Select **Export support log**, choose a destination and review the text
+   file before sharing it. If the device has no document picker, select and
+   copy the relevant lines from the preview. No ADB connection is required.
+3. For an audio interruption, say what you heard, roughly when it happened
+   and whether you changed stations or opened another app. If available, ADB
+   can also show the buffered audio events with
+   `adb logcat -d -v time -s RadioPlusAudio:I`.
+
+The audio events describe changes in source, reported mute state and tuner
+connection during playback. The regular check runs about every 1.5 seconds.
+Short gaps can go undetected. A change in the reported state cannot establish
+what came through the speakers. The log records no sound.
+
 ### Google Play Protect blocks the APK during installation
 
 If Play Protect offers to scan Radio+, let the scan finish. [Google recommends

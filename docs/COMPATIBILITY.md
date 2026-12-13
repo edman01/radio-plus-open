@@ -89,6 +89,13 @@ It uses the legacy 25-method HCN profile; see the [owner's test results](#owner-
 Other versions may not be recognized. A matching model or package name alone
 does not guarantee compatibility.
 
+The [AJ002-OB / XTDA72C report](https://github.com/edman01/radio-plus-open/issues/5#issuecomment-7422124414)
+mentions MT8163 and AJ `2023.12.18.16_3_2224`. Its radio APK and operation
+remain unconfirmed. On verified HCN radios the code after Beta 9 can read
+presets independently of optional RDS fields and event callbacks.
+An [exported support log](TESTING.md#radio-closes-on-startup-or-audio-cuts-out)
+can help identify the installed HCN APK without sharing the APK itself.
+
 Automatic scanning and LOCAL/DX controls are not yet available on the AC8259,
 825X and 8667Q versions. Manual tuning and Radio+'s own favorites are implemented;
 audio playback, pause/resume and physical steering buttons still need device testing.

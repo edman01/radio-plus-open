@@ -415,6 +415,9 @@ final class RadioServiceClient {
             ReglinkRadioApi api = (ReglinkRadioApi) remote;
             if (start) api.startScan(current); else api.stopScan(current);
         } else {
+            if (RadioApiFactory.usesHcnFramework(remote)) {
+                SupportTestLog.event(start ? SupportTestLog.Event.SCAN_REQUEST : SupportTestLog.Event.HCN_SCAN_STOP);
+            }
             remote.onASEvent();
         }
     }
@@ -545,6 +548,7 @@ final class RadioServiceClient {
                 if (mayTune.getAsBoolean()) remote.requestPlayAudio();
                 return;
             }
+            SupportTestLog.event(SupportTestLog.Event.TUNE_REQUEST, targetBand, frequency);
             int currentBand = remote.getCurrentBand();
             int normalizedTarget = normalizeBand(targetBand);
             int guard = 0;
@@ -627,7 +631,8 @@ final class RadioServiceClient {
                 }
                 int[] raw = metadataReader.readPresets(band);
                 int[] sanitized = sanitizePresets(band, raw);
-                boolean available = metadataReader.isAvailable();
+                SupportTestLog.event(SupportTestLog.Event.SCAN_RESULTS, band, sanitized.length);
+                boolean available = metadataReader.canReadPresets();
                 mainHandler.post(() -> {
                     if (isCurrentPoll(current, generation)) {
                         callback.onResult(band, sanitized, available, Collections.emptyMap());

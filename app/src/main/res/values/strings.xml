@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Radio+</string>
+    <string name="report_launcher" translatable="false">Radio+ report</string>
     <string name="stations_empty">No stations found yet.\nStart an automatic scan from the Tuning menu.</string>
     <string name="favorites_empty">No favorites yet.\nHold a station in the station list and choose Add to favorites.</string>
     <string name="content_edit">Rename station</string>

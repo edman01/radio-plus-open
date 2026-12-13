@@ -7,6 +7,38 @@ import static org.junit.Assert.*;
 
 public final class SupportTestLogTest {
     @Rule public TemporaryFolder temporary = new TemporaryFolder();
+    @Test public void reportProcessCanReadPreviousCrashWithoutStartingOrConsumingRadioData() {
+        java.io.File directory = temporary.getRoot();
+        SupportTestLog log = new SupportTestLog(directory);
+        assertFalse(SupportTestLog.acknowledgeCrash(directory));
+        log.append(SupportTestLog.Event.SCAN_REQUEST, 0, 0);
+        Throwable cause = new IllegalStateException("private content");
+        cause.setStackTrace(new StackTraceElement[]{
+                new StackTraceElement("fi.radioplus.app.RadioServiceClient", "poll", "filename", 85)});
+        log.crash(new RuntimeException("private wrapper", cause));
+        String before = log.read();
+        String report = SupportTestLog.savedSnapshot(directory);
+        assertTrue(report.contains("SCAN_REQUEST"));
+        assertTrue(report.contains("APP_CRASH cause=IllegalStateException"));
+        assertTrue(report.contains("RadioServiceClient.poll:85"));
+        assertFalse(report.contains("private content"));
+        assertFalse(report.contains("private wrapper"));
+        assertTrue(SupportTestLog.acknowledgeCrash(directory));
+        assertFalse(SupportTestLog.acknowledgeCrash(directory));
+        assertEquals(before, log.read());
+        assertEquals(report, SupportTestLog.savedSnapshot(directory));
+    }
+
+    @Test public void onlyFixedOemPackageNamesAndApkHashesAreLogged() {
+        String hash = RadioBackendProfile.MT8163_APK_SHA256;
+        assertTrue(SupportTestLog.acceptsFingerprint("com.hcn.autoradio", hash));
+        assertTrue(SupportTestLog.acceptsFingerprint("com.reglink.services", hash));
+        assertFalse(SupportTestLog.acceptsFingerprint("com.hcn.autoradio", "AJ002-OB"));
+        assertFalse(SupportTestLog.acceptsFingerprint("com.hcn.autoradio", hash + "\nextra"));
+        assertFalse(SupportTestLog.acceptsFingerprint("unrelated.package", hash));
+        assertFalse(SupportTestLog.acceptsFingerprint(null, null));
+    }
+
     @Test public void logSurvivesReopeningAndPreservesTechnicalNumbers() {
         SupportTestLog log = new SupportTestLog(temporary.getRoot());
         log.append(SupportTestLog.Event.TUNE_REQUEST, 0, 101700);

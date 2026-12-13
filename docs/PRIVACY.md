@@ -1,8 +1,9 @@
 # Privacy
 
-## Opt-in Reglink device-test log
+## Local support log
 
-Community Beta 9 uses the Reglink device-test configuration. It keeps a bounded technical log in
+Default source builds disable the support log. Community Beta 9 uses the
+Reglink device-test configuration, which keeps a bounded technical log in
 app-private storage (two files, about 128 KiB total). It records the app version,
 inspected radio-APK fingerprints, runtime tuner/source states, numeric tuning
 commands, results and error categories. App crash records omit exception messages
@@ -11,14 +12,24 @@ proof of a diagnosis or audible reception.
 
 No device identifiers, location, contact details, station names, typed text,
 logos, document URIs or full Android logcat are collected by this logger. It does
-not transmit anything. Export requires **Export support log** (under **General → About app**
-in Beta 6, or **General → Troubleshooting** in Beta 9), an
-explanation/confirmation and a save location chosen through Android's document
-picker. You decide whether and where to send that exported text file. Uninstalling
-or clearing app data removes the private log; separately exported copies remain
-where you saved them. This logging is disabled in normal builds.
+not transmit anything. To save a copy, choose **Export support log** under
+**General → About app** in Beta 6 or **General → Troubleshooting** in Beta 9,
+confirm and select a location in Android's document picker. You decide whether
+and where to send the file. Uninstalling or clearing app data removes the private
+log. Exported copies remain where you saved them.
 
-Community Beta 9 includes this local logger. Default source builds disable it.
+In source versions after Beta 9 with logging enabled, **Radio+ report** reads
+the same saved log in a separate process within Radio+. A private marker allows
+the next launch to offer the report after a Java crash. On Android 11 and later,
+the report can include Android’s last exit category for the main Radio+ process.
+The app does not read the system crash dump.
+
+The support log can include the SHA-256 fingerprint of the installed HCN radio
+APK, which features its radio framework exposes, and actions such as starting
+a scan or importing a logo. Changes in audio source category, mute state and
+radio service connection also appear under `RadioPlusAudio` in Android Logcat.
+These events include no source app names or recorded audio. Nothing is sent
+automatically. See [how to share a report](TESTING.md#radio-closes-on-startup-or-audio-cuts-out).
 
 ## Local data
 

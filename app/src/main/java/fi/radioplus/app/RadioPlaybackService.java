@@ -115,6 +115,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
     // service without asking the radio to play. Never acquire the vendor's
     // global audio focus until an explicit app, widget or media-key command.
     private volatile boolean playbackRequested;
+    private final AudioRouteTrace audioTrace = new AudioRouteTrace(SupportTestLog::audio);
     // Invalidate queued/delayed work on pause/resume, not on each consecutive
     // Next press: every press in one playback epoch must advance one station.
     private volatile long playbackEpoch;
@@ -203,6 +204,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             return;
         }
         Log.w(TAG, "Stock radio bind timed out; rebuilding the binding");
+        audioTrace.connection(SystemClock.elapsedRealtime(), false);
         releaseBinding();
         scheduleRebind();
     };
@@ -257,8 +259,10 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     return;
                 }
                 radio = api;
-                if (detection.profile == RadioBackendProfile.HCN_CURRENT_31) {
-                    // This firmware constructs a Handler inside SourceInfo.getInstance().
+                audioTrace.connection(SystemClock.elapsedRealtime(), true);
+                if (detection.profile == RadioBackendProfile.HCN_CURRENT_31
+                        || detection.profile == RadioBackendProfile.HCN_LEGACY_25) {
+                    // HCN firmware can construct a Handler inside SourceInfo.getInstance().
                     // Resolve it on the main looper before the first tuner-executor read.
                     playbackHealthReader.initializeSource();
                 }
@@ -585,6 +589,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
     @Override
     public void onDestroy() {
         stopping = true;
+        audioTrace.playback(false);
         pendingNwdPause = null;
         stopAfterNwdPause = false;
         playbackEpoch++;
@@ -782,6 +787,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             return;
         }
         Log.w(TAG, "Stock radio connection lost: " + reason);
+        audioTrace.connection(SystemClock.elapsedRealtime(), false);
         if (radio instanceof NwdRadioApi || radio instanceof SpdRadioApi || radio instanceof ReglinkRadioApi
                 || (boundDetection != null && (boundDetection.profile.isNwd() || boundDetection.profile.isSpd()
                     || boundDetection.profile.isReglink()))) {
@@ -1577,6 +1583,17 @@ public final class RadioPlaybackService extends MediaBrowserService {
     private RadioPlaybackHealthReader.Snapshot readPlaybackHealth() {
         IRadioServiceAPI current = radio;
         if (current == null) return new RadioPlaybackHealthReader.Snapshot(false, "", false, false);
+        long revision = playbackRequestRevision;
+        RadioPlaybackHealthReader.Snapshot snapshot = readPlaybackHealth(current);
+        if (BuildConfig.REGLINK_STOCK_ASSISTED && snapshot != null && !stopping && playbackRequested
+                && current == radio && revision == playbackRequestRevision) {
+            audioTrace.observe(SystemClock.elapsedRealtime(), snapshot.sourceKnown,
+                    isRadioOrOwnSource(snapshot), snapshot.muteKnown, snapshot.muted);
+        }
+        return snapshot;
+    }
+
+    private RadioPlaybackHealthReader.Snapshot readPlaybackHealth(IRadioServiceAPI current) {
         if (current instanceof ReglinkRadioApi) return ((ReglinkRadioApi) current).readHealth();
         if (current instanceof NwdRadioApi) return ((NwdRadioApi) current).readHealth();
         if (current instanceof SpdRadioApi) {
@@ -2916,6 +2933,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
         }
         if (playbackRequested != requested) playbackEpoch++;
         playbackRequested = requested;
+        audioTrace.playback(requested);
         playbackOwnership.reset(SystemClock.elapsedRealtime());
         if (!requested) {
             hcnWheelHistory = new HcnWheelHistory();

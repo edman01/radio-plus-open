@@ -291,7 +291,8 @@ final class RadioApiFactory {
                 }
             }
             RadioBackendProfile profile = RadioBackendProfile.forApkSha256(contractHash);
-            if (profile == RadioBackendProfile.UNKNOWN && "com.reglink.services".equals(stockPackage)) {
+            if (profile == RadioBackendProfile.UNKNOWN && ("com.reglink.services".equals(stockPackage)
+                    || RadioBackendContract.PACKAGE_NAME.equals(stockPackage))) {
                 SupportTestLog.problem(SupportTestLog.Problem.STOCK_APK_UNKNOWN);
             }
             if (!stockPackage.equals(profile.stockPackage())) profile = RadioBackendProfile.UNKNOWN;

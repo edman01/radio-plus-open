@@ -35,6 +35,7 @@ android {
     }
     defaultConfig {
         applicationId "fi.radioplus.app"
+        manifestPlaceholders = [reportEnabled: reglinkTestEnabled.toString()]
         minSdk 27
         targetSdk 33
         versionCode (afTest ? 128 : experimentalTestBuild6 ? 106 : reglinkTestEnabled ? 104 : 103)

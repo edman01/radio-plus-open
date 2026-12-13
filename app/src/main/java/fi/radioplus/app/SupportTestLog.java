@@ -17,7 +17,7 @@ final class SupportTestLog {
         SCAN_REQUEST, SCAN_RESULTS, COMMAND_REJECTED, ENDPOINT_ERROR, OWNER_STABLE, ROUTE, MIX_FLAGS, ROUTE_ACTION,
         BAND_RECALL, TUNE_READBACK, LAUNCHER_PRESET, SESSION_ARROW, WHEEL_LISTENER, WHEEL_OBSERVED, WHEEL_ARROW,
         HCN_RF_CHANGE, HCN_LIST_STEP, HCN_WHEEL_RESULT, RDS_SCAN_CACHE, HCN_ROUTE_REPAIR, HCN_REPAIR_CHECK, HCN_REPAIR_CANCEL, HCN_REPAIR_TAIL, HCN_BUSY_TILE_CLAIM, HCN_FM_KEY_TRACK,
-        HCN_UI_TILE, HCN_LIST_SLOTS }
+        HCN_UI_TILE, HCN_LIST_SLOTS, HCN_FEATURES, HCN_SCAN_STOP, LOGO_IMPORT, STATION_RENAME, STATION_SELECT }
     enum Problem {
         STOCK_APK_UNKNOWN("The installed stock APK is not recognized. Send the stock radio/services APKs from this same firmware; do not replace them."),
         STOCK_COMBINATION("The three Reglink APKs do not match an inspected set. Send all three installed APKs from the same unit."),
@@ -43,6 +43,7 @@ final class SupportTestLog {
     private final File current;
     private final File previous;
     private final long started = System.nanoTime();
+    private volatile Event lastEvent;
 
     SupportTestLog(File directory) {
         current = new File(directory, "radio-support-test.log");
@@ -66,7 +67,18 @@ final class SupportTestLog {
     static void event(Event event) { event(event, 0, 0); }
     static void event(Event event, int a, int b) {
         SupportTestLog log = instance;
-        if (log != null) WRITER.execute(() -> log.append(event, a, b));
+        if (log == null) return;
+        // A crash can stop the VM before the writer has drained its queue.
+        log.lastEvent = event;
+        WRITER.execute(() -> log.append(event, a, b));
+    }
+
+    static void audio(String change) {
+        SupportTestLog log = instance;
+        if (log == null) return;
+        String line = "+" + (System.nanoTime() - log.started) / 1_000_000L + "ms AUDIO " + change;
+        android.util.Log.i("RadioPlusAudio", line);
+        WRITER.execute(() -> log.writeTechnical(line));
     }
 
     static void problem(Problem problem) {
@@ -92,10 +104,15 @@ final class SupportTestLog {
         return "ERROR " + event.name() + " type=" + type + " at=" + location;
     }
 
+    static boolean acceptsFingerprint(String packageName, String sha256) {
+        return (RadioBackendContract.PACKAGE_NAME.equals(packageName)
+                || "com.reglink.services".equals(packageName) || "com.reglink.apps.radio".equals(packageName)
+                || "com.reglink.apps.mtkradio".equals(packageName) || ReglinkRdsNames.PACKAGE.equals(packageName))
+                && sha256 != null && sha256.matches("[a-fA-F0-9]{64}");
+    }
+
     static void apk(String packageName, String sha256) {
-        if (!"com.reglink.services".equals(packageName) && !"com.reglink.apps.radio".equals(packageName)
-                && !"com.reglink.apps.mtkradio".equals(packageName) && !ReglinkRdsNames.PACKAGE.equals(packageName)) return;
-        if (sha256 == null || !sha256.matches("[a-fA-F0-9]{64}")) return;
+        if (!acceptsFingerprint(packageName, sha256)) return;
         SupportTestLog log = instance;
         if (log != null) WRITER.execute(() -> log.writeApk(packageName, sha256));
     }
@@ -107,9 +124,29 @@ final class SupportTestLog {
         return header() + interpretation(body) + body + WheelFieldTrace.INSTANCE.report();
     }
 
+    // The report process is a reader only. Avoid a START entry, a second writer,
+    // or initializing the radio just to find out why its process exited.
+    static String savedSnapshot(File directory) {
+        String body = new SupportTestLog(directory).read();
+        return header() + interpretation(body) + body;
+    }
+
+    private static File crashMarker(File directory) {
+        return new File(directory, "radio-crash.pending");
+    }
+
+    static boolean acknowledgeCrash(File directory) {
+        try {
+            return crashMarker(directory).delete();
+        } catch (SecurityException ignored) {
+            return false;
+        }
+    }
+
     static String interpretation(String body) {
         StringBuilder result = new StringBuilder("Suggested next checks (not an automatic diagnosis):\n");
-        boolean found = false;
+        boolean found = body.contains("APP_CRASH cause=");
+        if (found) result.append("- A Java exception was recorded. See the latest APP_CRASH and its preceding events.\n");
         for (Problem problem : Problem.values()) {
             if (body.contains("PROBLEM " + problem.name() + "\n")) {
                 found = true; result.append("- ").append(problem.name()).append(": ").append(problem.nextCheck).append('\n');
@@ -141,10 +178,14 @@ final class SupportTestLog {
         for (RadioBackendProfile profile : RadioBackendProfile.values()) {
             profiles.append(profile.ordinal()).append('=').append(profile.name()).append(' ');
         }
-        return "Radio+ device-test support log\nVersion: " + BuildConfig.VERSION_NAME
+        return "Radio+ support log\nVersion: " + BuildConfig.VERSION_NAME
                 + " code=" + BuildConfig.VERSION_CODE + "\n"
                 + "No device identifiers, names, location, user text, logos, URIs or Android logcat.\n"
                 + "TUNE_REQUEST/CONFIRMED: a=band, b=kHz. SOURCE: a=accepted stock route, b=global mute.\n"
+                + "HCN_FEATURES: a bit mask 1=presets, 2=frequency, 4=station name, 8=RadioText, 16=listener. "
+                + "SCAN_RESULTS: a=band, b=count. STATION_SELECT: a=band, b=kHz.\n"
+                + "AUDIO: observed source, mute and service changes while playback was requested. "
+                + "Sample gaps measure time between observations, not audible dropout duration.\n"
                 + "BAND_RECALL: target band/kHz (0 = recall only). TUNE_READBACK: last observed band/kHz after timeout. "
                 + "RDS_SCAN_CACHE: a=0 absent/unverified, 1 verified but unavailable, 2 connected; b=matched station names. "
                 + "LAUNCHER_PRESET: Android key code (87 next, 88 previous).\n"
@@ -178,14 +219,23 @@ final class SupportTestLog {
     private synchronized void writeApk(String packageName, String hash) { write("APK " + packageName + " sha256=" + hash); }
 
     synchronized void crash(Throwable failure) {
+        try {
+            crashMarker(current.getParentFile()).createNewFile();
+        } catch (IOException | SecurityException ignored) { /* Still try to save the trace. */ }
         // Never record exception messages, intents, thread names or arbitrary
         // arguments: those can contain paths, station names and personal data.
+        Event last = lastEvent;
+        write("APP_CRASH elapsedMs=" + (System.nanoTime() - started) / 1_000_000L
+                + " versionCode=" + BuildConfig.VERSION_CODE
+                + (last == null ? "" : " lastEvent=" + last.name()));
         Throwable cause = failure;
         for (int depth = 0; cause != null && depth < 3; depth++, cause = cause.getCause()) {
             write("APP_CRASH cause=" + cause.getClass().getSimpleName().replaceAll("[^A-Za-z0-9_$]", ""));
             int retained = 0;
             for (StackTraceElement frame : cause.getStackTrace()) {
-                if (frame.getClassName().startsWith("fi.radioplus.app.") && retained++ < 10) {
+                if (retained >= 10) break;
+                if (frame.getClassName().startsWith("fi.radioplus.app.")) {
+                    retained++;
                     String method = (frame.getClassName() + "." + frame.getMethodName()).replaceAll("[^A-Za-z0-9_.$]", "");
                     write("  " + method.substring(0, Math.min(method.length(), 140)) + ":" + frame.getLineNumber());
                 }

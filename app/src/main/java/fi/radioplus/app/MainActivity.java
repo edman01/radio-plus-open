@@ -215,13 +215,27 @@ public final class MainActivity extends Activity implements
 
     @Override
     protected void attachBaseContext(Context newBase) {
+        SupportTestLog.init(newBase);
         super.attachBaseContext(AppLanguage.wrap(DisplayPreferences.withTextSize(newBase)));
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        SupportTestLog.init(this);
+        // Some car launchers hide secondary activities. Offer the saved report
+        // once before connecting to the tuner again after an uncaught crash.
+        if (BuildConfig.REGLINK_STOCK_ASSISTED && savedInstanceState == null
+                && Intent.ACTION_MAIN.equals(getIntent().getAction())
+                && SupportTestLog.acknowledgeCrash(getFilesDir())) {
+            try {
+                startActivity(new Intent(this, SupportReportActivity.class)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                finish();
+                return;
+            } catch (ActivityNotFoundException | SecurityException ignored) {
+                // A restricted launcher must not lock the user out of the radio.
+            }
+        }
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         configureSystemBars();
         setContentView(R.layout.activity_main);
@@ -386,17 +400,10 @@ public final class MainActivity extends Activity implements
             if (resultCode == RESULT_OK && data != null && data.getData() != null) {
                 Uri destination = data.getData();
                 logoExecutor.execute(() -> {
-                    boolean saved = false;
-                    try (java.io.OutputStream output = getContentResolver().openOutputStream(destination, "wt")) {
-                        if (output != null) {
-                            output.write(SupportTestLog.exportSnapshot().getBytes(java.nio.charset.StandardCharsets.UTF_8));
-                            saved = true;
-                        }
-                    } catch (java.io.IOException | RuntimeException ignored) { }
-                    final boolean success = saved;
-                    mainHandler.post(() -> { if (!destroyed) toast(success
-                            ? tr("Vianmääritysloki tallennettu. Voit lähettää tiedoston kehittäjälle.", "Support log saved. You can send the file to the developer.")
-                            : tr("Lokin tallennus epäonnistui", "Could not save the support log")); });
+                    boolean success = SupportLogExport.save(getContentResolver(), destination,
+                            SupportTestLog.exportSnapshot() + "\n" + SupportLogExport.lastExit(this));
+                    mainHandler.post(() -> { if (!destroyed) toast(getString(success
+                            ? R.string.support_log_saved : R.string.support_log_save_failed)); });
                 });
             }
             return;
@@ -418,6 +425,7 @@ public final class MainActivity extends Activity implements
         }
         logoExecutor.execute(() -> {
             try {
+                SupportTestLog.event(SupportTestLog.Event.LOGO_IMPORT);
                 String token = FavoriteLogoStore.importLogo(this, station, logoUri);
                 mainHandler.post(() -> {
                     if (destroyed) {
@@ -940,18 +948,12 @@ public final class MainActivity extends Activity implements
 
     private void exportSupportLog() {
         showCarDialog(new AlertDialog.Builder(this)
-                .setTitle(tr("Vianmääritysloki", "Support log"))
-                .setMessage(tr("Tiedostossa on sovelluksen versio, radioprofiili, virityskomennot, tekniset tilatiedot ja tiedot siitä, missä kohdassa koodia sovellus kaatui. Se ei sisällä nimiä, sijaintitietoja eikä koko Android-lokia. Valitset itse, minne tallennat tiedoston ja kenelle lähetät sen.",
-                        "The file includes the app version, radio profile, tuning commands, technical status and where in the code a crash occurred. It excludes names, location data and the full Android log. You choose where to save the file and who to send it to."))
+                .setTitle(R.string.support_log_title)
+                .setMessage(R.string.support_log_description)
                 .setNegativeButton(tr("Peruuta", "Cancel"), null)
                 .setPositiveButton(tr("Tallenna", "Save"), (ignored, which) -> {
-                    try {
-                        startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
-                                .addCategory(Intent.CATEGORY_OPENABLE).setType("text/plain")
-                                .putExtra(Intent.EXTRA_TITLE, "RadioPlus-" + BuildConfig.VERSION_NAME + "-support.txt"), REQUEST_SUPPORT_LOG);
-                    } catch (ActivityNotFoundException | SecurityException failure) {
-                        toast(tr("Tiedoston tallennusvalikko ei ole käytettävissä", "Document picker is unavailable"));
-                    }
+                    if (!SupportLogExport.chooseFile(this, REQUEST_SUPPORT_LOG))
+                        toast(getString(R.string.support_log_picker_unavailable));
                 }));
     }
 
@@ -2484,6 +2486,7 @@ public final class MainActivity extends Activity implements
             ));
             return;
         }
+        SupportTestLog.event(SupportTestLog.Event.STATION_SELECT, station.band, station.frequency);
         StationNameResolutionPolicy.userSelectedPlayback();
         if (stationNameResolutionActive) stopStationNameResolutionByUser();
         manualTuneKey = "";
@@ -2550,6 +2553,7 @@ public final class MainActivity extends Activity implements
                 ? tr("Nimeä ", "Name ") + station.frequencyLabel()
                 : tr("Nimeä asema uudelleen", "Rename station");
         showNameDialog(title, initial, name -> {
+            SupportTestLog.event(SupportTestLog.Event.STATION_RENAME);
             saveStationMetadata(station.withName(name));
             refreshFavorites();
             if (currentState != null
