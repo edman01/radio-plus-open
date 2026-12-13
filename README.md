@@ -4,8 +4,6 @@ I wasn’t quite happy with the stock radio app on my Junsun V7, so I built my o
 
 ![Radio+ Favorites showing six stations with HitMix selected and the current song below the station name.](docs/images/radio-plus-hitmix-cover-en.png)
 
-*For copyright reasons, the APK doesn’t include station logos, but you can [import your own](docs/LOGOS.md).*
-
 [Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 9](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta9)
 
 ## Features
@@ -27,7 +25,8 @@ I wasn’t quite happy with the stock radio app on my Junsun V7, so I built my o
 
 ### Appearance and language
 
-- [Import station logos](docs/LOGOS.md) from the head unit or a USB drive.
+- Use custom station logos from your head unit or a USB drive.<br>
+  *For copyright reasons, the APK doesn’t include station logos, but you can [import your own](docs/LOGOS.md).*
 - Use full screen and adjust text size from 90% to 110%.
 - Choose from [40 languages](docs/LOCALIZATION.md) or follow Android’s language setting.
 
