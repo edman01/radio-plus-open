@@ -13,6 +13,8 @@
     <string name="settings_frequency">Frekansı göster</string>
     <string name="settings_playing_frame">Etkin istasyon çerçevesi</string>
     <string name="settings_metadata_color">Frekans ve RDS</string>
+    <string name="sample_rds">RDS radyo metni</string>
+    <string name="sample_playing_station">Geçerli istasyon</string>
     <string name="color_custom">Özel renk</string>
     <string name="color_brightness">Parlaklık</string>
     <string name="arrow_plain">Çerçevesiz</string>

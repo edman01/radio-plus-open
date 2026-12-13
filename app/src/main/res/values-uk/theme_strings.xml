@@ -13,6 +13,8 @@
     <string name="settings_frequency">Показувати частоту</string>
     <string name="settings_playing_frame">Рамка активної станції</string>
     <string name="settings_metadata_color">Частота й RDS</string>
+    <string name="sample_rds">Радіотекст RDS</string>
+    <string name="sample_playing_station">Поточна станція</string>
     <string name="color_custom">Власний колір</string>
     <string name="color_brightness">Яскравість</string>
     <string name="arrow_plain">Без рамки</string>

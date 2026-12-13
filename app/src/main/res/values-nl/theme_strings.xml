@@ -13,6 +13,8 @@
     <string name="settings_frequency">Frequentie tonen</string>
     <string name="settings_playing_frame">Rand van actieve zender</string>
     <string name="settings_metadata_color">Frequentie en RDS</string>
+    <string name="sample_rds">RDS-radiotekst</string>
+    <string name="sample_playing_station">Huidige zender</string>
     <string name="color_custom">Eigen kleur</string>
     <string name="color_brightness">Helderheid</string>
     <string name="arrow_plain">Zonder rand</string>

@@ -29,5 +29,6 @@
     <item type="id" name="arrow_options" />
     <item type="id" name="classic_dial" />
     <item type="id" name="palette_dial" />
+    <string name="sample_frequency" translatable="false">%1$s\u2002%2$s</string>
     <item type="id" name="settings_menu_accent" />
 </resources>

@@ -13,6 +13,8 @@
     <string name="settings_frequency">Afficher la fréquence</string>
     <string name="settings_playing_frame">Cadre de la station en cours</string>
     <string name="settings_metadata_color">Fréquence et RDS</string>
+    <string name="sample_rds">Texte radio RDS</string>
+    <string name="sample_playing_station">Station en écoute</string>
     <string name="color_custom">Couleur personnalisée</string>
     <string name="color_brightness">Luminosité</string>
     <string name="arrow_plain">Sans cadre</string>

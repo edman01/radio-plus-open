@@ -13,6 +13,8 @@
     <string name="settings_frequency">Показвай честотата</string>
     <string name="settings_playing_frame">Рамка на текущата станция</string>
     <string name="settings_metadata_color">Честота и RDS</string>
+    <string name="sample_rds">RDS радиотекст</string>
+    <string name="sample_playing_station">Текуща станция</string>
     <string name="color_custom">Цвят по избор</string>
     <string name="color_brightness">Яркост</string>
     <string name="arrow_plain">Без рамка</string>

@@ -13,6 +13,8 @@
     <string name="settings_frequency">Εμφάνιση συχνότητας</string>
     <string name="settings_playing_frame">Περίγραμμα ενεργού σταθμού</string>
     <string name="settings_metadata_color">Συχνότητα και RDS</string>
+    <string name="sample_rds">Ραδιοκείμενο RDS</string>
+    <string name="sample_playing_station">Τρέχων σταθμός</string>
     <string name="color_custom">Προσαρμοσμένο χρώμα</string>
     <string name="color_brightness">Φωτεινότητα</string>
     <string name="arrow_plain">Χωρίς πλαίσιο</string>

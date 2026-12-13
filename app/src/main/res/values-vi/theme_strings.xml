@@ -13,6 +13,8 @@
     <string name="settings_frequency">Hiện tần số</string>
     <string name="settings_playing_frame">Viền đài đang phát</string>
     <string name="settings_metadata_color">Tần số và RDS</string>
+    <string name="sample_rds">Văn bản RDS</string>
+    <string name="sample_playing_station">Đài đang phát</string>
     <string name="color_custom">Màu tùy chỉnh</string>
     <string name="color_brightness">Độ sáng</string>
     <string name="arrow_plain">Không viền</string>

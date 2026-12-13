@@ -3699,7 +3699,7 @@ public final class MainActivity extends Activity implements
             GradientDrawable dotBackground = new GradientDrawable();
             dotBackground.setShape(GradientDrawable.OVAL);
             if (panel != null) {
-                dotBackground.setColor(selected ? CarouselPanel.ICE : 0x806784a4);
+                dotBackground.setColor(selected ? palette.accent : 0x806784a4);
             } else if (selected) {
                 dotBackground.setColor(Color.TRANSPARENT);
                 dotBackground.setStroke(dp(2), RadioPalette.readable(palette.highlight == 0 ? palette.secondary : palette.highlight, palette.paper));

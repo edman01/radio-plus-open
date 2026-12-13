@@ -13,6 +13,8 @@
     <string name="settings_frequency">Vis frekvens</string>
     <string name="settings_playing_frame">Ramme om aktiv station</string>
     <string name="settings_metadata_color">Frekvens og RDS</string>
+    <string name="sample_rds">RDS-radiotekst</string>
+    <string name="sample_playing_station">Aktuel station</string>
     <string name="color_custom">Egen farve</string>
     <string name="color_brightness">Lysstyrke</string>
     <string name="arrow_plain">Uden ramme</string>

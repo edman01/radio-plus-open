@@ -13,6 +13,8 @@
     <string name="settings_frequency">Afișează frecvența</string>
     <string name="settings_playing_frame">Conturul postului activ</string>
     <string name="settings_metadata_color">Frecvență și RDS</string>
+    <string name="sample_rds">Text radio RDS</string>
+    <string name="sample_playing_station">Postul curent</string>
     <string name="color_custom">Culoare proprie</string>
     <string name="color_brightness">Luminozitate</string>
     <string name="arrow_plain">Fără chenar</string>

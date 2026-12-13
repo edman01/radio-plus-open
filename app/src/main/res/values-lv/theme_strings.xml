@@ -13,6 +13,8 @@
     <string name="settings_frequency">Rādīt frekvenci</string>
     <string name="settings_playing_frame">Aktīvās stacijas rāmis</string>
     <string name="settings_metadata_color">Frekvence un RDS</string>
+    <string name="sample_rds">RDS radio teksts</string>
+    <string name="sample_playing_station">Pašreizējā stacija</string>
     <string name="color_custom">Pielāgota krāsa</string>
     <string name="color_brightness">Spilgtums</string>
     <string name="arrow_plain">Bez rāmja</string>

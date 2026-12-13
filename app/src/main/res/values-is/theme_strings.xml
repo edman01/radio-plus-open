@@ -13,6 +13,8 @@
     <string name="settings_frequency">Sýna tíðni</string>
     <string name="settings_playing_frame">Rammi virkrar stöðvar</string>
     <string name="settings_metadata_color">Tíðni og RDS</string>
+    <string name="sample_rds">RDS-útvarpstexti</string>
+    <string name="sample_playing_station">Núverandi stöð</string>
     <string name="color_custom">Sérsniðinn litur</string>
     <string name="color_brightness">Birtustig</string>
     <string name="arrow_plain">Án ramma</string>

@@ -13,6 +13,8 @@
     <string name="settings_frequency">Zobraziť frekvenciu</string>
     <string name="settings_playing_frame">Rámček aktívnej stanice</string>
     <string name="settings_metadata_color">Frekvencia a RDS</string>
+    <string name="sample_rds">Rádiotext RDS</string>
+    <string name="sample_playing_station">Aktuálna stanica</string>
     <string name="color_custom">Vlastná farba</string>
     <string name="color_brightness">Jas</string>
     <string name="arrow_plain">Bez rámčeka</string>

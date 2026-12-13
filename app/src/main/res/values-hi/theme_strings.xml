@@ -13,6 +13,8 @@
     <string name="settings_frequency">फ़्रीक्वेंसी दिखाएँ</string>
     <string name="settings_playing_frame">मौजूदा स्टेशन का बॉर्डर</string>
     <string name="settings_metadata_color">फ़्रीक्वेंसी और RDS</string>
+    <string name="sample_rds">RDS रेडियो टेक्स्ट</string>
+    <string name="sample_playing_station">मौजूदा स्टेशन</string>
     <string name="color_custom">अपना रंग</string>
     <string name="color_brightness">चमक</string>
     <string name="arrow_plain">बिना फ़्रेम</string>

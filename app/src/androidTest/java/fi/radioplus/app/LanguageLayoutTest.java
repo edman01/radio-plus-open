@@ -56,6 +56,8 @@ public final class LanguageLayoutTest {
                 for (DisplayPreferences.Level level : DisplayPreferences.Level.values()) {
                     assertFalse(language, localized.getString(level.title).isEmpty());
                 }
+                assertTrue(language, localized.getString(R.string.sample_rds).contains("RDS"));
+                assertFalse(language, localized.getString(R.string.sample_playing_station).isEmpty());
                 assertFalse(language, localized.getString(R.string.settings_full_screen).isEmpty());
                 assertFalse(language, localized.getString(R.string.settings_full_screen_hint).isEmpty());
                 if (!language.equals("en")) {

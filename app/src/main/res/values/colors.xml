@@ -11,7 +11,7 @@
     <color name="text_primary">#F4F7F8</color>
     <color name="text_secondary">#D2D4E2</color>
     <color name="text_muted">#858CA2</color>
-    <color name="status_connected">#A9F536</color>
+    <color name="status_connected">@color/accent</color>
     <color name="skoda_rail">#CDD2E2</color>
     <color name="skoda_gold">#FFCB4A</color>
     <color name="page_dot">#BEBBD2</color>

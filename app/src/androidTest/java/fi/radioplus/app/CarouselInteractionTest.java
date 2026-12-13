@@ -841,6 +841,10 @@ public class CarouselInteractionTest extends CarouselTestBase {
         RadioSettingsDialog menu = appearanceMenu();
         for (boolean simple : new boolean[]{true, false}) {
             if (!simple) choose(menu, false);
+            RadioPalette defaults = new RadioPalette(ctx);
+            assertEquals(0xffa9f536, defaults.accent);
+            assertEquals(defaults.accent, defaults.menuAccent);
+            assertEquals(defaults.accent, defaults.marker);
             assertEquals(1f, Level.ARROWS.scale(ctx), 0f);
             assertEquals(1f, Level.GLOW.scale(ctx), 0f);
             View normal = activity.findViewById(R.id.seek_up_button);
@@ -975,6 +979,166 @@ public class CarouselInteractionTest extends CarouselTestBase {
         menuClick(editor,R.id.palette_reset);
         menuClick(editor,R.id.palette_save);
         assertEquals(0,DisplayPreferences.color(ctx,tone));
+    }
+
+    @Test public void eachColorSampleShowsItsOwnControlWithoutAStation() throws Exception {
+        launch(4, "fi");
+        RadioSettingsDialog menu = appearanceMenu();
+        for (boolean simple : new boolean[]{true, false}) {
+            if (!simple) choose(menu, false);
+            inst.runOnMainSync(() -> {
+                ((TextView) activity.findViewById(R.id.station_text)).setText(R.string.station_waiting);
+                TextView dial = activity.findViewById(R.id.dial_frequency);
+                if (dial != null) dial.setText("");
+            });
+            for (Tone tone : Tone.values()) {
+                menuClick(menu, tone.id);
+                RadioColorDialog editor = dialogField(activity, "colorDialog", RadioColorDialog.class);
+                TextView sample = editor.findViewById(R.id.palette_preview);
+                assertNotEquals(activity.getString(R.string.station_waiting), sample.getText().toString());
+                View container = (View) sample.getParent();
+                if (tone != Tone.SETTINGS) assertTrue(container.getBackground() instanceof RadioBackdrop);
+                switch (tone) {
+                    case METADATA:
+                        assertEquals("RDS-radioteksti", sample.getText().toString());
+                        TextView dial = editor.findViewById(R.id.palette_dial);
+                        assertTrue(dial.getText().toString().contains("98,6 MHz"));
+                        pressText("#FF5656");
+                        waitFrame(240);
+                        assertEquals(0xffff5656, dial.getCurrentTextColor());
+                        assertEquals(dial.getCurrentTextColor(), sample.getCurrentTextColor());
+                        break;
+                    case BACKGROUND:
+                        assertEquals(simple ? "Simple" : "Classic", sample.getText().toString());
+                        assertNull(sample.getBackground());
+                        Bitmap bg = render(container, true);
+                        assertNotEquals(bg.getPixel(1,1),bg.getPixel(bg.getWidth()/2,bg.getHeight()/2));
+                        bg.recycle();
+                        break;
+                    case ACCENT: assertEquals("Suosikit", sample.getText().toString()); break;
+                    case FRAME: assertEquals("Soiva asema", sample.getText().toString()); break;
+                    case SETTINGS: assertEquals("Ulkoasu", sample.getText().toString()); break;
+                }
+                menuClick(editor, R.id.palette_cancel);
+                assertEquals(0, DisplayPreferences.color(ctx, tone));
+            }
+        }
+    }
+
+    private void assertPainted(View view, int color, String control) {
+        Bitmap image = render(view, false);
+        try {
+            int[] row = new int[image.getWidth()];
+            int count = 0;
+            for (int y = 0; y < image.getHeight(); y++) {
+                image.getPixels(row, 0, row.length, 0, y, row.length, 1);
+                for (int pixel : row) if (pixel == color && ++count >= 20) return;
+            }
+            fail(control + " missing " + RadioPalette.hex(color) + " (pixels " + count + ")");
+        } finally {
+            image.recycle();
+        }
+    }
+
+    private int backgroundCorner(View view) {
+        Bitmap image = render(view, true);
+        int color = image.getPixel(1, image.getHeight() - 2);
+        image.recycle();
+        return color;
+    }
+
+    private void verifySavedColor(RadioSettingsDialog menu, Tone tone, boolean simple, int selected,
+                                  int previewColor) throws Exception {
+        String control = (simple ? "Simple " : "Classic ") + tone;
+        assertEquals(control, selected, DisplayPreferences.color(ctx, tone));
+        switch (tone) {
+            case BACKGROUND:
+                assertEquals(control, previewColor, backgroundCorner(activity.findViewById(R.id.app_root)));
+                break;
+            case ACCENT:
+                View tab = activity.findViewById(R.id.saved_button);
+                assertTrue(tab.isSelected());
+                assertPainted(simple ? (View) tab.getParent() : tab, selected, control);
+                break;
+            case FRAME:
+                assertPainted(activity.findViewById(simple ? R.id.station_ribbon : R.id.favorites_list),
+                        selected, control);
+                break;
+            case METADATA:
+                TextView dial = activity.findViewById(simple ? R.id.dial_frequency : R.id.classic_dial);
+                TextView text = activity.findViewById(R.id.radio_text);
+                assertTrue(dial.isShown() && text.isShown());
+                assertEquals(control, previewColor, dial.getCurrentTextColor());
+                assertEquals(control, previewColor, text.getCurrentTextColor());
+                break;
+            case SETTINGS:
+                TextView tabLabel = dialogField(menu, "categories", TextView[].class)[1];
+                assertEquals(control, previewColor, tabLabel.getCurrentTextColor());
+                break;
+        }
+    }
+
+    @Test public void colorPresetsMatchTheAppliedControlsInBothThemes() throws Exception {
+        launch(4, "fi");
+        int[] colors = {0xffa9f536, 0xffa7e4ff, 0xff609aff, 0xffc299ff,
+                0xffff5656, 0xffffa258, 0xffffdb58, 0xffffffff};
+        int[] backgrounds = {0xff050608, 0xff172335, 0xff083b46, 0xff163d33,
+                0xff443022, 0xff502332, 0xff34244b, 0xffe6edf2};
+        RadioSettingsDialog menu = appearanceMenu();
+        for (boolean simple : new boolean[]{true, false}) {
+            if (!simple) {
+                choose(menu, false);
+                menuClick(menu, R.id.settings_frequency);
+            }
+            // Isolate the chosen surface from the separately tested center glow.
+            selectLevel(menu, Level.GLOW, 0);
+            for (Tone tone : Tone.values()) {
+                int[] options = tone == Tone.BACKGROUND ? backgrounds : colors;
+                int before = DisplayPreferences.color(ctx, tone);
+                menuClick(menu, tone.id);
+                RadioColorDialog editor = dialogField(activity, "colorDialog", RadioColorDialog.class);
+                TextView sample = editor.findViewById(R.id.palette_preview);
+                TextView dial = editor.findViewById(R.id.palette_dial);
+                TextView hex = editor.findViewById(R.id.palette_hex);
+                android.widget.Button[] buttons = dialogField(editor, "swatches", android.widget.Button[].class);
+                assertEquals(options.length, buttons.length);
+                for (int i = 0; i < options.length; i++) {
+                    int color = options[i];
+                    View button = buttons[i];
+                    assertEquals(RadioPalette.hex(color), button.getContentDescription().toString());
+                    inst.runOnMainSync(button::performClick);
+                    inst.waitForIdleSync();
+                    assertEquals(RadioPalette.hex(color), hex.getText().toString());
+                    for (View other : buttons) assertEquals(button == other, other.isSelected());
+                    assertEquals(before, DisplayPreferences.color(ctx, tone));
+                    if (tone == Tone.METADATA) {
+                        assertEquals(color, sample.getCurrentTextColor());
+                        assertEquals(color, dial.getCurrentTextColor());
+                    } else if (tone == Tone.ACCENT || tone == Tone.FRAME) {
+                        assertPainted(sample, color, "Preview " + tone);
+                    } else if (tone == Tone.BACKGROUND) {
+                        assertEquals(color, backgroundCorner((View) sample.getParent()));
+                    } else {
+                        assertEquals(sample.getCurrentTextColor(), dial.getCurrentTextColor());
+                        assertTrue(RadioPalette.contrast(sample.getCurrentTextColor(), 0xff182738) >= 4.5f);
+                    }
+                }
+                // Use distinct colors to catch controls that accidentally share a preference.
+                int index = tone == Tone.BACKGROUND ? 0 : (tone.ordinal() + (simple ? 1 : 2));
+                inst.runOnMainSync(buttons[index]::performClick);
+                inst.waitForIdleSync();
+                int shown = tone == Tone.BACKGROUND ? backgroundCorner((View) sample.getParent())
+                        : sample.getCurrentTextColor();
+                menuClick(editor, R.id.palette_save);
+                verifySavedColor(menu, tone, simple, options[index], shown);
+            }
+        }
+        choose(menu, true);
+        assertEquals(colors[2], DisplayPreferences.color(ctx, Tone.ACCENT));
+        assertEquals(colors[3], DisplayPreferences.color(ctx, Tone.FRAME));
+        assertEquals(colors[4], DisplayPreferences.color(ctx, Tone.METADATA));
+        assertEquals(colors[6], DisplayPreferences.color(ctx, Tone.SETTINGS));
+        assertPlaying(2);
     }
 
     @Test public void colorEditingIsPreviewOnlyUntilSaved() throws Exception {

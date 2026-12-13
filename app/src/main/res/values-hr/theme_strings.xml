@@ -13,6 +13,8 @@
     <string name="settings_frequency">Prikaži frekvenciju</string>
     <string name="settings_playing_frame">Okvir aktivne postaje</string>
     <string name="settings_metadata_color">Frekvencija i RDS</string>
+    <string name="sample_rds">RDS tekst</string>
+    <string name="sample_playing_station">Trenutačna postaja</string>
     <string name="color_custom">Prilagođena boja</string>
     <string name="color_brightness">Svjetlina</string>
     <string name="arrow_plain">Bez okvira</string>

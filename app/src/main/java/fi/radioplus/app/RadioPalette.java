@@ -12,7 +12,7 @@ import java.util.Locale;
 
 /** Menu accents are independent from the current radio theme and surface. */
 final class RadioPalette {
-    private static final int MENU_DEFAULT = 0xff81e0f0;
+    static final int FREQUENCY_DEFAULT = 0xffa7e4ff;
     final int menuChoice, menuAccent, menuSelection;
     final int surface, highlight, frameChoice, metatext, dial, rds;
     final int paper, ink, secondary, marker, accent, outline;
@@ -25,7 +25,7 @@ final class RadioPalette {
     RadioPalette(Context context, Tone editing, int draft) {
         simple = DisplayPreferences.theme2(context);
         int requested = editing == Tone.SETTINGS ? draft : DisplayPreferences.color(context, Tone.SETTINGS);
-        menuChoice = requested == 0 ? MENU_DEFAULT : requested;
+        menuChoice = requested == 0 ? context.getColor(R.color.accent) : requested;
         menuAccent = legibleAccent(menuChoice);
         menuSelection = mix(0xff0c141e, menuAccent, .14f);
         surface = editing == Tone.BACKGROUND ? draft : DisplayPreferences.color(context, Tone.BACKGROUND);
@@ -36,9 +36,9 @@ final class RadioPalette {
         ink = surface == 0 ? 0xfff8fbff : textOn(paper);
         secondary = readable(simple ? 0xffc7dced : context.getColor(R.color.text_secondary), paper);
         marker = frameChoice == 0 ? context.getColor(R.color.accent) : frameChoice;
-        accent = highlight == 0 ? simple ? CarouselPanel.ICE : context.getColor(R.color.accent) : highlight;
+        accent = highlight == 0 ? context.getColor(R.color.accent) : highlight;
         outline = contrast(marker, paper) >= 3f ? 0xff061728 : textOn(paper);
-        dial = readable(metatext == 0 ? 0xffa7e4ff : metatext, paper);
+        dial = readable(metatext == 0 ? FREQUENCY_DEFAULT : metatext, paper);
         rds = metatext == 0 ? secondary : dial;
     }
 

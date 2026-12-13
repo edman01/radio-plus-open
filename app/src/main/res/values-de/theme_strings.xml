@@ -13,6 +13,8 @@
     <string name="settings_frequency">Frequenz anzeigen</string>
     <string name="settings_playing_frame">Rahmen des aktiven Senders</string>
     <string name="settings_metadata_color">Frequenz und RDS</string>
+    <string name="sample_rds">RDS-Radiotext</string>
+    <string name="sample_playing_station">Aktueller Sender</string>
     <string name="color_custom">Eigene Farbe</string>
     <string name="color_brightness">Helligkeit</string>
     <string name="arrow_plain">Ohne Rahmen</string>

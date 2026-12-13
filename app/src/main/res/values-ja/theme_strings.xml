@@ -13,6 +13,8 @@
     <string name="settings_frequency">周波数を表示</string>
     <string name="settings_playing_frame">再生中の放送局の枠</string>
     <string name="settings_metadata_color">周波数とRDS</string>
+    <string name="sample_rds">RDSラジオテキスト</string>
+    <string name="sample_playing_station">受信中の放送局</string>
     <string name="color_custom">カスタムカラー</string>
     <string name="color_brightness">明るさ</string>
     <string name="arrow_plain">枠なし</string>

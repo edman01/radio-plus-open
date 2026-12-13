@@ -13,6 +13,8 @@
     <string name="settings_frequency">Mostrar frecuencia</string>
     <string name="settings_playing_frame">Borde de la emisora actual</string>
     <string name="settings_metadata_color">Frecuencia y RDS</string>
+    <string name="sample_rds">Radiotexto RDS</string>
+    <string name="sample_playing_station">Emisora actual</string>
     <string name="color_custom">Color personalizado</string>
     <string name="color_brightness">Brillo</string>
     <string name="arrow_plain">Sin marco</string>

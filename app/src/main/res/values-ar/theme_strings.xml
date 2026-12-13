@@ -13,6 +13,8 @@
     <string name="settings_frequency">عرض التردد</string>
     <string name="settings_playing_frame">إطار المحطة الحالية</string>
     <string name="settings_metadata_color">التردد وRDS</string>
+    <string name="sample_rds">نص راديو RDS</string>
+    <string name="sample_playing_station">المحطة الحالية</string>
     <string name="color_custom">لون مخصص</string>
     <string name="color_brightness">السطوع</string>
     <string name="arrow_plain">بدون إطار</string>

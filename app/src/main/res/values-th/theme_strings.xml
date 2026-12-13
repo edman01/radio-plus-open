@@ -13,6 +13,8 @@
     <string name="settings_frequency">แสดงความถี่</string>
     <string name="settings_playing_frame">กรอบสถานีที่กำลังเล่น</string>
     <string name="settings_metadata_color">ความถี่และ RDS</string>
+    <string name="sample_rds">ข้อความวิทยุ RDS</string>
+    <string name="sample_playing_station">สถานีปัจจุบัน</string>
     <string name="color_custom">สีที่กำหนดเอง</string>
     <string name="color_brightness">ความสว่าง</string>
     <string name="arrow_plain">ไม่มีกรอบ</string>

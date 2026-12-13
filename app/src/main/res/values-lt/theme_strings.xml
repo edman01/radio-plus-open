@@ -13,6 +13,8 @@
     <string name="settings_frequency">Rodyti dažnį</string>
     <string name="settings_playing_frame">Klausomos stoties rėmelis</string>
     <string name="settings_metadata_color">Dažnis ir RDS</string>
+    <string name="sample_rds">RDS radijo tekstas</string>
+    <string name="sample_playing_station">Dabartinė stotis</string>
     <string name="color_custom">Pasirinktinė spalva</string>
     <string name="color_brightness">Ryškumas</string>
     <string name="arrow_plain">Be rėmelio</string>

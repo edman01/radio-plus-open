@@ -6,7 +6,6 @@
     <color name="panel_elevated">#18232D</color>
     <color name="panel_selected">#25343D</color>
     <color name="panel_stroke_soft">#3C4A52</color>
-    <color name="accent">#9FE33B</color>
     <color name="text_primary">#F4F7F8</color>
     <color name="text_secondary">#C5CFD4</color>
     <color name="text_muted">#87959D</color>

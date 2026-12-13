@@ -13,6 +13,8 @@
     <string name="settings_frequency">Tunjukkan frekuensi</string>
     <string name="settings_playing_frame">Bingkai stesen aktif</string>
     <string name="settings_metadata_color">Frekuensi dan RDS</string>
+    <string name="sample_rds">Teks radio RDS</string>
+    <string name="sample_playing_station">Stesen semasa</string>
     <string name="color_custom">Warna tersuai</string>
     <string name="color_brightness">Kecerahan</string>
     <string name="arrow_plain">Tanpa bingkai</string>

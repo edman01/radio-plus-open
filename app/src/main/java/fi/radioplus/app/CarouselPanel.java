@@ -28,7 +28,6 @@ import java.util.List;
 /** Alternative landscape layout. MainActivity remains the sole owner of tuning and stored stations. */
 @android.annotation.SuppressLint("ViewConstructor") // Composed by the activity with its live controls.
 final class CarouselPanel extends ViewGroup {
-    static final int ICE = 0xff70e7ff;
     private final RadioPalette palette;
     private static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
     private final Paint ink = new Paint(Paint.ANTI_ALIAS_FLAG);

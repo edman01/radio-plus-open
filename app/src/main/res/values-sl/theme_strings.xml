@@ -13,6 +13,8 @@
     <string name="settings_frequency">Prikaži frekvenco</string>
     <string name="settings_playing_frame">Okvir trenutne postaje</string>
     <string name="settings_metadata_color">Frekvenca in RDS</string>
+    <string name="sample_rds">Radijsko besedilo RDS</string>
+    <string name="sample_playing_station">Trenutna postaja</string>
     <string name="color_custom">Barva po meri</string>
     <string name="color_brightness">Svetlost</string>
     <string name="arrow_plain">Brez okvirja</string>

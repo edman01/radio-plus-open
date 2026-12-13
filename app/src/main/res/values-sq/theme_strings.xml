@@ -13,6 +13,8 @@
     <string name="settings_frequency">Shfaq frekuencën</string>
     <string name="settings_playing_frame">Korniza e stacionit aktiv</string>
     <string name="settings_metadata_color">Frekuenca dhe RDS</string>
+    <string name="sample_rds">Teksti i radios RDS</string>
+    <string name="sample_playing_station">Stacioni aktual</string>
     <string name="color_custom">Ngjyrë e personalizuar</string>
     <string name="color_brightness">Ndriçimi</string>
     <string name="arrow_plain">Pa kornizë</string>

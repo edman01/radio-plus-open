@@ -13,6 +13,8 @@
     <string name="settings_frequency">Жиілікті көрсету</string>
     <string name="settings_playing_frame">Белсенді станция жақтауы</string>
     <string name="settings_metadata_color">Жиілік және RDS</string>
+    <string name="sample_rds">RDS радиомәтіні</string>
+    <string name="sample_playing_station">Ағымдағы станция</string>
     <string name="color_custom">Өз түсіңіз</string>
     <string name="color_brightness">Жарықтық</string>
     <string name="arrow_plain">Жақтаусыз</string>

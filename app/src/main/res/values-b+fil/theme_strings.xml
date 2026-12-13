@@ -13,6 +13,8 @@
     <string name="settings_frequency">Ipakita ang frequency</string>
     <string name="settings_playing_frame">Balangkas ng kasalukuyang istasyon</string>
     <string name="settings_metadata_color">Frequency at RDS</string>
+    <string name="sample_rds">Teksto ng radyo (RDS)</string>
+    <string name="sample_playing_station">Kasalukuyang istasyon</string>
     <string name="color_custom">Sariling kulay</string>
     <string name="color_brightness">Liwanag</string>
     <string name="arrow_plain">Walang frame</string>

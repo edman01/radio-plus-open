@@ -13,6 +13,8 @@
     <string name="settings_frequency">Kuva sagedus</string>
     <string name="settings_playing_frame">Aktiivse jaama raam</string>
     <string name="settings_metadata_color">Sagedus ja RDS</string>
+    <string name="sample_rds">RDS-raadiotekst</string>
+    <string name="sample_playing_station">Praegune jaam</string>
     <string name="color_custom">Oma värv</string>
     <string name="color_brightness">Heledus</string>
     <string name="arrow_plain">Raamita</string>

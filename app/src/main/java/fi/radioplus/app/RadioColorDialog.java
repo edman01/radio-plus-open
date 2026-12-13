@@ -1,26 +1,31 @@
 package fi.radioplus.app;
 
 import android.app.Activity;
-import fi.radioplus.app.DisplayPreferences.Tone;
 import android.app.Dialog;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Outline;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
+import android.view.ViewOutlineProvider;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import java.text.DecimalFormatSymbols;
+
+import fi.radioplus.app.DisplayPreferences.Tone;
+
 /** One draft per opening. Back, Cancel and closing the parent never persist a preview. */
 final class RadioColorDialog extends Dialog {
     private static final int[] BACKGROUNDS = {0xff050608, 0xff172335, 0xff083b46, 0xff163d33,
             0xff443022, 0xff502332, 0xff34244b, 0xffe6edf2};
-    private static final int[] ACCENTS = {0xffa9f536, 0xff70e7ff, 0xff609aff, 0xffc299ff,
-            0xffff7897, 0xffffa258, 0xffffdb58, 0xffffffff};
     private final Activity screen;
     private final Tone tone;
     private final int[] samples;
@@ -30,6 +35,7 @@ final class RadioColorDialog extends Dialog {
     private final Button[] swatches;
     private final Button save;
     private final TextView preview, hex, dial;
+    private final LinearLayout example;
     private final GradientDrawable chip;
     private int draft;
 
@@ -37,7 +43,9 @@ final class RadioColorDialog extends Dialog {
         super(screen, R.style.RadioDialogTheme);
         this.screen = screen;
         this.tone = tone;
-        samples = tone == Tone.BACKGROUND ? BACKGROUNDS : ACCENTS;
+        samples = tone == Tone.BACKGROUND ? BACKGROUNDS : new int[]{
+                screen.getColor(R.color.accent), RadioPalette.FREQUENCY_DEFAULT, 0xff609aff, 0xffc299ff,
+                0xffff5656, 0xffffa258, 0xffffdb58, 0xffffffff};
         swatches = new Button[samples.length];
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         int title = tone.title;
@@ -78,23 +86,23 @@ final class RadioColorDialog extends Dialog {
         preview = label(23, Color.WHITE);
         preview.setId(R.id.palette_preview);
         preview.setGravity(Gravity.CENTER);
-        preview.setSingleLine(true);
         preview.setEllipsize(android.text.TextUtils.TruncateAt.END);
         preview.setPadding(dp(14),0,dp(14),0);
-        TextView station = screen.findViewById(R.id.station_text);
-        if (tone == Tone.SETTINGS) preview.setText(R.string.settings_appearance);
-        else preview.setText(station == null || station.length() == 0 ? "Radio+" : station.getText());
-        LinearLayout example = box(false);
-        example.addView(preview, new LinearLayout.LayoutParams(0,-1,1));
-        dial = label(18,Color.WHITE);
+        fit(preview, 21);
+        example = box(false);
+        example.setGravity(Gravity.CENTER);
+        example.setOutlineProvider(new ViewOutlineProvider() {
+            @Override public void getOutline(View view, Outline outline) {
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), dp(10));
+            }
+        });
+        example.setClipToOutline(true);
+        dial = label(20,Color.WHITE);
         dial.setId(R.id.palette_dial);
         dial.setGravity(Gravity.CENTER);
-        TextView current = screen.findViewById(R.id.dial_frequency);
-        if (current == null) current = screen.findViewById(R.id.classic_dial);
-        if (tone == Tone.SETTINGS) dial.setText("✓");
-        else dial.setText(current != null && current.length() > 0 ? current.getText() : "FM");
-        fit(dial,18);
-        example.addView(dial, new LinearLayout.LayoutParams(0,-1,1));
+        dial.setTextDirection(View.TEXT_DIRECTION_LTR);
+        fit(dial,20);
+        configureExample(compact);
         controls.addView(example, new LinearLayout.LayoutParams(-1,dp(compact ? 56 : 74)));
         LinearLayout palette = null;
         for (int i = 0; i < samples.length; i++) {
@@ -105,6 +113,8 @@ final class RadioColorDialog extends Dialog {
             int color = samples[i];
             Button swatch = button(0,0);
             swatch.setTextColor(RadioPalette.textOn(color));
+            swatch.setForeground(new RippleDrawable(ColorStateList.valueOf(0x4294ddff),
+                    null, shape(Color.WHITE, 0, 0, 10)));
             swatch.setContentDescription(RadioPalette.hex(color));
             swatch.setOnClickListener(v -> choose(color));
             swatches[i] = swatch;
@@ -158,6 +168,44 @@ final class RadioColorDialog extends Dialog {
         if (stored != 0 && !isPreset()) showField(true);
     }
 
+    private void configureExample(boolean compact) {
+        switch (tone) {
+            case METADATA:
+                TextView current = screen.findViewById(R.id.dial_frequency);
+                if (current == null) current = screen.findViewById(R.id.classic_dial);
+                if (current != null && current.getText().toString().matches(".*[0-9].*")) {
+                    dial.setText(current.getText());
+                } else {
+                    char decimal = DecimalFormatSymbols.getInstance(
+                            screen.getResources().getConfiguration().getLocales().get(0)).getDecimalSeparator();
+                    FavoriteStation sample = new FavoriteStation(0, 98600, "");
+                    dial.setText(screen.getString(R.string.sample_frequency,
+                            BandUi.labelForBand(sample.band), CarouselPanel.dial(sample, decimal)));
+                }
+                preview.setText(R.string.sample_rds);
+                example.addView(dial, new LinearLayout.LayoutParams(0,-1,1));
+                example.addView(preview, new LinearLayout.LayoutParams(0,-1,1));
+                return;
+            case SETTINGS:
+                preview.setText(R.string.settings_appearance);
+                dial.setText("✓");
+                example.addView(preview, new LinearLayout.LayoutParams(0,-1,1));
+                example.addView(dial, dp(54), -1);
+                return;
+            case FRAME:
+                preview.setText(R.string.sample_playing_station);
+                break;
+            case ACCENT:
+                preview.setText(R.string.action_saved);
+                break;
+            case BACKGROUND:
+                preview.setText(DisplayPreferences.themeName(screen, DisplayPreferences.theme2(screen)));
+                break;
+        }
+        int sampleWidth = dp(tone == Tone.FRAME ? 340 : 262);
+        example.addView(preview, Math.min(sampleWidth, width - dp(60)), dp(compact ? 48 : 60));
+    }
+
     private boolean isPreset() {
         for (int color : samples) if (draft == color) return true;
         return false;
@@ -179,13 +227,27 @@ final class RadioColorDialog extends Dialog {
 
     private void render() {
         RadioPalette palette = new RadioPalette(screen,tone,draft);
-        boolean settings = tone == Tone.SETTINGS;
-        int stroke = tone == Tone.ACCENT ? palette.accent : palette.marker;
-        ((View) preview.getParent()).setBackground(settings
-                ? shape(palette.menuSelection, palette.menuAccent, 1, 9)
-                : shape(palette.paper, stroke, 3, 10));
-        dial.setTextColor(settings ? palette.menuAccent : palette.dial);
-        preview.setTextColor(settings ? palette.menuAccent : palette.ink);
+        if (tone == Tone.SETTINGS) {
+            example.setBackground(shape(palette.menuSelection, palette.menuAccent, 1, 9));
+            preview.setTextColor(palette.menuAccent);
+            dial.setTextColor(palette.menuAccent);
+        } else {
+            if (tone == Tone.BACKGROUND || example.getBackground() == null) {
+                example.setBackground(new RadioBackdrop(screen, palette));
+            }
+            preview.setTextColor(tone == Tone.METADATA ? palette.rds : palette.ink);
+            dial.setTextColor(palette.dial);
+            if (tone == Tone.FRAME) {
+                preview.setBackground(shape(Color.TRANSPARENT, palette.marker, 3, 10));
+            } else if (tone == Tone.ACCENT && palette.simple) {
+                GradientDrawable bar = shape(palette.accent, 0, 0, 2);
+                bar.setSize(dp(104), dp(3));
+                preview.setCompoundDrawablesWithIntrinsicBounds(null, null, null, bar);
+            } else if (tone == Tone.ACCENT) {
+                preview.setTextColor(Color.WHITE);
+                preview.setBackground(shape(0xff101728, palette.accent, 2, 2));
+            }
+        }
         if (!Integer.valueOf(palette.menuAccent).equals(save.getTag())) {
             save.setBackground(shape(palette.menuAccent, palette.menuAccent, 1, 9));
             save.setTag(palette.menuAccent);

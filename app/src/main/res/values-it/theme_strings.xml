@@ -13,6 +13,8 @@
     <string name="settings_frequency">Mostra frequenza</string>
     <string name="settings_playing_frame">Bordo della stazione attiva</string>
     <string name="settings_metadata_color">Frequenza e RDS</string>
+    <string name="sample_rds">Testo radio RDS</string>
+    <string name="sample_playing_station">Stazione attuale</string>
     <string name="color_custom">Colore personalizzato</string>
     <string name="color_brightness">Luminosità</string>
     <string name="arrow_plain">Senza bordo</string>

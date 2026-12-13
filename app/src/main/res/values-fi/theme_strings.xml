@@ -13,6 +13,8 @@
     <string name="settings_frequency">Näytä taajuus</string>
     <string name="settings_playing_frame">Soivan aseman kehys</string>
     <string name="settings_metadata_color">Taajuus ja RDS</string>
+    <string name="sample_rds">RDS-radioteksti</string>
+    <string name="sample_playing_station">Soiva asema</string>
     <string name="color_custom">Oma väri</string>
     <string name="color_brightness">Kirkkaus</string>
     <string name="arrow_plain">Kehyksetön</string>
