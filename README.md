@@ -1,6 +1,6 @@
 # Radio+
 
-Radio+ is a free, open-source FM/AM app for Android head units. Its interface is inspired by Škoda’s factory radios.
+I wasn’t quite happy with the stock radio app on my Junsun V7, so I built my own. Radio+ is a free, open-source FM/AM radio app for Android head units.
 
 ![Radio+ Favorites showing six stations with HitMix selected and the current song below the station name.](docs/images/radio-plus-hitmix-cover-en.png)
 
@@ -35,7 +35,7 @@ Radio+ is a free, open-source FM/AM app for Android head units. Its interface is
 
 Radio+ needs **Android 8.1 or later** and a compatible factory radio service. Features vary by tuner, firmware and launcher.
 
-I originally developed Radio+ for my **[Junsun V7](docs/COMPATIBILITY.md#tested-and-working)**, where I tested FM playback and station switching from the steering wheel.
+**[Junsun V7](docs/COMPATIBILITY.md#tested-and-working)** — I tested FM playback and station switching with the steering-wheel buttons.
 
 **Experimental support** covers selected firmware versions on these units and platforms.
 
@@ -66,4 +66,4 @@ If Android shows **“App not installed”**, check for a separate Google Play P
 
 ---
 
-Independent project, not affiliated with Junsun or Škoda. [MIT license](LICENSE) · [Privacy](docs/PRIVACY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+Radio+ is independent of Junsun. [MIT license](LICENSE) · [Privacy](docs/PRIVACY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
