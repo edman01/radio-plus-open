@@ -48,7 +48,7 @@ Radio+ needs **Android 8.1 or later** and a compatible factory radio service. Fe
 - Reglink S5.74, S6.02 and S6.18 with a supported external tuner
 - K4811, G5 and HIZPO/ASSURET QS8 with an MCU type 0 tuner
 
-Other Chinese Android head units may work if they use the same radio software and tuner. [Check firmware versions and feature limits](docs/COMPATIBILITY.md#experimental-support) · [See owner reports](docs/COMPATIBILITY.md#owner-reports-on-other-units)
+Other Chinese Android head units may work if they use the same radio software and tuner. [Check firmware versions and feature limits](docs/COMPATIBILITY.md#experimental-support).
 
 ## Install or update
 
