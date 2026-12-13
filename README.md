@@ -76,7 +76,7 @@ An optional tip helps maintain Radio+. The app is free to use.
 
 **Google Play Protect**
 
-Some Android head units may block Radio+ during installation. This may be a false positive.
+Some Android head units may block Radio+ during installation.
 
 Radio+ is open source, digitally signed and requires no internet permission. Please download the APK only from the official GitHub releases.
 
