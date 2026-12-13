@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Teema</string>
+    <string name="ribbon_done">Valmis</string>
+    <string name="settings_appearance">Ulkoasu</string>
+    <string name="settings_icon_size">Kuvakkeiden koko</string>
+    <string name="settings_background_color">Taustaväri</string>
+    <string name="settings_accent_color">Radion korostusväri</string>
+    <string name="settings_menu_accent">Asetusten korostusväri</string>
+    <string name="color_default">Oletus</string>
+    <string name="settings_arrows">Nuolityyli</string>
+    <string name="settings_frequency">Näytä taajuus</string>
+    <string name="settings_playing_frame">Soivan aseman kehys</string>
+    <string name="settings_metadata_color">Taajuus ja RDS</string>
+    <string name="color_custom">Oma väri</string>
+    <string name="color_brightness">Kirkkaus</string>
+    <string name="arrow_plain">Kehyksetön</string>
+    <string name="arrow_dark">Tumma</string>
+    <string name="arrow_graphite">Grafiitti</string>
+    <string name="arrow_light">Vaalea</string>
+    <string name="arrow_straight">Suora</string>
+    <string name="arrow_double">Kaksoisnuoli</string>
+    <string name="arrow_triangle">Kolmio</string>
+    <string name="arrow_skip">Ohitus</string>
+    <string name="reset_appearance">Palauta oletukset</string>
+    <string name="reset_theme_question">Palautetaanko vain %1$s-teeman ulkoasu oletusasetuksiin?</string>
+</resources>

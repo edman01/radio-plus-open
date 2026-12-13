@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Thema</string>
+    <string name="ribbon_done">Klaar</string>
+    <string name="settings_appearance">Weergave</string>
+    <string name="settings_icon_size">Grootte van zenderpictogrammen</string>
+    <string name="settings_background_color">Achtergrondkleur</string>
+    <string name="settings_accent_color">Accentkleur van de radio</string>
+    <string name="settings_menu_accent">Accentkleur van de instellingen</string>
+    <string name="color_default">Standaard</string>
+    <string name="settings_arrows">Pijlstijl</string>
+    <string name="settings_frequency">Frequentie tonen</string>
+    <string name="settings_playing_frame">Rand van actieve zender</string>
+    <string name="settings_metadata_color">Frequentie en RDS</string>
+    <string name="color_custom">Eigen kleur</string>
+    <string name="color_brightness">Helderheid</string>
+    <string name="arrow_plain">Zonder rand</string>
+    <string name="arrow_dark">Donker</string>
+    <string name="arrow_graphite">Grafiet</string>
+    <string name="arrow_light">Licht</string>
+    <string name="arrow_straight">Recht</string>
+    <string name="arrow_double">Dubbele pijl</string>
+    <string name="arrow_triangle">Driehoek</string>
+    <string name="arrow_skip">Overslaan</string>
+    <string name="reset_appearance">Standaardwaarden herstellen</string>
+    <string name="reset_theme_question">Alleen het uiterlijk van het thema %1$s terugzetten naar de standaardwaarden?</string>
+</resources>

@@ -139,11 +139,16 @@ public final class MainActivity extends Activity implements
     private StationStore stationStore;
     private StationNavigationStore stationNavigationStore;
     private FavoriteAdapter favoriteAdapter;
+    private CarouselPanel panel;
     private RadioServiceClient radioClient;
     private RadioServiceClient.RadioState currentState;
     private Boolean settingsReportedLocalMode;
     private Boolean pendingLocalMode;
-    private boolean reopenGeneral;
+    private boolean reopenGeneral, reopenAppearance;
+    private RadioColorDialog colorDialog;
+    private RadioPalette palette;
+    private TextView classicDial;
+    private static final String REOPEN_APPEARANCE = "settings.reopenAppearance";
     private static final String REOPEN_GENERAL = "settings.language.reopenGeneral";
     private final Runnable finishLocalModeWait = () -> {
         pendingLocalMode = null;
@@ -230,17 +235,19 @@ public final class MainActivity extends Activity implements
         stationNavigationStore = new StationNavigationStore(this);
         showingFavorites = stationNavigationStore.favoritesSelected();
         radioClient = new RadioServiceClient(this, this);
-        bindViews();
-        configureControls();
+        attachPanel();
         if (debugPreview) {
             seedDebugPreview();
         }
         refreshFavorites();
-        if (savedInstanceState != null && savedInstanceState.getBoolean(REOPEN_GENERAL)) {
+        if (savedInstanceState != null && (savedInstanceState.getBoolean(REOPEN_GENERAL)
+                || savedInstanceState.getBoolean(REOPEN_APPEARANCE))) {
             getWindow().getDecorView().post(() -> {
                 if (destroyed || isFinishing()) return;
                 showMoreControlsDialog();
-                if (settingsDialog != null) settingsDialog.showGeneral();
+                if (settingsDialog == null) return;
+                if (savedInstanceState.getBoolean(REOPEN_APPEARANCE)) settingsDialog.showAppearance();
+                else settingsDialog.showGeneral();
             });
         }
     }
@@ -248,6 +255,7 @@ public final class MainActivity extends Activity implements
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putBoolean(REOPEN_GENERAL, reopenGeneral);
+        out.putBoolean(REOPEN_APPEARANCE, reopenAppearance);
     }
 
     private void migrateLegacyStationStorage() {
@@ -330,11 +338,9 @@ public final class MainActivity extends Activity implements
     protected void onStop() {
         activityStarted = false;
         mainHandler.removeCallbacks(stationNameCaptureTask);
-        if (favoriteReordering) {
-            finishFavoriteReorder(false);
-        } else {
-            cancelPendingFavoriteReorder();
-        }
+        // An interruption must not commit a batch of carousel edits.
+        if (favoriteReordering && panel == null) finishFavoriteReorder(false);
+        else cancelPendingFavoriteReorder();
         cancelPendingFavoriteOptions();
         if (!debugPreview) {
             radioConnected = false;
@@ -350,6 +356,7 @@ public final class MainActivity extends Activity implements
     @Override
     protected void onDestroy() {
         destroyed = true;
+        if (colorDialog != null) colorDialog.dismiss();
         if (firmwareNotice != null) firmwareNotice.dismiss();
         if (wheelSession != null) wheelSession.close();
         if (settingsDialog != null) {
@@ -500,6 +507,48 @@ public final class MainActivity extends Activity implements
         root.setOrientation(LinearLayout.VERTICAL);
     }
 
+    private void attachPanel() {
+        palette = new RadioPalette(this);
+        classicDial = null;
+        bindViews();
+        configureControls();
+        if (palette.simple) {
+            panel = new CarouselPanel(this, favoriteAdapter);
+            setRadioControlsEnabled(false);
+            return;
+        }
+        for (int id : new int[]{R.id.band_button, R.id.stations_button, R.id.saved_button,
+                R.id.auto_scan_button, R.id.more_button}) {
+            Button button = findViewById(id);
+            button.setMaxLines(1);
+            button.setAutoSizeTextTypeUniformWithConfiguration(11, 24, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+            palette.tintClassicTab(button);
+        }
+        int arrows = DisplayPreferences.arrows(this);
+        StationArrows.apply(findViewById(R.id.seek_down_button), arrows, true, palette.ink);
+        StationArrows.apply(findViewById(R.id.seek_up_button), arrows, false, palette.ink);
+        radioText.setTextColor(palette.rds);
+        if (DisplayPreferences.showFrequency(this)) {
+            LinearLayout info = findViewById(R.id.station_info);
+            classicDial = new TextView(this);
+            classicDial.setId(R.id.classic_dial);
+            classicDial.setGravity(Gravity.CENTER);
+            classicDial.setTextColor(palette.dial);
+            classicDial.setIncludeFontPadding(false);
+            classicDial.setTextSize(19);
+            info.addView(classicDial, 0, new LinearLayout.LayoutParams(-1,-2));
+            radioText.setMaxLines(1);
+        }
+        if (palette.surface != 0) {
+            stationText.setTextColor(palette.ink);
+            emptyFavoritesText.setTextColor(palette.secondary);
+        }
+        if (palette.highlight != 0) {
+            scanProgress.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(
+                    RadioPalette.readable(palette.accent, 0xff101728)));
+        }
+    }
+
     private void bindViews() {
         connectionText = findViewById(R.id.connection_status);
         bandText = findViewById(R.id.band_text);
@@ -590,6 +639,12 @@ public final class MainActivity extends Activity implements
             return true;
         });
         autoScanButton.setOnClickListener(view -> showStationActionsDialog());
+        scanProgress.setOnClickListener(view -> {
+            if (view.isEnabled() && view.isShown() && (autoScanRequested || stationNameResolutionActive
+                    || (currentState != null && currentState.autoScanning))) {
+                showStationActionsDialog();
+            }
+        });
     }
 
     private void seekLowerFrequency() {
@@ -732,7 +787,23 @@ public final class MainActivity extends Activity implements
                 settingsSensitivity(),
                 new RadioSettingsDialog.Listener() {
                     @Override public void onLanguage() { showLanguageDialog(); }
-                    @Override public void onTextSize() { showTextSizeDialog(); }
+                    @Override public void onTheme(boolean simple) { chooseTheme(simple); }
+                    @Override public void onAppearanceChanged() { applyAppearance(); }
+                    @Override public void onResetAppearance() { confirmResetAppearance(); }
+                    @Override public void onTextSize() { showSizePicker(false); }
+                    @Override public void onIconSize() { showSizePicker(true); }
+                    @Override public void onColor(DisplayPreferences.Tone tone) {
+                        colorDialog = new RadioColorDialog(MainActivity.this, tone,
+                                () -> {
+                                    if (tone != DisplayPreferences.Tone.SETTINGS) applyAppearance();
+                                    else if (settingsDialog != null && settingsDialog.isShowing())
+                                        settingsDialog.refreshMenuColor();
+                                });
+                        colorDialog.setOnDismissListener(d -> {
+                            if (colorDialog == d) colorDialog = null;
+                        });
+                        colorDialog.show();
+                    }
                     @Override public void onFullScreenChanged(boolean enabled) {
                         DisplayPreferences.setFullScreen(MainActivity.this, enabled);
                         applySystemBars();
@@ -1020,16 +1091,76 @@ public final class MainActivity extends Activity implements
         toast(getString(AutoStartNotice.messageId(enabled, Build.MANUFACTURER, Build.BRAND, Build.MODEL)));
     }
 
-    private void showTextSizeDialog() {
-        int selected = DisplayPreferences.selectedSize(this);
+    private void confirmResetAppearance() {
+        boolean simple = DisplayPreferences.theme2(this);
+        String name = DisplayPreferences.themeName(this, simple);
+        showCarDialog(new AlertDialog.Builder(this)
+                .setMessage(getString(R.string.reset_theme_question, name))
+                .setNegativeButton(R.string.message_017, null)
+                .setPositiveButton(R.string.reset_appearance, (dialog, which) -> {
+                    if (DisplayPreferences.theme2(this) != simple) return;
+                    float before = DisplayPreferences.scale(this);
+                    DisplayPreferences.resetCurrentTheme(this);
+                    if (before != DisplayPreferences.scale(this)) restartAppearance();
+                    else applyAppearance();
+                }));
+    }
+
+    private void chooseTheme(boolean simple) {
+        if (simple == DisplayPreferences.theme2(this)) return;
+        float before = DisplayPreferences.scale(this);
+        DisplayPreferences.setThemeTwo(this, simple);
+        if (before == DisplayPreferences.scale(this)) applyAppearance();
+        else restartAppearance();
+    }
+
+    /** Replace only the UI. Rebinding the tuner can interrupt playback on some head units. */
+    private void switchPanel() {
+        if (favoriteReordering) finishFavoriteReorder(false);
+        cancelPendingFavoriteOptions();
+        cancelPendingFavoriteReorder();
+        favoritesList.removeCallbacks(reorderHighlight);
+        favoritesList.animate().cancel();
+        favoritePageAnimating = false;
+        renderedFavoritePage = -1;
+        panel = null;
+        radioControls.clear();
+        setContentView(R.layout.activity_main);
+        applySystemBars();
+        configureAdaptiveLayout();
+        attachPanel();
+        refreshFavorites();
+        boolean busy = autoScanRequested || autoScanFinalizing || stationNameResolutionActive;
+        setRadioControlsEnabled(!busy && (debugPreview || radioConnected));
+        if (currentState != null) renderState(currentState);
+        if (busy) updateScanUi(true, tr("Etsitään asemia…", "Scanning for stations…"));
+    }
+
+    private void applyAppearance() {
+        switchPanel();
+        if (settingsDialog != null) settingsDialog.refreshAppearance();
+    }
+
+    private void restartAppearance() {
+        reopenAppearance = true;
+        recreate();
+    }
+
+    private void showSizePicker(boolean icons) {
+        int selected = icons ? DisplayPreferences.selectedIconSize(this) : DisplayPreferences.selectedSize(this);
+        String[] entries = icons ? DisplayPreferences.iconLabels(this) : DisplayPreferences.sizeLabels(this);
         AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle(R.string.settings_text_size)
-                .setSingleChoiceItems(DisplayPreferences.sizeLabels(this), selected, (picker, which) -> {
+                .setTitle(icons ? R.string.settings_icon_size : R.string.settings_text_size)
+                .setSingleChoiceItems(entries, selected, (picker, which) -> {
                     picker.dismiss();
                     if (which == selected) return;
-                    DisplayPreferences.setSize(this, which);
-                    reopenGeneral = true;
-                    recreate();
+                    if (icons) {
+                        DisplayPreferences.setIconSize(this, which);
+                        applyAppearance();
+                    } else {
+                        DisplayPreferences.setSize(this, which);
+                        restartAppearance();
+                    }
                 })
                 .setNegativeButton(R.string.settings_back, null)
                 .create();
@@ -1107,6 +1238,13 @@ public final class MainActivity extends Activity implements
                 list.setLayoutParams(params);
             }
         }
+        boolean inSettings = settingsDialog != null && settingsDialog.isShowing();
+        if (inSettings && DisplayPreferences.fullScreen(this) && dialog.getWindow() != null) {
+            dialog.getWindow().getDecorView().post(() -> {
+                if (dialog.isShowing()) DisplayPreferences.applyBars(dialog.getWindow(), true);
+            });
+        }
+        int buttonTint = inSettings ? new RadioPalette(this).menuAccent : 0;
         int[] buttonIds = {
                 AlertDialog.BUTTON_NEGATIVE,
                 AlertDialog.BUTTON_NEUTRAL,
@@ -1117,12 +1255,18 @@ public final class MainActivity extends Activity implements
             if (button != null) {
                 button.setAllCaps(false);
                 button.setTextSize(19f);
+                if (inSettings) button.setTextColor(buttonTint);
                 button.setMinHeight(dp(56));
             }
         }
     }
 
     private void styleCarDialogListItem(View view) {
+        if (view instanceof android.widget.CheckedTextView && settingsDialog != null && settingsDialog.isShowing()) {
+            int[][] states = {new int[]{android.R.attr.state_checked}, new int[]{}};
+            ((android.widget.CheckedTextView) view).setCheckMarkTintList(new android.content.res.ColorStateList(
+                    states, new int[]{new RadioPalette(this).menuAccent, 0xffa0adbd}));
+        }
         if (view instanceof TextView) {
             TextView text = (TextView) view;
             text.setTextSize(21f);
@@ -1144,11 +1288,12 @@ public final class MainActivity extends Activity implements
             toast(tr("Pysäytetään automaattihakua…", "Stopping automatic scan…"));
             return;
         }
-        if (autoScanRequested || (currentState != null && currentState.autoScanning)) {
+        if (!stationNameResolutionActive && (autoScanRequested
+                || (currentState != null && currentState.autoScanning))) {
             showCarDialog(new AlertDialog.Builder(this)
                     .setTitle(R.string.action_auto_store)
                     .setItems(
-                            new String[]{tr("Pysäytä automaattihaku", "Stop automatic scan")},
+                            new String[]{getString(R.string.message_020)},
                             (ignored, which) -> stopAutoScanByUser()
                     )
                     .setNegativeButton(tr("Sulje", "Close"), null));
@@ -1158,10 +1303,7 @@ public final class MainActivity extends Activity implements
             showCarDialog(new AlertDialog.Builder(this)
                     .setTitle(R.string.action_auto_store)
                     .setItems(
-                            new String[]{tr(
-                                    "Lopeta asemien nimeäminen",
-                                    "Stop naming stations"
-                            )},
+                            new String[]{getString(R.string.message_021)},
                             (ignored, which) -> stopStationNameResolutionByUser()
                     )
                     .setNegativeButton(tr("Sulje", "Close"), null));
@@ -2393,7 +2535,9 @@ public final class MainActivity extends Activity implements
             ));
             return;
         }
-        showActiveFavorite(station.key(), true);
+        // Classic highlights the request. The carousel frame follows the same tuner
+        // confirmation as the station name and frequency, including a delayed tune.
+        if (panel == null) showActiveFavorite(station.key(), true);
         pendingTuneKey = station.key();
         pendingTuneAt = SystemClock.elapsedRealtime();
         RadioPlaybackService.tuneStation(this, station, fromFavorites);
@@ -2437,7 +2581,7 @@ public final class MainActivity extends Activity implements
                         : tr("Järjestä asemia", "Reorder stations")
         };
         StationOptionsDialog dialog = new StationOptionsDialog(this, title, station.frequencyLabel(),
-                actions, favorite, which -> {
+                actions, favorite, panel == null ? null : station, favoriteAdapter, which -> {
                     if (which == 0) {
                         onToggleFavorite(station);
                     } else if (which == 1) {
@@ -2446,6 +2590,10 @@ public final class MainActivity extends Activity implements
                         showLogoDialog(station);
                     } else if (which == 3) {
                         showStationCatalog(favoritesContext);
+                        if (panel != null) {
+                            beginFavoriteReorder(station.key());
+                            return;
+                        }
                         int index = StationOrder.indexOf(displayedStations(), station.key());
                         if (index >= 0) {
                             favoritePage = index / FAVORITES_PER_PAGE;
@@ -2704,7 +2852,7 @@ public final class MainActivity extends Activity implements
                 pendingTuneKey = "";
             } else if (SystemClock.elapsedRealtime() - pendingTuneAt
                     < TUNE_SELECTION_GRACE_MS) {
-                stateKey = pendingTuneKey;
+                if (panel == null) stateKey = pendingTuneKey;
             } else {
                 pendingTuneKey = "";
             }
@@ -2758,7 +2906,8 @@ public final class MainActivity extends Activity implements
         boolean visible = state != null && !state.radioText.isEmpty()
                 && RadioTextPreferences.isEnabled(this);
         radioText.setText(visible ? state.radioText : "");
-        radioText.setVisibility(visible ? View.VISIBLE : View.GONE);
+        radioText.setVisibility(visible && !(panel != null && favoriteReordering)
+                ? View.VISIBLE : View.GONE);
     }
 
     private void renderState(RadioServiceClient.RadioState state) {
@@ -2786,7 +2935,20 @@ public final class MainActivity extends Activity implements
                 : (manualTuneKey.equals(state.band + ":" + state.frequency)
                 ? tr("Manuaalinen viritys", "Manual tuning")
                 : formatFrequency(state.band, state.frequency)));
-        stationText.setText(displayName.toUpperCase(Locale.getDefault()));
+        if (panel != null) {
+            panel.bind(state, displayName);
+        } else {
+            stationText.setText(displayName.toUpperCase(Locale.getDefault()));
+            if (classicDial != null) {
+                FavoriteStation item = new FavoriteStation(state.band, state.frequency, "");
+                char point = java.text.DecimalFormatSymbols.getInstance(
+                        getResources().getConfiguration().getLocales().get(0)).getDecimalSeparator();
+                boolean visible = FrequencyRules.isValid(state.band, state.frequency)
+                        && !displayName.equalsIgnoreCase(item.frequencyLabel());
+                classicDial.setText(visible ? BandUi.labelForBand(state.band) + "  " + CarouselPanel.dial(item, point) : "");
+                classicDial.setVisibility(visible ? View.VISIBLE : View.GONE);
+            }
+        }
 
         renderRadioText(state);
 
@@ -2844,6 +3006,14 @@ public final class MainActivity extends Activity implements
         autoScanButton.setAlpha(
                 autoScanButton.isEnabled() ? 1.0f : 0.42f
         );
+        boolean canStop = scanning && autoScanButton.isEnabled() && (stationNameResolutionActive
+                || autoScanRequested || (currentState != null && currentState.autoScanning));
+        scanProgress.setEnabled(canStop);
+        scanProgress.setClickable(canStop);
+        scanProgress.setFocusable(canStop);
+        scanProgress.setContentDescription(canStop
+                ? getString(stationNameResolutionActive ? R.string.message_021 : R.string.message_020)
+                : summary);
         scanSummaryText.setText(summary);
         tunerBackdrop.setScanning(scanning);
     }
@@ -2910,6 +3080,11 @@ public final class MainActivity extends Activity implements
             latest.clear();
             latest.addAll(merged);
             favoriteReorderIndex = StationOrder.indexOf(latest, favoriteReorderKey);
+            if (favoriteReorderIndex < 0 && panel != null && !latest.isEmpty()) {
+                // A scan can remove the picked station while other edits are still pending.
+                favoriteReorderIndex = 0;
+                favoriteReorderKey = latest.get(0).key();
+            }
             if (favoriteReorderIndex < 0) clearFavoriteReorderSession();
             else favoritePage = favoriteReorderIndex / FAVORITES_PER_PAGE;
         }
@@ -2985,10 +3160,19 @@ public final class MainActivity extends Activity implements
     private void showStationCatalog(boolean favorites) {
         WheelFieldTrace.INSTANCE.line(favorites ? "selected-list=favorites" : "selected-list=stations");
         if (favoriteReordering && showingFavorites != favorites) finishFavoriteReorder(false);
+        if (panel != null && showingFavorites != favorites) {
+            // A page swipe must not change the new tab after the old one disappears.
+            cancelPendingFavoriteOptions();
+            favoritesList.animate().cancel();
+            favoritesList.setTranslationX(0f);
+            favoritesList.setLayerType(View.LAYER_TYPE_NONE, null);
+            favoritePageAnimating = false;
+        }
         stationNavigationStore.setFavoritesSelected(favorites);
         if (showingFavorites != favorites) {
             showingFavorites = favorites;
-            favoritePage = 0;
+            int index = panel == null ? -1 : StationOrder.indexOf(displayedStations(), activeFavoriteKey);
+            favoritePage = Math.max(0, index) / FAVORITES_PER_PAGE;
             favoritePageManuallySelected = false;
         }
         refreshFavorites();
@@ -3007,6 +3191,15 @@ public final class MainActivity extends Activity implements
 
     private void renderFavoritePage() {
         List<FavoriteStation> displayed = displayedStations();
+        String currentKey = activeFavoriteKey;
+        if (panel != null) {
+            String tunedKey = currentState == null ? "" : currentState.band + ":" + currentState.frequency;
+            // A pending tune request only becomes the playing station after confirmation.
+            renderedFavoriteKey = currentKey.isEmpty() ? "" : tunedKey;
+            panel.showStations(displayed, showingFavorites, favoriteReorderKey, renderedFavoriteKey, tunedKey);
+            return;
+        }
+        renderedFavoriteKey = currentKey;
         int fromIndex = favoritePage * FAVORITES_PER_PAGE;
         int toIndex = Math.min(
                 fromIndex + FAVORITES_PER_PAGE,
@@ -3015,8 +3208,6 @@ public final class MainActivity extends Activity implements
         List<FavoriteStation> pageStations = fromIndex < toIndex
                 ? new ArrayList<>(displayed.subList(fromIndex, toIndex))
                 : new ArrayList<>();
-        String currentKey = activeFavoriteKey;
-        renderedFavoriteKey = currentKey;
         favoriteAdapter.submit(pageStations, currentKey, favoriteKeys());
         scheduleFavoriteGridLayout(pageStations.size());
         updateFavoritePageIndicator(favoritePageCount());
@@ -3309,6 +3500,10 @@ public final class MainActivity extends Activity implements
         favoriteReorderHasPointer = false;
         favoriteReorderIndex = stationIndex;
         favoriteReorderPageChangedAt = 0L;
+        if (panel != null) {
+            renderFavoritePage();
+            return;
+        }
         favoriteTouchDragging = false;
         favoritesList.animate().cancel();
         favoritesList.setTranslationX(0f);
@@ -3403,9 +3598,44 @@ public final class MainActivity extends Activity implements
         }
     }
 
+    void pickInRibbon(String key) {
+        if (panel == null || !favoriteReordering) return;
+        int from = StationOrder.indexOf(displayedStations(), key);
+        if (from < 0) return;
+        favoriteReorderKey = key;
+        favoriteReorderIndex = from;
+        renderFavoritePage();
+    }
+
+    // Only Done commits the draft. A tap selects a card without changing its position.
+    void dropInRibbon(String target) {
+        if (panel == null || !favoriteReordering) return;
+        int to = StationOrder.indexOf(displayedStations(), target);
+        if (to >= 0 && to != favoriteReorderIndex) moveFavoriteReorderTo(to);
+    }
+
+    void saveRibbonOrder() {
+        if (panel != null && favoriteReordering) finishFavoriteReorder(true);
+    }
+
+    void cancelRibbonMove() {
+        if (panel != null && favoriteReordering) finishFavoriteReorder(false);
+    }
+
+    @Override public void onBackPressed() {
+        if (panel != null && favoriteReordering) cancelRibbonMove();
+        else super.onBackPressed();
+    }
+
     private void finishFavoriteReorder(boolean announce) {
         cancelPendingFavoriteReorder();
         if (!favoriteReordering) {
+            return;
+        }
+        if (panel != null && !announce) {
+            clearFavoriteReorderSession();
+            refreshFavorites();
+            panel.restoreEditorAnchor();
             return;
         }
         List<FavoriteStation> ordered = StationOrder.withLatestStations(displayedStations(),
@@ -3453,13 +3683,13 @@ public final class MainActivity extends Activity implements
             final int page = index;
             FrameLayout touchTarget = new FrameLayout(this);
             LinearLayout.LayoutParams targetParams = new LinearLayout.LayoutParams(
-                    dp(32),
+                    panel == null ? dp(32) : Math.min(dp(42), Math.max(1, getResources().getDisplayMetrics().widthPixels / (pageCount + 1))),
                     LinearLayout.LayoutParams.MATCH_PARENT
             );
 
             boolean selected = index == favoritePage;
             View dot = new View(this);
-            int dotSize = dp(selected ? 14 : 9);
+            int dotSize = panel != null ? dp(selected ? 9 : 6) : dp(selected ? 14 : 9);
             FrameLayout.LayoutParams dotParams = new FrameLayout.LayoutParams(
                     dotSize,
                     dotSize,
@@ -3467,11 +3697,13 @@ public final class MainActivity extends Activity implements
             );
             GradientDrawable dotBackground = new GradientDrawable();
             dotBackground.setShape(GradientDrawable.OVAL);
-            if (selected) {
+            if (panel != null) {
+                dotBackground.setColor(selected ? CarouselPanel.ICE : 0x806784a4);
+            } else if (selected) {
                 dotBackground.setColor(Color.TRANSPARENT);
-                dotBackground.setStroke(dp(2), getColor(R.color.text_secondary));
+                dotBackground.setStroke(dp(2), RadioPalette.readable(palette.highlight == 0 ? palette.secondary : palette.highlight, palette.paper));
             } else {
-                dotBackground.setColor(getColor(R.color.page_dot));
+                dotBackground.setColor(RadioPalette.readable(getColor(R.color.page_dot), palette.paper));
             }
             dot.setBackground(dotBackground);
             touchTarget.addView(dot, dotParams);
@@ -3491,10 +3723,11 @@ public final class MainActivity extends Activity implements
     }
 
     private void scheduleFavoriteGridLayout(int stationCount) {
-        if (favoritesList == null) {
-            return;
-        }
-        favoritesList.post(() -> applyFavoriteGridLayout(stationCount));
+        if (favoritesList == null || panel != null) return;
+        GridView requested = favoritesList;
+        requested.post(() -> {
+            if (!destroyed && favoritesList == requested) applyFavoriteGridLayout(stationCount);
+        });
     }
 
     private void applyFavoriteGridLayout(int stationCount) {
@@ -3513,24 +3746,18 @@ public final class MainActivity extends Activity implements
                 minimumGap,
                 dp(26)
         );
-        int minimumTileWidth = getResources().getDimensionPixelSize(
-                R.dimen.station_tile_width
-        );
-        int targetFullRowWidth = Math.round(availableWidth * 0.88f);
-        int tileWidth = clamp(
-                (targetFullRowWidth - gap * (FAVORITES_PER_PAGE - 1))
-                        / FAVORITES_PER_PAGE,
-                minimumTileWidth,
-                dp(168)
-        );
-        tileWidth = Math.min(
-                tileWidth,
-                Math.max(
-                        1,
-                        (availableWidth - gap * (FAVORITES_PER_PAGE - 1))
-                                / FAVORITES_PER_PAGE
-                )
-        );
+        float iconScale = DisplayPreferences.iconScale(this);
+        int gaps = FAVORITES_PER_PAGE - 1;
+        int maximumWidth = Math.max(1, (availableWidth - gap * gaps) / FAVORITES_PER_PAGE);
+        int defaultWidth = Math.min(maximumWidth, clamp(
+                (Math.round(availableWidth * .88f) - gap * gaps) / FAVORITES_PER_PAGE,
+                getResources().getDimensionPixelSize(R.dimen.station_tile_width), dp(168)));
+        int tileWidth = Math.round(defaultWidth * iconScale);
+        // Keep six stations even on narrow screens. Spend the spare gap before shrinking.
+        if (tileWidth > maximumWidth) {
+            gap = Math.max(dp(6), (availableWidth - tileWidth * FAVORITES_PER_PAGE) / gaps);
+            tileWidth = Math.min(tileWidth, Math.max(1, (availableWidth - gap * gaps) / FAVORITES_PER_PAGE));
+        }
         int columnsByWidth = Math.max(
                 1,
                 (availableWidth + gap) / (tileWidth + gap)
@@ -3546,10 +3773,10 @@ public final class MainActivity extends Activity implements
         int minimumTileHeight = getResources().getDimensionPixelSize(
                 R.dimen.station_tile_height
         );
-        int maximumTileHeight = Math.max(1, Math.min(dp(176), availableHeight));
+        int maximumTileHeight = Math.max(1, Math.min(Math.round(dp(176) * iconScale), availableHeight));
         int tileHeight = clamp(
                 Math.round(tileWidth * 1.05f),
-                Math.min(minimumTileHeight, maximumTileHeight),
+                Math.min(Math.round(minimumTileHeight * iconScale), maximumTileHeight),
                 maximumTileHeight
         );
         int labelHeight = clamp(
@@ -3575,6 +3802,9 @@ public final class MainActivity extends Activity implements
                 Math.max(0, availableHeight - tileHeight)
         );
 
+        // The dots may move up into free space but never over the station buttons.
+        favoritePageIndicator.setTranslationY(-Math.min(dp(70),
+                Math.max(0, availableHeight - tileHeight - verticalPadding - dp(4))));
         favoritesList.setNumColumns(columns);
         favoritesList.setColumnWidth(tileWidth);
         favoritesList.setHorizontalSpacing(gap);

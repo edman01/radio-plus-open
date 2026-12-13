@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Тема</string>
+    <string name="ribbon_done">Готово</string>
+    <string name="settings_appearance">Външен вид</string>
+    <string name="settings_icon_size">Размер на иконите на станциите</string>
+    <string name="settings_background_color">Цвят на фона</string>
+    <string name="settings_accent_color">Акцентен цвят на радиото</string>
+    <string name="settings_menu_accent">Акцентен цвят на настройките</string>
+    <string name="color_default">По подразбиране</string>
+    <string name="settings_arrows">Стил на стрелките</string>
+    <string name="settings_frequency">Показвай честотата</string>
+    <string name="settings_playing_frame">Рамка на текущата станция</string>
+    <string name="settings_metadata_color">Честота и RDS</string>
+    <string name="color_custom">Цвят по избор</string>
+    <string name="color_brightness">Яркост</string>
+    <string name="arrow_plain">Без рамка</string>
+    <string name="arrow_dark">Тъмен</string>
+    <string name="arrow_graphite">Графит</string>
+    <string name="arrow_light">Светъл</string>
+    <string name="arrow_straight">Права стрелка</string>
+    <string name="arrow_double">Двойна стрелка</string>
+    <string name="arrow_triangle">Триъгълник</string>
+    <string name="arrow_skip">Пропускане</string>
+    <string name="reset_appearance">Възстанови настройките по подразбиране</string>
+    <string name="reset_theme_question">Да се възстанови ли стандартният изглед само за темата %1$s?</string>
+</resources>

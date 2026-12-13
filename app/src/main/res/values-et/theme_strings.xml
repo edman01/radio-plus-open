@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Kujundus</string>
+    <string name="ribbon_done">Valmis</string>
+    <string name="settings_appearance">Välimus</string>
+    <string name="settings_icon_size">Jaamaikoonide suurus</string>
+    <string name="settings_background_color">Taustavärv</string>
+    <string name="settings_accent_color">Raadio esiletõstuvärv</string>
+    <string name="settings_menu_accent">Seadete esiletõstuvärv</string>
+    <string name="color_default">Vaikimisi</string>
+    <string name="settings_arrows">Noolte stiil</string>
+    <string name="settings_frequency">Kuva sagedus</string>
+    <string name="settings_playing_frame">Aktiivse jaama raam</string>
+    <string name="settings_metadata_color">Sagedus ja RDS</string>
+    <string name="color_custom">Oma värv</string>
+    <string name="color_brightness">Heledus</string>
+    <string name="arrow_plain">Raamita</string>
+    <string name="arrow_dark">Tume</string>
+    <string name="arrow_graphite">Grafiit</string>
+    <string name="arrow_light">Hele</string>
+    <string name="arrow_straight">Sirge</string>
+    <string name="arrow_double">Topeltnool</string>
+    <string name="arrow_triangle">Kolmnurk</string>
+    <string name="arrow_skip">Jäta vahele</string>
+    <string name="reset_appearance">Taasta vaikesätted</string>
+    <string name="reset_theme_question">Kas taastada ainult teema %1$s vaikekujundus?</string>
+</resources>

@@ -31,7 +31,9 @@ See [testing](TESTING.md) for instrumentation commands and hardware limitations.
 
 ## Community Beta 9
 
-To build the Community Beta 9 configuration from this release, run the following command at the project root.
+To reproduce the Community Beta 9 configuration, check out the
+[Beta 9 tag](https://github.com/edman01/radio-plus-open/tree/v0.16.1-community-beta9)
+first. The main branch includes changes made since that release.
 
 ```sh
 gradle -I tools/community-beta9.gradle -PafTest=true :app:assemblePlayRelease

@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Þema</string>
+    <string name="ribbon_done">Lokið</string>
+    <string name="settings_appearance">Útlit</string>
+    <string name="settings_icon_size">Stærð stöðvatákna</string>
+    <string name="settings_background_color">Bakgrunnslitur</string>
+    <string name="settings_accent_color">Áherslulitur útvarps</string>
+    <string name="settings_menu_accent">Áherslulitur stillinga</string>
+    <string name="color_default">Sjálfgefið</string>
+    <string name="settings_arrows">Stíll örva</string>
+    <string name="settings_frequency">Sýna tíðni</string>
+    <string name="settings_playing_frame">Rammi virkrar stöðvar</string>
+    <string name="settings_metadata_color">Tíðni og RDS</string>
+    <string name="color_custom">Sérsniðinn litur</string>
+    <string name="color_brightness">Birtustig</string>
+    <string name="arrow_plain">Án ramma</string>
+    <string name="arrow_dark">Dökkt</string>
+    <string name="arrow_graphite">Grafít</string>
+    <string name="arrow_light">Ljóst</string>
+    <string name="arrow_straight">Bein ör</string>
+    <string name="arrow_double">Tvöföld ör</string>
+    <string name="arrow_triangle">Þríhyrningur</string>
+    <string name="arrow_skip">Sleppa</string>
+    <string name="reset_appearance">Endurheimta sjálfgefin gildi</string>
+    <string name="reset_theme_question">Endurheimta sjálfgefið útlit eingöngu fyrir þemað %1$s?</string>
+</resources>

@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Giao diện</string>
+    <string name="ribbon_done">Xong</string>
+    <string name="settings_appearance">Giao diện</string>
+    <string name="settings_icon_size">Kích thước biểu tượng đài</string>
+    <string name="settings_background_color">Màu nền</string>
+    <string name="settings_accent_color">Màu nhấn của radio</string>
+    <string name="settings_menu_accent">Màu nhấn của phần cài đặt</string>
+    <string name="color_default">Mặc định</string>
+    <string name="settings_arrows">Kiểu mũi tên</string>
+    <string name="settings_frequency">Hiện tần số</string>
+    <string name="settings_playing_frame">Viền đài đang phát</string>
+    <string name="settings_metadata_color">Tần số và RDS</string>
+    <string name="color_custom">Màu tùy chỉnh</string>
+    <string name="color_brightness">Độ sáng</string>
+    <string name="arrow_plain">Không viền</string>
+    <string name="arrow_dark">Tối</string>
+    <string name="arrow_graphite">Than chì</string>
+    <string name="arrow_light">Sáng</string>
+    <string name="arrow_straight">Mũi tên thẳng</string>
+    <string name="arrow_double">Mũi tên đôi</string>
+    <string name="arrow_triangle">Tam giác</string>
+    <string name="arrow_skip">Bỏ qua</string>
+    <string name="reset_appearance">Khôi phục mặc định</string>
+    <string name="reset_theme_question">Chỉ khôi phục giao diện mặc định của chủ đề %1$s?</string>
+</resources>

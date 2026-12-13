@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Motiv</string>
+    <string name="ribbon_done">Hotovo</string>
+    <string name="settings_appearance">Vzhled</string>
+    <string name="settings_icon_size">Velikost ikon stanic</string>
+    <string name="settings_background_color">Barva pozadí</string>
+    <string name="settings_accent_color">Barva zvýraznění rádia</string>
+    <string name="settings_menu_accent">Barva zvýraznění v nastavení</string>
+    <string name="color_default">Výchozí</string>
+    <string name="settings_arrows">Styl šipek</string>
+    <string name="settings_frequency">Zobrazit frekvenci</string>
+    <string name="settings_playing_frame">Rámeček přehrávané stanice</string>
+    <string name="settings_metadata_color">Frekvence a RDS</string>
+    <string name="color_custom">Vlastní barva</string>
+    <string name="color_brightness">Jas</string>
+    <string name="arrow_plain">Bez rámečku</string>
+    <string name="arrow_dark">Tmavý</string>
+    <string name="arrow_graphite">Grafitový</string>
+    <string name="arrow_light">Světlý</string>
+    <string name="arrow_straight">Přímá šipka</string>
+    <string name="arrow_double">Dvojitá šipka</string>
+    <string name="arrow_triangle">Trojúhelník</string>
+    <string name="arrow_skip">Přeskočit</string>
+    <string name="reset_appearance">Obnovit výchozí nastavení</string>
+    <string name="reset_theme_question">Obnovit výchozí vzhled pouze pro motiv %1$s?</string>
+</resources>

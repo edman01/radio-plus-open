@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Tema</string>
+    <string name="ribbon_done">Bitti</string>
+    <string name="settings_appearance">Görünüm</string>
+    <string name="settings_icon_size">İstasyon simgesi boyutu</string>
+    <string name="settings_background_color">Arka plan rengi</string>
+    <string name="settings_accent_color">Radyo vurgu rengi</string>
+    <string name="settings_menu_accent">Ayarlar vurgu rengi</string>
+    <string name="color_default">Varsayılan</string>
+    <string name="settings_arrows">Ok stili</string>
+    <string name="settings_frequency">Frekansı göster</string>
+    <string name="settings_playing_frame">Etkin istasyon çerçevesi</string>
+    <string name="settings_metadata_color">Frekans ve RDS</string>
+    <string name="color_custom">Özel renk</string>
+    <string name="color_brightness">Parlaklık</string>
+    <string name="arrow_plain">Çerçevesiz</string>
+    <string name="arrow_dark">Koyu</string>
+    <string name="arrow_graphite">Grafit</string>
+    <string name="arrow_light">Açık</string>
+    <string name="arrow_straight">Düz ok</string>
+    <string name="arrow_double">Çift ok</string>
+    <string name="arrow_triangle">Üçgen</string>
+    <string name="arrow_skip">Atla</string>
+    <string name="reset_appearance">Varsayılanlara dön</string>
+    <string name="reset_theme_question">Yalnızca %1$s temasının görünümü varsayılana döndürülsün mü?</string>
+</resources>

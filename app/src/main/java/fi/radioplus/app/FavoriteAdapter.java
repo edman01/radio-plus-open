@@ -40,6 +40,7 @@ final class FavoriteAdapter extends BaseAdapter {
     }
 
     private final Context context;
+    private final RadioPalette palette;
     private final LayoutInflater inflater;
     private final Listener listener;
     private final ArrayList<FavoriteStation> stations = new ArrayList<>();
@@ -47,12 +48,14 @@ final class FavoriteAdapter extends BaseAdapter {
     private final LruCache<String, Bitmap> customLogoCache = new LruCache<>(12);
     private String currentKey = "";
     private int tileHeight;
+    boolean roundedArtwork;
     private int labelHeight;
     private float nameTextSizePx;
     private float monogramTextSizePx;
 
     FavoriteAdapter(Context context, Listener listener) {
         this.context = context;
+        palette = new RadioPalette(context);
         inflater = LayoutInflater.from(context);
         this.listener = listener;
     }
@@ -117,6 +120,7 @@ final class FavoriteAdapter extends BaseAdapter {
         if (convertView == null) {
             convertView = inflater.inflate(R.layout.row_favorite, parent, false);
             holder = new ViewHolder(convertView);
+            palette.tintClassicCard(convertView);
             convertView.setTag(holder);
         } else {
             holder = (ViewHolder) convertView.getTag();
@@ -140,7 +144,14 @@ final class FavoriteAdapter extends BaseAdapter {
             holder.name.setLayoutParams(labelLayoutParams);
         }
         if (nameTextSizePx > 0f) {
-            holder.name.setTextSize(TypedValue.COMPLEX_UNIT_PX, nameTextSizePx);
+            // The six-column grid shares the available width on smaller head units.
+            // Keep the preferred size for short names and shrink only labels that need it.
+            int maxPx = Math.max(2, Math.round(nameTextSizePx));
+            int minPx = Math.min(maxPx - 1, Math.max(1,
+                    Math.round(13 * context.getResources().getDisplayMetrics().scaledDensity)));
+            holder.name.setHorizontallyScrolling(false);
+            holder.name.setAutoSizeTextTypeUniformWithConfiguration(
+                    minPx, maxPx, 1, TypedValue.COMPLEX_UNIT_PX);
         }
         if (monogramTextSizePx > 0f) {
             holder.monogram.setTextSize(
@@ -190,9 +201,8 @@ final class FavoriteAdapter extends BaseAdapter {
             holder.monogram.setTypeface(null, Typeface.NORMAL);
         }
         holder.name.setTypeface(null, selected ? Typeface.BOLD : Typeface.NORMAL);
-        holder.name.setTextColor(holder.itemView.getContext().getColor(
-                selected ? R.color.accent : R.color.text_primary
-        ));
+        holder.name.setTextColor(selected ? RadioPalette.readable(palette.marker, 0xff212839)
+                : context.getColor(R.color.text_primary));
         holder.frequency.setText(holder.itemView.getContext().getString(
                 R.string.station_meta,
                 station.bandLabel(),
@@ -229,6 +239,18 @@ final class FavoriteAdapter extends BaseAdapter {
         return convertView;
     }
 
+    boolean cover(ImageView view, FavoriteStation item, String name) {
+        Bitmap bitmap = customLogoBitmap(item.logo);
+        int resource = StationLogoResolver.resolveForStation(item.logo, bitmap != null,
+                item.name.isEmpty(), name);
+        if (resource == 0 && bitmap == null) {
+            view.setImageDrawable(null);
+            return false;
+        }
+        bindLogo(view, bitmap, resource);
+        return true;
+    }
+
     private void bindLogo(ImageView view, Bitmap bitmap, int resource) {
         view.setBackgroundColor(bitmap == null && StationLogoResolver.needsWhiteBackground(resource)
                 ? Color.WHITE : Color.TRANSPARENT);
@@ -247,7 +269,8 @@ final class FavoriteAdapter extends BaseAdapter {
         }
         // Give the drawable the entire tile. It preserves the mark's aspect ratio.
         view.setScaleType(ImageView.ScaleType.FIT_XY);
-        view.setImageDrawable(new StationLogoDrawable(bitmap, context.getResources().getDisplayMetrics().density));
+        view.setImageDrawable(new StationLogoDrawable(bitmap, context.getResources().getDisplayMetrics().density,
+                roundedArtwork ? .055f : 0f));
     }
 
     void invalidateCustomLogo(String token) {

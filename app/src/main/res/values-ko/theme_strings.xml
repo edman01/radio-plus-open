@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">테마</string>
+    <string name="ribbon_done">완료</string>
+    <string name="settings_appearance">화면 설정</string>
+    <string name="settings_icon_size">방송국 아이콘 크기</string>
+    <string name="settings_background_color">배경색</string>
+    <string name="settings_accent_color">라디오 강조색</string>
+    <string name="settings_menu_accent">설정 강조색</string>
+    <string name="color_default">기본값</string>
+    <string name="settings_arrows">화살표 스타일</string>
+    <string name="settings_frequency">주파수 표시</string>
+    <string name="settings_playing_frame">재생 중인 방송국 테두리</string>
+    <string name="settings_metadata_color">주파수 및 RDS</string>
+    <string name="color_custom">사용자 지정 색상</string>
+    <string name="color_brightness">밝기</string>
+    <string name="arrow_plain">테두리 없음</string>
+    <string name="arrow_dark">어둡게</string>
+    <string name="arrow_graphite">흑연색</string>
+    <string name="arrow_light">밝게</string>
+    <string name="arrow_straight">직선 화살표</string>
+    <string name="arrow_double">이중 화살표</string>
+    <string name="arrow_triangle">삼각형</string>
+    <string name="arrow_skip">건너뛰기</string>
+    <string name="reset_appearance">기본값 복원</string>
+    <string name="reset_theme_question">%1$s 테마의 모양만 기본값으로 복원할까요?</string>
+</resources>

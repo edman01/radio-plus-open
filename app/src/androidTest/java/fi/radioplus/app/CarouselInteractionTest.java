@@ -1,0 +1,1359 @@
+package fi.radioplus.app;
+
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import org.junit.*;
+import java.util.ArrayList;
+import java.io.FileOutputStream;
+import java.lang.reflect.Field;
+
+import static org.junit.Assert.*;
+
+public class CarouselInteractionTest extends CarouselTestBase {
+    private void fire(View strip, long start, int type, float x, float y) {
+        inst.runOnMainSync(() -> {
+            MotionEvent event = MotionEvent.obtain(start, SystemClock.uptimeMillis(), type, x, y, 0);
+            try { strip.dispatchTouchEvent(event); } finally { event.recycle(); }
+        });
+    }
+
+    private View cover(ViewGroup group, String name) {
+        for (int i=0; i<group.getChildCount(); i++) {
+            View v = group.getChildAt(i);
+            if (v.isShown() && v.getContentDescription().toString().startsWith(name + ",")) return v;
+        }
+        throw new AssertionError("Missing card " + name);
+    }
+
+    private void stroke(float step, float dx, float dy, int delay, boolean cancel) {
+        ViewGroup strip = activity.findViewById(R.id.station_ribbon);
+        float x = strip.getWidth() * .5f, y = strip.getHeight() * .5f;
+        // A simulated 24 ms finger flick must stay 24 ms even if the host misses a frame.
+        // Android time-stamps touch samples before they reach the UI thread.
+        long start = SystemClock.uptimeMillis();
+        inst.runOnMainSync(() -> {
+            for (int i=0; i<=6; i++) {
+                int action = i==0 ? MotionEvent.ACTION_DOWN : i<6 ? MotionEvent.ACTION_MOVE
+                        : cancel ? MotionEvent.ACTION_CANCEL : MotionEvent.ACTION_UP;
+                float fraction = Math.min(i,5)/5f;
+                MotionEvent event = MotionEvent.obtain(start, start+delay*i, action,
+                        x+step*dx*fraction, y+step*dy*fraction,0);
+                try { strip.dispatchTouchEvent(event); } finally { event.recycle(); }
+            }
+        });
+    }
+
+    private String centreName(ViewGroup s) {
+        for (int i=0;i<s.getChildCount();i++) {
+            View c = s.getChildAt(i);
+            if (c.isShown() && Math.abs(c.getTranslationX())<1.01f) {
+                assertEquals(0f,c.getRotationY(),0f);
+                return c.getContentDescription().toString().split(",")[0];
+            }
+        }
+        throw new AssertionError("Carousel not settled");
+    }
+
+    private void assertPlaying(int song) {
+        assertEquals(names[song],label(R.id.station_text));
+        ViewGroup s = activity.findViewById(R.id.station_ribbon);
+        for (int i=0;i<s.getChildCount();i++) {
+            View c=s.getChildAt(i);
+            if (!c.isShown()) continue;
+            assertEquals(c.getContentDescription().toString().startsWith(names[song]+","), c.isActivated());
+            assertEquals(0,c.getRotationY(),0);
+            assertEquals(c.getScaleX(),c.getScaleY(),0);
+        }
+    }
+
+    private void throughScreen(int id, float fraction, int duration) {
+        View target = activity.findViewById(id);
+        int[] loc = new int[2];
+        inst.runOnMainSync(()->target.getLocationOnScreen(loc));
+        float x = loc[0]+target.getWidth()*.5f, y=loc[1]+target.getHeight()*.5f;
+        float step = activity.findViewById(R.id.station_ribbon).getWidth()*.22f;
+        long start = SystemClock.uptimeMillis();
+        // A tap sends only DOWN/UP. Seven synchronous zero-distance MOVE events
+        // were turning a short tap into a long press on a busy emulator.
+        int count = fraction == 0 ? 1 : 7;
+        for (int i=0;i<=count;i++) {
+            int a=i==0?MotionEvent.ACTION_DOWN:i==count?MotionEvent.ACTION_UP:MotionEvent.ACTION_MOVE;
+            MotionEvent event = MotionEvent.obtain(start,SystemClock.uptimeMillis(),a,
+                    x+step*fraction*i/count,y,0);
+            event.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
+            try { inst.sendPointerSync(event); } finally { event.recycle(); }
+            if (i<count) SystemClock.sleep(Math.max(0, start + (long)duration*(i+1)/count
+                    - SystemClock.uptimeMillis()));
+        }
+        waitFrame(310);
+    }
+
+    @Test public void captionAndRibbonBrowseOnlyUntilTap() throws Exception {
+        launch(4, "fi");
+        ViewGroup s = activity.findViewById(R.id.station_ribbon);
+        throughScreen(R.id.station_text,-.62f,300);
+        assertEquals(names[3],centreName(s));
+        assertPlaying(2);
+        assertEquals("FM  88,7 MHz",label(R.id.dial_frequency));
+        assertEquals("Example artist – First track",label(R.id.radio_text));
+        throughScreen(R.id.station_ribbon,-.6f,310);
+        assertEquals(names[4],centreName(s));
+        assertPlaying(2);
+        state(2,"Uusi RDS");
+        waitFrame(220);
+        assertEquals(names[4],centreName(s));
+        assertEquals("Uusi RDS",label(R.id.radio_text));
+        throughScreen(R.id.radio_text,.61f,310);
+        assertEquals(names[3],centreName(s));
+        assertPlaying(2);
+        throughScreen(R.id.station_text,0,45);
+        assertEquals(names[3],centreName(s));
+        assertPlaying(2);
+        throughScreen(R.id.station_ribbon,0,50);
+        assertCurrent(3);
+        click(R.id.stations_button);
+        waitFrame(300);
+        throughScreen(R.id.station_text,-.6f,350);
+        assertEquals(names[4],centreName(s));
+        assertPlaying(3);
+        throughScreen(R.id.station_ribbon,-.6f,320);
+        assertEquals(names[5],centreName(s));
+        assertPlaying(3);
+        click(R.id.seek_down_button);
+        waitFrame(440);
+        assertCurrent(2);
+        assertEquals(stations,new StationStore(ctx).load());
+        assertEquals(stations,new FavoriteStore(ctx).load());
+    }
+
+    @Test public void holdDoesNotTuneAfterBrowsing() throws Exception {
+        launch(4,"fi");
+        ViewGroup s=activity.findViewById(R.id.station_ribbon);
+        throughScreen(R.id.station_text,-.6f,280);
+        throughScreen(R.id.station_ribbon,0,790);
+        assertPlaying(2);
+        pressText("Sulje");
+        waitFrame(260);
+        assertPlaying(2);
+    }
+
+    @Test public void interruptedOrReversedDrag() throws Exception {
+        launch(4, "fi");
+        ViewGroup s = activity.findViewById(R.id.station_ribbon);
+        float x=s.getWidth()/2f, y=s.getHeight()/2f;
+        float step=cover(s,names[3]).getTranslationX();
+        long t=SystemClock.uptimeMillis();
+        fire(s,t,0,x,y);
+        fire(s,t,2,x-step*.48f,y);
+        waitFrame(90);
+        assertEquals(names[2],label(R.id.station_text));
+        assertEquals(-step*.48f,cover(s,names[2]).getTranslationX(),step*.1f);
+        assertTrue(cover(s,names[3]).getTranslationX()<step*.75f);
+        fire(s,t,2,x,y);
+        fire(s,t,1,x,y);
+        waitFrame(310);
+        assertCurrent(2);
+        stroke(step,.8f,0,15,true);
+        waitFrame(290);
+        assertCurrent(2);
+        stroke(step,.12f,0,32,false);
+        waitFrame(290);
+        assertCurrent(2);
+        stroke(step,-.2f,.32f,24,false);
+        waitFrame(290);
+        assertCurrent(2);
+        stroke(step,-1.75f,.08f,46,false);
+        waitFrame(370);
+        assertPlaying(2);
+        assertEquals(names[4],centreName(s));
+        stroke(step,.45f,.01f,40,false);
+        waitFrame(370);
+        assertPlaying(2);
+        assertEquals(names[3],centreName(s));
+        stroke(step,-.18f,0,4,false);
+        waitFrame(390);
+        assertPlaying(2);
+        assertEquals(names[4],centreName(s));
+        assertEquals(stations,new FavoriteStore(ctx).load());
+        assertEquals(stations,new StationStore(ctx).load());
+    }
+
+    @Test public void liveChangesDuringDragAndRapidSwipes() throws Exception {
+        launch(6,"fi");
+        ViewGroup s = activity.findViewById(R.id.station_ribbon);
+        float x=s.getWidth()/2f, y=s.getHeight()/2f, step=cover(s,names[3]).getTranslationX();
+        long t=SystemClock.uptimeMillis();
+        fire(s,t,0,x,y);
+        fire(s,t,2,x-step*.44f,y);
+        state(2,"A new message");
+        assertTrue(cover(s,names[2]).getTranslationX() < -step*.25f);
+        state(11,"New station from the wheel");
+        fire(s,t,1,x-step*.7f,y);
+        waitFrame(400);
+        assertCurrent(11);
+        for(int i=0; i<24; i++) {
+            int dir=i%5==1?-1:1;
+            stroke(step,-dir*.47f,.03f,8,false);
+            assertEquals(names[11],label(R.id.station_text));
+            SystemClock.sleep(24);
+        }
+        waitFrame(500);
+        assertPlaying(11);
+        assertEquals("New station from the wheel",label(R.id.radio_text));
+        String browsed = centreName(s);
+        if (!browsed.equals(names[11])) {
+            throughScreen(R.id.station_ribbon,0,48);
+            assertEquals(browsed,label(R.id.station_text));
+        }
+        click(R.id.seek_up_button);
+        waitFrame(390);
+        assertCurrent((java.util.Arrays.asList(names).indexOf(browsed)+1)%names.length);
+    }
+
+    private void call(String method) {
+        inst.runOnMainSync(()->{
+            try {
+                java.lang.reflect.Method m=MainActivity.class.getDeclaredMethod(method);
+                m.setAccessible(true);
+                m.invoke(activity);
+            } catch(Exception e) { throw new AssertionError(e); }
+        });
+    }
+
+    private void pressText(String text) {
+        long end = SystemClock.uptimeMillis()+2600L;
+        while(SystemClock.uptimeMillis()<end) {
+            android.view.accessibility.AccessibilityNodeInfo root=inst.getUiAutomation().getRootInActiveWindow();
+            if(root!=null) {
+                for(android.view.accessibility.AccessibilityNodeInfo n : root.findAccessibilityNodeInfosByText(text)) {
+                    if(!text.contentEquals(n.getText()==null?"":n.getText())
+                            && !text.contentEquals(n.getContentDescription()==null?"":n.getContentDescription())) continue;
+                    while(n!=null && !n.isClickable()) n=n.getParent();
+                    if(n!=null && n.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK)) return;
+                }
+            }
+            SystemClock.sleep(60);
+        }
+        fail("No clickable item " + text);
+    }
+
+    private void pressProgress() {
+        View v = activity.findViewById(R.id.scan_progress);
+        assertTrue(v.isShown() && v.isEnabled() && v.isClickable());
+        int[] loc = new int[2];
+        inst.runOnMainSync(()->v.getLocationOnScreen(loc));
+        long t = SystemClock.uptimeMillis();
+        for(int a:new int[]{0,1}) {
+            MotionEvent e=MotionEvent.obtain(t,SystemClock.uptimeMillis(),a,loc[0]+v.getWidth()*.5f,loc[1]+v.getHeight()*.5f,0);
+            e.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
+            try { inst.sendPointerSync(e); } finally { e.recycle(); }
+        }
+        waitFrame(310);
+    }
+
+    @Test public void stopScanFromSpinnerInBothThemes() throws Exception {
+        launch(4,"fi");
+        for (boolean theme2 : new boolean[]{true,false}) {
+            if(!theme2) {
+                DisplayPreferences.setThemeTwo(ctx,false);
+                call("switchPanel");
+                waitFrame(260);
+            }
+            call("startAutoScan");
+            waitFrame(190);
+            View v = activity.findViewById(R.id.scan_progress);
+            assertEquals("Pysäytä automaattihaku", v.getContentDescription());
+            pressProgress();
+            pressText("Sulje");
+            waitFrame(230);
+            assertTrue(v.isShown() && v.isEnabled());
+            pressProgress();
+            pressText("Pysäytä automaattihaku");
+            waitFrame(260);
+            assertFalse(v.isShown());
+            assertEquals(stations,new StationStore(ctx).load());
+            assertEquals(stations,new FavoriteStore(ctx).load());
+            assertTrue(activity.findViewById(R.id.seek_up_button).isEnabled());
+        }
+    }
+
+    @Test public void stopNameCollectionWithoutLosingStations() throws Exception {
+        launch(4,"fi");
+        inst.runOnMainSync(()->{
+            try {
+                Field f = MainActivity.class.getDeclaredField("stationNameResolutionActive");
+                f.setAccessible(true);
+                f.setBoolean(activity,true);
+                java.lang.reflect.Method m = MainActivity.class.getDeclaredMethod("updateScanUi",boolean.class,String.class);
+                m.setAccessible(true);
+                m.invoke(activity,true,"RDS");
+            } catch(Exception e) { throw new AssertionError(e); }
+        });
+        waitFrame(220);
+        View v = activity.findViewById(R.id.scan_progress);
+        assertEquals("Lopeta asemien nimeäminen", v.getContentDescription());
+        pressProgress();
+        pressText("Lopeta asemien nimeäminen");
+        waitFrame(230);
+        assertFalse(v.isShown());
+        assertEquals(stations,new FavoriteStore(ctx).load());
+        assertEquals(stations,new StationStore(ctx).load());
+    }
+
+    @Test public void changeNameAndLogoAtSameFrequency() throws Exception {
+        launch(4, "fi");
+        ViewGroup strip = activity.findViewById(R.id.station_ribbon);
+        ViewGroup tile = (ViewGroup) cover(strip, names[2]);
+        assertEquals(View.GONE, tile.getChildAt(0).getVisibility());
+        String token = StationLogoResolver.FILE_PREFIX + "carousel-test.png";
+        java.io.File image = FavoriteLogoStore.fileForToken(ctx, token);
+        assertNotNull(image);
+        Bitmap sample = Bitmap.createBitmap(48, 48, Bitmap.Config.ARGB_8888);
+        try {
+            sample.eraseColor(android.graphics.Color.BLUE);
+            try (FileOutputStream stream = new FileOutputStream(image)) {
+                assertTrue(sample.compress(Bitmap.CompressFormat.PNG, 100, stream));
+            }
+            stations.set(2, stations.get(2).withName("Local FM").withLogo(token));
+            inst.runOnMainSync(() -> new FavoriteStore(ctx).replaceOrder(stations));
+            click(R.id.saved_button);
+            waitFrame(160);
+            assertSame(tile, cover(strip, "Local FM"));
+            assertEquals(View.VISIBLE, tile.getChildAt(0).getVisibility());
+            assertEquals(View.GONE, tile.getChildAt(1).getVisibility());
+
+            stations.set(2, stations.get(2).withName(names[2]).withLogo(""));
+            inst.runOnMainSync(() -> new FavoriteStore(ctx).replaceOrder(stations));
+            click(R.id.saved_button);
+            waitFrame(160);
+            assertSame(tile, cover(strip, names[2]));
+            assertEquals(View.GONE, tile.getChildAt(0).getVisibility());
+            assertEquals(names[2], ((TextView) tile.getChildAt(1)).getText().toString());
+        } finally {
+            sample.recycle();
+            FavoriteLogoStore.delete(ctx, token);
+        }
+    }
+
+    @Test public void classicUnlessChosen() {
+        android.content.SharedPreferences prefs=ctx.getSharedPreferences("radio_plus_ui",0);
+        assertTrue(prefs.edit().clear().commit());
+        assertFalse(DisplayPreferences.theme2(ctx));
+        DisplayPreferences.setFullScreen(ctx,true);
+        DisplayPreferences.setSize(ctx,4);
+        assertFalse(DisplayPreferences.theme2(ctx));
+        assertTrue(prefs.edit().putString("theme","another").commit());
+        assertFalse(DisplayPreferences.theme2(ctx));
+        assertEquals("another",prefs.getString("theme",""));
+        DisplayPreferences.setThemeTwo(ctx,true);
+        assertTrue(DisplayPreferences.theme2(ctx));
+        DisplayPreferences.setThemeTwo(ctx,false);
+        assertFalse(DisplayPreferences.theme2(ctx));
+        assertTrue(DisplayPreferences.fullScreen(ctx));
+        assertEquals(4,DisplayPreferences.selectedSize(ctx));
+    }
+
+    @Test public void sideCardsKeepTheirAspectRatio() throws Exception {
+        launch(4,"fi");
+        state(5,"Track title");
+        waitFrame(440);
+        ViewGroup strip=activity.findViewById(R.id.station_ribbon);
+        for(int i=0;i<strip.getChildCount();i++) {
+            View c=strip.getChildAt(i);
+            assertEquals(0,c.getRotationY(),0);
+            assertEquals(c.getScaleX(),c.getScaleY(),0);
+        }
+    }
+
+    // Count the actual display pixels on both edges of each rendered cover. Do not infer
+    // stroke visibility from activation state, which does not include transforms or tint.
+    private void checkFrame(String shot, int active) throws Exception {
+        ViewGroup strip = activity.findViewById(R.id.station_ribbon);
+        // Pixel tests require the final, integer-aligned frame to reach the compositor.
+        // Idle input alone does not mean the last animation frame has been presented.
+        Field field = StationRibbon.class.getDeclaredField("motion");
+        field.setAccessible(true);
+        android.animation.ValueAnimator motion = (android.animation.ValueAnimator) field.get(strip);
+        java.util.concurrent.CountDownLatch settled = new java.util.concurrent.CountDownLatch(1);
+        inst.runOnMainSync(() -> strip.postOnAnimation(new Runnable() {
+            @Override public void run() {
+                if (motion.isStarted()) strip.postOnAnimation(this);
+                else if (android.os.Build.VERSION.SDK_INT >= 29 && strip.isHardwareAccelerated()) {
+                    strip.getViewTreeObserver().registerFrameCommitCallback(settled::countDown);
+                    strip.invalidate();
+                } else strip.postOnAnimation(() -> strip.postOnAnimation(settled::countDown));
+            }
+        }));
+        assertTrue("Carousel did not settle before " + shot,
+                settled.await(3, java.util.concurrent.TimeUnit.SECONDS));
+        Bitmap screen = inst.getUiAutomation().takeScreenshot();
+        try {
+            int[] loc = new int[2];
+            inst.runOnMainSync(()->strip.getLocationOnScreen(loc));
+            int marked = 0;
+            for (int i=0; i<strip.getChildCount(); i++) {
+                View c=strip.getChildAt(i);
+                if (!c.isShown()) continue;
+                String name = c.getContentDescription().toString().split(",")[0];
+                boolean playing = active>=0 && names[active].equals(name);
+                int x = loc[0] + Math.round(c.getX()+c.getWidth()*.5f);
+                int y = loc[1] + Math.round(c.getY()+c.getHeight()*.5f);
+                int left = loc[0]+Math.round(c.getX()+c.getWidth()*(1-c.getScaleX())*.5f);
+                int top = loc[1]+Math.round(c.getY()+c.getHeight()*(1-c.getScaleY())*.5f);
+                int right = left + Math.round(c.getWidth()*c.getScaleX());
+                int bottom = top + Math.round(c.getHeight()*c.getScaleY());
+                int nx=0, ny=0, nr=0, nb=0;
+                int expected = playing ? Math.max(3, Math.round(c.getWidth() * .014f)) : 0;
+                // Only sample the footprint of this card. On 800x480 the next
+                // station's ring can be six pixels away from the adjacent card.
+                int ring = Math.max(3, Math.round(c.getWidth() * .014f));
+                for (int d = -ring; d <= 3; d++) {
+                    if(isFrame(screen.getPixel(left+d,y))) nx++;
+                    if(isFrame(screen.getPixel(x,top+d))) ny++;
+                    if(isFrame(screen.getPixel(right-1-d,y))) nr++;
+                    if(isFrame(screen.getPixel(x,bottom-1-d))) nb++;
+                }
+                if (playing) {
+                    for (int d = 0; d < Math.max(1, Math.round(ring / 3f)); d++) {
+                        assertTrue(android.graphics.Color.luminance(screen.getPixel(left+d,y)) < .035f);
+                        assertTrue(android.graphics.Color.luminance(screen.getPixel(right-1-d,y)) < .035f);
+                        assertTrue(android.graphics.Color.luminance(screen.getPixel(x,top+d)) < .035f);
+                        assertTrue(android.graphics.Color.luminance(screen.getPixel(x,bottom-1-d)) < .035f);
+                    }
+                }
+                assertEquals(shot+" left edge "+name,expected,nx);
+                assertEquals(shot+" top edge "+name,expected,ny);
+                assertEquals(shot+" right edge "+name,expected,nr);
+                assertEquals(shot+" bottom edge "+name,expected,nb);
+                if (playing) marked++;
+            }
+            assertEquals(active<0?0:1,marked);
+        } finally {screen.recycle();}
+    }
+
+    private boolean isFrame(int color) {
+        // A stroke on an integral edge is still anti-aliased on some GPUs. Check the
+        // width on all four sides, allowing just over 3% variation in any color channel.
+        int accent = ctx.getColor(R.color.accent);
+        return Math.abs(android.graphics.Color.red(color)-android.graphics.Color.red(accent))<=8
+                && Math.abs(android.graphics.Color.green(color)-android.graphics.Color.green(accent))<=8
+                && Math.abs(android.graphics.Color.blue(color)-android.graphics.Color.blue(accent))<=8;
+    }
+
+    // Read the rendered colours after side shading and scaling, including at the outer edge.
+    private void checkTextTile(ViewGroup strip, String name) {
+        ViewGroup tile = (ViewGroup) cover(strip, name);
+        TextView text = (TextView) tile.getChildAt(1);
+        assertTrue(text.isShown());
+        assertEquals(name, text.getText().toString());
+        int[] loc = new int[2];
+        inst.runOnMainSync(() -> strip.getLocationOnScreen(loc));
+        int cx = loc[0] + Math.round(tile.getX() + tile.getWidth() * .5f);
+        int cy = loc[1] + Math.round(tile.getY() + tile.getHeight() * .5f);
+        int half = Math.round(tile.getWidth() * tile.getScaleX() * .5f);
+        Bitmap screen = inst.getUiAutomation().takeScreenshot();
+        try {
+            // Sample beyond the playing ring and its halo, in the gap above the card.
+            int gap = Math.max(12, tile.getWidth() / 15);
+            float outside = android.graphics.Color.luminance(screen.getPixel(cx, cy - half - gap));
+            float surface = android.graphics.Color.luminance(screen.getPixel(cx, cy - half / 2));
+            float ink = surface;
+            for (int x = cx - half / 2; x < cx + half / 2; x++)
+                for (int y = cy - half / 5; y < cy + half / 5; y++)
+                    ink = Math.min(ink, android.graphics.Color.luminance(screen.getPixel(x, y)));
+            assertTrue("Tile blends into carousel", (surface + .05f) / (outside + .05f) >= 3f);
+            assertTrue("Station name hard to read", (surface + .05f) / (ink + .05f) >= 4.5f);
+        } finally {
+            screen.recycle();
+        }
+    }
+
+    @Test public void browseStationWithoutLogo() throws Exception {
+        launch(4, "fi");
+        state(2, "Sunnuntain ohjelma");
+        click(R.id.stations_button);
+        waitFrame(440);
+        list();
+        ViewGroup strip = activity.findViewById(R.id.station_ribbon);
+        assertCurrent(2);
+        checkTextTile(strip, names[4]);
+        throughScreen(R.id.station_text, -.60f, 340);
+        assertPlaying(2);
+        checkTextTile(strip, names[4]);
+        throughScreen(R.id.station_ribbon, -.60f, 340);
+        assertPlaying(2);
+        assertEquals(names[4], centreName(strip));
+        checkTextTile(strip, names[4]);
+        checkFrame("no-artwork", 2);
+        throughScreen(R.id.station_ribbon, 0, 60);
+        assertCurrent(4);
+        checkTextTile(strip, names[4]);
+        checkFrame("no-artwork-playing", 4);
+        click(R.id.saved_button);
+        waitFrame(400);
+        assertCurrent(4);
+        checkTextTile(strip, names[4]);
+        checkFrame("no-artwork-favorites", 4);
+    }
+
+    private void touchItem(View v, int holdMs) {
+        int[] loc = new int[2];
+        inst.runOnMainSync(() -> v.getLocationOnScreen(loc));
+        float x = loc[0] + v.getWidth() * v.getScaleX() / 2f;
+        float y = loc[1] + v.getHeight() * v.getScaleY() / 2f;
+        long start = SystemClock.uptimeMillis();
+        for (int action : new int[]{MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP}) {
+            MotionEvent e = MotionEvent.obtain(start, SystemClock.uptimeMillis(), action, x, y, 0);
+            e.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
+            try { inst.sendPointerSync(e); } finally { e.recycle(); }
+            if (action == MotionEvent.ACTION_DOWN) SystemClock.sleep(holdMs);
+        }
+        waitFrame(440);
+    }
+
+    @Test public void editFromCarouselWithoutTuning() throws Exception {
+        launch(4, "fi");
+        ViewGroup strip = activity.findViewById(R.id.station_ribbon);
+        FavoriteStore favorites = new FavoriteStore(ctx);
+        FavoriteStation other = stations.get(3);
+        touchItem(cover(strip, names[3]), 790);
+        pressText("Poista suosikeista");
+        waitFrame(450);
+        assertFalse(favorites.load().contains(other));
+        assertEquals(stations, new StationStore(ctx).load());
+        assertPlaying(2);
+
+        click(R.id.stations_button);
+        waitFrame(420);
+        throughScreen(R.id.station_text, -.60f, 340);
+        assertEquals(names[3], centreName(strip));
+        touchItem(cover(strip, names[3]), 790);
+        pressText("Lisää suosikiksi");
+        waitFrame(450);
+        assertTrue(favorites.load().contains(other));
+        assertEquals(stations.size(), favorites.load().size());
+        assertPlaying(2);
+
+        click(R.id.saved_button);
+        waitFrame(400);
+        java.util.List<FavoriteStation> expected = favorites.load();
+        touchItem(cover(strip, names[1]), 790);
+        pressText("Järjestä suosikkeja");
+        waitFrame(600);
+        ViewGroup grid = activity.findViewById(R.id.favorites_list);
+        assertFalse(grid.isShown());
+        assertTrue(strip.isShown());
+        assertTrue(cover(strip, names[1]).isSelected());
+        dragCard(strip, names[1], expected.get(3).name);
+        assertTrue(strip.isShown());
+        assertFalse(grid.isShown());
+        assertEquals(expected, favorites.load());
+        assertTrue(activity.findViewById(R.id.save_ribbon_order).isShown());
+        expected.add(3, expected.remove(1));
+        dragCard(strip, expected.get(2).name, expected.get(4).name);
+        expected.add(4, expected.remove(2));
+        assertEquals("5 / 12", label(R.id.ribbon_position));
+        assertFalse(expected.equals(favorites.load()));
+        assertPlaying(2);
+        click(R.id.save_ribbon_order);
+        waitFrame(310);
+        assertEquals(expected, favorites.load());
+        assertEquals(stations, new StationStore(ctx).load());
+        assertPlaying(2);
+    }
+
+    private ViewGroup editStation(int index) {
+        click(R.id.stations_button);
+        waitFrame(310);
+        ViewGroup strip = activity.findViewById(R.id.station_ribbon);
+        touchItem(cover(strip, names[index]), 790);
+        pressText("Järjestä asemia");
+        waitFrame(350);
+        assertTrue(strip.isShown());
+        assertFalse(activity.findViewById(R.id.favorites_list).isShown());
+        assertTrue(activity.findViewById(R.id.cancel_ribbon_move).isShown());
+        assertTrue(cover(strip, names[index]).isSelected());
+        return strip;
+    }
+
+    private float cardX(View c) {
+        return c.getX() + c.getWidth() * .5f;
+    }
+
+    private void dragCard(ViewGroup strip, String name, String destination) {
+        float from = cardX(cover(strip, name)), to = cardX(cover(strip, destination));
+        float y = strip.getHeight() * .5f;
+        long start = SystemClock.uptimeMillis();
+        fire(strip, start, MotionEvent.ACTION_DOWN, from, y);
+        for (int i = 1; i <= 6; i++) {
+            fire(strip, start, MotionEvent.ACTION_MOVE, from + (to - from) * i / 6f, y);
+            SystemClock.sleep(24);
+        }
+        fire(strip, start, MotionEvent.ACTION_UP, to, y);
+        waitFrame(270);
+    }
+
+    @Test public void pickAndDragNeighbourWhileAnotherStationPlays() throws Exception {
+        launch(4, "fi");
+        FavoriteStore favorites = new FavoriteStore(ctx);
+        ArrayList<FavoriteStation> order = new ArrayList<>();
+        for (int i : new int[]{3,8,11,10,9,5,6,7,4,0,2,1}) order.add(stations.get(i));
+        for (int i = 0; i < 3; i++) order.add(new FavoriteStation(0, 101000 + 100*i, "FM " + i));
+        favorites.replaceOrder(order);
+        call("refreshFavorites");
+        state(4,"");
+        waitFrame(440);
+        ViewGroup strip = activity.findViewById(R.id.station_ribbon);
+        touchItem(cover(strip, names[4]), 790);
+        pressText("Järjestä suosikkeja");
+        waitFrame(360);
+        assertEquals("9 / 15", label(R.id.ribbon_position));
+        float playingX = cardX(cover(strip, names[4])), neighbourX = cardX(cover(strip, names[0]));
+        touchItem(cover(strip, names[0]), 80);
+        assertTrue("The tapped station should be picked", cover(strip, names[0]).isSelected());
+        assertEquals(playingX, cardX(cover(strip, names[4])), 1f);
+        assertEquals(neighbourX, cardX(cover(strip, names[0])), 1f);
+        assertEquals("10 / 15", label(R.id.ribbon_position));
+        assertPlaying(4);
+        int[] loc = new int[2];
+        inst.runOnMainSync(() -> strip.getLocationOnScreen(loc));
+        long start = SystemClock.uptimeMillis();
+        for (int i=0; i<=9; i++) {
+            // Touch can drift vertically before moving sideways.
+            float y = strip.getHeight() * .5f + (i == 1 ? strip.getHeight() * .13f : 0f);
+            float x = neighbourX + (playingX - neighbourX) * Math.max(0, i-1) / 8;
+            MotionEvent event = MotionEvent.obtain(start, SystemClock.uptimeMillis(),
+                    i == 0 ? MotionEvent.ACTION_DOWN : i == 9 ? MotionEvent.ACTION_UP : MotionEvent.ACTION_MOVE,
+                    x + loc[0], y + loc[1], 0);
+            event.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
+            try { inst.sendPointerSync(event); } finally { event.recycle(); }
+            SystemClock.sleep(32);
+        }
+        waitFrame(290);
+        assertEquals(names[0], centreName(strip));
+        assertEquals(neighbourX, cardX(cover(strip, names[4])), 1f);
+        assertEquals("9 / 15", label(R.id.ribbon_position));
+        assertPlaying(4);
+        dragCard(strip, names[2], names[4]);
+        assertEquals(neighbourX, cardX(cover(strip, names[2])), 1f);
+        assertTrue(cover(strip,names[2]).isSelected());
+        assertPlaying(4);
+        assertEquals(order, favorites.load());
+        click(R.id.save_ribbon_order);
+        waitFrame(360);
+        order.add(8, order.remove(9));
+        order.add(9, order.remove(10));
+        assertEquals(order, favorites.load());
+        assertEquals(stations, new StationStore(ctx).load());
+        assertPlaying(4);
+    }
+
+    @Test public void batchDoneAndCancelKeepTheTwoListsSeparate() throws Exception {
+        launch(4, "fi");
+        StationStore catalog = new StationStore(ctx);
+        ViewGroup strip = editStation(1);
+        assertEquals("Valmis", label(R.id.save_ribbon_order));
+        for (int attempt = 0; attempt < 2; attempt++) {
+            float destination = cardX(cover(strip, names[3]));
+            dragCard(strip, names[1], names[3]);
+            assertEquals(destination, cardX(cover(strip, names[1])), 1f);
+            assertEquals(stations, catalog.load());
+            assertTrue(activity.findViewById(R.id.save_ribbon_order).isShown());
+            dragCard(strip, names[4], names[2]);
+            assertTrue(cover(strip, names[4]).isSelected());
+            assertEquals(stations, catalog.load());
+            assertPlaying(2);
+            state(2, "Päivitetty kappale");
+            call("refreshFavorites");
+            waitFrame(150);
+            assertEquals("2 / 12", label(R.id.ribbon_position));
+            assertTrue(cardX(cover(strip, names[4])) < cardX(cover(strip, names[2])));
+            if (attempt == 0) {
+                click(R.id.cancel_ribbon_move);
+                waitFrame(270);
+                assertEquals(stations, catalog.load());
+                assertFalse(activity.findViewById(R.id.save_ribbon_order).isShown());
+                strip = editStation(1);
+            }
+        }
+        pressText("Valmis");
+        waitFrame(320);
+        ArrayList<FavoriteStation> expected = new ArrayList<>(stations);
+        expected.add(3, expected.remove(1));
+        expected.add(1, expected.remove(4));
+        assertEquals(expected, catalog.load());
+        assertEquals(stations, new FavoriteStore(ctx).load());
+        assertFalse(activity.findViewById(R.id.save_ribbon_order).isShown());
+        assertPlaying(2);
+    }
+
+    private <T> T dialogField(Object owner, String name, Class<T> type) throws Exception {
+        Field f = owner.getClass().getDeclaredField(name);
+        f.setAccessible(true);
+        T result = type.cast(f.get(owner));
+        assertNotNull(name, result);
+        return result;
+    }
+
+    private RadioSettingsDialog appearanceMenu() throws Exception {
+        click(R.id.more_button);
+        waitFrame(310);
+        pressText("Ulkoasu");
+        waitFrame(280);
+        return dialogField(activity, "settingsDialog", RadioSettingsDialog.class);
+    }
+
+    private void menuClick(android.app.Dialog menu, int id) {
+        inst.runOnMainSync(() -> {
+            View button = menu.findViewById(id);
+            if (button == null || !button.isShown() || !button.isEnabled())
+                throw new AssertionError("Missing or disabled " + ctx.getResources().getResourceEntryName(id));
+            // A Switch without a click listener can return false even after it toggles.
+            button.performClick();
+        });
+        waitFrame(320);
+    }
+
+    private void verifyChoice(RadioSettingsDialog menu, boolean simple) {
+        assertTrue(menu.isShowing());
+        assertEquals(simple,DisplayPreferences.theme2(ctx));
+        assertNull(menu.findViewById(R.id.choose_classic));
+        assertNull(menu.findViewById(R.id.choose_simple));
+        TextView summary=menu.findViewById(R.id.settings_theme).findViewById(android.R.id.summary);
+        assertEquals(simple ? "Simple" : "Classic", summary.getText().toString());
+    }
+
+    private android.app.Dialog themePicker(RadioSettingsDialog menu) throws Exception {
+        menuClick(menu,R.id.settings_theme);
+        android.app.Dialog picker=dialogField(menu,"choiceDialog",android.app.Dialog.class);
+        android.graphics.Rect prior=null;
+        for (int id : new int[]{R.id.choose_classic,R.id.choose_simple}) {
+            android.widget.RadioButton button = picker.findViewById(id);
+            android.graphics.Rect visible = new android.graphics.Rect();
+            assertTrue(button.getGlobalVisibleRect(visible));
+            assertEquals(button.getHeight(),visible.height());
+            if (prior!=null) assertTrue(prior.bottom < visible.top && prior.left==visible.left);
+            prior=visible;
+            assertEquals(DisplayPreferences.theme2(ctx) == (id==R.id.choose_simple),button.isChecked());
+            assertEquals(button.isChecked(),button.isSelected());
+            assertNull(button.getCompoundDrawablesRelative()[0]);
+            assertEquals(button.isChecked(),button.getCompoundDrawablesRelative()[2]!=null);
+            assertTrue(button.getLineCount()==1 && button.getLayout().getEllipsisCount(0)==0);
+            assertTrue(button.getLayout().getLineMax(0)<=button.getLayout().getWidth()+1);
+        }
+        return picker;
+    }
+
+    private void choose(RadioSettingsDialog menu, boolean simple) throws Exception {
+        android.app.Dialog picker=themePicker(menu);
+        touchItem(picker.findViewById(simple ? R.id.choose_simple : R.id.choose_classic),60);
+        assertFalse(picker.isShowing());
+        verifyChoice(menu,simple);
+    }
+
+    @Test public void themeCardsAndFrequencyRemainIndependent() throws Exception {
+        launch(4,"fi");
+        RadioSettingsDialog menu = appearanceMenu();
+        verifyChoice(menu,true);
+        android.app.Dialog initial=themePicker(menu);
+        pressText("Peruuta");
+        waitFrame(310);
+        assertFalse(initial.isShowing());
+        verifyChoice(menu,true);
+        assertTrue(activity.findViewById(R.id.dial_frequency).isShown());
+        menuClick(menu, R.id.settings_frequency);
+        assertFalse(activity.findViewById(R.id.dial_frequency).isShown());
+        menuClick(menu,R.id.settings_icon_size);
+        pressText(DisplayPreferences.iconLabels(activity)[6]);
+        waitFrame(400);
+        assertEquals(1.1f,DisplayPreferences.iconScale(ctx),.001f);
+        choose(menu,false);
+        verifyChoice(menu,false);
+        assertEquals(1f,DisplayPreferences.iconScale(ctx),.001f);
+        assertFalse(DisplayPreferences.showFrequency(ctx));
+        menuClick(menu,R.id.settings_frequency);
+        assertTrue(activity.findViewById(R.id.classic_dial).isShown());
+        assertTrue(label(R.id.classic_dial).contains("88,7"));
+        choose(menu,true);
+        verifyChoice(menu,true);
+        assertFalse(activity.findViewById(R.id.dial_frequency).isShown());
+        assertEquals(1.1f,DisplayPreferences.iconScale(ctx),.001f);
+        choose(menu,true);
+        verifyChoice(menu,true);
+        menuClick(menu, R.id.settings_close);
+        assertPlaying(2);
+        assertEquals(stations,new FavoriteStore(ctx).load());
+    }
+
+    @Test public void resetOnlyCurrentThemeAndKeepSharedPreferences() throws Exception {
+        launch(4,"fi");
+        DisplayPreferences.setThemeTwo(ctx,false);
+        DisplayPreferences.setArrows(ctx,StationArrows.GRAPHITE);
+        DisplayPreferences.setColor(ctx, DisplayPreferences.Tone.FRAME,0xff8844aa);
+        DisplayPreferences.setFrequency(ctx,true);
+        DisplayPreferences.setIconSize(ctx,0);
+        ctx.getSharedPreferences("radio_plus_ui",0).edit().putInt("text_size_percent", 95).apply();
+        DisplayPreferences.setThemeTwo(ctx,true);
+        DisplayPreferences.setFrequency(ctx,false);
+        DisplayPreferences.setIconSize(ctx,6);
+        DisplayPreferences.setArrows(ctx,StationArrows.DARK);
+        for (DisplayPreferences.Tone tone : DisplayPreferences.Tone.values())
+            DisplayPreferences.setColor(ctx,tone,0xff91d6f1);
+        call("switchPanel");
+        waitFrame(310);
+        RadioSettingsDialog menu = appearanceMenu();
+        menuClick(menu,R.id.settings_reset_appearance);
+        pressText("Peruuta");
+        waitFrame(310);
+        assertEquals(StationArrows.DARK, DisplayPreferences.arrows(ctx));
+        assertEquals(6, DisplayPreferences.selectedIconSize(ctx));
+        menuClick(menu,R.id.settings_reset_appearance);
+        pressText("Palauta oletukset");
+        waitFrame(500);
+        verifyChoice(menu,true);
+        assertEquals(0, DisplayPreferences.arrows(ctx));
+        assertEquals(4, DisplayPreferences.selectedIconSize(ctx));
+        assertEquals(4, DisplayPreferences.selectedSize(ctx));
+        assertTrue(DisplayPreferences.showFrequency(ctx));
+        for (DisplayPreferences.Tone tone : DisplayPreferences.Tone.values())
+            assertEquals(tone == DisplayPreferences.Tone.SETTINGS ? 0xff91d6f1 : 0, DisplayPreferences.color(ctx,tone));
+        assertTrue(DisplayPreferences.fullScreen(ctx));
+        assertTrue(RadioTextPreferences.isEnabled(ctx));
+        assertEquals("fi",AppLanguage.get(ctx));
+        assertEquals(stations,new FavoriteStore(ctx).load());
+        assertEquals(stations,new StationStore(ctx).load());
+        assertPlaying(2);
+        DisplayPreferences.setThemeTwo(ctx,false);
+        assertTrue(DisplayPreferences.showFrequency(ctx));
+        assertEquals(StationArrows.GRAPHITE, DisplayPreferences.arrows(ctx));
+        assertEquals(0xff8844aa,DisplayPreferences.color(ctx,DisplayPreferences.Tone.FRAME));
+        assertEquals(0, DisplayPreferences.selectedIconSize(ctx));
+        assertEquals(3, DisplayPreferences.selectedSize(ctx));
+        DisplayPreferences.resetCurrentTheme(ctx);
+        assertEquals(4,DisplayPreferences.selectedSize(ctx));
+        assertFalse(DisplayPreferences.showFrequency(ctx));
+        assertEquals(0,DisplayPreferences.arrows(ctx));
+    }
+
+    @Test public void resetFontScaleReopensAppearance() throws Exception {
+        launch(8,"fi");
+        RadioSettingsDialog menu=appearanceMenu();
+        menuClick(menu,R.id.settings_reset_appearance);
+        pressText("Palauta oletukset");
+        menu=afterFontChange();
+        verifyChoice(menu,true);
+        assertEquals(1f,DisplayPreferences.scale(ctx),.001f);
+        assertTrue(DisplayPreferences.fullScreen(ctx));
+        assertEquals(stations,new FavoriteStore(ctx).load());
+    }
+
+    private void pick(View surface, float x, float y) {
+        fire(surface, SystemClock.uptimeMillis(), MotionEvent.ACTION_DOWN, surface.getWidth()/2f, surface.getHeight()/2f);
+        fire(surface, SystemClock.uptimeMillis(), MotionEvent.ACTION_MOVE, x*surface.getWidth(),y*surface.getHeight());
+        fire(surface, SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, x*surface.getWidth(),y*surface.getHeight());
+        waitFrame(120);
+    }
+
+    @Test public void customColorHandlesBlackWhiteCancelAndReopen() throws Exception {
+        launch(8,"fi");
+        RadioSettingsDialog menu=appearanceMenu();
+        DisplayPreferences.Tone tone = DisplayPreferences.Tone.FRAME;
+        menuClick(menu,tone.id);
+        RadioColorDialog editor=dialogField(activity,"colorDialog",RadioColorDialog.class);
+        assertFalse(editor.findViewById(R.id.palette_field).isShown());
+        menuClick(editor,R.id.palette_custom);
+        View field=editor.findViewById(R.id.palette_field);
+        View brightness=editor.findViewById(R.id.palette_brightness);
+        for (View target : new View[]{field,brightness,editor.findViewById(R.id.palette_save)}) {
+            android.graphics.Rect visible = new android.graphics.Rect();
+            assertTrue(target.getGlobalVisibleRect(visible));
+            assertEquals(target.getHeight(),visible.height());
+        }
+        TextView value=editor.findViewById(R.id.palette_hex);
+        assertEquals("Oletus",value.getText().toString());
+        pick(brightness,.5f,1);
+        assertEquals("#000000",value.getText().toString());
+        pick(field,.31f,1);
+        assertEquals("#FFFFFF",value.getText().toString());
+        pick(field,.715f,.18f);
+        pick(brightness,.5f,.09f);
+        int selected = android.graphics.Color.parseColor(value.getText().toString());
+        assertTrue(android.graphics.Color.blue(selected)>200 && android.graphics.Color.green(selected)<90);
+        assertEquals(0, DisplayPreferences.color(ctx,tone));
+        menuClick(editor,R.id.palette_save);
+        assertEquals(selected,DisplayPreferences.color(ctx,tone));
+        menuClick(menu,tone.id);
+        editor=dialogField(activity,"colorDialog",RadioColorDialog.class);
+        assertTrue(editor.findViewById(R.id.palette_field).isShown());
+        pick(editor.findViewById(R.id.palette_field),.05f,.1f);
+        menuClick(editor,R.id.palette_cancel);
+        assertEquals(selected,DisplayPreferences.color(ctx,tone));
+        menuClick(menu,tone.id);
+        editor=dialogField(activity,"colorDialog",RadioColorDialog.class);
+        menuClick(editor,R.id.palette_reset);
+        menuClick(editor,R.id.palette_save);
+        assertEquals(0,DisplayPreferences.color(ctx,tone));
+    }
+
+    @Test public void colorEditingIsPreviewOnlyUntilSaved() throws Exception {
+        launch(4,"fi");
+        RadioSettingsDialog menu = appearanceMenu();
+        DisplayPreferences.Tone bg = DisplayPreferences.Tone.BACKGROUND;
+        menuClick(menu,bg.id);
+        RadioColorDialog editor = dialogField(activity,"colorDialog",RadioColorDialog.class);
+        pressText("#E6EDF2");
+        waitFrame(180);
+        assertEquals(0,DisplayPreferences.color(ctx,bg));
+        assertEquals(android.graphics.Color.BLACK,((TextView)editor.findViewById(R.id.palette_preview)).getCurrentTextColor());
+        menuClick(editor,R.id.palette_cancel);
+        assertEquals(0,DisplayPreferences.color(ctx,bg));
+        for (DisplayPreferences.Tone tone : DisplayPreferences.Tone.values()) {
+            if (tone == DisplayPreferences.Tone.SETTINGS) continue;
+            menuClick(menu,tone.id);
+            editor = dialogField(activity,"colorDialog",RadioColorDialog.class);
+            pressText(tone == bg ? "#E6EDF2" : "#C299FF");
+            waitFrame(120);
+            if (tone == DisplayPreferences.Tone.FRAME) {
+                menuClick(editor,R.id.palette_custom);
+                touchItem(editor.findViewById(R.id.palette_field),70);
+            }
+            int value=android.graphics.Color.parseColor(((TextView)editor.findViewById(R.id.palette_hex)).getText().toString());
+            if (tone == DisplayPreferences.Tone.FRAME) assertNotEquals(0xffc299ff,value);
+            menuClick(editor,R.id.palette_save);
+            assertEquals(value,DisplayPreferences.color(ctx,tone));
+        }
+        menuClick(menu,R.id.settings_close);
+        assertPlaying(2);
+        RadioPalette palette = new RadioPalette(ctx);
+        assertEquals(0xffe6edf2, palette.paper);
+        assertEquals(0xffc299ff, palette.accent);
+        for (int id : new int[]{R.id.station_text, R.id.radio_text, R.id.dial_frequency}) {
+            TextView title=activity.findViewById(id);
+            assertTrue(RadioPalette.contrast(title.getCurrentTextColor(),palette.paper) >= 4.5f);
+        }
+        menu = appearanceMenu();
+        choose(menu,false);
+        for (DisplayPreferences.Tone tone : DisplayPreferences.Tone.values()) assertEquals(0,DisplayPreferences.color(ctx,tone));
+        choose(menu,true);
+        assertEquals(0xffe6edf2,DisplayPreferences.color(ctx,bg));
+        menuClick(menu,bg.id);
+        editor = dialogField(activity,"colorDialog",RadioColorDialog.class);
+        menuClick(editor,R.id.palette_reset);
+        menuClick(editor,R.id.palette_save);
+        assertEquals(0,DisplayPreferences.color(ctx,bg));
+        assertPlaying(2);
+    }
+
+    private RadioSettingsDialog afterFontChange() throws Exception {
+        MainActivity[] next = new MainActivity[1];
+        long deadline=SystemClock.uptimeMillis()+6000;
+        while (next[0]==null && SystemClock.uptimeMillis()<deadline) {
+            inst.runOnMainSync(() -> {
+                for (android.app.Activity candidate : androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+                        .getInstance().getActivitiesInStage(androidx.test.runner.lifecycle.Stage.RESUMED)) {
+                    if (candidate instanceof MainActivity && candidate!=activity) next[0]=(MainActivity)candidate;
+                }
+            });
+            if (next[0]==null) SystemClock.sleep(70);
+        }
+        assertNotNull(next[0]);
+        activity=next[0];
+        waitFrame(530);
+        return dialogField(activity, "settingsDialog", RadioSettingsDialog.class);
+    }
+
+    @Test public void textSizeSurvivesRoundTripWithDifferentThemeSizes() throws Exception {
+        launch(4,"fi");
+        RadioSettingsDialog menu=appearanceMenu();
+        menuClick(menu,R.id.settings_text_size);
+        pressText(DisplayPreferences.sizeLabels(activity)[5]);
+        menu=afterFontChange();
+        verifyChoice(menu,true);
+        assertEquals(1.05f,DisplayPreferences.scale(ctx),.001f);
+        android.app.Dialog picker=themePicker(menu);
+        touchItem(picker.findViewById(R.id.choose_classic),55);
+        menu=afterFontChange();
+        verifyChoice(menu,false);
+        assertEquals(1f,DisplayPreferences.scale(ctx),.001f);
+        picker=themePicker(menu);
+        touchItem(picker.findViewById(R.id.choose_simple),55);
+        menu=afterFontChange();
+        verifyChoice(menu,true);
+        assertEquals(1.05f,DisplayPreferences.scale(ctx),.001f);
+        assertEquals(stations,new FavoriteStore(ctx).load());
+    }
+
+    @Test public void independentSettingsAccentAppliesToBothThemes() throws Exception {
+        launch(4,"fi");
+        DisplayPreferences.Tone settings = DisplayPreferences.Tone.SETTINGS;
+        DisplayPreferences.setColor(ctx, DisplayPreferences.Tone.ACCENT, 0xffffa258);
+        call("switchPanel");
+        waitFrame(310);
+        RadioSettingsDialog menu=appearanceMenu();
+        View strip=activity.findViewById(R.id.station_ribbon);
+        menuClick(menu,settings.id);
+        RadioColorDialog editor=dialogField(activity,"colorDialog",RadioColorDialog.class);
+        assertEquals("Oletus",((TextView)editor.findViewById(R.id.palette_reset)).getText().toString());
+        pressText("#C299FF");
+        waitFrame(120);
+        assertEquals(0,DisplayPreferences.color(ctx,settings));
+        menuClick(editor,R.id.palette_save);
+        assertSame(strip,activity.findViewById(R.id.station_ribbon));
+        assertEquals(0xffc299ff, DisplayPreferences.color(ctx,settings));
+        assertEquals(0xffffa258, new RadioPalette(ctx).accent);
+        TextView[] tabs=dialogField(menu,"categories",TextView[].class);
+        assertEquals(0xffc299ff,tabs[1].getCurrentTextColor());
+        choose(menu,false);
+        assertEquals(0xffc299ff, new RadioPalette(ctx).menuAccent);
+        assertEquals(0, DisplayPreferences.color(ctx,DisplayPreferences.Tone.ACCENT));
+        menuClick(menu,R.id.settings_arrows);
+        android.app.Dialog arrows=dialogField(menu,"choiceDialog",android.app.Dialog.class);
+        ViewGroup rows = arrows.findViewById(R.id.arrow_options);
+        assertTrue(rows.getChildAt(0).getContentDescription().toString().contains("Classic (Oletus)"));
+        assertTrue(rows.getChildAt(1).getContentDescription().toString().contains("Simple"));
+        touchItem(rows.getChildAt(1),60);
+        assertEquals(StationArrows.OTHER_THEME,DisplayPreferences.arrows(ctx));
+        menuClick(menu,R.id.settings_close);
+        assertFalse(DisplayPreferences.theme2(ctx));
+        assertEquals("CHARLIE",label(R.id.station_text));
+        click(R.id.seek_up_button);
+        waitFrame(380);
+        assertEquals("DELTA FM",label(R.id.station_text));
+        menu = appearanceMenu();
+        assertEquals(0xffc299ff, dialogField(menu,"categories",TextView[].class)[1].getCurrentTextColor());
+        menuClick(menu,settings.id);
+        editor=dialogField(activity,"colorDialog",RadioColorDialog.class);
+        menuClick(editor,R.id.palette_reset);
+        menuClick(editor,R.id.palette_save);
+        assertEquals(0,DisplayPreferences.color(ctx,settings));
+        assertEquals(StationArrows.OTHER_THEME,DisplayPreferences.arrows(ctx));
+        choose(menu,true);
+        assertEquals(0xffffa258, new RadioPalette(ctx).accent);
+        assertEquals(0, DisplayPreferences.arrows(ctx));
+        assertPlaying(3);
+        for (int choice : new int[]{0xff000000,0xffffffff,0xffff0000,0xff007733,0xff886677}) {
+            RadioPalette colors = new RadioPalette(ctx,settings,choice);
+            assertTrue(RadioPalette.contrast(colors.menuAccent,colors.menuSelection)>=4.5f);
+        }
+    }
+
+    @Test public void arrowsAreIndependentAndAdvanceOnce() throws Exception {
+        launch(4,"fi");
+        RadioSettingsDialog menu=appearanceMenu();
+        for (int i=1;i<StationArrows.COUNT;i++) {
+            menuClick(menu,R.id.settings_arrows);
+            android.app.Dialog dialog=dialogField(menu,"choiceDialog",android.app.Dialog.class);
+            ViewGroup rows = dialog.findViewById(R.id.arrow_options);
+            assertEquals(StationArrows.COUNT,rows.getChildCount());
+            assertTrue(rows.getChildAt(i-1).isSelected());
+            View option=rows.getChildAt(i);
+            inst.runOnMainSync(option::performClick);
+            waitFrame(300);
+            assertEquals(StationArrows.styleAt(i),DisplayPreferences.arrows(ctx));
+            assertPlaying(2);
+        }
+        choose(menu,false);
+        assertEquals(0,DisplayPreferences.arrows(ctx));
+        choose(menu,true);
+        assertEquals(StationArrows.styleAt(StationArrows.COUNT-1),DisplayPreferences.arrows(ctx));
+        menuClick(menu,R.id.settings_close);
+        click(R.id.seek_up_button);
+        waitFrame(500);
+        assertCurrent(3);
+    }
+
+    private void verifyRibbonGeometry() {
+        ViewGroup group = activity.findViewById(R.id.station_ribbon);
+        ArrayList<android.graphics.RectF> bounds = new ArrayList<>();
+        for (int i=0;i<group.getChildCount();i++) {
+            View child=group.getChildAt(i);
+            if (!child.isShown()) continue;
+            android.graphics.RectF rect = new android.graphics.RectF(0,0,child.getWidth(),child.getHeight());
+            child.getMatrix().mapRect(rect);
+            rect.offset(child.getLeft(),child.getTop());
+            assertTrue(rect.toString(),rect.left >= -1 && rect.right <= group.getWidth()+1
+                    && rect.top >= -1 && rect.bottom <= group.getHeight()+1);
+            for (android.graphics.RectF other:bounds)
+                assertFalse(rect+" overlaps "+other,android.graphics.RectF.intersects(rect,other));
+            bounds.add(rect);
+        }
+        assertEquals(5,bounds.size());
+    }
+
+    @Test public void sizeExtremesKeepCardsAndTextSeparate() throws Exception {
+        launch(8,"fi");
+        int prev = 0;
+        for (int size=0; size<DisplayPreferences.iconLabels(ctx).length;size++) {
+            DisplayPreferences.setIconSize(ctx,size);
+            call("switchPanel");
+            waitFrame(310);
+            assertPlaying(2);
+            verifyRibbonGeometry();
+            View selected=cover(activity.findViewById(R.id.station_ribbon),names[2]);
+            assertTrue(selected.getWidth()>prev);
+            prev=selected.getWidth();
+            int bottom=-1;
+            for (int id : new int[]{R.id.dial_frequency,R.id.station_text,R.id.radio_text}) {
+                TextView text=activity.findViewById(id);
+                assertTrue(text.getText().toString(),text.isShown() && text.getTop()>=bottom);
+                bottom=text.getBottom();
+            }
+        }
+        RadioSettingsDialog menu=appearanceMenu();
+        verifyChoice(menu,true);
+        android.app.Dialog picker = themePicker(menu);
+        inst.runOnMainSync(picker::dismiss);
+        waitFrame(290);
+        menuClick(menu,R.id.settings_background_color);
+        RadioColorDialog editor=dialogField(activity,"colorDialog",RadioColorDialog.class);
+        menuClick(editor,R.id.palette_cancel);
+        menuClick(menu,R.id.settings_close);
+        DisplayPreferences.setThemeTwo(ctx,false);
+        DisplayPreferences.setSize(ctx,8);
+        DisplayPreferences.setIconSize(ctx,6);
+        DisplayPreferences.setFrequency(ctx,true);
+        call("switchPanel");
+        waitFrame(420);
+        assertEquals(names[2].toUpperCase(java.util.Locale.ROOT),label(R.id.station_text));
+    }
+
+    @Test public void appearanceAndGeneralAreSeparate() throws Exception {
+        launch(4, "fi");
+        click(R.id.more_button);
+        waitFrame(440);
+        pressText("Ulkoasu");
+        waitFrame(400);
+        Field f = MainActivity.class.getDeclaredField("settingsDialog");
+        f.setAccessible(true);
+        RadioSettingsDialog settings = (RadioSettingsDialog) f.get(activity);
+        for (int id : new int[]{R.id.settings_theme, R.id.settings_text_size, R.id.settings_full_screen}) {
+            assertTrue(settings.findViewById(id).isShown());
+        }
+        verifyChoice(settings,true);
+        assertNull(settings.findViewById(R.id.settings_language));
+        pressText("Yleiset");
+        waitFrame(350);
+        for (int id : new int[]{R.id.settings_language, R.id.settings_about, R.id.settings_help}) {
+            assertTrue(settings.findViewById(id).isShown());
+        }
+        assertNull(settings.findViewById(R.id.settings_theme));
+        inst.runOnMainSync(settings::dismiss);
+        waitFrame(350);
+        assertPlaying(2);
+    }
+
+    @Test public void reorderFromStationMenuKeepsPlayback() throws Exception {
+        launch(4, "fi");
+        state(4,"");
+        waitFrame(400);
+        ViewGroup strip = activity.findViewById(R.id.station_ribbon);
+        assertEquals(0, activity.findViewById(R.id.band_button).getPaddingLeft());
+        touchItem(cover(strip, names[4]), 790);
+        assertPlaying(4);
+        pressText("Järjestä suosikkeja");
+        waitFrame(360);
+        assertTrue(activity.findViewById(R.id.save_ribbon_order).isShown());
+        click(R.id.cancel_ribbon_move);
+        assertPlaying(4);
+    }
+
+    @Test public void catalogDragStaysInCarouselAndRetainsLatestMetadata() throws Exception {
+        launch(4, "fi");
+        StationStore catalog = new StationStore(ctx);
+        ViewGroup strip = editStation(1);
+        float from = cardX(cover(strip, names[1])), to = cardX(cover(strip, names[3]));
+        float y = strip.getHeight() * .5f;
+        long start = SystemClock.uptimeMillis();
+        fire(strip, start, MotionEvent.ACTION_DOWN, from, y);
+        fire(strip, start, MotionEvent.ACTION_MOVE, to, y);
+        waitFrame(130);
+        assertTrue(strip.isShown());
+        assertFalse(activity.findViewById(R.id.favorites_list).isShown());
+        assertEquals("4 / 12", label(R.id.ribbon_position));
+        assertEquals(stations, catalog.load());
+        assertPlaying(2);
+        inst.runOnMainSync(() -> catalog.save(stations.get(1).withName("Oma asema")));
+        state(2, "Uusi kappale");
+        waitFrame(100);
+        assertFalse(activity.findViewById(R.id.radio_text).isShown());
+        fire(strip, start, MotionEvent.ACTION_UP, to, y);
+        waitFrame(420);
+        ArrayList<FavoriteStation> expected = new ArrayList<>(stations);
+        expected.add(3, expected.remove(1));
+        assertEquals(stations, catalog.load());
+        assertTrue(activity.findViewById(R.id.save_ribbon_order).isShown());
+        click(R.id.save_ribbon_order);
+        waitFrame(320);
+        assertEquals(expected, catalog.load());
+        assertEquals("Oma asema", catalog.load().get(3).name);
+        assertEquals(stations, new FavoriteStore(ctx).load());
+        assertFalse(activity.findViewById(R.id.cancel_ribbon_move).isShown());
+        assertTrue(activity.findViewById(R.id.radio_text).isShown());
+        assertEquals("Oma asema", centreName(strip));
+        assertPlaying(2);
+        click(R.id.saved_button);
+        click(R.id.stations_button);
+        assertEquals(expected, catalog.load());
+        assertPlaying(2);
+    }
+
+    @Test public void interruptedDragAndBackNeverCommit() throws Exception {
+        launch(4, "fi");
+        ViewGroup strip = editStation(2);
+        float x = cardX(cover(strip, names[2])), y = strip.getHeight() * .5f;
+        long start = SystemClock.uptimeMillis();
+        fire(strip, start, MotionEvent.ACTION_DOWN, x, y);
+        fire(strip, start, MotionEvent.ACTION_MOVE, strip.getWidth() - 3, y);
+        waitFrame(590);
+        assertEquals("6 / 12", label(R.id.ribbon_position));
+        fire(strip, start, MotionEvent.ACTION_CANCEL, x, y);
+        waitFrame(540);
+        assertEquals("3 / 12", label(R.id.ribbon_position));
+        assertPlaying(2);
+        dragCard(strip, names[2], names[3]);
+        assertEquals(stations, new StationStore(ctx).load());
+        inst.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);
+        waitFrame(350);
+        assertTrue(strip.isShown());
+        assertFalse(activity.findViewById(R.id.cancel_ribbon_move).isShown());
+        assertEquals(stations, new StationStore(ctx).load());
+        assertPlaying(2);
+        editStation(1);
+        click(R.id.cancel_ribbon_move);
+        assertFalse(activity.findViewById(R.id.cancel_ribbon_move).isShown());
+        assertEquals(stations, new StationStore(ctx).load());
+        assertPlaying(2);
+    }
+
+    @Test public void edgeDragMovesToEndWithoutWrappingOrTuning() throws Exception {
+        launch(4, "fi");
+        ViewGroup strip = editStation(2);
+        float x = cardX(cover(strip, names[2])), y = strip.getHeight() * .5f;
+        float edge = strip.getWidth() - 4;
+        long start = SystemClock.uptimeMillis();
+        fire(strip, start, MotionEvent.ACTION_DOWN, x, y);
+        fire(strip, start, MotionEvent.ACTION_MOVE, edge, y);
+        waitFrame(3400);
+        assertEquals("12 / 12", label(R.id.ribbon_position));
+        assertEquals(stations, new StationStore(ctx).load());
+        assertPlaying(2);
+        fire(strip, start, MotionEvent.ACTION_UP, edge, y);
+        waitFrame(320);
+        ArrayList<FavoriteStation> expected = new ArrayList<>(stations);
+        expected.add(expected.remove(2));
+        assertEquals(stations, new StationStore(ctx).load());
+        click(R.id.save_ribbon_order);
+        waitFrame(310);
+        assertEquals(expected, new StationStore(ctx).load());
+        assertEquals(stations, new FavoriteStore(ctx).load());
+        assertEquals(names[2], centreName(strip));
+        assertPlaying(2);
+    }
+
+    @Test public void favoritesShortListMovesLeftByTouchAndRestoresAfterRestart() throws Exception {
+        launch(4, "fi");
+        FavoriteStore favorites = new FavoriteStore(ctx);
+        favorites.replaceOrder(stations.subList(1, 3));
+        click(R.id.saved_button);
+        waitFrame(310);
+        ViewGroup strip = activity.findViewById(R.id.station_ribbon);
+        touchItem(cover(strip, names[2]), 790);
+        pressText("Järjestä suosikkeja");
+        waitFrame(400);
+        assertTrue(strip.isShown());
+        assertFalse(activity.findViewById(R.id.favorites_list).isShown());
+        int[] loc = new int[2];
+        inst.runOnMainSync(() -> strip.getLocationOnScreen(loc));
+        float from = loc[0] + cardX(cover(strip, names[2]));
+        float to = loc[0] + cardX(cover(strip, names[1]));
+        float y = loc[1] + strip.getHeight() * .5f;
+        long start = SystemClock.uptimeMillis();
+        for (int i = 0; i <= 10; i++) {
+            int action = i == 0 ? MotionEvent.ACTION_DOWN :
+                    i == 10 ? MotionEvent.ACTION_UP : MotionEvent.ACTION_MOVE;
+            MotionEvent event = MotionEvent.obtain(start, SystemClock.uptimeMillis(), action,
+                    from + (to - from) * i / 10f, y, 0);
+            event.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
+            try { inst.sendPointerSync(event); } finally { event.recycle(); }
+            SystemClock.sleep(32);
+        }
+        waitFrame(370);
+        assertPlaying(2);
+        assertEquals(stations.subList(1, 3), favorites.load());
+        click(R.id.save_ribbon_order);
+        waitFrame(310);
+        assertFalse(activity.findViewById(R.id.cancel_ribbon_move).isShown());
+        assertEquals(stations, new StationStore(ctx).load());
+        java.util.List<FavoriteStation> expected = java.util.Arrays.asList(stations.get(2), stations.get(1));
+        assertEquals(expected, favorites.load());
+        inst.runOnMainSync(() -> activity.finish());
+        waitFrame(320);
+        activity = (MainActivity)inst.startActivitySync(new Intent(ctx, MainActivity.class)
+                .putExtra("preview",true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        waitFrame(480);
+        assertTrue(activity.findViewById(R.id.station_ribbon).isShown());
+        assertTrue(activity.findViewById(R.id.saved_button).isSelected());
+        assertEquals(expected, new FavoriteStore(ctx).load());
+        assertEquals(stations, new StationStore(ctx).load());
+    }
+
+    @Test public void playingBorderHasFixedScreenWidth() throws Exception {
+        launch(4,"fi");
+        checkFrame("centre",2);
+        throughScreen(R.id.station_text,-.59f,330);
+        assertPlaying(2);
+        checkFrame("side",2);
+        throughScreen(R.id.station_ribbon,-.59f,330);
+        assertPlaying(2);
+        checkFrame("outer",2);
+        throughScreen(R.id.station_text,-.59f,330);
+        assertPlaying(2);
+        checkFrame("offscreen",-1);
+        throughScreen(R.id.station_text,.59f,330);
+        checkFrame("return",2);
+        throughScreen(R.id.station_ribbon,0,45);
+        assertCurrent(4);
+        checkFrame("white",4);
+        throughScreen(R.id.station_ribbon,0,45);
+        checkFrame("paused",-1);
+        throughScreen(R.id.station_ribbon,0,45);
+        checkFrame("resumed",4);
+        click(R.id.stations_button);
+        waitFrame(310);
+        throughScreen(R.id.station_text,.59f,330);
+        checkFrame("right",4);
+        throughScreen(R.id.station_ribbon,.59f,330);
+        checkFrame("edge-right",4);
+        state(10,"");
+        waitFrame(420);
+        checkFrame("without-logo",10);
+    }
+
+    @Test public void frameWaitsForTuner() throws Exception {
+        launch(4,"fi");
+        Field pending=MainActivity.class.getDeclaredField("pendingTuneKey");
+        Field time=MainActivity.class.getDeclaredField("pendingTuneAt");
+        pending.setAccessible(true);
+        time.setAccessible(true);
+        inst.runOnMainSync(()->{
+            try {
+                pending.set(activity,stations.get(3).key());
+                time.setLong(activity,SystemClock.elapsedRealtime());
+            } catch (Exception e) { throw new AssertionError(e); }
+        });
+        state(2,"Example artist – First track");
+        waitFrame(360);
+        assertCurrent(2);
+        checkFrame("waiting",2);
+        state(3,"");
+        waitFrame(360);
+        assertCurrent(3);
+        checkFrame("confirmed",3);
+    }
+}

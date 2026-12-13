@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">ערכת נושא</string>
+    <string name="ribbon_done">סיום</string>
+    <string name="settings_appearance">תצוגה</string>
+    <string name="settings_icon_size">גודל סמלי התחנות</string>
+    <string name="settings_background_color">צבע רקע</string>
+    <string name="settings_accent_color">צבע הדגשה ברדיו</string>
+    <string name="settings_menu_accent">צבע הדגשה בהגדרות</string>
+    <string name="color_default">ברירת מחדל</string>
+    <string name="settings_arrows">סגנון החצים</string>
+    <string name="settings_frequency">הצגת תדר</string>
+    <string name="settings_playing_frame">מסגרת התחנה הפעילה</string>
+    <string name="settings_metadata_color">תדר ו־RDS</string>
+    <string name="color_custom">צבע מותאם אישית</string>
+    <string name="color_brightness">בהירות</string>
+    <string name="arrow_plain">ללא מסגרת</string>
+    <string name="arrow_dark">כהה</string>
+    <string name="arrow_graphite">גרפיט</string>
+    <string name="arrow_light">בהיר</string>
+    <string name="arrow_straight">חץ ישר</string>
+    <string name="arrow_double">חץ כפול</string>
+    <string name="arrow_triangle">משולש</string>
+    <string name="arrow_skip">דילוג</string>
+    <string name="reset_appearance">שחזור ברירות המחדל</string>
+    <string name="reset_theme_question">לשחזר את מראה ברירת המחדל רק עבור ערכת הנושא %1$s?</string>
+</resources>

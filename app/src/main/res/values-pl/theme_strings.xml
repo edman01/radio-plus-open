@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Motyw</string>
+    <string name="ribbon_done">Gotowe</string>
+    <string name="settings_appearance">Wygląd</string>
+    <string name="settings_icon_size">Rozmiar ikon stacji</string>
+    <string name="settings_background_color">Kolor tła</string>
+    <string name="settings_accent_color">Kolor akcentu w radiu</string>
+    <string name="settings_menu_accent">Kolor akcentu w ustawieniach</string>
+    <string name="color_default">Domyślny</string>
+    <string name="settings_arrows">Styl strzałek</string>
+    <string name="settings_frequency">Pokaż częstotliwość</string>
+    <string name="settings_playing_frame">Ramka bieżącej stacji</string>
+    <string name="settings_metadata_color">Częstotliwość i RDS</string>
+    <string name="color_custom">Własny kolor</string>
+    <string name="color_brightness">Jasność</string>
+    <string name="arrow_plain">Bez ramki</string>
+    <string name="arrow_dark">Ciemny</string>
+    <string name="arrow_graphite">Grafitowy</string>
+    <string name="arrow_light">Jasny</string>
+    <string name="arrow_straight">Prosta strzałka</string>
+    <string name="arrow_double">Podwójna strzałka</string>
+    <string name="arrow_triangle">Trójkąt</string>
+    <string name="arrow_skip">Pomiń</string>
+    <string name="reset_appearance">Przywróć domyślne</string>
+    <string name="reset_theme_question">Przywrócić domyślny wygląd tylko dla motywu %1$s?</string>
+</resources>

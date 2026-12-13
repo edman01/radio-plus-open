@@ -150,11 +150,31 @@ and [RadioMetadataReader](../app/src/main/java/fi/radioplus/app/RadioMetadataRea
 
 ## Display settings
 
-Open **Settings → General** to adjust the display. **Text size** ranges from 90% to 110% in 5% steps. At 100%,
-Radio+ follows the Android text size. Changing it here only affects Radio+.
+In Community Beta 9, **Settings → General** includes **Text size** (90% to 110%)
+and **Full screen**. At 100%, Radio+ follows the Android text size.
 
 **Full screen** is off by default. Turn it on to hide the status and navigation
 bars on supported head units. Swipe in from a screen edge to show them briefly.
+
+### Appearance in the source after Beta 9
+
+Open **Settings → Appearance → Theme** to switch between **Classic** and
+**Simple**. Classic is the default. In Simple, swipe across the cards or the
+station name to browse without changing stations. Tap a card to tune in.
+The border marks the station playing as you browse.
+
+Hold a card in **Stations** or **Favorites** and choose the reorder option.
+Drag as many cards as you like, then tap **Done** to save or **Cancel** to
+discard the moves. Each list has its own order.
+
+Each theme remembers its text size (80% to 120%), station icon size (80% to
+110%), radio colors, arrow style and frequency visibility. Pick a preset or
+use **Custom color** to choose a shade, adjust brightness and preview the
+result before saving.
+
+**Restore defaults** asks for confirmation and resets only the current theme.
+Full screen and the settings accent color are shared across themes and stay
+as you set them. Your stations, favorites and imported logos are also kept.
 
 ## What Radio+ provides
 

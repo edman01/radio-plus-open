@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Tema</string>
+    <string name="ribbon_done">Gotovo</string>
+    <string name="settings_appearance">Izgled</string>
+    <string name="settings_icon_size">Veličina ikona stanica</string>
+    <string name="settings_background_color">Boja pozadine</string>
+    <string name="settings_accent_color">Boja isticanja na radiju</string>
+    <string name="settings_menu_accent">Boja isticanja u postavkama</string>
+    <string name="color_default">Zadano</string>
+    <string name="settings_arrows">Stil strelica</string>
+    <string name="settings_frequency">Prikaži frekvenciju</string>
+    <string name="settings_playing_frame">Okvir aktivne stanice</string>
+    <string name="settings_metadata_color">Frekvencija i RDS</string>
+    <string name="color_custom">Prilagođena boja</string>
+    <string name="color_brightness">Svjetlina</string>
+    <string name="arrow_plain">Bez okvira</string>
+    <string name="arrow_dark">Tamno</string>
+    <string name="arrow_graphite">Grafitno</string>
+    <string name="arrow_light">Svijetlo</string>
+    <string name="arrow_straight">Ravna strelica</string>
+    <string name="arrow_double">Dvostruka strelica</string>
+    <string name="arrow_triangle">Trougao</string>
+    <string name="arrow_skip">Preskoči</string>
+    <string name="reset_appearance">Vrati zadane postavke</string>
+    <string name="reset_theme_question">Vratiti zadani izgled samo za temu %1$s?</string>
+</resources>

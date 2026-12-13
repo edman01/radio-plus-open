@@ -21,8 +21,14 @@ final class StationLogoDrawable extends Drawable {
     private final RectF target = new RectF();
     private final float outline;
     private final boolean solidBackground;
+    private final float insetRatio;
 
     StationLogoDrawable(Bitmap bitmap, float density) {
+        this(bitmap, density, 0);
+    }
+
+    StationLogoDrawable(Bitmap bitmap, float density, float insetRatio) {
+        this.insetRatio = insetRatio;
         this.bitmap = bitmap;
         outline = 3f * density; // Selected station outline overlays the artwork.
         source = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
@@ -97,6 +103,10 @@ final class StationLogoDrawable extends Drawable {
             float margin = Math.min(outline, Math.min(bounds.width(), bounds.height()) / 4f);
             target.inset(margin, margin);
         }
+        if (insetRatio > 0 && (bitmap.hasAlpha() || solidBackground || paint.getShader() != null)) {
+            float inset = Math.min(target.width(), target.height()) * insetRatio;
+            target.inset(inset, inset);
+        }
         Matrix fit = new Matrix();
         RectF image = new RectF(source);
         fit.setRectToRect(image, target, Matrix.ScaleToFit.CENTER);
@@ -113,6 +123,7 @@ final class StationLogoDrawable extends Drawable {
         }
     }
 
+    int backdrop() { return solidBackground ? paint.getColor() : 0xfff8fbff; }
     boolean displays(Bitmap other) { return bitmap == other; }
 
     @Override public int getIntrinsicWidth() { return bitmap.getWidth(); }

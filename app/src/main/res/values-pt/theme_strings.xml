@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Tema</string>
+    <string name="ribbon_done">Concluído</string>
+    <string name="settings_appearance">Aparência</string>
+    <string name="settings_icon_size">Tamanho dos ícones das estações</string>
+    <string name="settings_background_color">Cor de fundo</string>
+    <string name="settings_accent_color">Cor de destaque do rádio</string>
+    <string name="settings_menu_accent">Cor de destaque das configurações</string>
+    <string name="color_default">Padrão</string>
+    <string name="settings_arrows">Estilo das setas</string>
+    <string name="settings_frequency">Mostrar frequência</string>
+    <string name="settings_playing_frame">Contorno da estação ativa</string>
+    <string name="settings_metadata_color">Frequência e RDS</string>
+    <string name="color_custom">Cor personalizada</string>
+    <string name="color_brightness">Brilho</string>
+    <string name="arrow_plain">Sem moldura</string>
+    <string name="arrow_dark">Escuro</string>
+    <string name="arrow_graphite">Grafite</string>
+    <string name="arrow_light">Claro</string>
+    <string name="arrow_straight">Reta</string>
+    <string name="arrow_double">Dupla</string>
+    <string name="arrow_triangle">Triângulo</string>
+    <string name="arrow_skip">Saltar</string>
+    <string name="reset_appearance">Restaurar padrões</string>
+    <string name="reset_theme_question">Restaurar a aparência padrão apenas do tema %1$s?</string>
+</resources>

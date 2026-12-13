@@ -358,6 +358,22 @@ public final class StationNavigationUiTest {
         instrumentation.waitForIdleSync();
         instrumentation.runOnMainSync(() -> {
             GridView grid = activity.findViewById(R.id.favorites_list);
+            android.view.ViewGroup ribbon = activity.findViewById(R.id.station_ribbon);
+            if (ribbon != null && ribbon.isShown()) {
+                FavoriteStation item = new StationStore(context).load().get(slot);
+                String dial = CarouselPanel.dial(item, java.text.DecimalFormatSymbols.getInstance(
+                        activity.getResources().getConfiguration().getLocales().get(0)).getDecimalSeparator());
+                View target = null;
+                for (int i=0; i<ribbon.getChildCount(); i++) {
+                    View card = ribbon.getChildAt(i);
+                    if (card.isShown() && dial.contentEquals(card.getContentDescription())) target = card;
+                }
+                assertNotNull("Expected a visible station in the carousel", target);
+                MotionEvent e = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action,
+                        target.getX() + target.getWidth()/2f, target.getY() + target.getHeight()/2f, 0);
+                try { assertTrue(ribbon.dispatchTouchEvent(e)); } finally { e.recycle(); }
+                return;
+            }
             View tile = grid.getChildAt(Math.max(slot, 0));
             assertNotNull("A real rendered station card is required", tile);
             float x = slot == LEFT_EDGE ? 2 : slot == RIGHT_EDGE ? grid.getWidth()-2 :

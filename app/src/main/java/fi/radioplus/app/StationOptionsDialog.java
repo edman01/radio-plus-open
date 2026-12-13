@@ -2,7 +2,12 @@ package fi.radioplus.app;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.RippleDrawable;
+import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
@@ -23,17 +28,30 @@ final class StationOptionsDialog extends Dialog {
     interface Listener { void selected(int action); }
     private final Activity activity;
     private final int accent;
+    private final boolean simple;
+    private ScrollView menu;
+    private LinearLayout menuBody;
     private final View viewport;
     private final Rect frame = new Rect();
     private final ViewTreeObserver.OnGlobalLayoutListener resize = this::updateWindowSize;
 
     StationOptionsDialog(Activity activity, String name, String frequency, String[] actions,
             boolean favorite, Listener listener) {
+        this(activity, name, frequency, actions, favorite, null, null, listener);
+    }
+
+    StationOptionsDialog(Activity activity, String name, String frequency, String[] actions,
+            boolean favorite, FavoriteStation item, FavoriteAdapter adapter, Listener listener) {
         super(activity, R.style.RadioDialogTheme);
+        simple = item != null;
         this.activity = activity;
         viewport = activity.findViewById(android.R.id.content);
         accent = activity.getColor(R.color.accent);
         requestWindowFeature(Window.FEATURE_NO_TITLE);
+        if (simple) {
+            simpleMenu(item, adapter, name, actions, favorite, listener);
+            return;
+        }
         LinearLayout root = column();
         root.setPadding(dp(20), dp(16), dp(20), dp(16));
         LinearLayout header = row();
@@ -86,6 +104,110 @@ final class StationOptionsDialog extends Dialog {
         }
     }
 
+    private void simpleMenu(FavoriteStation station, FavoriteAdapter artwork, String name,
+                            String[] actions, boolean favorite, Listener listener) {
+        menu = new ScrollView(activity);
+        menuBody = column();
+        menuBody.setPadding(dp(8), dp(8), dp(8), dp(8));
+        GradientDrawable surface = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{0xff132b43, 0xff0a1c30, 0xff091b2d});
+        surface.setCornerRadius(dp(22));
+        surface.setStroke(dp(1), 0xff3d566d);
+        menu.setBackground(surface);
+        menu.setClipToOutline(true);
+        menu.addView(menuBody);
+        boolean compact = viewport.getHeight() < dp(550);
+        LinearLayout header = row();
+        int gap = dp(compact ? 11 : 17);
+        header.setPaddingRelative(dp(17), gap, dp(13), gap + dp(5));
+        ImageView logo = new ImageView(activity);
+        if (artwork.cover(logo, station, name)) {
+            GradientDrawable square = new GradientDrawable();
+            square.setColor(0xfff9fbff);
+            square.setCornerRadius(dp(10));
+            logo.setBackground(square);
+            logo.setClipToOutline(true);
+            logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            int side = dp(compact ? 62 : 76);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(side, side);
+            lp.setMarginEnd(dp(18));
+            header.addView(logo, lp);
+        }
+        LinearLayout titles = column();
+        String dial = CarouselPanel.dial(station, java.text.DecimalFormatSymbols.getInstance(
+                activity.getResources().getConfiguration().getLocales().get(0)).getDecimalSeparator());
+        boolean named = !station.name.isEmpty() && !station.hasGeneratedFrequencyName();
+        TextView title = text(named ? name : dial, compact ? 26 : 30, Color.WHITE);
+        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        title.setMaxLines(2);
+        title.setEllipsize(TextUtils.TruncateAt.END);
+        if (android.os.Build.VERSION.SDK_INT >= 28) title.setAccessibilityHeading(true);
+        titles.addView(title);
+        TextView frequency = text(BandUi.labelForBand(station.band) + (named ? "  " + dial : ""),
+                compact ? 17 : 18, 0xff9fbed7);
+        frequency.setPadding(0, dp(4), 0, 0);
+        titles.addView(frequency);
+        header.addView(titles, new LinearLayout.LayoutParams(0, -2, 1));
+        ImageButton close = new ImageButton(activity);
+        close.setImageResource(R.drawable.simple_close);
+        close.setContentDescription(activity.getString(R.string.settings_close));
+        close.setBackground(surfaceButton(0xff203a52, Color.TRANSPARENT, 26));
+        close.setOnClickListener(v -> dismiss());
+        close.setStateListAnimator(null);
+        header.addView(close, new LinearLayout.LayoutParams(dp(52), dp(52)));
+        menuBody.addView(header, new LinearLayout.LayoutParams(-1, -2));
+
+        // A single, consistent touch target per action. Keep removal out of the main edit group.
+        int[] icons = {R.drawable.simple_favorite, R.drawable.simple_rename,
+                R.drawable.simple_art, R.drawable.simple_order};
+        for (int action : new int[]{3, 1, 2, 0}) {
+            boolean remove = action == 0 && favorite;
+            boolean groupStart = action == 3 || action == 0;
+            View divider = new View(activity);
+            divider.setBackgroundColor(groupStart ? 0xff354d62 : 0xff21374b);
+            LinearLayout.LayoutParams line = new LinearLayout.LayoutParams(-1, dp(1));
+            line.setMarginStart(dp(groupStart ? 16 : 73));
+            line.setMarginEnd(dp(16));
+            menuBody.addView(divider, line);
+            int tint = remove ? 0xffffa49e : action == 0 ? accent : 0xff89ddf5;
+            Button control = button(actions[action], remove ? tint : 0xfff1f7fc);
+            control.setTextSize(compact ? 20 : 22);
+            control.setMinHeight(dp(compact ? 69 : 84));
+            control.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+            control.setPaddingRelative(dp(24), dp(10), dp(22), dp(10));
+            control.setBackground(surfaceButton(Color.TRANSPARENT, Color.TRANSPARENT, 12));
+            control.setCompoundDrawablesRelative(symbol(icons[action], 28, tint), null,
+                    action == 0 ? null : symbol(R.drawable.simple_chevron, 22, 0xff8ca6bc), null);
+            control.setCompoundDrawablePadding(dp(21));
+            control.setOnClickListener(v -> { dismiss(); listener.selected(action); });
+            menuBody.addView(control, new LinearLayout.LayoutParams(-1, -2));
+        }
+        setContentView(menu);
+        Window w = getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            w.setDimAmount(.66f);
+        }
+    }
+
+    private Drawable symbol(int res, int size, int tint) {
+        Drawable icon = activity.getDrawable(res).mutate();
+        icon.setBounds(0, 0, dp(size), dp(size));
+        icon.setTint(tint);
+        return icon;
+    }
+
+    private Drawable surfaceButton(int fill, int stroke, int radius) {
+        GradientDrawable shape = shape(fill, stroke);
+        shape.setCornerRadius(dp(radius));
+        return new RippleDrawable(ColorStateList.valueOf(0x4470e7ff), shape, null);
+    }
+
+    @Override public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus && simple) DisplayPreferences.applyBars(getWindow(), DisplayPreferences.fullScreen(activity));
+    }
+
     @Override protected void onStart() {
         super.onStart();
         viewport.getViewTreeObserver().addOnGlobalLayoutListener(resize);
@@ -102,8 +224,13 @@ final class StationOptionsDialog extends Dialog {
         Window window = getWindow();
         if (window == null) return;
         viewport.getWindowVisibleDisplayFrame(frame);
-        int width = extent(viewport.getWidth(), frame.width(), dp(880));
-        int height = extent(viewport.getHeight(), frame.height(), dp(340));
+        int width = extent(viewport.getWidth(), frame.width(), dp(simple ? 548 : 880));
+        int height = extent(viewport.getHeight(), frame.height(), dp(simple ? 490 : 340));
+        if (simple && width > 0 && height > 0) {
+            menuBody.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            height = Math.min(height, menuBody.getMeasuredHeight());
+        }
         if (window.getAttributes().width != width || window.getAttributes().height != height) {
             window.setLayout(width, height);
         }

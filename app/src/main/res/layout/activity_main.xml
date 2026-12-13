@@ -194,11 +194,10 @@
                 <ProgressBar
                     android:id="@+id/scan_progress"
                     style="?android:attr/progressBarStyleSmall"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_gravity="top|end"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginEnd="10dp"
+                    android:padding="12dp"
                     android:indeterminateTint="@color/accent"
                     android:visibility="gone" />
             </FrameLayout>

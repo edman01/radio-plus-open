@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Тақырып</string>
+    <string name="ribbon_done">Дайын</string>
+    <string name="settings_appearance">Көрініс</string>
+    <string name="settings_icon_size">Станция белгішелерінің өлшемі</string>
+    <string name="settings_background_color">Фон түсі</string>
+    <string name="settings_accent_color">Радиодағы бөлектеу түсі</string>
+    <string name="settings_menu_accent">Параметрлердегі бөлектеу түсі</string>
+    <string name="color_default">Әдепкі</string>
+    <string name="settings_arrows">Көрсеткі мәнері</string>
+    <string name="settings_frequency">Жиілікті көрсету</string>
+    <string name="settings_playing_frame">Белсенді станция жақтауы</string>
+    <string name="settings_metadata_color">Жиілік және RDS</string>
+    <string name="color_custom">Өз түсіңіз</string>
+    <string name="color_brightness">Жарықтық</string>
+    <string name="arrow_plain">Жақтаусыз</string>
+    <string name="arrow_dark">Қою</string>
+    <string name="arrow_graphite">Графит</string>
+    <string name="arrow_light">Ашық</string>
+    <string name="arrow_straight">Тік көрсеткі</string>
+    <string name="arrow_double">Қос көрсеткі</string>
+    <string name="arrow_triangle">Үшбұрыш</string>
+    <string name="arrow_skip">Өткізу</string>
+    <string name="reset_appearance">Әдепкі мәндерді қайтару</string>
+    <string name="reset_theme_question">Тек %1$s тақырыбының әдепкі көрінісін қайтару керек пе?</string>
+</resources>

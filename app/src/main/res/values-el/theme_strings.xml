@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Θέμα</string>
+    <string name="ribbon_done">Τέλος</string>
+    <string name="settings_appearance">Εμφάνιση</string>
+    <string name="settings_icon_size">Μέγεθος εικονιδίων σταθμών</string>
+    <string name="settings_background_color">Χρώμα φόντου</string>
+    <string name="settings_accent_color">Χρώμα επισήμανσης ραδιοφώνου</string>
+    <string name="settings_menu_accent">Χρώμα επισήμανσης ρυθμίσεων</string>
+    <string name="color_default">Προεπιλογή</string>
+    <string name="settings_arrows">Στυλ βελών</string>
+    <string name="settings_frequency">Εμφάνιση συχνότητας</string>
+    <string name="settings_playing_frame">Περίγραμμα ενεργού σταθμού</string>
+    <string name="settings_metadata_color">Συχνότητα και RDS</string>
+    <string name="color_custom">Προσαρμοσμένο χρώμα</string>
+    <string name="color_brightness">Φωτεινότητα</string>
+    <string name="arrow_plain">Χωρίς πλαίσιο</string>
+    <string name="arrow_dark">Σκούρο</string>
+    <string name="arrow_graphite">Γραφίτης</string>
+    <string name="arrow_light">Ανοιχτό</string>
+    <string name="arrow_straight">Ίσιο βέλος</string>
+    <string name="arrow_double">Διπλό βέλος</string>
+    <string name="arrow_triangle">Τρίγωνο</string>
+    <string name="arrow_skip">Παράλειψη</string>
+    <string name="reset_appearance">Επαναφορά προεπιλογών</string>
+    <string name="reset_theme_question">Να επανέλθει η προεπιλεγμένη εμφάνιση μόνο για το θέμα %1$s;</string>
+</resources>

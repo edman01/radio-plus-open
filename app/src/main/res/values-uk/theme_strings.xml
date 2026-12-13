@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Тема</string>
+    <string name="ribbon_done">Готово</string>
+    <string name="settings_appearance">Вигляд</string>
+    <string name="settings_icon_size">Розмір піктограм станцій</string>
+    <string name="settings_background_color">Колір тла</string>
+    <string name="settings_accent_color">Колір акценту радіо</string>
+    <string name="settings_menu_accent">Колір акценту в налаштуваннях</string>
+    <string name="color_default">За замовчуванням</string>
+    <string name="settings_arrows">Стиль стрілок</string>
+    <string name="settings_frequency">Показувати частоту</string>
+    <string name="settings_playing_frame">Рамка активної станції</string>
+    <string name="settings_metadata_color">Частота й RDS</string>
+    <string name="color_custom">Власний колір</string>
+    <string name="color_brightness">Яскравість</string>
+    <string name="arrow_plain">Без рамки</string>
+    <string name="arrow_dark">Темний</string>
+    <string name="arrow_graphite">Графіт</string>
+    <string name="arrow_light">Світлий</string>
+    <string name="arrow_straight">Пряма стрілка</string>
+    <string name="arrow_double">Подвійна стрілка</string>
+    <string name="arrow_triangle">Трикутник</string>
+    <string name="arrow_skip">Пропуск</string>
+    <string name="reset_appearance">Відновити типові налаштування</string>
+    <string name="reset_theme_question">Відновити типовий вигляд лише для теми %1$s?</string>
+</resources>

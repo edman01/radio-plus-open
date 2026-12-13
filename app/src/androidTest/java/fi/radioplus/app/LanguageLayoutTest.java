@@ -101,13 +101,13 @@ public final class LanguageLayoutTest {
         String language = AppLanguage.selection(context);
         float system = context.getResources().getConfiguration().fontScale;
         try {
-            assertEquals(5, DisplayPreferences.sizeLabels(context).length);
-            for (int index : new int[]{0, 4, 1, 3, 2}) {
+            assertEquals(9, DisplayPreferences.sizeLabels(context).length);
+            for (int index = 0; index < 9; index++) {
                 DisplayPreferences.setSize(context, index);
                 DisplayPreferences.setFullScreen(context, index == 4);
                 Context ui = AppLanguage.wrap(DisplayPreferences.withTextSize(context));
                 assertEquals(index, DisplayPreferences.selectedSize(ui));
-                assertEquals(system * (90 + index * 5) / 100f,
+                assertEquals(system * (80 + index * 5) / 100f,
                         ui.getResources().getConfiguration().fontScale, 0.0001f);
                 assertEquals(index == 4, DisplayPreferences.fullScreen(ui));
                 assertEquals(system, context.getResources().getConfiguration().fontScale, 0f);
@@ -261,7 +261,9 @@ public final class LanguageLayoutTest {
                             }
                         });
                     }
-                    instrumentation.runOnMainSync(() -> invoke(settings[0], "showCategory", new Class<?>[]{int.class}, 1));
+                    instrumentation.runOnMainSync(() -> settings[0].showAppearance());
+                    inspect(screenFailures, language + "-settings-appearance");
+                    instrumentation.runOnMainSync(() -> settings[0].showGeneral());
                     inspect(screenFailures, language + "-settings-general");
                     instrumentation.runOnMainSync(() -> settings[0].dismiss());
                     Dialog[] station = new Dialog[1];

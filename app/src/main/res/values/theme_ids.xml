@@ -1,0 +1,31 @@
+<resources>
+    <item type="id" name="settings_theme" />
+    <item type="id" name="station_ribbon" />
+    <item type="id" name="dial_frequency" />
+    <item type="id" name="cancel_ribbon_move" />
+    <item type="id" name="save_ribbon_order" />
+    <item type="id" name="ribbon_position" />
+    <string name="ribbon_slot" translatable="false">%1$d / %2$d</string>
+    <item type="id" name="settings_icon_size" />
+    <item type="id" name="settings_background_color" />
+    <item type="id" name="settings_accent_color" />
+    <item type="id" name="palette_reset" />
+    <item type="id" name="palette_save" />
+    <item type="id" name="palette_cancel" />
+    <item type="id" name="palette_preview" />
+    <item type="id" name="palette_custom" />
+    <item type="id" name="palette_field" />
+    <item type="id" name="palette_brightness" />
+    <item type="id" name="settings_reset_appearance" />
+    <item type="id" name="palette_hex" />
+    <item type="id" name="settings_arrows" />
+    <item type="id" name="settings_frequency" />
+    <item type="id" name="settings_playing_frame" />
+    <item type="id" name="settings_metadata_color" />
+    <item type="id" name="choose_classic" />
+    <item type="id" name="choose_simple" />
+    <item type="id" name="arrow_options" />
+    <item type="id" name="classic_dial" />
+    <item type="id" name="palette_dial" />
+    <item type="id" name="settings_menu_accent" />
+</resources>

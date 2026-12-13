@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Tema</string>
+    <string name="ribbon_done">Selesai</string>
+    <string name="settings_appearance">Paparan</string>
+    <string name="settings_icon_size">Saiz ikon stesen</string>
+    <string name="settings_background_color">Warna latar belakang</string>
+    <string name="settings_accent_color">Warna penegasan radio</string>
+    <string name="settings_menu_accent">Warna penegasan tetapan</string>
+    <string name="color_default">Lalai</string>
+    <string name="settings_arrows">Gaya anak panah</string>
+    <string name="settings_frequency">Tunjukkan frekuensi</string>
+    <string name="settings_playing_frame">Bingkai stesen aktif</string>
+    <string name="settings_metadata_color">Frekuensi dan RDS</string>
+    <string name="color_custom">Warna tersuai</string>
+    <string name="color_brightness">Kecerahan</string>
+    <string name="arrow_plain">Tanpa bingkai</string>
+    <string name="arrow_dark">Gelap</string>
+    <string name="arrow_graphite">Grafit</string>
+    <string name="arrow_light">Cerah</string>
+    <string name="arrow_straight">Anak panah lurus</string>
+    <string name="arrow_double">Anak panah berganda</string>
+    <string name="arrow_triangle">Segi tiga</string>
+    <string name="arrow_skip">Langkau</string>
+    <string name="reset_appearance">Pulihkan lalai</string>
+    <string name="reset_theme_question">Pulihkan rupa lalai untuk tema %1$s sahaja?</string>
+</resources>

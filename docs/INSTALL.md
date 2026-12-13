@@ -22,8 +22,9 @@ Install and configure only while parked.
 
 In **Settings → General → Language**, choose **Automatic** to follow Android
 or select one of [40 offline languages](LOCALIZATION.md).
-In the same menu, **Text size** adjusts Radio+ from 90% to 110% of the Android
+In Community Beta 9, **Text size** in the same menu adjusts Radio+ from 90% to 110% of the Android
 text size. Turn on **Full screen** to hide the status and navigation bars.
+If you build from the latest source, see [Settings → Appearance](HOW_IT_WORKS.md#appearance-in-the-source-after-beta-9).
 
 Station names and RDS text depend on reception and the stock radio service.
 You can rename a station if its name is missing.

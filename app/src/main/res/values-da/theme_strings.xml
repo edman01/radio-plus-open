@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Tema</string>
+    <string name="ribbon_done">Færdig</string>
+    <string name="settings_appearance">Udseende</string>
+    <string name="settings_icon_size">Størrelse på stationsikoner</string>
+    <string name="settings_background_color">Baggrundsfarve</string>
+    <string name="settings_accent_color">Fremhævningsfarve i radioen</string>
+    <string name="settings_menu_accent">Fremhævningsfarve i indstillinger</string>
+    <string name="color_default">Standard</string>
+    <string name="settings_arrows">Pilestil</string>
+    <string name="settings_frequency">Vis frekvens</string>
+    <string name="settings_playing_frame">Ramme om aktiv station</string>
+    <string name="settings_metadata_color">Frekvens og RDS</string>
+    <string name="color_custom">Egen farve</string>
+    <string name="color_brightness">Lysstyrke</string>
+    <string name="arrow_plain">Uden ramme</string>
+    <string name="arrow_dark">Mørk</string>
+    <string name="arrow_graphite">Grafit</string>
+    <string name="arrow_light">Lys</string>
+    <string name="arrow_straight">Lige</string>
+    <string name="arrow_double">Dobbeltpil</string>
+    <string name="arrow_triangle">Trekant</string>
+    <string name="arrow_skip">Spring over</string>
+    <string name="reset_appearance">Gendan standarder</string>
+    <string name="reset_theme_question">Vil du kun gendanne standardudseendet for temaet %1$s?</string>
+</resources>

@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Dizains</string>
+    <string name="ribbon_done">Gatavs</string>
+    <string name="settings_appearance">Izskats</string>
+    <string name="settings_icon_size">Staciju ikonu izmērs</string>
+    <string name="settings_background_color">Fona krāsa</string>
+    <string name="settings_accent_color">Radio izcēluma krāsa</string>
+    <string name="settings_menu_accent">Iestatījumu izcēluma krāsa</string>
+    <string name="color_default">Noklusējums</string>
+    <string name="settings_arrows">Bultiņu stils</string>
+    <string name="settings_frequency">Rādīt frekvenci</string>
+    <string name="settings_playing_frame">Aktīvās stacijas rāmis</string>
+    <string name="settings_metadata_color">Frekvence un RDS</string>
+    <string name="color_custom">Pielāgota krāsa</string>
+    <string name="color_brightness">Spilgtums</string>
+    <string name="arrow_plain">Bez rāmja</string>
+    <string name="arrow_dark">Tumšs</string>
+    <string name="arrow_graphite">Grafīts</string>
+    <string name="arrow_light">Gaišs</string>
+    <string name="arrow_straight">Taisna bulta</string>
+    <string name="arrow_double">Dubultbulta</string>
+    <string name="arrow_triangle">Trīsstūris</string>
+    <string name="arrow_skip">Izlaist</string>
+    <string name="reset_appearance">Atjaunot noklusējumu</string>
+    <string name="reset_theme_question">Vai atjaunot tikai motīva %1$s noklusējuma izskatu?</string>
+</resources>

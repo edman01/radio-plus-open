@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Téma</string>
+    <string name="ribbon_done">Kész</string>
+    <string name="settings_appearance">Megjelenés</string>
+    <string name="settings_icon_size">Állomásikonok mérete</string>
+    <string name="settings_background_color">Háttérszín</string>
+    <string name="settings_accent_color">A rádió kiemelőszíne</string>
+    <string name="settings_menu_accent">A beállítások kiemelőszíne</string>
+    <string name="color_default">Alapértelmezett</string>
+    <string name="settings_arrows">Nyilak stílusa</string>
+    <string name="settings_frequency">Frekvencia megjelenítése</string>
+    <string name="settings_playing_frame">Aktív állomás kerete</string>
+    <string name="settings_metadata_color">Frekvencia és RDS</string>
+    <string name="color_custom">Egyéni szín</string>
+    <string name="color_brightness">Fényerő</string>
+    <string name="arrow_plain">Keret nélkül</string>
+    <string name="arrow_dark">Sötét</string>
+    <string name="arrow_graphite">Grafit</string>
+    <string name="arrow_light">Világos</string>
+    <string name="arrow_straight">Egyenes nyíl</string>
+    <string name="arrow_double">Dupla nyíl</string>
+    <string name="arrow_triangle">Háromszög</string>
+    <string name="arrow_skip">Ugrás</string>
+    <string name="reset_appearance">Alapértékek visszaállítása</string>
+    <string name="reset_theme_question">Csak a(z) %1$s téma alapértelmezett megjelenését állítja vissza?</string>
+</resources>

@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Tema</string>
+    <string name="ribbon_done">Listo</string>
+    <string name="settings_appearance">Apariencia</string>
+    <string name="settings_icon_size">Tamaño de los iconos de emisora</string>
+    <string name="settings_background_color">Color de fondo</string>
+    <string name="settings_accent_color">Color de énfasis de la radio</string>
+    <string name="settings_menu_accent">Color de énfasis de los ajustes</string>
+    <string name="color_default">Predeterminado</string>
+    <string name="settings_arrows">Estilo de flechas</string>
+    <string name="settings_frequency">Mostrar frecuencia</string>
+    <string name="settings_playing_frame">Borde de la emisora actual</string>
+    <string name="settings_metadata_color">Frecuencia y RDS</string>
+    <string name="color_custom">Color personalizado</string>
+    <string name="color_brightness">Brillo</string>
+    <string name="arrow_plain">Sin marco</string>
+    <string name="arrow_dark">Oscuro</string>
+    <string name="arrow_graphite">Grafito</string>
+    <string name="arrow_light">Claro</string>
+    <string name="arrow_straight">Recta</string>
+    <string name="arrow_double">Doble</string>
+    <string name="arrow_triangle">Triángulo</string>
+    <string name="arrow_skip">Saltar</string>
+    <string name="reset_appearance">Restablecer valores</string>
+    <string name="reset_theme_question">¿Restablecer la apariencia predeterminada solo para el tema %1$s?</string>
+</resources>

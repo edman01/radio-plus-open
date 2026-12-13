@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Tema</string>
+    <string name="ribbon_done">U krye</string>
+    <string name="settings_appearance">Pamja</string>
+    <string name="settings_icon_size">Madhësia e ikonave të stacioneve</string>
+    <string name="settings_background_color">Ngjyra e sfondit</string>
+    <string name="settings_accent_color">Ngjyra e theksimit në radio</string>
+    <string name="settings_menu_accent">Ngjyra e theksimit te cilësimet</string>
+    <string name="color_default">Standard</string>
+    <string name="settings_arrows">Stili i shigjetave</string>
+    <string name="settings_frequency">Shfaq frekuencën</string>
+    <string name="settings_playing_frame">Korniza e stacionit aktiv</string>
+    <string name="settings_metadata_color">Frekuenca dhe RDS</string>
+    <string name="color_custom">Ngjyrë e personalizuar</string>
+    <string name="color_brightness">Ndriçimi</string>
+    <string name="arrow_plain">Pa kornizë</string>
+    <string name="arrow_dark">E errët</string>
+    <string name="arrow_graphite">Grafit</string>
+    <string name="arrow_light">E çelët</string>
+    <string name="arrow_straight">Shigjetë e drejtë</string>
+    <string name="arrow_double">Shigjetë e dyfishtë</string>
+    <string name="arrow_triangle">Trekëndësh</string>
+    <string name="arrow_skip">Kapërce</string>
+    <string name="reset_appearance">Rikthe parazgjedhjet</string>
+    <string name="reset_theme_question">Të rikthehet pamja e parazgjedhur vetëm për temën %1$s?</string>
+</resources>

@@ -15,11 +15,13 @@ import android.widget.LinearLayout;
  */
 public final class SkodaRootLayout extends LinearLayout {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final int surface;
     private Shader baseShader;
     private Shader glowShader;
 
     public SkodaRootLayout(Context context, AttributeSet attrs) {
         super(context, attrs);
+        surface = DisplayPreferences.color(context, DisplayPreferences.Tone.BACKGROUND);
         setWillNotDraw(false);
     }
 
@@ -67,6 +69,10 @@ public final class SkodaRootLayout extends LinearLayout {
             return;
         }
 
+        if (surface != 0) {
+            canvas.drawColor(surface);
+            return;
+        }
         paint.setStyle(Paint.Style.FILL);
         paint.setShader(baseShader);
         canvas.drawRect(0, 0, width, height, paint);

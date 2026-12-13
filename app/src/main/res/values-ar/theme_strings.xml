@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">المظهر</string>
+    <string name="ribbon_done">تم</string>
+    <string name="settings_appearance">العرض</string>
+    <string name="settings_icon_size">حجم رموز المحطات</string>
+    <string name="settings_background_color">لون الخلفية</string>
+    <string name="settings_accent_color">لون التمييز في الراديو</string>
+    <string name="settings_menu_accent">لون التمييز في الإعدادات</string>
+    <string name="color_default">افتراضي</string>
+    <string name="settings_arrows">نمط الأسهم</string>
+    <string name="settings_frequency">عرض التردد</string>
+    <string name="settings_playing_frame">إطار المحطة الحالية</string>
+    <string name="settings_metadata_color">التردد وRDS</string>
+    <string name="color_custom">لون مخصص</string>
+    <string name="color_brightness">السطوع</string>
+    <string name="arrow_plain">بدون إطار</string>
+    <string name="arrow_dark">داكن</string>
+    <string name="arrow_graphite">غرافيتي</string>
+    <string name="arrow_light">فاتح</string>
+    <string name="arrow_straight">سهم مستقيم</string>
+    <string name="arrow_double">سهم مزدوج</string>
+    <string name="arrow_triangle">مثلث</string>
+    <string name="arrow_skip">تخطٍّ</string>
+    <string name="reset_appearance">استعادة الإعدادات الافتراضية</string>
+    <string name="reset_theme_question">هل تريد استعادة المظهر الافتراضي لسمة %1$s فقط؟</string>
+</resources>

@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">テーマ</string>
+    <string name="ribbon_done">完了</string>
+    <string name="settings_appearance">外観</string>
+    <string name="settings_icon_size">放送局アイコンのサイズ</string>
+    <string name="settings_background_color">背景色</string>
+    <string name="settings_accent_color">ラジオのアクセントカラー</string>
+    <string name="settings_menu_accent">設定のアクセントカラー</string>
+    <string name="color_default">標準</string>
+    <string name="settings_arrows">矢印のスタイル</string>
+    <string name="settings_frequency">周波数を表示</string>
+    <string name="settings_playing_frame">再生中の放送局の枠</string>
+    <string name="settings_metadata_color">周波数とRDS</string>
+    <string name="color_custom">カスタムカラー</string>
+    <string name="color_brightness">明るさ</string>
+    <string name="arrow_plain">枠なし</string>
+    <string name="arrow_dark">ダーク</string>
+    <string name="arrow_graphite">グラファイト</string>
+    <string name="arrow_light">ライト</string>
+    <string name="arrow_straight">直線矢印</string>
+    <string name="arrow_double">二重矢印</string>
+    <string name="arrow_triangle">三角形</string>
+    <string name="arrow_skip">スキップ</string>
+    <string name="reset_appearance">既定に戻す</string>
+    <string name="reset_theme_question">%1$s テーマの外観だけを既定に戻しますか？</string>
+</resources>

@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Thème</string>
+    <string name="ribbon_done">Terminé</string>
+    <string name="settings_appearance">Apparence</string>
+    <string name="settings_icon_size">Taille des icônes des stations</string>
+    <string name="settings_background_color">Couleur de fond</string>
+    <string name="settings_accent_color">Couleur d’accentuation de la radio</string>
+    <string name="settings_menu_accent">Couleur d’accentuation des réglages</string>
+    <string name="color_default">Par défaut</string>
+    <string name="settings_arrows">Style des flèches</string>
+    <string name="settings_frequency">Afficher la fréquence</string>
+    <string name="settings_playing_frame">Cadre de la station en cours</string>
+    <string name="settings_metadata_color">Fréquence et RDS</string>
+    <string name="color_custom">Couleur personnalisée</string>
+    <string name="color_brightness">Luminosité</string>
+    <string name="arrow_plain">Sans cadre</string>
+    <string name="arrow_dark">Sombre</string>
+    <string name="arrow_graphite">Graphite</string>
+    <string name="arrow_light">Clair</string>
+    <string name="arrow_straight">Flèche droite</string>
+    <string name="arrow_double">Double flèche</string>
+    <string name="arrow_triangle">Triangle</string>
+    <string name="arrow_skip">Saut</string>
+    <string name="reset_appearance">Rétablir les valeurs par défaut</string>
+    <string name="reset_theme_question">Rétablir l’apparence par défaut du thème %1$s uniquement ?</string>
+</resources>

@@ -16,12 +16,14 @@ import android.view.View;
  */
 public final class SkodaHeaderBackdropView extends View {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final int surface;
     private Shader baseShader;
     private Shader glowShader;
     private boolean dividerVisible = true;
 
     public SkodaHeaderBackdropView(Context context, AttributeSet attrs) {
         super(context, attrs);
+        surface = DisplayPreferences.color(context, DisplayPreferences.Tone.BACKGROUND);
         setLayerType(LAYER_TYPE_SOFTWARE, null);
     }
 
@@ -71,6 +73,10 @@ public final class SkodaHeaderBackdropView extends View {
             return;
         }
 
+        if (surface != 0) {
+            canvas.drawColor(surface);
+            return;
+        }
         paint.setStyle(Paint.Style.FILL);
         paint.setShader(baseShader);
         canvas.drawRect(0, 0, width, height, paint);

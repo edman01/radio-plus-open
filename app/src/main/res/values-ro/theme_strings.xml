@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Temă</string>
+    <string name="ribbon_done">Gata</string>
+    <string name="settings_appearance">Aspect</string>
+    <string name="settings_icon_size">Dimensiunea pictogramelor posturilor</string>
+    <string name="settings_background_color">Culoarea fundalului</string>
+    <string name="settings_accent_color">Culoarea de accent a radioului</string>
+    <string name="settings_menu_accent">Culoarea de accent a setărilor</string>
+    <string name="color_default">Implicită</string>
+    <string name="settings_arrows">Stilul săgeților</string>
+    <string name="settings_frequency">Afișează frecvența</string>
+    <string name="settings_playing_frame">Conturul postului activ</string>
+    <string name="settings_metadata_color">Frecvență și RDS</string>
+    <string name="color_custom">Culoare proprie</string>
+    <string name="color_brightness">Luminozitate</string>
+    <string name="arrow_plain">Fără chenar</string>
+    <string name="arrow_dark">Întunecat</string>
+    <string name="arrow_graphite">Grafit</string>
+    <string name="arrow_light">Luminos</string>
+    <string name="arrow_straight">Dreaptă</string>
+    <string name="arrow_double">Dublă</string>
+    <string name="arrow_triangle">Triunghi</string>
+    <string name="arrow_skip">Salt</string>
+    <string name="reset_appearance">Restabilește valorile implicite</string>
+    <string name="reset_theme_question">Restabilești aspectul implicit doar pentru tema %1$s?</string>
+</resources>

@@ -1013,7 +1013,7 @@ public final class AboutAppUiTest {
                 false, false, false, false);
     }
 
-    @Test public void fullScreenIsOptInAndCanBeReversedFromGeneral() {
+    @Test public void fullScreenIsOptInAndCanBeReversedFromAppearance() {
         assertFalse(DisplayPreferences.fullScreen(context));
         assertEquals(1f, DisplayPreferences.scale(context), 0f);
         instrumentation.runOnMainSync(() -> activity.findViewById(R.id.more_button).performClick());
@@ -1021,7 +1021,7 @@ public final class AboutAppUiTest {
         RadioSettingsDialog settings = (RadioSettingsDialog) field(MainActivity.class,
                 "settingsDialog", activity);
         instrumentation.runOnMainSync(() -> {
-            settings.showGeneral();
+            settings.showAppearance();
             View header = activity.findViewById(R.id.header_backdrop);
             int withDivider = headerBlueAt(header, 0, 1.5f);
             Switch toggle = settings.findViewById(R.id.settings_full_screen);
@@ -1033,7 +1033,7 @@ public final class AboutAppUiTest {
             assertEquals("No shadow stripe at the top", headerBlueAt(header, 0, 14f), top, 4);
             assertTrue("The station glow remains", headerBlueAt(header, header.getWidth() / 2, 60f)
                     > headerBlueAt(header, 0, 60f));
-            settings.showGeneral();
+            settings.showAppearance();
             toggle = settings.findViewById(R.id.settings_full_screen);
             assertTrue(toggle.isChecked());
             toggle.performClick();
@@ -1065,6 +1065,11 @@ public final class AboutAppUiTest {
         assertNull("Steering now lives under Troubleshooting", settings.findViewById(R.id.settings_steering));
         assertNull(findText(settings.getWindow().getDecorView(), activity.getString(R.string.settings_general_hint)));
         for (int id : new int[]{R.id.settings_language, R.id.settings_text_size, R.id.settings_help}) {
+            instrumentation.runOnMainSync(() -> {
+                if (id == R.id.settings_text_size) settings.showAppearance();
+                else settings.showGeneral();
+            });
+            instrumentation.waitForIdleSync();
             clickSettingsAction(settings, id);
             if (id == R.id.settings_help) {
                 instrumentation.runOnMainSync(() -> {
@@ -1086,7 +1091,8 @@ public final class AboutAppUiTest {
             }
             clickChildBack();
             assertTrue("Child Back returns to settings", settings.isShowing());
-            assertNotNull("General category preserved", settings.findViewById(R.id.settings_language));
+            assertNotNull("Back preserves the category that opened the dialog",
+                    settings.findViewById(id == R.id.settings_text_size ? R.id.settings_theme : R.id.settings_language));
         }
         instrumentation.runOnMainSync(() -> {
             TextView radio = findText(settings.getWindow().getDecorView(),

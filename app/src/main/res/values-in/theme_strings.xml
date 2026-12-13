@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_theme">Tema</string>
+    <string name="ribbon_done">Selesai</string>
+    <string name="settings_appearance">Tampilan</string>
+    <string name="settings_icon_size">Ukuran ikon stasiun</string>
+    <string name="settings_background_color">Warna latar belakang</string>
+    <string name="settings_accent_color">Warna aksen radio</string>
+    <string name="settings_menu_accent">Warna aksen setelan</string>
+    <string name="color_default">Default</string>
+    <string name="settings_arrows">Gaya panah</string>
+    <string name="settings_frequency">Tampilkan frekuensi</string>
+    <string name="settings_playing_frame">Bingkai stasiun aktif</string>
+    <string name="settings_metadata_color">Frekuensi dan RDS</string>
+    <string name="color_custom">Warna khusus</string>
+    <string name="color_brightness">Kecerahan</string>
+    <string name="arrow_plain">Tanpa bingkai</string>
+    <string name="arrow_dark">Gelap</string>
+    <string name="arrow_graphite">Grafit</string>
+    <string name="arrow_light">Terang</string>
+    <string name="arrow_straight">Panah lurus</string>
+    <string name="arrow_double">Panah ganda</string>
+    <string name="arrow_triangle">Segitiga</string>
+    <string name="arrow_skip">Lewati</string>
+    <string name="reset_appearance">Pulihkan default</string>
+    <string name="reset_theme_question">Pulihkan tampilan default hanya untuk tema %1$s?</string>
+</resources>
