@@ -1013,6 +1013,28 @@ public final class AboutAppUiTest {
                 false, false, false, false);
     }
 
+    @Test public void fullScreenIsOptInAndCanBeReversedFromGeneral() {
+        assertFalse(DisplayPreferences.fullScreen(context));
+        assertEquals(1f, DisplayPreferences.scale(context), 0f);
+        instrumentation.runOnMainSync(() -> activity.findViewById(R.id.more_button).performClick());
+        instrumentation.waitForIdleSync();
+        RadioSettingsDialog settings = (RadioSettingsDialog) field(MainActivity.class,
+                "settingsDialog", activity);
+        instrumentation.runOnMainSync(() -> {
+            settings.showGeneral();
+            Switch toggle = settings.findViewById(R.id.settings_full_screen);
+            assertFalse(toggle.isChecked());
+            toggle.performClick();
+            assertTrue(DisplayPreferences.fullScreen(context));
+            settings.showGeneral();
+            toggle = settings.findViewById(R.id.settings_full_screen);
+            assertTrue(toggle.isChecked());
+            toggle.performClick();
+            assertFalse(DisplayPreferences.fullScreen(context));
+        });
+        assertNoPlayback();
+    }
+
     @Test public void visibleBackButtonsReturnToSettingsThenRadioWithoutStartingPlayback() throws Exception {
         assumeTrue("Window inspection requires API 29+", android.os.Build.VERSION.SDK_INT >= 29);
         openAboutThroughSettings();
@@ -1021,7 +1043,7 @@ public final class AboutAppUiTest {
         clickAboutButton(AlertDialog.BUTTON_NEGATIVE);
         assertNull("Steering now lives under Troubleshooting", settings.findViewById(R.id.settings_steering));
         assertNull(findText(settings.getWindow().getDecorView(), activity.getString(R.string.settings_general_hint)));
-        for (int id : new int[]{R.id.settings_language, R.id.settings_help}) {
+        for (int id : new int[]{R.id.settings_language, R.id.settings_text_size, R.id.settings_help}) {
             clickSettingsAction(settings, id);
             if (id == R.id.settings_help) {
                 instrumentation.runOnMainSync(() -> {

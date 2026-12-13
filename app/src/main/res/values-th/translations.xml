@@ -32,6 +32,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"เริ่มอัตโนมัติ"</string>
     <string name="settings_language">"ภาษา"</string>
+    <string name="settings_text_size">ขนาดข้อความ</string>
+    <string name="settings_full_screen">เต็มหน้าจอ</string>
+    <string name="settings_full_screen_hint">ซ่อนแถบสถานะและแถบนำทาง</string>
     <string name="settings_sensitivity">"ความไวในการค้นหา"</string>
     <string name="settings_local">"เฉพาะสัญญาณแรง"</string>
     <string name="settings_dx">"รวมสัญญาณอ่อน"</string>

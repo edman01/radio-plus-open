@@ -171,6 +171,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Arranque automático"</string>
     <string name="settings_language">"Idioma"</string>
+    <string name="settings_text_size">Tamanho do texto</string>
+    <string name="settings_full_screen">Tela cheia</string>
+    <string name="settings_full_screen_hint">Ocultar as barras de status e de navegação.</string>
     <string name="settings_sensitivity">"Sensibilidade da pesquisa"</string>
     <string name="settings_local">"Apenas estações fortes"</string>
     <string name="settings_dx">"Também estações fracas"</string>

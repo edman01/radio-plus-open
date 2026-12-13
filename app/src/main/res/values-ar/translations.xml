@@ -32,6 +32,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"التشغيل التلقائي"</string>
     <string name="settings_language">"اللغة"</string>
+    <string name="settings_text_size">حجم النص</string>
+    <string name="settings_full_screen">ملء الشاشة</string>
+    <string name="settings_full_screen_hint">إخفاء شريطي الحالة والتنقل.</string>
     <string name="settings_sensitivity">"حساسية البحث"</string>
     <string name="settings_local">"المحطات القوية فقط"</string>
     <string name="settings_dx">"يشمل المحطات الضعيفة"</string>

@@ -12,7 +12,7 @@ public final class StationWidgetConfigureActivity extends Activity {
 
     @Override
     protected void attachBaseContext(Context newBase) {
-        super.attachBaseContext(AppLanguage.wrap(newBase));
+        super.attachBaseContext(AppLanguage.wrap(DisplayPreferences.withTextSize(newBase)));
     }
 
     @Override

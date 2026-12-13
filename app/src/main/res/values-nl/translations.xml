@@ -19,6 +19,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Automatisch starten"</string>
     <string name="settings_language">"Taal"</string>
+    <string name="settings_text_size">Tekstgrootte</string>
+    <string name="settings_full_screen">Volledig scherm</string>
+    <string name="settings_full_screen_hint">Verberg de statusbalk en de navigatiebalk.</string>
     <string name="settings_sensitivity">"Zoekgevoeligheid"</string>
     <string name="settings_local">"Alleen sterke zenders"</string>
     <string name="settings_dx">"Ook zwakke zenders"</string>

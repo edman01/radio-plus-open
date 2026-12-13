@@ -171,6 +171,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Démarrage auto"</string>
     <string name="settings_language">"Langue"</string>
+    <string name="settings_text_size">Taille du texte</string>
+    <string name="settings_full_screen">Plein écran</string>
+    <string name="settings_full_screen_hint">Masquer les barres d’état et de navigation.</string>
     <string name="settings_sensitivity">"Sensibilité de recherche"</string>
     <string name="settings_local">"Stations fortes uniquement"</string>
     <string name="settings_dx">"Stations faibles incluses"</string>

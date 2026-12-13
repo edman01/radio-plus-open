@@ -32,6 +32,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"הפעלה אוטומטית"</string>
     <string name="settings_language">"שפה"</string>
+    <string name="settings_text_size">גודל הטקסט</string>
+    <string name="settings_full_screen">מסך מלא</string>
+    <string name="settings_full_screen_hint">הסתרת שורת המצב וסרגל הניווט.</string>
     <string name="settings_sensitivity">"רגישות הסריקה"</string>
     <string name="settings_local">"רק תחנות חזקות"</string>
     <string name="settings_dx">"גם תחנות חלשות"</string>

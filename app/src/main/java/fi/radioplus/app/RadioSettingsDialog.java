@@ -27,6 +27,8 @@ import android.widget.TextView;
 final class RadioSettingsDialog extends Dialog {
     interface Listener {
         void onLanguage();
+        default void onTextSize() { }
+        default void onFullScreenChanged(boolean enabled) { }
         void onSensitivity();
         void onAbout();
         default void onHelp() { }
@@ -114,13 +116,15 @@ final class RadioSettingsDialog extends Dialog {
         for (int i = 0; i < labels.length; i++) {
             final int page = i;
             TextView tab = text(labels[i], landscape ? 23 : 20, MUTED);
+            // Longer category names can wrap at larger app and system text sizes.
+            tab.setMinHeight(dp(64));
             tab.setPaddingRelative(dp(16), 0, dp(12), 0);
             tab.setBackground(categoryBackground());
             tab.setFocusable(true);
             tab.setOnClickListener(v -> showCategory(page));
             LinearLayout.LayoutParams params = landscape
-                    ? new LinearLayout.LayoutParams(-1, dp(64))
-                    : new LinearLayout.LayoutParams(0, dp(64), 1);
+                    ? new LinearLayout.LayoutParams(-1, -2)
+                    : new LinearLayout.LayoutParams(0, -2, 1);
             params.bottomMargin = dp(10);
             rail.addView(tab, params);
             categories[i] = tab;
@@ -150,6 +154,11 @@ final class RadioSettingsDialog extends Dialog {
             window.setDimAmount(0.84f);
             window.setLayout(width, height);
         }
+    }
+
+    @Override public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) DisplayPreferences.applyBars(getWindow(), DisplayPreferences.fullScreen(activity));
     }
 
     private void showCategory(int index) {
@@ -183,6 +192,15 @@ final class RadioSettingsDialog extends Dialog {
             addAction(R.id.settings_language, R.string.settings_language,
                     AppLanguage.displayName(activity),
                     listener::onLanguage);
+            addAction(R.id.settings_text_size, R.string.settings_text_size,
+                    DisplayPreferences.sizeLabels(activity)[DisplayPreferences.selectedSize(activity)],
+                    listener::onTextSize);
+            addToggle(R.id.settings_full_screen, R.string.settings_full_screen,
+                    R.string.settings_full_screen_hint, DisplayPreferences.fullScreen(activity),
+                    enabled -> {
+                        listener.onFullScreenChanged(enabled);
+                        DisplayPreferences.applyBars(getWindow(), enabled);
+                    });
             addAction(R.id.settings_about, R.string.settings_about,
                     activity.getString(R.string.about_version, BuildConfig.VERSION_NAME),
                     listener::onAbout);
@@ -233,13 +251,14 @@ final class RadioSettingsDialog extends Dialog {
 
     private LinearLayout card() {
         LinearLayout row = row();
-        row.setPadding(dp(18), dp(compact ? 10 : 12), dp(18), dp(compact ? 10 : 12));
-        row.setMinimumHeight(dp(compact ? 80 : 96));
+        int vertical = dp(selectedCategory == 1 ? 7 : compact ? 10 : 12);
+        row.setPadding(dp(18), vertical, dp(18), vertical);
+        row.setMinimumHeight(dp(selectedCategory == 1 ? 78 : compact ? 80 : 96));
         row.setBackground(interactive());
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
         // Keep the gap between cards without extra scrolling after the last row.
         if (content.getChildAt(content.getChildCount() - 1) instanceof LinearLayout) {
-            params.topMargin = dp(10);
+            params.topMargin = dp(selectedCategory == 1 ? 8 : 10);
         }
         content.addView(row, params);
         return row;

@@ -32,6 +32,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Mula automatik"</string>
     <string name="settings_language">"Bahasa"</string>
+    <string name="settings_text_size">Saiz teks</string>
+    <string name="settings_full_screen">Skrin penuh</string>
+    <string name="settings_full_screen_hint">Sembunyikan bar status dan bar navigasi.</string>
     <string name="settings_sensitivity">"Kepekaan carian"</string>
     <string name="settings_local">"Isyarat kuat sahaja"</string>
     <string name="settings_dx">"Termasuk isyarat lemah"</string>

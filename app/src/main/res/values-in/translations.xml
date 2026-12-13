@@ -32,6 +32,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Mulai otomatis"</string>
     <string name="settings_language">"Bahasa"</string>
+    <string name="settings_text_size">Ukuran teks</string>
+    <string name="settings_full_screen">Layar penuh</string>
+    <string name="settings_full_screen_hint">Sembunyikan bilah status dan navigasi.</string>
     <string name="settings_sensitivity">"Sensitivitas pencarian"</string>
     <string name="settings_local">"Hanya sinyal kuat"</string>
     <string name="settings_dx">"Termasuk sinyal lemah"</string>

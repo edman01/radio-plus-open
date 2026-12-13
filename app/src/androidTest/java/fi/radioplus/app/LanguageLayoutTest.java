@@ -53,6 +53,9 @@ public final class LanguageLayoutTest {
                             .contains("\u200E1.2-beta\u200E"));
                 }
                 assertNotEquals(language, "", localized.getString(R.string.language_automatic));
+                assertFalse(language, localized.getString(R.string.settings_text_size).isEmpty());
+                assertFalse(language, localized.getString(R.string.settings_full_screen).isEmpty());
+                assertFalse(language, localized.getString(R.string.settings_full_screen_hint).isEmpty());
                 if (!language.equals("en")) {
                     assertNotEquals(language, "Automatic", localized.getString(R.string.language_automatic));
                     assertNotEquals(language, "Language", localized.getString(R.string.settings_language));
@@ -89,6 +92,31 @@ public final class LanguageLayoutTest {
         List<String> result = new ArrayList<>();
         while (matcher.find()) result.add(matcher.group());
         return result;
+    }
+
+    @Test public void displayOptionsAreIndependentOfLanguageAndAndroidTextSize() {
+        Context context = instrumentation.getTargetContext();
+        int previous = DisplayPreferences.selectedSize(context);
+        boolean wasFull = DisplayPreferences.fullScreen(context);
+        String language = AppLanguage.selection(context);
+        float system = context.getResources().getConfiguration().fontScale;
+        try {
+            assertEquals(5, DisplayPreferences.sizeLabels(context).length);
+            for (int index : new int[]{0, 4, 1, 3, 2}) {
+                DisplayPreferences.setSize(context, index);
+                DisplayPreferences.setFullScreen(context, index == 4);
+                Context ui = AppLanguage.wrap(DisplayPreferences.withTextSize(context));
+                assertEquals(index, DisplayPreferences.selectedSize(ui));
+                assertEquals(system * (90 + index * 5) / 100f,
+                        ui.getResources().getConfiguration().fontScale, 0.0001f);
+                assertEquals(index == 4, DisplayPreferences.fullScreen(ui));
+                assertEquals(system, context.getResources().getConfiguration().fontScale, 0f);
+                assertEquals(language, AppLanguage.selection(context));
+            }
+        } finally {
+            DisplayPreferences.setSize(context, previous);
+            DisplayPreferences.setFullScreen(context, wasFull);
+        }
     }
 
     @Test public void languagePickerPersistsSelectionAndRecreatesActivity() {
@@ -251,7 +279,7 @@ public final class LanguageLayoutTest {
                     instrumentation.runOnMainSync(() -> station[0].dismiss());
                     for (String method : new String[]{"showAboutDialog", "showHelpDialog",
                             "showSteeringKeySetup", "showSteeringDiagnostics", "fieldTest", "exportSupportLog",
-                            "showLanguageDialog", "showReceptionModeDialog",
+                            "showLanguageDialog", "showTextSizeDialog", "showReceptionModeDialog",
                             "showStationActionsDialog", "showManualTuningDialog"}) {
                         instrumentation.runOnMainSync(() -> {
                             // Show the supported HCN layout without connecting to hardware.

@@ -19,6 +19,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Autostart"</string>
     <string name="settings_language">"Język"</string>
+    <string name="settings_text_size">Rozmiar tekstu</string>
+    <string name="settings_full_screen">Pełny ekran</string>
+    <string name="settings_full_screen_hint">Ukryj pasek stanu i pasek nawigacji.</string>
     <string name="settings_sensitivity">"Czułość wyszukiwania"</string>
     <string name="settings_local">"Tylko silne stacje"</string>
     <string name="settings_dx">"Także słabe stacje"</string>

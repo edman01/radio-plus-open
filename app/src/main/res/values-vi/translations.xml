@@ -32,6 +32,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Tự khởi động"</string>
     <string name="settings_language">"Ngôn ngữ"</string>
+    <string name="settings_text_size">Cỡ chữ</string>
+    <string name="settings_full_screen">Toàn màn hình</string>
+    <string name="settings_full_screen_hint">Ẩn thanh trạng thái và thanh điều hướng.</string>
     <string name="settings_sensitivity">"Độ nhạy dò đài"</string>
     <string name="settings_local">"Chỉ đài có tín hiệu mạnh"</string>
     <string name="settings_dx">"Cả đài có tín hiệu yếu"</string>

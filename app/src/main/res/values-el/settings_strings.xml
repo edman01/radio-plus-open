@@ -19,6 +19,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Αυτόματη εκκίνηση"</string>
     <string name="settings_language">"Γλώσσα"</string>
+    <string name="settings_text_size">Μέγεθος κειμένου</string>
+    <string name="settings_full_screen">Πλήρης οθόνη</string>
+    <string name="settings_full_screen_hint">Απόκρυψη γραμμής κατάστασης και πλοήγησης.</string>
     <string name="settings_sensitivity">"Ευαισθησία αναζήτησης"</string>
     <string name="settings_local">"Μόνο ισχυρό σήμα"</string>
     <string name="settings_dx">"Και ασθενές σήμα"</string>

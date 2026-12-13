@@ -32,6 +32,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Automātiskā startēšana"</string>
     <string name="settings_language">"Valoda"</string>
+    <string name="settings_text_size">Teksta lielums</string>
+    <string name="settings_full_screen">Pilnekrāna režīms</string>
+    <string name="settings_full_screen_hint">Paslēpt statusa un navigācijas joslas.</string>
     <string name="settings_sensitivity">"Meklēšanas jutība"</string>
     <string name="settings_local">"Tikai stiprs signāls"</string>
     <string name="settings_dx">"Arī vājš signāls"</string>

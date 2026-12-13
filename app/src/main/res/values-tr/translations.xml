@@ -19,6 +19,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Otomatik başlatma"</string>
     <string name="settings_language">"Dil"</string>
+    <string name="settings_text_size">Metin boyutu</string>
+    <string name="settings_full_screen">Tam ekran</string>
+    <string name="settings_full_screen_hint">Durum ve gezinme çubuklarını gizle.</string>
     <string name="settings_sensitivity">"Arama hassasiyeti"</string>
     <string name="settings_local">"Yalnızca güçlü istasyonlar"</string>
     <string name="settings_dx">"Zayıf istasyonlar da"</string>

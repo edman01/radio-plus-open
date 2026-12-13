@@ -32,6 +32,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Automatinis paleidimas"</string>
     <string name="settings_language">"Kalba"</string>
+    <string name="settings_text_size">Teksto dydis</string>
+    <string name="settings_full_screen">Visas ekranas</string>
+    <string name="settings_full_screen_hint">Slėpti būsenos ir naršymo juostas.</string>
     <string name="settings_sensitivity">"Paieškos jautrumas"</string>
     <string name="settings_local">"Tik stiprios stotys"</string>
     <string name="settings_dx">"Ir silpnos stotys"</string>

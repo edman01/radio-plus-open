@@ -19,6 +19,9 @@
     <string name="settings_english">English</string>
     <string name="settings_auto_start">Auto-start</string>
     <string name="settings_language">Language</string>
+    <string name="settings_text_size">Text size</string>
+    <string name="settings_full_screen">Full screen</string>
+    <string name="settings_full_screen_hint">Hide the status and navigation bars.</string>
     <string name="settings_sensitivity">Scan sensitivity</string>
     <string name="settings_local">Strong stations only</string>
     <string name="settings_dx">Weak stations too</string>

@@ -19,6 +19,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Automatické spuštění"</string>
     <string name="settings_language">"Jazyk"</string>
+    <string name="settings_text_size">Velikost textu</string>
+    <string name="settings_full_screen">Celá obrazovka</string>
+    <string name="settings_full_screen_hint">Skrýt stavový a navigační panel.</string>
     <string name="settings_sensitivity">"Citlivost vyhledávání"</string>
     <string name="settings_local">"Pouze silné stanice"</string>
     <string name="settings_dx">"I slabé stanice"</string>

@@ -32,6 +32,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"자동 시작"</string>
     <string name="settings_language">"언어"</string>
+    <string name="settings_text_size">글자 크기</string>
+    <string name="settings_full_screen">전체 화면</string>
+    <string name="settings_full_screen_hint">상태 표시줄과 탐색 메뉴를 숨깁니다.</string>
     <string name="settings_sensitivity">"검색 감도"</string>
     <string name="settings_local">"강한 신호만"</string>
     <string name="settings_dx">"약한 신호도 포함"</string>

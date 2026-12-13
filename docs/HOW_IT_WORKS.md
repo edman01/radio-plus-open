@@ -148,6 +148,15 @@ alternative frequencies (AF) and Android media information unchanged.
 See [RadioServiceClient](../app/src/main/java/fi/radioplus/app/RadioServiceClient.java)
 and [RadioMetadataReader](../app/src/main/java/fi/radioplus/app/RadioMetadataReader.java).
 
+## Display settings
+
+In builds from the main branch after Community Beta 8, open **Settings → General**
+to adjust the display. **Text size** ranges from 90% to 110% in 5% steps. At 100%,
+Radio+ follows the Android text size. Changing it here only affects Radio+.
+
+**Full screen** is off by default. Turn it on to hide the status and navigation
+bars on supported head units. Swipe in from a screen edge to show them briefly.
+
 ## What Radio+ provides
 
 Radio+ implements its own interface, station and favorite management, custom logo

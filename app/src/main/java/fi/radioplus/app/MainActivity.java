@@ -26,8 +26,6 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
@@ -145,7 +143,7 @@ public final class MainActivity extends Activity implements
     private RadioServiceClient.RadioState currentState;
     private Boolean settingsReportedLocalMode;
     private Boolean pendingLocalMode;
-    private boolean reopenGeneralForLanguage;
+    private boolean reopenGeneral;
     private static final String REOPEN_GENERAL = "settings.language.reopenGeneral";
     private final Runnable finishLocalModeWait = () -> {
         pendingLocalMode = null;
@@ -212,7 +210,7 @@ public final class MainActivity extends Activity implements
 
     @Override
     protected void attachBaseContext(Context newBase) {
-        super.attachBaseContext(AppLanguage.wrap(newBase));
+        super.attachBaseContext(AppLanguage.wrap(DisplayPreferences.withTextSize(newBase)));
     }
 
     @Override
@@ -222,7 +220,7 @@ public final class MainActivity extends Activity implements
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         configureSystemBars();
         setContentView(R.layout.activity_main);
-        showSystemBars();
+        applySystemBars();
         configureAdaptiveLayout();
 
         debugPreview = BuildConfig.DEBUG && getIntent().getBooleanExtra("preview", false);
@@ -249,7 +247,7 @@ public final class MainActivity extends Activity implements
 
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
-        out.putBoolean(REOPEN_GENERAL, reopenGeneralForLanguage);
+        out.putBoolean(REOPEN_GENERAL, reopenGeneral);
     }
 
     private void migrateLegacyStationStorage() {
@@ -476,23 +474,8 @@ public final class MainActivity extends Activity implements
         }
     }
 
-    private void showSystemBars() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            WindowInsetsController controller = getWindow()
-                    .getDecorView()
-                    .getWindowInsetsController();
-            if (controller != null) {
-                controller.show(WindowInsets.Type.systemBars());
-                controller.setSystemBarsAppearance(
-                        0,
-                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                                | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-                );
-            }
-        } else {
-            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
-            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
-        }
+    private void applySystemBars() {
+        DisplayPreferences.applyBars(getWindow(), DisplayPreferences.fullScreen(this));
     }
 
     @Override
@@ -500,7 +483,7 @@ public final class MainActivity extends Activity implements
         super.onWindowFocusChanged(hasFocus);
         updateWheelSession();
         if (hasFocus) {
-            showSystemBars();
+            applySystemBars();
             if (favoritesList != null && favoriteAdapter != null) {
                 scheduleFavoriteGridLayout(favoriteAdapter.getCount());
             }
@@ -746,6 +729,11 @@ public final class MainActivity extends Activity implements
                 settingsSensitivity(),
                 new RadioSettingsDialog.Listener() {
                     @Override public void onLanguage() { showLanguageDialog(); }
+                    @Override public void onTextSize() { showTextSizeDialog(); }
+                    @Override public void onFullScreenChanged(boolean enabled) {
+                        DisplayPreferences.setFullScreen(MainActivity.this, enabled);
+                        applySystemBars();
+                    }
                     @Override public void onSensitivity() { showReceptionModeDialog(); }
                     @Override public void onAbout() { showAboutDialog(); }
                     @Override public void onHelp() { showHelpDialog(); }
@@ -1029,6 +1017,23 @@ public final class MainActivity extends Activity implements
         toast(getString(AutoStartNotice.messageId(enabled, Build.MANUFACTURER, Build.BRAND, Build.MODEL)));
     }
 
+    private void showTextSizeDialog() {
+        int selected = DisplayPreferences.selectedSize(this);
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(R.string.settings_text_size)
+                .setSingleChoiceItems(DisplayPreferences.sizeLabels(this), selected, (picker, which) -> {
+                    picker.dismiss();
+                    if (which == selected) return;
+                    DisplayPreferences.setSize(this, which);
+                    reopenGeneral = true;
+                    recreate();
+                })
+                .setNegativeButton(R.string.settings_back, null)
+                .create();
+        dialog.show();
+        styleCarDialog(dialog);
+    }
+
     private void showLanguageDialog() {
         String[] languages = AppLanguage.options(this);
         String[] codes = AppLanguage.codes();
@@ -1040,8 +1045,8 @@ public final class MainActivity extends Activity implements
                     boolean changed = AppLanguage.set(this, language);
                     choiceDialog.dismiss();
                     if (changed) {
-                        reopenGeneralForLanguage = settingsDialog != null && settingsDialog.isShowing();
-                        if (reopenGeneralForLanguage) settingsDialog.setLanguageSummary(languages[which]);
+                        reopenGeneral = settingsDialog != null && settingsDialog.isShowing();
+                        if (reopenGeneral) settingsDialog.setLanguageSummary(languages[which]);
                         // Rendering the new locale must not wait for widget-host Binder calls.
                         StationWidgetProvider.refreshLanguageAsync(getApplicationContext());
                         recreate();
@@ -3549,13 +3554,14 @@ public final class MainActivity extends Activity implements
                 getResources().getDimensionPixelSize(R.dimen.station_label_height),
                 dp(54)
         );
+        float scale = DisplayPreferences.scale(this);
         float nameTextSizePx = clamp(
-                Math.round(tileWidth / 7.0f),
+                Math.round(tileWidth / 7.0f * scale),
                 sp(21),
                 sp(26)
         );
         float monogramTextSizePx = clamp(
-                Math.round(tileWidth / 4.7f),
+                Math.round(tileWidth / 4.7f * scale),
                 sp(28),
                 sp(36)
         );

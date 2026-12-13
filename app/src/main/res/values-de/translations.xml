@@ -171,6 +171,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Autostart"</string>
     <string name="settings_language">"Sprache"</string>
+    <string name="settings_text_size">Textgröße</string>
+    <string name="settings_full_screen">Vollbild</string>
+    <string name="settings_full_screen_hint">Status- und Navigationsleiste ausblenden.</string>
     <string name="settings_sensitivity">"Suchlaufempfindlichkeit"</string>
     <string name="settings_local">"Nur starke Sender"</string>
     <string name="settings_dx">"Auch schwache Sender"</string>

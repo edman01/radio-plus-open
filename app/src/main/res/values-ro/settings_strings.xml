@@ -19,6 +19,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Pornire automată"</string>
     <string name="settings_language">"Limbă"</string>
+    <string name="settings_text_size">Dimensiunea textului</string>
+    <string name="settings_full_screen">Ecran complet</string>
+    <string name="settings_full_screen_hint">Ascunde barele de stare și de navigare.</string>
     <string name="settings_sensitivity">"Sensibilitatea căutării"</string>
     <string name="settings_local">"Doar semnal puternic"</string>
     <string name="settings_dx">"Și semnal slab"</string>

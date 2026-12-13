@@ -32,6 +32,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Automatsko pokretanje"</string>
     <string name="settings_language">"Jezik"</string>
+    <string name="settings_text_size">Veličina teksta</string>
+    <string name="settings_full_screen">Ceo ekran</string>
+    <string name="settings_full_screen_hint">Sakrij statusnu traku i traku za navigaciju.</string>
     <string name="settings_sensitivity">"Osetljivost pretrage"</string>
     <string name="settings_local">"Samo jake stanice"</string>
     <string name="settings_dx">"I slabe stanice"</string>

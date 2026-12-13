@@ -19,6 +19,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Автозапуск"</string>
     <string name="settings_language">"Мова"</string>
+    <string name="settings_text_size">Розмір тексту</string>
+    <string name="settings_full_screen">На весь екран</string>
+    <string name="settings_full_screen_hint">Приховати рядок стану та панель навігації.</string>
     <string name="settings_sensitivity">"Чутливість пошуку"</string>
     <string name="settings_local">"Лише сильний сигнал"</string>
     <string name="settings_dx">"Також слабкий сигнал"</string>

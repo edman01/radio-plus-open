@@ -19,6 +19,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Autostart"</string>
     <string name="settings_language">"Språk"</string>
+    <string name="settings_text_size">Textstorlek</string>
+    <string name="settings_full_screen">Helskärm</string>
+    <string name="settings_full_screen_hint">Dölj statusfältet och navigeringsfältet.</string>
     <string name="settings_sensitivity">"Sökkänslighet"</string>
     <string name="settings_local">"Endast starka stationer"</string>
     <string name="settings_dx">"Även svaga stationer"</string>

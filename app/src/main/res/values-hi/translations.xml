@@ -32,6 +32,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"अपने आप शुरू करें"</string>
     <string name="settings_language">"भाषा"</string>
+    <string name="settings_text_size">टेक्स्ट का आकार</string>
+    <string name="settings_full_screen">फ़ुल स्क्रीन</string>
+    <string name="settings_full_screen_hint">स्टेटस बार और नेविगेशन बार छिपाएँ।</string>
     <string name="settings_sensitivity">"खोज की संवेदनशीलता"</string>
     <string name="settings_local">"सिर्फ़ तेज़ सिग्नल"</string>
     <string name="settings_dx">"कमज़ोर सिग्नल भी"</string>

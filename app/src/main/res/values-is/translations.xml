@@ -32,6 +32,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Sjálfvirk ræsing"</string>
     <string name="settings_language">"Tungumál"</string>
+    <string name="settings_text_size">Textastærð</string>
+    <string name="settings_full_screen">Allur skjárinn</string>
+    <string name="settings_full_screen_hint">Fela stöðustiku og yfirlitsstiku.</string>
     <string name="settings_sensitivity">"Leitarnæmi"</string>
     <string name="settings_local">"Aðeins sterkar stöðvar"</string>
     <string name="settings_dx">"Einnig veikar stöðvar"</string>

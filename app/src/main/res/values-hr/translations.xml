@@ -32,6 +32,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Automatsko pokretanje"</string>
     <string name="settings_language">"Jezik"</string>
+    <string name="settings_text_size">Veličina teksta</string>
+    <string name="settings_full_screen">Cijeli zaslon</string>
+    <string name="settings_full_screen_hint">Sakrij traku stanja i navigacijsku traku.</string>
     <string name="settings_sensitivity">"Osjetljivost traženja"</string>
     <string name="settings_local">"Samo jake postaje"</string>
     <string name="settings_dx">"I slabije postaje"</string>

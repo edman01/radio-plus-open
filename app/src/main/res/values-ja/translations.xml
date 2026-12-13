@@ -32,6 +32,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"自動起動"</string>
     <string name="settings_language">"言語"</string>
+    <string name="settings_text_size">文字サイズ</string>
+    <string name="settings_full_screen">全画面表示</string>
+    <string name="settings_full_screen_hint">ステータスバーとナビゲーションバーを非表示にします。</string>
     <string name="settings_sensitivity">"スキャン感度"</string>
     <string name="settings_local">"強い電波のみ"</string>
     <string name="settings_dx">"弱い電波も含める"</string>

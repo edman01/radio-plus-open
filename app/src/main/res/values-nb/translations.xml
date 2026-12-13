@@ -32,6 +32,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Automatisk start"</string>
     <string name="settings_language">"Språk"</string>
+    <string name="settings_text_size">Tekststørrelse</string>
+    <string name="settings_full_screen">Fullskjerm</string>
+    <string name="settings_full_screen_hint">Skjul statuslinjen og navigasjonslinjen.</string>
     <string name="settings_sensitivity">"Søkefølsomhet"</string>
     <string name="settings_local">"Kun sterke stasjoner"</string>
     <string name="settings_dx">"Også svake stasjoner"</string>

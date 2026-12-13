@@ -19,6 +19,9 @@
     <string name="settings_english">"English"</string>
     <string name="settings_auto_start">"Automatikus indítás"</string>
     <string name="settings_language">"Nyelv"</string>
+    <string name="settings_text_size">Szövegméret</string>
+    <string name="settings_full_screen">Teljes képernyő</string>
+    <string name="settings_full_screen_hint">Az állapotsor és a navigációs sáv elrejtése.</string>
     <string name="settings_sensitivity">"Keresési érzékenység"</string>
     <string name="settings_local">"Csak erős adók"</string>
     <string name="settings_dx">"Gyenge adók is"</string>
