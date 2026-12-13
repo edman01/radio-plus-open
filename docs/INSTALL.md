@@ -11,7 +11,7 @@ Install and configure only while parked.
 
 ## Install
 
-1. Download `RadioPlus-0.16.1-community-beta7.apk` from [Community Beta 7](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta7).
+1. Download `RadioPlus-0.16.1-community-beta8.apk` from [Community Beta 8](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta8).
    Its SHA-256 checksum is in `SHA256SUMS.txt` in the same release.
 2. Copy the APK to the head unit, for example using a USB drive. Open it in
    Android's file manager and allow installation from that source.
@@ -20,8 +20,8 @@ Install and configure only while parked.
 4. Hold a station card to manage favorites, rename it, reorder it or
    [change its logo](LOGOS.md).
 
-Choose your language in **Settings → General → Language**.
-Community Beta 7 includes 17 offline languages and starts in English. See [language support](LOCALIZATION.md) for changes in the next beta.
+In **Settings → General → Language**, choose **Automatic** to follow Android
+or select one of [40 offline languages](LOCALIZATION.md).
 
 Station names and RDS text depend on reception and the stock radio service.
 You can rename a station if its name is missing.
@@ -44,13 +44,13 @@ Updates must use the same package and signing key.
 The community package is `fi.radioplus.app.play`. It is separate from the stock
 radio app; the `play` suffix is an existing package identifier.
 
-Community Beta 7 includes the [experimental profiles](EXPERIMENTAL.md) for
+Community Beta 8 includes the [experimental profiles](EXPERIMENTAL.md) for
 additional radio implementations; a separate experimental APK is not needed.
 Hardware results and feature limits vary by profile.
 Check the exact supported service/firmware before installing.
 
-Beta 7 is version `0.16.1-community-beta7` (version code `129`). You can install
-it directly over Beta 6 (version code `115`).
+Beta 8 is version `0.16.1-community-beta8` (version code `130`). You can install
+it directly over Community Betas 2–7. There is no need to install intermediate versions.
 
 ## Problems?
 

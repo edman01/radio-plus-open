@@ -1,23 +1,23 @@
 # Experimental APK builds
 
-Test profiles for additional radio implementations, included in Community Beta 7.
+Test profiles for additional radio implementations, included in Community Beta 8.
 Hardware reports and remaining limitations are specific to each firmware.
 Keep the original radio app and its services installed and enabled.
 
-## Current download — Community Beta 7
+## Current download — Community Beta 8
 
-[Download Community Beta 7](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta7).
-Beta 7 adds the [HIZPO/ASSURET QS8 type 0 profile](COMPATIBILITY.md#hizpoassuret-qs8-issue-3)
+[Download Community Beta 8](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta8).
+Beta 8 includes the [HIZPO/ASSURET QS8 type 0 profile](COMPATIBILITY.md#hizpoassuret-qs8-issue-3)
 and retains the HCN, TS, Reglink, K4811, G5 and SPD profiles.
 See [physical test results](COMPATIBILITY.md#tested-and-working) for the V7,
-Reglink S6.02/S6.18 and September 2024 V1 PRO.C. These are not Beta 7 retests.
+Reglink S6.02/S6.18 and September 2024 V1 PRO.C. These reports predate Beta 8.
 
-- APK: `RadioPlus-0.16.1-community-beta7.apk`, without bundled station logos.
-- Installed version `0.16.1-community-beta7` (version code `129`).
+- APK: `RadioPlus-0.16.1-community-beta8.apk`, without bundled station logos.
+- Installed version `0.16.1-community-beta8` (version code `130`).
 - Package: `fi.radioplus.app.play`; Android 8.1+ and a recognized stock backend required.
-- Install directly over Community Beta 6 without uninstalling.
+- Install directly over Community Betas 2–7 without uninstalling.
 
-See the [release notes](RELEASE.md) for changes to individual profiles.
+See [compatibility](COMPATIBILITY.md) for details on individual profiles.
 The older Experimental 3 download is retained [below](#download) for reference;
 it does not include G5 or SPD support.
 
@@ -34,7 +34,7 @@ confirmed radio playback and station switching; recovery after a call was not co
 
 To reproduce the tester: `gradle -I tools/reglink-s618.gradle -PreglinkStockAssisted=true :app:assemblePlayRelease`.
 
-**Included in Community Beta 7. Disabled in default source builds.** See the opt-in build command in
+**Included in Community Beta 8. Disabled in default source builds.** See the opt-in build command in
 [BUILD.md](BUILD.md#reglink-device-test-build).
 
 For **Experimental Test Build 6** use `-PexperimentalTestBuild6=true`. Its
@@ -125,7 +125,7 @@ This is a limited device-test preview, not full Junsun V7-equivalent support.
 Do not install replacement stock APKs or change factory settings to force it.
 
 The opt-in test APK includes a bounded, persistent technical log. To send it:
-reproduce the issue, open **Settings → General → Help & troubleshooting → Export support log**
+reproduce the issue, open **Settings → General → Troubleshooting → Export support log**
 (**General → About app** on Community Beta 6),
 then save the text file and attach it to your report. The report includes detected
 APK fingerprints, tuner/source states, tuning/scan outcomes, sanitized app crash
@@ -297,7 +297,7 @@ Other G5 tuner types, FYT, Xtrons and ATOTO are not enabled by this work.
 [Download older Experimental 3](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-experimental3)
 
 This is an older build. For current V7 support and all enabled experimental
-profiles, use [Community Beta 7](#current-download--community-beta-7).
+profiles, use [Community Beta 8](#current-download--community-beta-8).
 Experimental 3 includes older HCN, TS and K4811 MCU profiles, but not G5 or SPD.
 
 - `RadioPlus-0.16.1-experimental3.apk`: signed APK without bundled station logos.
@@ -307,7 +307,7 @@ Installed version: `0.16.1-dev31-play` · version code: `93`.
 Package: `fi.radioplus.app.play`. Requires Android 8.1+ and a recognized stock backend.
 
 All these builds update the same community app rather than installing alongside
-it. Beta 7 has version code 129. Android normally blocks installation of
+it. Beta 8 has version code 130. Android normally blocks installation of
 the older Experimental 3 APK over it. Do not uninstall merely to downgrade: uninstalling removes
 saved stations, logos and settings.
 

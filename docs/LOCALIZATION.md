@@ -2,23 +2,21 @@
 
 ## Choosing a language
 
-**Community Beta 7** includes 17 languages and starts in English. The current
-source includes **40 languages**. The additional translations are drafts for
-the next beta and need native-speaker review.
+**Community Beta 8** includes **40 offline languages**.
 
-In the new version, **Automatic** follows the first supported language in
+**Automatic** follows the first supported language in
 Android’s preferred language list. If none are available, Radio+ uses English.
 Under **Settings → General → Language**, choose a language to keep using it
 even if Android changes languages. Select **Automatic** to follow Android
 again. A previously saved selection takes priority after an update.
 
-All translations work offline. Station names you enter and RDS text sent by
+Station names you enter and RDS text sent by
 the station are displayed in their original language.
 
 | Availability | Languages |
 | --- | --- |
 | Community Beta 7 and later | Czech, Dutch, English, Finnish, French, German, Greek, Hungarian, Italian, Polish, Portuguese, Romanian, Slovak, Spanish, Swedish, Turkish, Ukrainian |
-| Added in source for the next beta | Albanian, Arabic, Bosnian, Bulgarian, Croatian, Danish, Estonian, Filipino, Hebrew, Hindi, Icelandic, Indonesian, Japanese, Kazakh, Korean, Latvian, Lithuanian, Malay, Norwegian Bokmål, Serbian (Latin), Slovenian, Thai, Vietnamese |
+| Added in Community Beta 8 | Albanian, Arabic, Bosnian, Bulgarian, Croatian, Danish, Estonian, Filipino, Hebrew, Hindi, Icelandic, Indonesian, Japanese, Kazakh, Korean, Latvian, Lithuanian, Malay, Norwegian Bokmål, Serbian (Latin), Slovenian, Thai, Vietnamese |
 
 Serbian uses the Latin script. Arabic and Hebrew use a right-to-left layout.
 The display language does not change the radio hardware, frequency range,

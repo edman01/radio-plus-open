@@ -20,11 +20,11 @@ This is not a fix for a generic “App not installed” error. [Google recommend
 
 ### Experimental FM alternative frequencies (AF)
 
-AF lets the factory tuner follow the same FM programme to another frequency; it does not select the next favorite. Beta 7 offers direct AF control only on matching V7 HCN, TS, NWD MCU or SPD profiles when the required factory state is available. On older recognized HCN and stock-assisted Reglink profiles, Radio+ can instead offer a shortcut to the factory app. A shortcut is not an AF switch, and a switch changing state is not proof of an on-air handover. See the [firmware-specific limits](COMPATIBILITY.md#experimental-support).
+AF lets the factory tuner follow the same FM programme to another frequency; it does not select the next favorite. Beta 8 offers direct AF control only on matching V7 HCN, TS, NWD MCU or SPD profiles when the required factory state is available. On older recognized HCN and stock-assisted Reglink profiles, Radio+ can instead offer a shortcut to the factory app. A shortcut is not an AF switch, and a switch changing state is not proof of an on-air handover. See the [firmware-specific limits](COMPATIBILITY.md#experimental-support).
 
 ### Junsun V7: steering-wheel Next skips stations
 
-Next/Previous worked on the [originally tested V7](COMPATIBILITY.md#tested-and-working), but skipping was reported on a later test build. Beta 7 changes how Radio+ follows the active list. **Restore steering-wheel controls** asks Android to send media keys to Radio+; the confirmation does not prove which app received the next press.
+Next/Previous worked on the [originally tested V7](COMPATIBILITY.md#tested-and-working), but skipping was reported on a later test build. Beta 7 changed how Radio+ follows the active list. **Restore steering-wheel controls** asks Android to send media keys to Radio+; the confirmation does not prove which app received the next press.
 
 **Compare the two inputs while parked:**
 
@@ -38,6 +38,22 @@ Next/Previous worked on the [originally tested V7](COMPATIBILITY.md#tested-and-w
 While parked, check that the factory radio plays first. In Radio+, tune to a known FM station and listen. Try a favorite, pause/resume, then leave and reopen the app. Note separately if the frequency or highlight changed but the speakers stayed silent. Test AM, scanning, physical controls and sleep/wake separately, only where supported.
 
 [Report compatibility](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with the model, firmware, stock radio version, Radio+ version, and what you actually tried. If the same unit and firmware already have an issue, reply there.
+
+## Community Beta 8 checks
+
+On an Android 13 emulator, the signed Beta 8 APK installed and opened on a
+clean device and as a direct update from each published Community Beta 2–7
+and Experimental 1–3 APK. Android kept the original install time and app user
+ID. Finnish selected in Betas 6 and 7 stayed selected after updating.
+
+Opening the APK in Android’s Files app also worked for a clean install and a
+Beta 7 update. The update preserved the disabled **Show RDS RadioText** setting.
+The emulator did not test Play Protect or a manufacturer’s package installer.
+
+The debug layout test checked 14 screens and dialogs in each of the 40 languages
+at 1024 × 600 and 1280 × 720, with 160 dpi and default font scale (1.0).
+These checks cover text fit and resource completeness. Native speakers can
+[suggest wording improvements](LOCALIZATION.md#suggest-a-correction).
 
 ## Automated tests
 

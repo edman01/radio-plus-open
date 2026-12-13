@@ -10,7 +10,7 @@ I’ve also added [experimental support for other Android head units](#compatibi
 
 Android 8.1+ · Tested on Junsun V7 · [Check compatibility](#compatibility)
 
-[Install or update](docs/INSTALL.md) · [Release notes](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta7) · [Support & contribute](#support-radio)
+[Install or update](docs/INSTALL.md) · [Release notes](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta8) · [Support & contribute](#support-radio)
 
 ## Compatibility
 
@@ -22,7 +22,7 @@ You can scan for stations automatically on supported tuners. Check the [feature 
 
 Community Beta 5 added support for Junsun V7 firmware `MQ001_2026.09.18.19.50`. [V7 hardware and test details](docs/COMPATIBILITY.md#tested-and-working).
 
-**Experimental support in Community Beta 7** covers selected firmware versions on these head units and platforms.
+**Experimental support in Community Beta 8** covers selected firmware versions on these head units and platforms.
 
 - Junsun V1 Pro C (MT8163), V1 Pro (AC8259), 825X Pro (8257p), and 8667Q
 - Reglink S5.74, S6.02, and S6.18 with a supported external tuner
@@ -68,11 +68,11 @@ An optional tip helps maintain Radio+. The app is free to use.
 
 - **Stations and favorites:** Open **Tuning** to find stations. Press and hold a station to rename it, reorder it, or change its logo.
 - **Your own logos:** Hold a station, then choose **Change logo → Add custom logo from device…** and select a PNG or JPEG from the head unit or a USB drive.
-- **Language:** Community Beta 7 includes 17 languages. The [next beta in development](docs/LOCALIZATION.md) adds 23 more and can follow the Android language automatically.
+- **Language:** Choose from [40 offline languages](docs/LOCALIZATION.md) in **Settings → General → Language**, or select **Automatic** to follow Android.
 
 [Custom logo guide](docs/LOGOS.md) · [Known issues](docs/TESTING.md#known-issues) · [How the tuner works](docs/HOW_IT_WORKS.md) · [Build from source](docs/BUILD.md)
 
-[![Download Community Beta 7 APK](docs/images/download-apk.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta7/RadioPlus-0.16.1-community-beta7.apk)
+[![Download Community Beta 8 APK](docs/images/download-apk.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta8/RadioPlus-0.16.1-community-beta8.apk)
 
 **Known issue: Google Play Protect may block installation.** Leave Play Protect on and let it scan the APK first. If it flags Radio+ as harmful, don’t install it. Only if it can’t verify the APK and still blocks it, check the file against the release’s `SHA256SUMS.txt`. If it matches, you can turn scanning off for one installation attempt. Turn it back on immediately, even if installation fails. [Step-by-step instructions](docs/TESTING.md#google-play-protect-blocks-the-apk-during-installation).
 

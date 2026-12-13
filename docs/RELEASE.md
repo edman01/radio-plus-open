@@ -1,15 +1,19 @@
-# Radio+ v0.16.1 – Community Beta 7
+# Radio+ v0.16.1 – Community Beta 8
 
-## What changed since Beta 6
+## What's new since Beta 7
 
-- **Junsun V7:** Steering-wheel Next and Previous now follow the station list more reliably after reopening Radio+. FM audio is less likely to cut out when changing stations.
-- **Stations and RDS:** The displayed station better matches the tuned frequency. Background station-name detection no longer interrupts manual selection, interrupted scans recover more reliably, and you can hide RDS RadioText.
-- **Alternative frequencies (AF):** On supported FM tuners, AF can follow the same station to another frequency. The feature is experimental and depends on the factory radio and firmware.
-- **Head units:** Added an experimental HIZPO/ASSURET QS8 profile for manual tuning with a type 0 MCU tuner. Radio+ also recognizes some compatible factory software updates and warns once if it does not recognize the radio.
-- **Languages:** Added Romanian, Greek, Hungarian, Ukrainian and Slovak (17 languages in total).
+- **23 new languages** bring the total to [40 offline languages](LOCALIZATION.md).
+- **Automatic language selection** follows the first supported language in Android’s preferred list. A language you chose manually stays selected after the update.
+- **Arabic and Hebrew** use a right-to-left layout.
+- **Clearer translations** distinguish scanning from manual tuning and explain what the steering-wheel button test and support log do.
+- **Steering-wheel test buttons** now expand vertically to fit longer labels on small displays.
 
 ## Install or update
 
-Install the signed Community Beta 7 APK directly over Community Beta 6; uninstalling would remove your saved stations and settings. Keep the **factory radio app installed and enabled**. The Community APK does not include station logos.
+[Download the signed Community Beta 8 APK](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta8/RadioPlus-0.16.1-community-beta8.apk). Install it directly over an earlier Community version to keep your stations, favorites, imported logos and settings. For a first installation, follow the [installation guide](INSTALL.md).
 
-[Download the signed APK](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta7/RadioPlus-0.16.1-community-beta7.apk) · [Installation](INSTALL.md) · [Compatibility](COMPATIBILITY.md) · [Known issues](TESTING.md#known-issues)
+Radio+ requires Android 8.1 or later and a compatible factory radio service. **Keep the factory radio app installed and enabled.** This APK contains no station logos.
+
+To follow Android’s language, choose **Settings → General → Language → Automatic**. If you spot a translation mistake, please [suggest a correction](LOCALIZATION.md#suggest-a-correction).
+
+[Compatibility](COMPATIBILITY.md) · [Known issues](TESTING.md#known-issues)

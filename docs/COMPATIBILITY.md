@@ -23,7 +23,7 @@ under **Settings → General → About app** and report your model and firmware 
 **Junsun V7 / Android 13 (API 33)** — radio playback and next/previous
 steering-wheel controls confirmed on the original tested firmware
 `MQ001_2025.12.29.16.58_6_6826_G`.
-The [original V7 test](https://github.com/edman01/radio-plus-open/issues/2) is not a Beta 7 retest.
+The [original V7 test](https://github.com/edman01/radio-plus-open/issues/2) predates Beta 8.
 
 Community Beta 5 added support for Junsun V7 firmware `MQ001_2026.09.18.19.50`
 with factory radio `com.hcn.autoradio` version `V.1.0.202609181544-mt8768-beta`.
@@ -51,7 +51,7 @@ If the wheel skips a station, [compare it with the on-screen arrow](TESTING.md#j
 | Junsun V1 PRO.C / MT8163, AJ `2024.09.28.12_3_2424` | [The owner confirmed that stations worked](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612); automatic scanning and AF were not separately confirmed. |
 | Unbranded MT8163, 2 GB / 32 GB | [Automatic scanning worked after a firmware update](https://github.com/edman01/radio-plus-open/issues/1#issuecomment-6001729683) to `AJ_2026.07.15.20_3_2224`. Radio+ version not specified. |
 
-These are reports for individual features, not Beta 7 retests or confirmation of every function.
+These reports cover individual features on earlier builds.
 
 ### Identify your stock radio
 
@@ -66,7 +66,7 @@ check for the HCN package. Leave the factory app installed and enabled.
 ## Experimental support
 
 **Experimental support — hardware results vary by firmware and tuner.**
-Included in [Community Beta 7](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta7).
+Included in [Community Beta 8](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta8).
 Read the [profile limitations and installation notes](EXPERIMENTAL.md) before trying them.
 
 | Head unit / platform | Firmware version | Stock radio package |
@@ -172,7 +172,7 @@ APKs, firmware, or device dumps to a public issue.
 
 [Report compatibility](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml)
 with your head unit model, firmware, Radio+ version, stock radio package/version,
-and what works or does not. In Beta 7 the detected radio is shown under
+and what works or does not. In Beta 8 the detected radio is shown under
 **Settings → General → Troubleshooting → Radio information**.
 Do not include device identifiers or account information.
 
