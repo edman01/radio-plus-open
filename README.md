@@ -1,6 +1,6 @@
 # Radio+
 
-Radio+ is a free, open-source FM/AM app I originally developed for my Junsun V7. It gives the built-in tuner a Škoda-inspired interface. You can rename stations, add your own logos, and arrange your favorites in the order you want.
+Radio+ is a free, open-source FM/AM app I originally developed for my Junsun V7. It gives the built-in tuner a Škoda-inspired interface.
 
 I’ve also added [experimental support for other Android head units](#compatibility). Compatibility depends on the factory radio software and tuner.
 
@@ -12,11 +12,26 @@ Android 8.1+ · Tested on Junsun V7 · [Check compatibility](#compatibility)
 
 [Install or update](docs/INSTALL.md) · [Release notes](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta9) · [Support & contribute](#support-radio)
 
+## Features
+
+- Listen to FM/AM radio offline using your head unit’s built-in tuner.
+- Scan for stations automatically, adjust scan sensitivity or tune manually.
+- Save favorites, rename stations and drag them into your preferred order.
+- Import your own station logos from the head unit or a USB drive. No logos are bundled.
+- Use the steering-wheel buttons or Android media controls to move through your stations or favorites in the order you set.
+- Keep listening in the background while using other apps.
+- Tune in from your home screen with a station list or favorites widget.
+- Show or hide RDS RadioText, including song titles and artists when broadcast.
+- Enable Alternative Frequencies (AF) to follow the same FM station as you travel. This feature is experimental.
+- Start Radio+ automatically when the head unit starts or wakes up.
+- Use full-screen mode and adjust text size from 90% to 110%.
+- Choose from [40 languages](docs/LOCALIZATION.md) or follow Android’s language setting.
+
+Feature availability depends on your head unit, firmware and launcher. [Check which features your head unit supports](docs/COMPATIBILITY.md#experimental-support).
+
 ## Compatibility
 
 You need **Android 8.1 or newer** and a supported factory radio. Keep the factory radio app installed and enabled. No root or firmware change is needed. Install and configure while parked.
-
-You can scan for stations automatically on supported tuners. Check the [feature list for your head unit](docs/COMPATIBILITY.md#experimental-support) to see which tuning options are available.
 
 **Tested in a car: Junsun V7.** FM playback and steering-wheel station switching were confirmed on firmware `MQ001_2025.12.29.16.58_6_6826_G`.
 
