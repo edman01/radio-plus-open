@@ -34,7 +34,13 @@ I wasn’t quite happy with the stock radio app on my Junsun V7, so I built my o
 
 Radio+ needs **Android 8.1 or later** and a compatible factory radio service. Features vary by tuner, firmware and launcher.
 
-**[Junsun V7](docs/COMPATIBILITY.md#tested-and-working)** — I tested FM playback and station switching with the steering-wheel buttons.
+**Tested and reported working**
+
+- [Junsun V7](docs/COMPATIBILITY.md#tested-and-working)
+- [Junsun V1 Pro (2 GB RAM)](https://www.reddit.com/r/Androidheadunits/comments/1wxcagw/comment/19tr7ja0pe90g/)
+- [Junsun V1 PRO.C (MT8163)](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612)
+- CMZX65-U1 (Reglink [S6.02](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7066907001) and [S6.18](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7370474360))
+- Unbranded MT8163 (2 GB / 32 GB) – [automatic scanning confirmed](https://github.com/edman01/radio-plus-open/issues/1#issuecomment-6001729683)
 
 **Experimental support** covers selected firmware versions on these units and platforms.
 
