@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Asetusten korostusväri</string>
     <string name="color_default">Oletus</string>
     <string name="settings_arrows">Nuolityyli</string>
+    <string name="settings_arrow_size">Nuolten koko</string>
+    <string name="settings_glow">Keskiosan hehku</string>
     <string name="settings_frequency">Näytä taajuus</string>
     <string name="settings_playing_frame">Soivan aseman kehys</string>
     <string name="settings_metadata_color">Taajuus ja RDS</string>

@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Barva poudarka v nastavitvah</string>
     <string name="color_default">Privzeto</string>
     <string name="settings_arrows">Slog puščic</string>
+    <string name="settings_arrow_size">Velikost puščic</string>
+    <string name="settings_glow">Sij na sredini</string>
     <string name="settings_frequency">Prikaži frekvenco</string>
     <string name="settings_playing_frame">Okvir trenutne postaje</string>
     <string name="settings_metadata_color">Frekvenca in RDS</string>

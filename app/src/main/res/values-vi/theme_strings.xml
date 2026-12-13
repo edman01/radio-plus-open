@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Màu nhấn của phần cài đặt</string>
     <string name="color_default">Mặc định</string>
     <string name="settings_arrows">Kiểu mũi tên</string>
+    <string name="settings_arrow_size">Kích thước mũi tên</string>
+    <string name="settings_glow">Quầng sáng ở giữa</string>
     <string name="settings_frequency">Hiện tần số</string>
     <string name="settings_playing_frame">Viền đài đang phát</string>
     <string name="settings_metadata_color">Tần số và RDS</string>

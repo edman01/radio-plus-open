@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Ayarlar vurgu rengi</string>
     <string name="color_default">Varsayılan</string>
     <string name="settings_arrows">Ok stili</string>
+    <string name="settings_arrow_size">Ok boyutu</string>
+    <string name="settings_glow">Merkezdeki parlama</string>
     <string name="settings_frequency">Frekansı göster</string>
     <string name="settings_playing_frame">Etkin istasyon çerçevesi</string>
     <string name="settings_metadata_color">Frekans ve RDS</string>

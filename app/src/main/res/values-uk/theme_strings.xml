@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Колір акценту в налаштуваннях</string>
     <string name="color_default">За замовчуванням</string>
     <string name="settings_arrows">Стиль стрілок</string>
+    <string name="settings_arrow_size">Розмір стрілок</string>
+    <string name="settings_glow">Сяйво в центрі</string>
     <string name="settings_frequency">Показувати частоту</string>
     <string name="settings_playing_frame">Рамка активної станції</string>
     <string name="settings_metadata_color">Частота й RDS</string>

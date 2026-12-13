@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Colore di risalto delle impostazioni</string>
     <string name="color_default">Predefinito</string>
     <string name="settings_arrows">Stile delle frecce</string>
+    <string name="settings_arrow_size">Dimensione delle frecce</string>
+    <string name="settings_glow">Bagliore centrale</string>
     <string name="settings_frequency">Mostra frequenza</string>
     <string name="settings_playing_frame">Bordo della stazione attiva</string>
     <string name="settings_metadata_color">Frequenza e RDS</string>

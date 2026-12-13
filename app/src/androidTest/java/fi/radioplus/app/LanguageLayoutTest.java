@@ -53,7 +53,9 @@ public final class LanguageLayoutTest {
                             .contains("\u200E1.2-beta\u200E"));
                 }
                 assertNotEquals(language, "", localized.getString(R.string.language_automatic));
-                assertFalse(language, localized.getString(R.string.settings_text_size).isEmpty());
+                for (DisplayPreferences.Level level : DisplayPreferences.Level.values()) {
+                    assertFalse(language, localized.getString(level.title).isEmpty());
+                }
                 assertFalse(language, localized.getString(R.string.settings_full_screen).isEmpty());
                 assertFalse(language, localized.getString(R.string.settings_full_screen_hint).isEmpty());
                 if (!language.equals("en")) {
@@ -96,17 +98,17 @@ public final class LanguageLayoutTest {
 
     @Test public void displayOptionsAreIndependentOfLanguageAndAndroidTextSize() {
         Context context = instrumentation.getTargetContext();
-        int previous = DisplayPreferences.selectedSize(context);
+        int previous = DisplayPreferences.Level.TEXT.selected(context);
         boolean wasFull = DisplayPreferences.fullScreen(context);
         String language = AppLanguage.selection(context);
         float system = context.getResources().getConfiguration().fontScale;
         try {
-            assertEquals(9, DisplayPreferences.sizeLabels(context).length);
+            assertEquals(9, DisplayPreferences.Level.TEXT.labels(context).length);
             for (int index = 0; index < 9; index++) {
-                DisplayPreferences.setSize(context, index);
+                DisplayPreferences.Level.TEXT.set(context, index);
                 DisplayPreferences.setFullScreen(context, index == 4);
                 Context ui = AppLanguage.wrap(DisplayPreferences.withTextSize(context));
-                assertEquals(index, DisplayPreferences.selectedSize(ui));
+                assertEquals(index, DisplayPreferences.Level.TEXT.selected(ui));
                 assertEquals(system * (80 + index * 5) / 100f,
                         ui.getResources().getConfiguration().fontScale, 0.0001f);
                 assertEquals(index == 4, DisplayPreferences.fullScreen(ui));
@@ -114,7 +116,7 @@ public final class LanguageLayoutTest {
                 assertEquals(language, AppLanguage.selection(context));
             }
         } finally {
-            DisplayPreferences.setSize(context, previous);
+            DisplayPreferences.Level.TEXT.set(context, previous);
             DisplayPreferences.setFullScreen(context, wasFull);
         }
     }
@@ -281,7 +283,7 @@ public final class LanguageLayoutTest {
                     instrumentation.runOnMainSync(() -> station[0].dismiss());
                     for (String method : new String[]{"showAboutDialog", "showHelpDialog",
                             "showSteeringKeySetup", "showSteeringDiagnostics", "fieldTest", "exportSupportLog",
-                            "showLanguageDialog", "showTextSizeDialog", "showReceptionModeDialog",
+                            "showLanguageDialog", "showLevelPicker", "showReceptionModeDialog",
                             "showStationActionsDialog", "showManualTuningDialog"}) {
                         instrumentation.runOnMainSync(() -> {
                             // Show the supported HCN layout without connecting to hardware.
@@ -290,7 +292,10 @@ public final class LanguageLayoutTest {
                                 detection.set(null, new RadioApiFactory.Detection(
                                         RadioBackendProfile.HCN_CURRENT_31, "", "", ""));
                             } catch (IllegalAccessException error) { throw new AssertionError(error); }
-                            invoke(activity, method, new Class<?>[]{});
+                            if (method.equals("showLevelPicker")) {
+                                invoke(activity, method, new Class<?>[]{DisplayPreferences.Level.class},
+                                        DisplayPreferences.Level.TEXT);
+                            } else invoke(activity, method, new Class<?>[]{});
                         });
                         inspect(screenFailures, language + "-" + method);
                         instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK);

@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Nustatymų paryškinimo spalva</string>
     <string name="color_default">Numatytoji</string>
     <string name="settings_arrows">Rodyklių stilius</string>
+    <string name="settings_arrow_size">Rodyklių dydis</string>
+    <string name="settings_glow">Švytėjimas centre</string>
     <string name="settings_frequency">Rodyti dažnį</string>
     <string name="settings_playing_frame">Klausomos stoties rėmelis</string>
     <string name="settings_metadata_color">Dažnis ir RDS</string>

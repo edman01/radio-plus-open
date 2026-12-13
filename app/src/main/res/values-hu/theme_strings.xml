@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">A beállítások kiemelőszíne</string>
     <string name="color_default">Alapértelmezett</string>
     <string name="settings_arrows">Nyilak stílusa</string>
+    <string name="settings_arrow_size">Nyilak mérete</string>
+    <string name="settings_glow">Középső fényhatás</string>
     <string name="settings_frequency">Frekvencia megjelenítése</string>
     <string name="settings_playing_frame">Aktív állomás kerete</string>
     <string name="settings_metadata_color">Frekvencia és RDS</string>

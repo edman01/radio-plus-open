@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Warna aksen setelan</string>
     <string name="color_default">Default</string>
     <string name="settings_arrows">Gaya panah</string>
+    <string name="settings_arrow_size">Ukuran panah</string>
+    <string name="settings_glow">Pendar di tengah</string>
     <string name="settings_frequency">Tampilkan frekuensi</string>
     <string name="settings_playing_frame">Bingkai stasiun aktif</string>
     <string name="settings_metadata_color">Frekuensi dan RDS</string>

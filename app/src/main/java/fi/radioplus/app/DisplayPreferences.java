@@ -15,8 +15,6 @@ import java.text.NumberFormat;
 final class DisplayPreferences {
     private static final String FULL_SCREEN = "full_screen";
     private static final String TEXT_SIZE = "text_size_percent";
-    private static final int[] SIZES = {80, 85, 90, 95, 100, 105, 110, 115, 120};
-    private static final int[] ICON_SIZES = {80, 85, 90, 95, 100, 105, 110};
 
     private DisplayPreferences() {}
 
@@ -41,35 +39,54 @@ final class DisplayPreferences {
         return (theme2(context) ? "theme2." : "classic.") + option;
     }
 
-    private static int selected(Context context, String name, int[] choices, int fallback) {
-        int percent = prefs(context).getInt(key(context, name), fallback);
-        int index = java.util.Arrays.binarySearch(choices, percent);
-        return index >= 0 ? index : java.util.Arrays.binarySearch(choices, 100);
-    }
+    enum Level {
+        TEXT(TEXT_SIZE, R.string.settings_text_size, R.id.settings_text_size, 80, 85, 90, 95, 100, 105, 110, 115, 120),
+        ICONS("station_size", R.string.settings_icon_size, R.id.settings_icon_size, 80, 85, 90, 95, 100, 105, 110),
+        ARROWS("arrow_size", R.string.settings_arrow_size, R.id.settings_arrow_size, 70, 80, 90, 100, 110, 120, 130),
+        GLOW("glow", R.string.settings_glow, R.id.settings_glow, 0, 25, 50, 75, 100);
 
-    static int selectedSize(Context context) {
-        // Keep the user's pre-theme text size until each theme is explicitly adjusted.
-        return selected(context, TEXT_SIZE, SIZES, prefs(context).getInt(TEXT_SIZE, 100));
-    }
+        final String name;
+        final int title, id;
+        private final int[] choices;
 
-    static int selectedIconSize(Context context) {
-        return selected(context, "station_size", ICON_SIZES, 100);
+        Level(String name, int title, int id, int... choices) {
+            this.name = name;
+            this.title = title;
+            this.id = id;
+            this.choices = choices;
+        }
+
+        int selected(Context context) {
+            // Older versions used a shared text size. Keep it until this theme is adjusted.
+            int fallback = this == TEXT ? prefs(context).getInt(TEXT_SIZE, 100) : 100;
+            int value = prefs(context).getInt(key(context, name), fallback);
+            int index = java.util.Arrays.binarySearch(choices, value);
+            return index >= 0 ? index : java.util.Arrays.binarySearch(choices, 100);
+        }
+
+        float scale(Context context) {
+            return scaleAt(selected(context));
+        }
+
+        float scaleAt(int index) {
+            return choices[index] / 100f;
+        }
+
+        String[] labels(Context context) {
+            return percentages(context, choices);
+        }
+
+        void set(Context context, int index) {
+            prefs(context).edit().putInt(key(context, name), choices[index]).apply();
+        }
     }
 
     static float scale(Context context) {
-        return SIZES[selectedSize(context)] / 100f;
+        return Level.TEXT.scale(context);
     }
 
     static float iconScale(Context context) {
-        return ICON_SIZES[selectedIconSize(context)] / 100f;
-    }
-
-    static String[] sizeLabels(Context context) {
-        return percentages(context, SIZES);
-    }
-
-    static String[] iconLabels(Context context) {
-        return percentages(context, ICON_SIZES);
+        return Level.ICONS.scale(context);
     }
 
     private static String[] percentages(Context context, int[] choices) {
@@ -78,14 +95,6 @@ final class DisplayPreferences {
         String[] result = new String[choices.length];
         for (int i = 0; i < result.length; i++) result[i] = format.format(choices[i] / 100d);
         return result;
-    }
-
-    static void setSize(Context context, int index) {
-        prefs(context).edit().putInt(key(context, TEXT_SIZE), SIZES[index]).apply();
-    }
-
-    static void setIconSize(Context context, int index) {
-        prefs(context).edit().putInt(key(context, "station_size"), ICON_SIZES[index]).apply();
     }
 
     enum Tone {
@@ -143,9 +152,11 @@ final class DisplayPreferences {
         for (Tone tone : Tone.values()) {
             if (tone != Tone.SETTINGS) edit.remove(colorKey(context, tone));
         }
+        for (Level level : Level.values()) {
+            if (level != Level.TEXT) edit.remove(key(context, level.name));
+        }
         // Override the legacy shared size for this theme only. The other theme can still use it.
         edit.putInt(key(context, TEXT_SIZE), 100)
-                .remove(key(context, "station_size"))
                 .remove(key(context, "arrows"))
                 .remove(key(context, "frequency"))
                 .apply();

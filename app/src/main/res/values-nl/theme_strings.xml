@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Accentkleur van de instellingen</string>
     <string name="color_default">Standaard</string>
     <string name="settings_arrows">Pijlstijl</string>
+    <string name="settings_arrow_size">Pijlgrootte</string>
+    <string name="settings_glow">Gloed in het midden</string>
     <string name="settings_frequency">Frequentie tonen</string>
     <string name="settings_playing_frame">Rand van actieve zender</string>
     <string name="settings_metadata_color">Frequentie en RDS</string>

@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">צבע הדגשה בהגדרות</string>
     <string name="color_default">ברירת מחדל</string>
     <string name="settings_arrows">סגנון החצים</string>
+    <string name="settings_arrow_size">גודל החצים</string>
+    <string name="settings_glow">זוהר במרכז</string>
     <string name="settings_frequency">הצגת תדר</string>
     <string name="settings_playing_frame">מסגרת התחנה הפעילה</string>
     <string name="settings_metadata_color">תדר ו־RDS</string>

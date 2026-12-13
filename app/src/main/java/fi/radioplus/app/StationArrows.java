@@ -10,6 +10,7 @@ import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.DrawableWrapper;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
@@ -92,9 +93,22 @@ final class StationArrows extends Drawable {
 
     // Draw the complete button as one square image. A rectangular touch target (Classic)
     // must not stretch the ring or tint the bezel when the radio uses a light background.
-    private static Drawable design(Context context, int style, boolean back, int color, boolean live) {
+    private static Drawable design(Context context, int style, boolean back, int color,
+                                   boolean live, float scale) {
         boolean simple = DisplayPreferences.theme2(context);
-        if (!hasFrame(style, simple)) return symbol(context, style, back, color);
+        if (!hasFrame(style, simple)) {
+            Drawable glyph = symbol(context, style, back, color);
+            if (scale == 1f) return glyph;
+            // Scale only the artwork about its centre, keeping the button and touch area fixed.
+            return new DrawableWrapper(glyph) {
+                @Override public void draw(Canvas canvas) {
+                    int save = canvas.save();
+                    canvas.scale(scale, scale, getBounds().exactCenterX(), getBounds().exactCenterY());
+                    super.draw(canvas);
+                    canvas.restoreToCount(save);
+                }
+            };
+        }
         int top = 0xff1a374f, bottom = 0xff081524, edge = 0x887db7d7, ink = Color.WHITE;
         if (style == DARK) {
             top = 0xff11151b; bottom = 0xff030508; edge = 0xff566575; ink = 0xffd5dee7;
@@ -112,7 +126,7 @@ final class StationArrows extends Drawable {
         Drawable glyph = symbol(context, style == 0 || style == OTHER_THEME ? CHEVRON : style, back, ink);
         LayerDrawable layers = new LayerDrawable(new Drawable[]{bezel, glyph});
         layers.setPaddingMode(LayerDrawable.PADDING_MODE_STACK);
-        int size = style == GRAPHITE ? 66 : 56;
+        int size = Math.round((style == GRAPHITE ? 66 : 56) * scale);
         layers.setLayerSize(1, size, size);
         layers.setLayerGravity(1, Gravity.CENTER);
         return live ? new RippleDrawable(ColorStateList.valueOf(0x7094ddff), layers, null) : layers;
@@ -126,10 +140,15 @@ final class StationArrows extends Drawable {
             button.setPadding(0,0,0,0);
             button.setBackground(null);
         }
-        button.setImageDrawable(design(context, style, back, color, true));
+        button.setImageDrawable(design(context, style, back, color, true,
+                DisplayPreferences.Level.ARROWS.scale(context)));
     }
 
     static LinearLayout pair(Context context, int style, int color, int sizeDp) {
+        return pair(context, style, color, sizeDp, DisplayPreferences.Level.ARROWS.scale(context));
+    }
+
+    static LinearLayout pair(Context context, int style, int color, int sizeDp, float scale) {
         LinearLayout row = new LinearLayout(context);
         row.setGravity(Gravity.CENTER);
         row.setLayoutDirection(android.view.View.LAYOUT_DIRECTION_LTR);
@@ -138,7 +157,7 @@ final class StationArrows extends Drawable {
             ImageView glyph = new ImageView(context);
             glyph.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             glyph.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            glyph.setImageDrawable(design(context, style, back, color, false));
+            glyph.setImageDrawable(design(context, style, back, color, false, scale));
             if (!hasFrame(style, DisplayPreferences.theme2(context))) {
                 int pad = d / 8;
                 glyph.setPadding(pad,pad,pad,pad);

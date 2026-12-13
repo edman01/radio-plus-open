@@ -47,7 +47,7 @@ public abstract class CarouselTestBase {
         RadioTextPreferences.setEnabled(ctx,true);
         DisplayPreferences.setThemeTwo(ctx,true);
         DisplayPreferences.setFullScreen(ctx,true);
-        DisplayPreferences.setSize(ctx,scale);
+        DisplayPreferences.Level.TEXT.set(ctx,scale);
         AppLanguage.set(ctx,language);
         activity=(MainActivity)inst.startActivitySync(new Intent(ctx, MainActivity.class)
                 .putExtra("preview",true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TASK));

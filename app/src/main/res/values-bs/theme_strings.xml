@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Boja isticanja u postavkama</string>
     <string name="color_default">Zadano</string>
     <string name="settings_arrows">Stil strelica</string>
+    <string name="settings_arrow_size">Veličina strelica</string>
+    <string name="settings_glow">Sjaj u sredini</string>
     <string name="settings_frequency">Prikaži frekvenciju</string>
     <string name="settings_playing_frame">Okvir aktivne stanice</string>
     <string name="settings_metadata_color">Frekvencija i RDS</string>

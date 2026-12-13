@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Kulay ng highlight sa mga setting</string>
     <string name="color_default">Default</string>
     <string name="settings_arrows">Estilo ng arrow</string>
+    <string name="settings_arrow_size">Laki ng mga arrow</string>
+    <string name="settings_glow">Liwanag sa gitna</string>
     <string name="settings_frequency">Ipakita ang frequency</string>
     <string name="settings_playing_frame">Balangkas ng kasalukuyang istasyon</string>
     <string name="settings_metadata_color">Frequency at RDS</string>

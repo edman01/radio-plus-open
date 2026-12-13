@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Accentfärg för inställningarna</string>
     <string name="color_default">Standard</string>
     <string name="settings_arrows">Pilstil</string>
+    <string name="settings_arrow_size">Pilarnas storlek</string>
+    <string name="settings_glow">Ljus i mitten</string>
     <string name="settings_frequency">Visa frekvens</string>
     <string name="settings_playing_frame">Ram runt aktiv station</string>
     <string name="settings_metadata_color">Frekvens och RDS</string>

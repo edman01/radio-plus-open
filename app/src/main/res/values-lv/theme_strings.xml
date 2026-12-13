@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Iestatījumu izcēluma krāsa</string>
     <string name="color_default">Noklusējums</string>
     <string name="settings_arrows">Bultiņu stils</string>
+    <string name="settings_arrow_size">Bultiņu lielums</string>
+    <string name="settings_glow">Mirdzums centrā</string>
     <string name="settings_frequency">Rādīt frekvenci</string>
     <string name="settings_playing_frame">Aktīvās stacijas rāmis</string>
     <string name="settings_metadata_color">Frekvence un RDS</string>

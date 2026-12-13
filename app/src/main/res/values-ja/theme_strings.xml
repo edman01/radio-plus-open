@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">設定のアクセントカラー</string>
     <string name="color_default">標準</string>
     <string name="settings_arrows">矢印のスタイル</string>
+    <string name="settings_arrow_size">矢印のサイズ</string>
+    <string name="settings_glow">中央の光彩</string>
     <string name="settings_frequency">周波数を表示</string>
     <string name="settings_playing_frame">再生中の放送局の枠</string>
     <string name="settings_metadata_color">周波数とRDS</string>

@@ -5,10 +5,7 @@ import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
@@ -49,7 +46,6 @@ final class CarouselPanel extends ViewGroup {
     private final boolean showDial;
     private final ValueAnimator tabMotion = ValueAnimator.ofFloat(0, 1);
     private final PathInterpolator ease = new PathInterpolator(.18f, .68f, .20f, 1f);
-    private Shader ambient, wash;
     private int width, height;
     private float underline = .5f;
     private boolean editing, initialized;
@@ -276,11 +272,6 @@ final class CarouselPanel extends ViewGroup {
         width = w;
         height = h;
         float unit = Math.min(w / 704f, h / 396f);
-        wash = new LinearGradient(0, 0, 0, h, 0xff041328, 0xff010916, Shader.TileMode.CLAMP);
-        // Centre the wash behind the covers, below the tab bar.
-        ambient = new RadialGradient(w * .5f, h * .409f, w * .63f,
-                new int[]{0x60235383, 0x3815395d, 0x00010d22}, new float[]{0f, .47f, 1f},
-                Shader.TileMode.CLAMP);
         for (Button b : tabs) fit(b, 15.5f * unit, .65f);
         fit(tabs[0], 17 * unit, .75f);
         fit(title, 31.7f * unit, .61f);
@@ -369,14 +360,7 @@ final class CarouselPanel extends ViewGroup {
     }
 
     @Override protected void onDraw(Canvas canvas) {
-        if (wash == null) return;
-        if (palette.surface == 0) {
-            ink.setShader(wash);
-            canvas.drawRect(0, 0, width, height, ink);
-            ink.setShader(ambient);
-            canvas.drawRect(0, 0, width, height, ink);
-            ink.setShader(null);
-        } else canvas.drawColor(palette.surface);
+        if (width <= 0 || height <= 0) return;
         float cx = underline * width, y = height * .119f;
         float half = width * .047f, stroke = Math.max(1, height * .0025f);
         ink.setColor(RadioPalette.contrast(palette.accent, palette.paper) < 3f

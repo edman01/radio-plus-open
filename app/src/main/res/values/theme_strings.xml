@@ -9,6 +9,8 @@
     <string name="settings_menu_accent">Settings accent color</string>
     <string name="color_default">Default</string>
     <string name="settings_arrows">Arrow style</string>
+    <string name="settings_arrow_size">Arrow size</string>
+    <string name="settings_glow">Center glow</string>
     <string name="settings_frequency">Show frequency</string>
     <string name="settings_playing_frame">Playing station border</string>
     <string name="settings_metadata_color">Frequency and RDS</string>

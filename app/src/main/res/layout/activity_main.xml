@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<fi.radioplus.app.SkodaRootLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/app_root"
     android:layout_width="match_parent"
@@ -252,4 +252,4 @@
         android:layout_height="1dp"
         android:importantForAccessibility="no"
         android:visibility="gone" />
-</fi.radioplus.app.SkodaRootLayout>
+</LinearLayout>

@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Ngjyra e theksimit te cilësimet</string>
     <string name="color_default">Standard</string>
     <string name="settings_arrows">Stili i shigjetave</string>
+    <string name="settings_arrow_size">Madhësia e shigjetave</string>
+    <string name="settings_glow">Shkëlqimi në qendër</string>
     <string name="settings_frequency">Shfaq frekuencën</string>
     <string name="settings_playing_frame">Korniza e stacionit aktiv</string>
     <string name="settings_metadata_color">Frekuenca dhe RDS</string>

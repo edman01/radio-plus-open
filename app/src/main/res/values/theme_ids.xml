@@ -19,6 +19,8 @@
     <item type="id" name="settings_reset_appearance" />
     <item type="id" name="palette_hex" />
     <item type="id" name="settings_arrows" />
+    <item type="id" name="settings_arrow_size" />
+    <item type="id" name="settings_glow" />
     <item type="id" name="settings_frequency" />
     <item type="id" name="settings_playing_frame" />
     <item type="id" name="settings_metadata_color" />

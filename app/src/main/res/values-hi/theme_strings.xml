@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">सेटिंग का हाइलाइट रंग</string>
     <string name="color_default">डिफ़ॉल्ट</string>
     <string name="settings_arrows">तीर की शैली</string>
+    <string name="settings_arrow_size">तीरों का आकार</string>
+    <string name="settings_glow">बीच की चमक</string>
     <string name="settings_frequency">फ़्रीक्वेंसी दिखाएँ</string>
     <string name="settings_playing_frame">मौजूदा स्टेशन का बॉर्डर</string>
     <string name="settings_metadata_color">फ़्रीक्वेंसी और RDS</string>

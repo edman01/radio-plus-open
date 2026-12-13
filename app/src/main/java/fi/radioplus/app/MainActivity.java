@@ -517,6 +517,7 @@ public final class MainActivity extends Activity implements
 
     private void attachPanel() {
         palette = new RadioPalette(this);
+        findViewById(R.id.app_root).setBackground(new RadioBackdrop(this, palette));
         classicDial = null;
         bindViews();
         configureControls();
@@ -798,8 +799,7 @@ public final class MainActivity extends Activity implements
                     @Override public void onTheme(boolean simple) { chooseTheme(simple); }
                     @Override public void onAppearanceChanged() { applyAppearance(); }
                     @Override public void onResetAppearance() { confirmResetAppearance(); }
-                    @Override public void onTextSize() { showSizePicker(false); }
-                    @Override public void onIconSize() { showSizePicker(true); }
+                    @Override public void onLevel(DisplayPreferences.Level level) { showLevelPicker(level); }
                     @Override public void onColor(DisplayPreferences.Tone tone) {
                         colorDialog = new RadioColorDialog(MainActivity.this, tone,
                                 () -> {
@@ -1148,21 +1148,16 @@ public final class MainActivity extends Activity implements
         recreate();
     }
 
-    private void showSizePicker(boolean icons) {
-        int selected = icons ? DisplayPreferences.selectedIconSize(this) : DisplayPreferences.selectedSize(this);
-        String[] entries = icons ? DisplayPreferences.iconLabels(this) : DisplayPreferences.sizeLabels(this);
+    private void showLevelPicker(DisplayPreferences.Level level) {
+        int selected = level.selected(this);
         AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle(icons ? R.string.settings_icon_size : R.string.settings_text_size)
-                .setSingleChoiceItems(entries, selected, (picker, which) -> {
+                .setTitle(level.title)
+                .setSingleChoiceItems(level.labels(this), selected, (picker, which) -> {
                     picker.dismiss();
                     if (which == selected) return;
-                    if (icons) {
-                        DisplayPreferences.setIconSize(this, which);
-                        applyAppearance();
-                    } else {
-                        DisplayPreferences.setSize(this, which);
-                        restartAppearance();
-                    }
+                    level.set(this, which);
+                    if (level == DisplayPreferences.Level.TEXT) restartAppearance();
+                    else applyAppearance();
                 })
                 .setNegativeButton(R.string.settings_back, null)
                 .create();

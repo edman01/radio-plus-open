@@ -78,6 +78,7 @@ public final class SkodaHeaderBackdropView extends View {
             return;
         }
         paint.setStyle(Paint.Style.FILL);
+        paint.setAlpha(255);
         paint.setShader(baseShader);
         canvas.drawRect(0, 0, width, height, paint);
 

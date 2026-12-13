@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Color de énfasis de los ajustes</string>
     <string name="color_default">Predeterminado</string>
     <string name="settings_arrows">Estilo de flechas</string>
+    <string name="settings_arrow_size">Tamaño de las flechas</string>
+    <string name="settings_glow">Resplandor central</string>
     <string name="settings_frequency">Mostrar frecuencia</string>
     <string name="settings_playing_frame">Borde de la emisora actual</string>
     <string name="settings_metadata_color">Frecuencia y RDS</string>

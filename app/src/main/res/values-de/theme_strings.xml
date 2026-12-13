@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Akzentfarbe in den Einstellungen</string>
     <string name="color_default">Standard</string>
     <string name="settings_arrows">Pfeilstil</string>
+    <string name="settings_arrow_size">Pfeilgröße</string>
+    <string name="settings_glow">Leuchten in der Mitte</string>
     <string name="settings_frequency">Frequenz anzeigen</string>
     <string name="settings_playing_frame">Rahmen des aktiven Senders</string>
     <string name="settings_metadata_color">Frequenz und RDS</string>

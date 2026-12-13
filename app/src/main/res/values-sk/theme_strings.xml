@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Farba zvýraznenia v nastaveniach</string>
     <string name="color_default">Predvolené</string>
     <string name="settings_arrows">Štýl šípok</string>
+    <string name="settings_arrow_size">Veľkosť šípok</string>
+    <string name="settings_glow">Žiara v strede</string>
     <string name="settings_frequency">Zobraziť frekvenciu</string>
     <string name="settings_playing_frame">Rámček aktívnej stanice</string>
     <string name="settings_metadata_color">Frekvencia a RDS</string>

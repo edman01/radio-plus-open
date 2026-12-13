@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Barva zvýraznění v nastavení</string>
     <string name="color_default">Výchozí</string>
     <string name="settings_arrows">Styl šipek</string>
+    <string name="settings_arrow_size">Velikost šipek</string>
+    <string name="settings_glow">Záře uprostřed</string>
     <string name="settings_frequency">Zobrazit frekvenci</string>
     <string name="settings_playing_frame">Rámeček přehrávané stanice</string>
     <string name="settings_metadata_color">Frekvence a RDS</string>

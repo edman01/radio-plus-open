@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Χρώμα επισήμανσης ρυθμίσεων</string>
     <string name="color_default">Προεπιλογή</string>
     <string name="settings_arrows">Στυλ βελών</string>
+    <string name="settings_arrow_size">Μέγεθος βελών</string>
+    <string name="settings_glow">Λάμψη στο κέντρο</string>
     <string name="settings_frequency">Εμφάνιση συχνότητας</string>
     <string name="settings_playing_frame">Περίγραμμα ενεργού σταθμού</string>
     <string name="settings_metadata_color">Συχνότητα και RDS</string>

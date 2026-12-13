@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Seadete esiletõstuvärv</string>
     <string name="color_default">Vaikimisi</string>
     <string name="settings_arrows">Noolte stiil</string>
+    <string name="settings_arrow_size">Noolte suurus</string>
+    <string name="settings_glow">Keskosa kuma</string>
     <string name="settings_frequency">Kuva sagedus</string>
     <string name="settings_playing_frame">Aktiivse jaama raam</string>
     <string name="settings_metadata_color">Sagedus ja RDS</string>

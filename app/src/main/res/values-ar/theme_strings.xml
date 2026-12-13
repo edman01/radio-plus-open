@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">لون التمييز في الإعدادات</string>
     <string name="color_default">افتراضي</string>
     <string name="settings_arrows">نمط الأسهم</string>
+    <string name="settings_arrow_size">حجم الأسهم</string>
+    <string name="settings_glow">التوهج في الوسط</string>
     <string name="settings_frequency">عرض التردد</string>
     <string name="settings_playing_frame">إطار المحطة الحالية</string>
     <string name="settings_metadata_color">التردد وRDS</string>

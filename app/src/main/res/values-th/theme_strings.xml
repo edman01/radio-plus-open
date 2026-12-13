@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">สีเน้นของการตั้งค่า</string>
     <string name="color_default">ค่าเริ่มต้น</string>
     <string name="settings_arrows">รูปแบบลูกศร</string>
+    <string name="settings_arrow_size">ขนาดลูกศร</string>
+    <string name="settings_glow">แสงเรืองตรงกลาง</string>
     <string name="settings_frequency">แสดงความถี่</string>
     <string name="settings_playing_frame">กรอบสถานีที่กำลังเล่น</string>
     <string name="settings_metadata_color">ความถี่และ RDS</string>

@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Kolor akcentu w ustawieniach</string>
     <string name="color_default">Domyślny</string>
     <string name="settings_arrows">Styl strzałek</string>
+    <string name="settings_arrow_size">Rozmiar strzałek</string>
+    <string name="settings_glow">Poświata na środku</string>
     <string name="settings_frequency">Pokaż częstotliwość</string>
     <string name="settings_playing_frame">Ramka bieżącej stacji</string>
     <string name="settings_metadata_color">Częstotliwość i RDS</string>

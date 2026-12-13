@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Cor de destaque das configurações</string>
     <string name="color_default">Padrão</string>
     <string name="settings_arrows">Estilo das setas</string>
+    <string name="settings_arrow_size">Tamanho das setas</string>
+    <string name="settings_glow">Brilho central</string>
     <string name="settings_frequency">Mostrar frequência</string>
     <string name="settings_playing_frame">Contorno da estação ativa</string>
     <string name="settings_metadata_color">Frequência e RDS</string>

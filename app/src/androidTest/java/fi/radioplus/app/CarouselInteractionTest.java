@@ -2,6 +2,8 @@ package fi.radioplus.app;
 
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
 import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.View;
@@ -12,6 +14,9 @@ import org.junit.*;
 import java.util.ArrayList;
 import java.io.FileOutputStream;
 import java.lang.reflect.Field;
+
+import fi.radioplus.app.DisplayPreferences.Level;
+import fi.radioplus.app.DisplayPreferences.Tone;
 
 import static org.junit.Assert.*;
 
@@ -349,7 +354,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
         assertTrue(prefs.edit().clear().commit());
         assertFalse(DisplayPreferences.theme2(ctx));
         DisplayPreferences.setFullScreen(ctx,true);
-        DisplayPreferences.setSize(ctx,4);
+        DisplayPreferences.Level.TEXT.set(ctx,4);
         assertFalse(DisplayPreferences.theme2(ctx));
         assertTrue(prefs.edit().putString("theme","another").commit());
         assertFalse(DisplayPreferences.theme2(ctx));
@@ -359,7 +364,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
         DisplayPreferences.setThemeTwo(ctx,false);
         assertFalse(DisplayPreferences.theme2(ctx));
         assertTrue(DisplayPreferences.fullScreen(ctx));
-        assertEquals(4,DisplayPreferences.selectedSize(ctx));
+        assertEquals(4,DisplayPreferences.Level.TEXT.selected(ctx));
     }
 
     @Test public void sideCardsKeepTheirAspectRatio() throws Exception {
@@ -773,7 +778,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
         menuClick(menu, R.id.settings_frequency);
         assertFalse(activity.findViewById(R.id.dial_frequency).isShown());
         menuClick(menu,R.id.settings_icon_size);
-        pressText(DisplayPreferences.iconLabels(activity)[6]);
+        pressText(DisplayPreferences.Level.ICONS.labels(activity)[6]);
         waitFrame(400);
         assertEquals(1.1f,DisplayPreferences.iconScale(ctx),.001f);
         choose(menu,false);
@@ -794,17 +799,85 @@ public class CarouselInteractionTest extends CarouselTestBase {
         assertEquals(stations,new FavoriteStore(ctx).load());
     }
 
+    private void selectLevel(RadioSettingsDialog menu, Level level, int index) {
+        menuClick(menu, level.id);
+        pressText(level.labels(activity)[index]);
+        waitFrame(380);
+        assertEquals(index, level.selected(activity));
+    }
+
+    private Bitmap render(View view, boolean backgroundOnly) {
+        Bitmap image = Bitmap.createBitmap(view.getWidth(), view.getHeight(), Bitmap.Config.ARGB_8888);
+        inst.runOnMainSync(() -> {
+            Canvas canvas = new Canvas(image);
+            if (backgroundOnly) view.getBackground().draw(canvas);
+            else view.draw(canvas);
+        });
+        return image;
+    }
+
+    private int brightPixels(View view) {
+        Bitmap bitmap = render(view, false);
+        int count = 0;
+        for (int y = 0; y < bitmap.getHeight(); y++) {
+            for (int x = 0; x < bitmap.getWidth(); x++) {
+                int pixel = bitmap.getPixel(x, y);
+                if (Color.alpha(pixel) > 160 && Color.red(pixel) > 190) count++;
+            }
+        }
+        bitmap.recycle();
+        return count;
+    }
+
+    private int centerBlue() {
+        Bitmap image = render(activity.findViewById(R.id.app_root), true);
+        int blue = Color.blue(image.getPixel(image.getWidth()/2, image.getHeight()/2));
+        image.recycle();
+        return blue;
+    }
+
+    @Test public void arrowAndGlowLevelsOnlyAffectCurrentTheme() throws Exception {
+        launch(4, "fi");
+        RadioSettingsDialog menu = appearanceMenu();
+        for (boolean simple : new boolean[]{true, false}) {
+            if (!simple) choose(menu, false);
+            assertEquals(1f, Level.ARROWS.scale(ctx), 0f);
+            assertEquals(1f, Level.GLOW.scale(ctx), 0f);
+            View normal = activity.findViewById(R.id.seek_up_button);
+            int area = normal.getWidth() * normal.getHeight();
+            int lit = centerBlue();
+            int pixels = brightPixels(normal);
+            selectLevel(menu, Level.ARROWS, simple ? 0 : 6);
+            View resized = activity.findViewById(R.id.seek_up_button);
+            assertEquals(area, resized.getWidth() * resized.getHeight());
+            int changed = brightPixels(resized);
+            assertTrue("Arrow pixels " + pixels + " to " + changed, simple ? changed < pixels : changed > pixels);
+            selectLevel(menu, Level.GLOW, 0);
+            assertTrue(centerBlue() < lit);
+        }
+        menuClick(menu, R.id.settings_reset_appearance);
+        pressText("Palauta oletukset");
+        waitFrame(420);
+        assertEquals(1f, Level.ARROWS.scale(ctx), 0f);
+        assertEquals(1f, Level.GLOW.scale(ctx), 0f);
+        choose(menu, true);
+        assertEquals(.7f, Level.ARROWS.scale(ctx), .001f);
+        assertEquals(0f, Level.GLOW.scale(ctx), 0f);
+        assertPlaying(2);
+        assertEquals(stations, new FavoriteStore(ctx).load());
+    }
+
     @Test public void resetOnlyCurrentThemeAndKeepSharedPreferences() throws Exception {
         launch(4,"fi");
         DisplayPreferences.setThemeTwo(ctx,false);
         DisplayPreferences.setArrows(ctx,StationArrows.GRAPHITE);
         DisplayPreferences.setColor(ctx, DisplayPreferences.Tone.FRAME,0xff8844aa);
         DisplayPreferences.setFrequency(ctx,true);
-        DisplayPreferences.setIconSize(ctx,0);
+        DisplayPreferences.Level.ICONS.set(ctx,0);
         ctx.getSharedPreferences("radio_plus_ui",0).edit().putInt("text_size_percent", 95).apply();
         DisplayPreferences.setThemeTwo(ctx,true);
         DisplayPreferences.setFrequency(ctx,false);
-        DisplayPreferences.setIconSize(ctx,6);
+        DisplayPreferences.Level.ICONS.set(ctx,6);
         DisplayPreferences.setArrows(ctx,StationArrows.DARK);
         for (DisplayPreferences.Tone tone : DisplayPreferences.Tone.values())
             DisplayPreferences.setColor(ctx,tone,0xff91d6f1);
@@ -815,14 +888,14 @@ public class CarouselInteractionTest extends CarouselTestBase {
         pressText("Peruuta");
         waitFrame(310);
         assertEquals(StationArrows.DARK, DisplayPreferences.arrows(ctx));
-        assertEquals(6, DisplayPreferences.selectedIconSize(ctx));
+        assertEquals(6, DisplayPreferences.Level.ICONS.selected(ctx));
         menuClick(menu,R.id.settings_reset_appearance);
         pressText("Palauta oletukset");
         waitFrame(500);
         verifyChoice(menu,true);
         assertEquals(0, DisplayPreferences.arrows(ctx));
-        assertEquals(4, DisplayPreferences.selectedIconSize(ctx));
-        assertEquals(4, DisplayPreferences.selectedSize(ctx));
+        assertEquals(4, DisplayPreferences.Level.ICONS.selected(ctx));
+        assertEquals(4, DisplayPreferences.Level.TEXT.selected(ctx));
         assertTrue(DisplayPreferences.showFrequency(ctx));
         for (DisplayPreferences.Tone tone : DisplayPreferences.Tone.values())
             assertEquals(tone == DisplayPreferences.Tone.SETTINGS ? 0xff91d6f1 : 0, DisplayPreferences.color(ctx,tone));
@@ -836,10 +909,10 @@ public class CarouselInteractionTest extends CarouselTestBase {
         assertTrue(DisplayPreferences.showFrequency(ctx));
         assertEquals(StationArrows.GRAPHITE, DisplayPreferences.arrows(ctx));
         assertEquals(0xff8844aa,DisplayPreferences.color(ctx,DisplayPreferences.Tone.FRAME));
-        assertEquals(0, DisplayPreferences.selectedIconSize(ctx));
-        assertEquals(3, DisplayPreferences.selectedSize(ctx));
+        assertEquals(0, DisplayPreferences.Level.ICONS.selected(ctx));
+        assertEquals(3, DisplayPreferences.Level.TEXT.selected(ctx));
         DisplayPreferences.resetCurrentTheme(ctx);
-        assertEquals(4,DisplayPreferences.selectedSize(ctx));
+        assertEquals(4,DisplayPreferences.Level.TEXT.selected(ctx));
         assertFalse(DisplayPreferences.showFrequency(ctx));
         assertEquals(0,DisplayPreferences.arrows(ctx));
     }
@@ -975,7 +1048,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
         launch(4,"fi");
         RadioSettingsDialog menu=appearanceMenu();
         menuClick(menu,R.id.settings_text_size);
-        pressText(DisplayPreferences.sizeLabels(activity)[5]);
+        pressText(DisplayPreferences.Level.TEXT.labels(activity)[5]);
         menu=afterFontChange();
         verifyChoice(menu,true);
         assertEquals(1.05f,DisplayPreferences.scale(ctx),.001f);
@@ -1092,8 +1165,8 @@ public class CarouselInteractionTest extends CarouselTestBase {
     @Test public void sizeExtremesKeepCardsAndTextSeparate() throws Exception {
         launch(8,"fi");
         int prev = 0;
-        for (int size=0; size<DisplayPreferences.iconLabels(ctx).length;size++) {
-            DisplayPreferences.setIconSize(ctx,size);
+        for (int size=0; size<DisplayPreferences.Level.ICONS.labels(ctx).length;size++) {
+            DisplayPreferences.Level.ICONS.set(ctx,size);
             call("switchPanel");
             waitFrame(310);
             assertPlaying(2);
@@ -1118,8 +1191,8 @@ public class CarouselInteractionTest extends CarouselTestBase {
         menuClick(editor,R.id.palette_cancel);
         menuClick(menu,R.id.settings_close);
         DisplayPreferences.setThemeTwo(ctx,false);
-        DisplayPreferences.setSize(ctx,8);
-        DisplayPreferences.setIconSize(ctx,6);
+        DisplayPreferences.Level.TEXT.set(ctx,8);
+        DisplayPreferences.Level.ICONS.set(ctx,6);
         DisplayPreferences.setFrequency(ctx,true);
         call("switchPanel");
         waitFrame(420);

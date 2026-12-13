@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Warna penegasan tetapan</string>
     <string name="color_default">Lalai</string>
     <string name="settings_arrows">Gaya anak panah</string>
+    <string name="settings_arrow_size">Saiz anak panah</string>
+    <string name="settings_glow">Cahaya di tengah</string>
     <string name="settings_frequency">Tunjukkan frekuensi</string>
     <string name="settings_playing_frame">Bingkai stesen aktif</string>
     <string name="settings_metadata_color">Frekuensi dan RDS</string>

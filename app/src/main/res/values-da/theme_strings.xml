@@ -8,6 +8,8 @@
     <string name="settings_menu_accent">Fremhævningsfarve i indstillinger</string>
     <string name="color_default">Standard</string>
     <string name="settings_arrows">Pilestil</string>
+    <string name="settings_arrow_size">Pilestørrelse</string>
+    <string name="settings_glow">Glød i midten</string>
     <string name="settings_frequency">Vis frekvens</string>
     <string name="settings_playing_frame">Ramme om aktiv station</string>
     <string name="settings_metadata_color">Frekvens og RDS</string>

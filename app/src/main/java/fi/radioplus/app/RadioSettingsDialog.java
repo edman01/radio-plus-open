@@ -2,7 +2,6 @@ package fi.radioplus.app;
 
 import android.app.Activity;
 import android.app.Dialog;
-import fi.radioplus.app.DisplayPreferences.Tone;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Rect;
@@ -27,6 +26,9 @@ import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 
+import fi.radioplus.app.DisplayPreferences.Level;
+import fi.radioplus.app.DisplayPreferences.Tone;
+
 /** Landscape settings with a stable category rail and large, descriptive controls. */
 final class RadioSettingsDialog extends Dialog {
     interface Listener {
@@ -34,8 +36,7 @@ final class RadioSettingsDialog extends Dialog {
         default void onTheme(boolean simple) { }
         default void onAppearanceChanged() { }
         default void onResetAppearance() { }
-        default void onTextSize() { }
-        default void onIconSize() { }
+        default void onLevel(Level level) { }
         default void onColor(Tone tone) { }
         default void onFullScreenChanged(boolean enabled) { }
         void onSensitivity();
@@ -96,7 +97,7 @@ final class RadioSettingsDialog extends Dialog {
         int inset = dp(compact ? 12 : 20);
         int pageWidth = width - railWidth - gutter - 2 * inset;
         paired = pageWidth >= dp(546);
-        rowHeight = Math.max(dp(48), Math.min(dp(76), (height - dp(compact ? 152 : 203)) / 6));
+        rowHeight = Math.max(dp(48), Math.min(dp(76), (height - dp(compact ? 152 : 203)) / 7));
         LinearLayout root = column();
         root.setPadding(inset, dp(compact ? 8 : 16), inset, dp(compact ? 8 : 16));
         root.setBackground(shape(0xff0c141e, 0xff334252, 12));
@@ -302,18 +303,15 @@ final class RadioSettingsDialog extends Dialog {
         bar.bottomMargin = dp(compact ? 8 : 12);
         content.addView(theme,bar);
 
-        String text = DisplayPreferences.sizeLabels(activity)[DisplayPreferences.selectedSize(activity)];
-        String icons = DisplayPreferences.iconLabels(activity)[DisplayPreferences.selectedIconSize(activity)];
-        group(action(R.id.settings_text_size, R.string.settings_text_size, text, null, listener::onTextSize),
-                action(R.id.settings_icon_size, R.string.settings_icon_size, icons, null, listener::onIconSize));
-        group(colorRow(palette, Tone.BACKGROUND), colorRow(palette, Tone.ACCENT));
-        group(colorRow(palette, Tone.FRAME), colorRow(palette, Tone.METADATA));
-
+        group(levelRow(Level.TEXT), levelRow(Level.ICONS));
         int arrows = DisplayPreferences.arrows(activity);
         View arrow = action(R.id.settings_arrows, R.string.settings_arrows, "",
                 StationArrows.pair(activity, arrows, WHITE, compact ? 31 : 36), this::showArrows);
         arrow.setContentDescription(arrowDescription(arrows));
-        group(arrow, switchRow(R.id.settings_frequency, R.string.settings_frequency,
+        group(arrow, levelRow(Level.ARROWS));
+        group(colorRow(palette, Tone.BACKGROUND), levelRow(Level.GLOW));
+        group(colorRow(palette, Tone.ACCENT), colorRow(palette, Tone.FRAME));
+        group(colorRow(palette, Tone.METADATA), switchRow(R.id.settings_frequency, R.string.settings_frequency,
                 DisplayPreferences.showFrequency(activity), show -> {
                     DisplayPreferences.setFrequency(activity, show);
                     listener.onAppearanceChanged();
@@ -343,6 +341,14 @@ final class RadioSettingsDialog extends Dialog {
         bindToggle(row, id, label, 0, checked, listener);
         styleRow(row);
         return row;
+    }
+
+    private View levelRow(Level level) {
+        String value = level.labels(activity)[level.selected(activity)];
+        return action(level.id, level.title, value, null, () -> {
+            if (level == Level.ARROWS || level == Level.GLOW) showVisualLevels(level);
+            else listener.onLevel(level);
+        });
     }
 
     private View colorRow(RadioPalette palette, Tone tone) {
@@ -413,46 +419,87 @@ final class RadioSettingsDialog extends Dialog {
         return activity.getString(R.string.settings_arrows) + ", " + StationArrows.label(activity,i);
     }
 
-    private void showArrows() {
+    private void showVisualLevels(Level level) {
         if (choiceDialog != null && choiceDialog.isShowing()) return;
-        Dialog dialog = new Dialog(activity,R.style.RadioDialogTheme);
+        Dialog dialog = new Dialog(activity, R.style.RadioDialogTheme);
         GridLayout options = new GridLayout(activity);
-        int columns = activity.findViewById(android.R.id.content).getWidth() >= dp(700) ? 2 : 1;
+        boolean arrows = level == Level.ARROWS;
+        int available = activity.findViewById(android.R.id.content).getWidth();
+        int columns = arrows && available >= dp(620) ? 2 : 1;
         options.setColumnCount(columns);
-        options.setId(R.id.arrow_options);
-        int current = DisplayPreferences.arrows(activity);
-        for (int i=0; i<StationArrows.COUNT; i++) {
-            int index = StationArrows.styleAt(i);
-            LinearLayout option = row();
-            option.setFocusable(true);
-            option.setMinimumHeight(dp(compact ? 56 : 68));
-            option.setPaddingRelative(dp(12),dp(4),dp(8),dp(4));
-            option.setSelected(current == index);
-            option.setContentDescription(arrowDescription(index));
-            option.setBackground(categoryBackground());
-            TextView label = text(0,compact ? 17 : 18,current == index ? accent : WHITE);
-            label.setText(StationArrows.label(activity,index));
-            label.setPaddingRelative(0,0,dp(6),0);
-            option.addView(label,new LinearLayout.LayoutParams(0,-2,1));
-            option.addView(StationArrows.pair(activity,index,WHITE,compact ? 42 : 50));
-            TextView check = text(0,23,accent);
-            check.setGravity(Gravity.END|Gravity.CENTER_VERTICAL);
-            if (current == index) check.setText("✓");
-            option.addView(check,new LinearLayout.LayoutParams(dp(32),-2));
-            option.setOnClickListener(v -> {
+        int current = level.selected(activity);
+        String[] labels = level.labels(activity);
+        RadioPalette palette = new RadioPalette(activity);
+        for (int i = 0; i < labels.length; i++) {
+            int index = i;
+            View sample;
+            if (arrows) {
+                sample = StationArrows.pair(activity, DisplayPreferences.arrows(activity),
+                        WHITE, compact ? 44 : 54, level.scaleAt(i));
+            } else {
+                sample = new View(activity);
+                sample.setBackground(new RadioBackdrop(activity, palette, level.scaleAt(i)));
+                sample.setLayoutParams(new LinearLayout.LayoutParams(
+                        Math.min(dp(220), available / 3), dp(compact ? 40 : 50)));
+            }
+            addOption(options, labels[i], sample, current == index, () -> {
                 dialog.dismiss();
                 if (current == index) return;
-                DisplayPreferences.setArrows(activity,index);
+                level.set(activity, index);
                 listener.onAppearanceChanged();
             });
-            GridLayout.LayoutParams slot = new GridLayout.LayoutParams(
-                    GridLayout.spec(i / columns, GridLayout.FILL),
-                    GridLayout.spec(i % columns, GridLayout.FILL, 1f));
-            slot.width = 0;
-            slot.setMargins(dp(2),dp(1),dp(2),dp(1));
-            options.addView(option,slot);
+        }
+        int rows = (labels.length + columns - 1) / columns;
+        showPicker(dialog, level.title, options, 138 + rows * (compact ? 58 : 70));
+    }
+
+    private void showArrows() {
+        if (choiceDialog != null && choiceDialog.isShowing()) return;
+        Dialog dialog = new Dialog(activity, R.style.RadioDialogTheme);
+        GridLayout options = new GridLayout(activity);
+        options.setColumnCount(activity.findViewById(android.R.id.content).getWidth() >= dp(700) ? 2 : 1);
+        options.setId(R.id.arrow_options);
+        int current = DisplayPreferences.arrows(activity);
+        for (int i = 0; i < StationArrows.COUNT; i++) {
+            int index = StationArrows.styleAt(i);
+            View sample = StationArrows.pair(activity, index, WHITE, compact ? 42 : 50);
+            View option = addOption(options, StationArrows.label(activity, index), sample,
+                    current == index, () -> {
+                        dialog.dismiss();
+                        if (current == index) return;
+                        DisplayPreferences.setArrows(activity, index);
+                        listener.onAppearanceChanged();
+                    });
+            option.setContentDescription(arrowDescription(index));
         }
         showPicker(dialog, R.string.settings_arrows, options, compact ? 424 : 486);
+    }
+
+    private View addOption(GridLayout options, String name, View sample, boolean selected, Runnable choose) {
+        LinearLayout option = row();
+        option.setFocusable(true);
+        option.setMinimumHeight(dp(compact ? 56 : 68));
+        option.setPaddingRelative(dp(12), dp(4), dp(8), dp(4));
+        option.setSelected(selected);
+        option.setBackground(categoryBackground());
+        TextView label = text(0, compact ? 17 : 18, selected ? accent : WHITE);
+        label.setText(name);
+        label.setPaddingRelative(0, 0, dp(6), 0);
+        option.addView(label, new LinearLayout.LayoutParams(0, -2, 1));
+        option.addView(sample);
+        TextView check = text(0, 23, accent);
+        check.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        if (selected) check.setText("✓");
+        option.addView(check, new LinearLayout.LayoutParams(dp(32), -2));
+        option.setOnClickListener(v -> choose.run());
+        int i = options.getChildCount(), columns = options.getColumnCount();
+        GridLayout.LayoutParams slot = new GridLayout.LayoutParams(
+                GridLayout.spec(i / columns, GridLayout.FILL),
+                GridLayout.spec(i % columns, GridLayout.FILL, 1f));
+        slot.width = 0;
+        slot.setMargins(dp(2), dp(1), dp(2), dp(1));
+        options.addView(option, slot);
+        return option;
     }
 
     private void showPicker(Dialog dialog, int title, View options, int height) {
@@ -483,7 +530,9 @@ final class RadioSettingsDialog extends Dialog {
         if (window != null) {
             View view = activity.findViewById(android.R.id.content);
             window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            window.setLayout(Math.min(dp(title == R.string.settings_theme ? 420 : 840),view.getWidth()-dp(28)),
+            int width = title == R.string.settings_theme ? 420 : title == R.string.settings_glow ? 460
+                    : title == R.string.settings_arrow_size ? 680 : 840;
+            window.setLayout(Math.min(dp(width),view.getWidth()-dp(28)),
                     Math.min(dp(height),view.getHeight()-dp(28)));
         }
         dialog.show();

@@ -56,7 +56,7 @@ final class RadioPalette {
         return String.format(Locale.ROOT, "#%06X", color & 0x00ffffff);
     }
 
-    private static int mix(int from, int to, float weight) {
+    static int mix(int from, int to, float weight) {
         return Color.rgb(Math.round(Color.red(from) * (1f - weight) + Color.red(to) * weight),
                 Math.round(Color.green(from) * (1f - weight) + Color.green(to) * weight),
                 Math.round(Color.blue(from) * (1f - weight) + Color.blue(to) * weight));
