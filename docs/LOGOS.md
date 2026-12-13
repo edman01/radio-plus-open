@@ -35,9 +35,10 @@ provider are fetched by that provider under its own account and privacy rules.
 | Long side above 512 pixels | Reduced to a maximum long side of 512, keeping aspect ratio |
 
 Prefer a clean PNG with a transparent background when available. JPEG also works.
-The UI centers imported logos without stretching their aspect ratio or enlarging
-small images. A small source may occupy less of a large card; the importer cannot
-reconstruct detail that is not in the original. SVG, PDF and ZIP/RAR are not logo
+Radio+ fits the visible artwork to the card without stretching the logo. It ignores
+transparent margins and fills spare space with the image's background when it
+detects a solid colour or smooth gradient. Small images may look soft on large
+cards. The original file stays unchanged. SVG, PDF and ZIP/RAR are not logo
 formats for this workflow. Use PNG or JPEG for reliable importing.
 
 ## Change or remove

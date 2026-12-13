@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="@dimen/station_tile_height"
     android:background="@drawable/bg_favorite_row"
-    android:duplicateParentState="true">
+    android:foreground="@drawable/bg_favorite_outline">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -21,10 +21,8 @@
                 android:id="@+id/favorite_logo"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:adjustViewBounds="true"
                 android:contentDescription="@null"
-                android:padding="8dp"
-                android:scaleType="fitCenter"
+                android:scaleType="fitXY"
                 android:visibility="gone" />
 
             <TextView
@@ -90,15 +88,5 @@
             android:contentDescription="@string/content_delete"
             android:src="@drawable/ic_delete" />
     </LinearLayout>
-
-    <View
-        android:id="@+id/favorite_selected_outline"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/bg_favorite_selected_outline"
-        android:clickable="false"
-        android:focusable="false"
-        android:importantForAccessibility="no"
-        android:visibility="gone" />
 
 </FrameLayout>

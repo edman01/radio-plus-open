@@ -5,6 +5,8 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.util.LruCache;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
@@ -167,32 +169,18 @@ final class FavoriteAdapter extends BaseAdapter {
                 unnamed,
                 displayName
         );
-        boolean hasLogo = hasCustomLogo || logoResource != 0;
-        holder.logo.setImageDrawable(null);
-        holder.logo.setBackgroundColor(Color.TRANSPARENT);
-        // User imports may be small (for example 160x120 station logos).
-        // Fit them without cropping or enlarging beyond their source pixels.
-        // Reset on every bind because grid views are recycled.
-        holder.logo.setScaleType(hasCustomLogo
-                ? ImageView.ScaleType.CENTER_INSIDE : ImageView.ScaleType.FIT_CENTER);
         // A discovered RDS name remains visible even when no matching artwork
         // exists. The empty artwork tile follows the OEM "Tyhjä" treatment.
         holder.name.setVisibility(View.VISIBLE);
         // Favorite edits have one entry point: the station's long-press menu.
         holder.favoriteToggle.setVisibility(View.GONE);
         holder.art.setBackgroundResource(R.drawable.bg_station_art);
-        if (hasCustomLogo) {
+        if (hasCustomLogo || logoResource != 0) {
             holder.monogram.setVisibility(View.GONE);
             holder.logo.setVisibility(View.VISIBLE);
-            holder.logo.setImageBitmap(customBitmap);
-        } else if (logoResource != 0) {
-            holder.monogram.setVisibility(View.GONE);
-            holder.logo.setVisibility(View.VISIBLE);
-            if (StationLogoResolver.needsWhiteBackground(logoResource)) {
-                holder.logo.setBackgroundColor(Color.WHITE);
-            }
-            holder.logo.setImageResource(logoResource);
+            bindLogo(holder.logo, customBitmap, logoResource);
         } else {
+            holder.logo.setImageDrawable(null);
             holder.logo.setVisibility(View.GONE);
             holder.monogram.setVisibility(View.VISIBLE);
             holder.monogram.setText(AppLanguage.text(context, "Tyhjä", "Empty"));
@@ -211,7 +199,8 @@ final class FavoriteAdapter extends BaseAdapter {
                 station.frequencyLabel()
         ));
         holder.itemView.setSelected(selected);
-        holder.selectedOutline.setVisibility(selected ? View.VISIBLE : View.GONE);
+        // GridView controls selection for keyboard focus, independently of the tuned station.
+        holder.itemView.setActivated(selected);
         holder.itemView.setContentDescription(
                 (unnamed ? displayName : displayName + ", " + station.frequencyLabel())
                         + (favorite
@@ -238,6 +227,27 @@ final class FavoriteAdapter extends BaseAdapter {
         holder.edit.setOnClickListener(view -> listener.onRename(station));
         holder.delete.setOnClickListener(view -> listener.onDelete(station));
         return convertView;
+    }
+
+    private void bindLogo(ImageView view, Bitmap bitmap, int resource) {
+        view.setBackgroundColor(bitmap == null && StationLogoResolver.needsWhiteBackground(resource)
+                ? Color.WHITE : Color.TRANSPARENT);
+        if (bitmap == null) {
+            Drawable drawable = context.getDrawable(resource);
+            if (!(drawable instanceof BitmapDrawable)) {
+                view.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                view.setImageDrawable(drawable);
+                return;
+            }
+            bitmap = ((BitmapDrawable) drawable).getBitmap();
+        }
+        Drawable current = view.getDrawable();
+        if (current instanceof StationLogoDrawable && ((StationLogoDrawable) current).displays(bitmap)) {
+            return;
+        }
+        // Give the drawable the entire tile. It preserves the mark's aspect ratio.
+        view.setScaleType(ImageView.ScaleType.FIT_XY);
+        view.setImageDrawable(new StationLogoDrawable(bitmap, context.getResources().getDisplayMetrics().density));
     }
 
     void invalidateCustomLogo(String token) {
@@ -288,7 +298,6 @@ final class FavoriteAdapter extends BaseAdapter {
         final ImageButton edit;
         final ImageButton delete;
         final ImageButton favoriteToggle;
-        final View selectedOutline;
 
         ViewHolder(View itemView) {
             this.itemView = itemView;
@@ -300,7 +309,6 @@ final class FavoriteAdapter extends BaseAdapter {
             edit = itemView.findViewById(R.id.favorite_edit);
             delete = itemView.findViewById(R.id.favorite_delete);
             favoriteToggle = itemView.findViewById(R.id.favorite_toggle);
-            selectedOutline = itemView.findViewById(R.id.favorite_selected_outline);
         }
     }
 }
