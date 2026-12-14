@@ -2,7 +2,7 @@
 
 ## Choosing a language
 
-**Community Beta 10** includes **40 offline languages**.
+**Community Beta 11** includes **40 offline languages**.
 
 **Automatic** follows the first supported language in
 Android’s preferred language list. If none are available, Radio+ uses English.

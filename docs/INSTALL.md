@@ -11,14 +11,15 @@ Install and configure only while parked.
 
 ## Install
 
-1. Download `RadioPlus-0.16.1-community-beta10.apk` from [Community Beta 10](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta10).
+1. Download `RadioPlus-0.16.1-community-beta11.apk` from [Community Beta 11](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta11).
    Its SHA-256 checksum is in `SHA256SUMS.txt` in the same release.
 2. Copy the APK to the head unit, for example using a USB drive. Open it in
    Android's file manager and allow installation from that source.
 3. Open **Radio+ → Tuning** to scan for stations, where supported, or enter a frequency manually.
    **Stations** shows the station list; **Favorites** shows your saved favorites.
 4. Hold a station card to manage favorites, rename it, reorder it or
-   [change its logo](LOGOS.md).
+   [change its logo](LOGOS.md). The Community APK includes no station logos.
+   You can import your own PNG or JPEG files from the head unit or a USB drive.
 
 In **Settings → General → Language**, choose **Automatic** to follow Android
 or select one of [40 offline languages](LOCALIZATION.md).
@@ -48,13 +49,13 @@ Updates must use the same package and signing key.
 The community package is `fi.radioplus.app.play`. It is separate from the stock
 radio app; the `play` suffix is an existing package identifier.
 
-Community Beta 10 includes the [experimental profiles](EXPERIMENTAL.md) for
+Community Beta 11 includes the [experimental profiles](EXPERIMENTAL.md) for
 additional radio implementations; a separate experimental APK is not needed.
 Hardware results and feature limits vary by profile.
 Check the exact supported service/firmware before installing.
 
-Beta 10 is version `0.16.1-community-beta10` (version code `132`). You can install
-it directly over Community Betas 2–9. There is no need to install intermediate versions.
+Beta 11 is version `0.16.1-community-beta11` (version code `133`). You can install
+it directly over Community Betas 2–10. There is no need to install intermediate versions.
 
 ## Problems?
 

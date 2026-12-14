@@ -26,7 +26,7 @@ For tuner problems distinguish UI changes/RDS updates from actual speaker audio.
 
 Two optional logs can help diagnose a problem.
 
-- **Radio+ support log** — Radio+ records its own diagnostic events. In Community Beta 10, open **Settings → General → Troubleshooting → Export support log**. If the app closes on startup, open **Radio+ report** from the app list to export the same log.
+- **Radio+ support log** — Radio+ records its own diagnostic events. In Community Beta 10 or later, open **Settings → General → Troubleshooting → Export support log**. If the app closes on startup, open **Radio+ report** from the app list to export the same log.
 - **Android system log (`adb logcat`)** — If Radio+ crashes and you use ADB, include only the lines around the crash that relate to Radio+. Remove personal information and device identifiers before sharing an excerpt.
 
 Do not post serial numbers, VINs, device/account identifiers, email addresses,

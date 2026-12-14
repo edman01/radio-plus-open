@@ -153,7 +153,10 @@ and [RadioMetadataReader](../app/src/main/java/fi/radioplus/app/RadioMetadataRea
 Open **Settings → Appearance → Theme** to switch between **Classic** and
 **Simple**. Classic is the default. In Simple, swipe across the cards or the
 station name to browse without changing stations. Tap a card to tune in.
-The border marks the station playing as you browse.
+The border marks the station playing as you browse. In **Stations** and
+**Favorites**, the name appears above the centered logo. It starts to fade
+1.5 seconds after the carousel stops. Cards without a logo already show the
+station name or frequency.
 
 Hold a card in **Stations** or **Favorites** and choose the reorder option.
 Drag as many cards as you like, then tap **Done** to save or **Cancel** to
@@ -164,10 +167,11 @@ Each theme remembers its text size (80% to 120%), station logo size (80% to
 the Android text size. Pick a preset or use **Custom color** to preview a shade
 and adjust its brightness.
 
-Open **Station arrows → Arrow style** to choose a shape, a light or dark
-finish and the strength of the edge highlight. On framed arrows, the finish
-sets the button color and the symbol contrasts with it. **Default** keeps
-the original colors. Tap **Save** to apply your choices to the current theme.
+Open **Station arrows → Arrow style** to choose a shape and a light or dark
+finish. **Default** keeps the original colors. Adjust **Edge highlight** from
+0% to 100% with the slider. Tap **−** or **+** for one percentage point at a
+time. The preview updates as you adjust it. Tap **Save** to apply your choices
+to the current theme or **Cancel** to keep your previous settings.
 **Arrow size** scales the artwork from 70% to 130% without changing the touch area.
 
 Under **Shared by both themes**, choose the **Settings accent color** or turn

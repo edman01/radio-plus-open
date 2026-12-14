@@ -104,7 +104,7 @@ body:
     id: radio-support-log
     attributes:
       label: Radio+ support log (optional)
-      description: Attach the app’s own diagnostic log. In Community Beta 10, use Settings → General → Troubleshooting → Export support log. If Radio+ closes on startup, open Radio+ report from the app list to export the same log.
+      description: Attach the app’s own diagnostic log. In Community Beta 10 or later, use Settings → General → Troubleshooting → Export support log. If Radio+ closes on startup, open Radio+ report from the app list to export the same log.
   - type: textarea
     id: android-logcat
     attributes:

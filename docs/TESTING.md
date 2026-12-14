@@ -8,7 +8,7 @@ For results on real head units, see [tested firmware and owner reports](COMPATIB
 
 Park before testing. Keep the app installed and leave its data intact until
 you have saved the log. Open **Settings → General → Troubleshooting →
-Export support log**. Community Beta 10 also lets you recover the log if the
+Export support log**. Community Beta 10 and later let you recover the log if the
 main app closes before you can open Settings.
 
 1. If Radio+ closes too quickly, open **Radio+ report** in the app list.
@@ -46,7 +46,7 @@ no other warning. It does not apply to a harmful app warning.
 
 ### Experimental FM alternative frequencies (AF)
 
-AF lets the factory tuner follow the same FM programme to another frequency; it does not select the next favorite. Beta 10 offers direct AF control only on matching V7 HCN, TS, NWD MCU or SPD profiles when the required factory state is available. On older recognized HCN and stock-assisted Reglink profiles, Radio+ can instead offer a shortcut to the factory app. A shortcut is not an AF switch, and a switch changing state is not proof of an on-air handover. See the [firmware-specific limits](COMPATIBILITY.md#experimental-support).
+AF lets the factory tuner follow the same FM programme to another frequency; it does not select the next favorite. Beta 11 offers direct AF control only on matching V7 HCN, TS, NWD MCU or SPD profiles when the required factory state is available. On older recognized HCN and stock-assisted Reglink profiles, Radio+ can instead offer a shortcut to the factory app. A shortcut is not an AF switch, and a switch changing state is not proof of an on-air handover. See the [firmware-specific limits](COMPATIBILITY.md#experimental-support).
 
 ### Junsun V7: steering-wheel Next skips stations
 
@@ -64,6 +64,21 @@ Next/Previous worked on the [originally tested V7](COMPATIBILITY.md#tested-and-w
 While parked, check that the factory radio plays first. In Radio+, tune to a known FM station and listen. Try a favorite, pause/resume, then leave and reopen the app. Note separately if the frequency or highlight changed but the speakers stayed silent. Test AM, scanning, physical controls and sleep/wake separately, only where supported.
 
 [Report compatibility](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with the model, firmware, stock radio version, Radio+ version, and what you actually tried. If the same unit and firmware already have an issue, reply there.
+
+## Community Beta 11 checks
+
+On an Android 13 emulator (1280 × 720, 160 dpi), the signed Beta 11 APK
+installed over Community Beta 10 and opened successfully. Android kept the
+original installation time and app user ID.
+
+The Community debug build passed the carousel and arrow checks at 1280 × 720
+and 800 × 480. They covered imported logos, swiping without tuning, the fade
+after the last swipe, large logos and text up to 120%. The arrow tests checked
+single percentage point adjustments, preview rendering, Save, Cancel and
+separate settings for Classic and Simple.
+
+These checks cover the interface and update path. They do not verify tuner
+audio or hardware controls on a head unit.
 
 ## Community Beta 10 checks
 

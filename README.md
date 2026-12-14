@@ -4,7 +4,7 @@ I wasn’t quite happy with the stock radio app on my Junsun V7, so I built my o
 
 ![Choose between two Radio+ themes. The Classic theme shows favorites in a row. The Simple theme shows them in a carousel.](docs/images/radio-plus-theme-options-en.png)
 
-[Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 10](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta10)
+[Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 11](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta11)
 
 ## Features
 
@@ -26,7 +26,7 @@ I wasn’t quite happy with the stock radio app on my Junsun V7, so I built my o
 ### Appearance and language
 
 - Switch between the [Classic theme](docs/images/radio-plus-classic-en.png) (default) and the [Simple theme](docs/images/radio-plus-simple-en.png) in **Settings → Appearance → Theme**.
-- In Simple, swipe across the carousel or station name to browse without changing stations. Tap a card to listen.
+- In Simple, swipe to browse while listening. The station name appears above the centered logo. Tap a card to tune in.
 - [Customize each theme](docs/HOW_IT_WORKS.md#display-settings) with its own colors, text and logo sizes, station arrows and center glow. Choose whether to show the frequency.
 - Use custom station logos from your head unit or a USB drive.<br>
   *For copyright reasons, the APK doesn’t include station logos, but you can [import your own](docs/LOGOS.md).*
@@ -68,9 +68,9 @@ Set up Radio+ while parked.
 - **First install** — Open the APK in the head unit’s file manager. In Radio+, open **Tuning** to find stations. Press and hold a station to add it to **Favorites**.
 - **Update** — Install over your existing Community version to keep your stations, favorites, logos and settings.
 
-[![Download Community Beta 10 APK](docs/images/download-apk-beta10.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta10/RadioPlus-0.16.1-community-beta10.apk)
+[![Download Community Beta 11 APK](docs/images/download-apk-beta11.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta11/RadioPlus-0.16.1-community-beta11.apk)
 
-[Installation guide](docs/INSTALL.md) · [SHA-256 checksums](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta10/SHA256SUMS.txt) · [Known issues](docs/TESTING.md#known-issues)
+[Installation guide](docs/INSTALL.md) · [SHA-256 checksums](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta11/SHA256SUMS.txt) · [Known issues](docs/TESTING.md#known-issues)
 
 If Android shows **“App not installed”**, check for a separate Google Play Protect message. [Troubleshoot installation and verify the APK](docs/TESTING.md#google-play-protect-blocks-the-apk-during-installation).
 
