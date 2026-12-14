@@ -1,5 +1,7 @@
 package fi.radioplus.app;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
@@ -26,6 +28,8 @@ import java.util.List;
 @android.annotation.SuppressLint("ViewConstructor")
 final class StationRibbon extends FrameLayout {
     private static final int CAPACITY = 7;
+    private static final long NAME_HOLD_MS = 1500;
+    private static final long NAME_FADE_MS = 220;
     private final FavoriteAdapter artwork;
     interface PositionListener { void moved(FavoriteStation station, int index, int count); }
     private final MainActivity listener;
@@ -38,12 +42,19 @@ final class StationRibbon extends FrameLayout {
     private final int frameColor;
     private final int separatorColor, handleColor;
     private final float iconScale, enlargement;
+    private final TextView browseName;
     private int baseSize;
     private final RectF playingBounds = new RectF();
     private final RectF strokeBounds = new RectF();
     private final Paint frame = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint halo = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final ValueAnimator motion = ValueAnimator.ofFloat(0f, 1f);
+    private final ValueAnimator nameFade = ValueAnimator.ofFloat(1f, 0f);
+    private float nameAlpha;
+    private final Runnable dismissName = () -> {
+        if (ValueAnimator.areAnimatorsEnabled()) nameFade.start();
+        else clearBrowseName();
+    };
     private final int slop;
     private final float minFling;
     private int size;
@@ -70,13 +81,15 @@ final class StationRibbon extends FrameLayout {
         }
     };
 
-    StationRibbon(MainActivity context, FavoriteAdapter artwork, PositionListener positionListener) {
+    StationRibbon(MainActivity context, FavoriteAdapter artwork, TextView browseName,
+                  PositionListener positionListener) {
         super(context);
         RadioPalette palette = new RadioPalette(context);
         frameColor = palette.marker;
         separatorColor = palette.outline;
         handleColor = RadioPalette.readable(palette.accent, palette.paper);
         iconScale = DisplayPreferences.iconScale(context);
+        this.browseName = browseName;
         enlargement = Math.max(0, iconScale - 1f);
         this.artwork = artwork;
         listener = context;
@@ -93,6 +106,50 @@ final class StationRibbon extends FrameLayout {
             centre = (float) a.getAnimatedValue();
             place();
         });
+        motion.addListener(new AnimatorListenerAdapter() {
+            @Override public void onAnimationEnd(Animator animation) {
+                holdBrowseName();
+            }
+        });
+        nameFade.setDuration(NAME_FADE_MS);
+        nameFade.addUpdateListener(a -> {
+            nameAlpha = (float) a.getAnimatedValue();
+            updateBrowseName();
+        });
+    }
+
+    private void beginBrowsing() {
+        removeCallbacks(dismissName);
+        nameFade.cancel();
+        nameAlpha = 1f;
+    }
+
+    private void holdBrowseName() {
+        removeCallbacks(dismissName);
+        if (nameAlpha > 0) postDelayed(dismissName, NAME_HOLD_MS);
+    }
+
+    private void clearBrowseName() {
+        removeCallbacks(dismissName);
+        nameFade.cancel();
+        nameAlpha = 0f;
+        updateBrowseName();
+    }
+
+    // The centred cover can differ from the station that is actually playing.
+    private void updateBrowseName() {
+        if (nameAlpha > 0 && source < 0 && !stations.isEmpty()) {
+            FavoriteStation focused = atSlot(Math.round(centre));
+            for (Cover c : covers) {
+                if (!c.needed || c.station != focused || c.logo.getVisibility() != VISIBLE) continue;
+                CharSequence name = c.label.getText();
+                if (!TextUtils.equals(browseName.getText(), name)) browseName.setText(name);
+                browseName.setAlpha(nameAlpha);
+                browseName.setVisibility(VISIBLE);
+                return;
+            }
+        }
+        browseName.setVisibility(INVISIBLE);
     }
 
     private int index(int i) {
@@ -118,6 +175,7 @@ final class StationRibbon extends FrameLayout {
         int n = stations.size();
         if (follow || !sameOrder || n == 0) {
             motion.cancel();
+            clearBrowseName();
             if (tracking) rejected = true;
             dragging = false;
         }
@@ -173,14 +231,16 @@ final class StationRibbon extends FrameLayout {
     private void moveTo(float target, long ms) {
         motion.cancel();
         destination = target;
-        if (ms > 0 && Math.abs(centre - target) > .001f && isShown()
-                && size > 0 && ValueAnimator.areAnimatorsEnabled()) {
+        boolean moving = ms > 0 && Math.abs(centre - target) > .001f && isShown() && size > 0;
+        if (moving && source < 0 && !rejected) beginBrowsing();
+        if (moving && ValueAnimator.areAnimatorsEnabled()) {
             motion.setFloatValues(centre, target);
             motion.setDuration(ms);
             motion.start();
         } else {
             centre = target;
             place();
+            holdBrowseName();
         }
     }
 
@@ -287,6 +347,7 @@ final class StationRibbon extends FrameLayout {
                 glowOpacity = opacity * (1f - near);
             }
         }
+        updateBrowseName();
         invalidate();
     }
 
@@ -302,8 +363,12 @@ final class StationRibbon extends FrameLayout {
         }
     }
 
+    int coverTopInset() {
+        return (getMeasuredHeight() - size) / 2;
+    }
+
     @Override protected void onLayout(boolean changed, int l, int t, int r, int b) {
-        int x = (r - l - size) / 2, y = (b - t - size) / 2;
+        int x = (r - l - size) / 2, y = coverTopInset();
         for (Cover c : covers) c.layout(x, y, x + size, y + size);
         place();
     }
@@ -461,6 +526,7 @@ final class StationRibbon extends FrameLayout {
                 } else {
                     origin = centre;
                     motion.cancel();
+                    beginBrowsing();
                     dragging = true;
                 }
             }
@@ -490,6 +556,7 @@ final class StationRibbon extends FrameLayout {
                     float minimum = Math.round(origin) - Math.signum(dx);
                     target = dx < 0 ? Math.max(target, minimum) : Math.min(target, minimum);
                 }
+                if (rejected) clearBrowseName();
                 moveTo(constrain(target), 210);
             }
             tracking = dragging = rejected = false;
@@ -518,6 +585,7 @@ final class StationRibbon extends FrameLayout {
 
     @Override protected void onDetachedFromWindow() {
         motion.cancel();
+        clearBrowseName();
         stopEditorTouch();
         recycleTracker();
         tracking = dragging = rejected = false;
@@ -580,7 +648,7 @@ final class StationRibbon extends FrameLayout {
             station = item;
             if (item.equals(old) && item.name.equals(old.name) && item.logo.equals(old.logo)
                     && !item.logo.startsWith(StationLogoResolver.FILE_PREFIX)) return;
-            String name = item.name.isEmpty() ? CarouselPanel.dial(item,
+            String name = item.name.isEmpty() || item.hasGeneratedFrequencyName() ? CarouselPanel.dial(item,
                     java.text.DecimalFormatSymbols.getInstance(getResources().getConfiguration()
                             .getLocales().get(0)).getDecimalSeparator())
                     : AppLanguage.stationName(getContext(), item.name);

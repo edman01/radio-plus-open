@@ -35,7 +35,7 @@ final class CarouselPanel extends ViewGroup {
     private final Button[] tabs = new Button[5];
     private final ImageButton back, next;
     private final boolean framedArrows;
-    private final TextView title, text, frequency, empty;
+    private final TextView title, text, frequency, empty, browseName;
     private final View progress;
     private final TextView moveName, moveHint, position;
     private final Button cancelMove, done;
@@ -128,7 +128,14 @@ final class CarouselPanel extends ViewGroup {
         cancelMove.setOnClickListener(v -> activity.cancelRibbonMove());
         done = editorButton(R.id.save_ribbon_order, R.string.ribbon_done, RadioPalette.readable(0xff04172a, palette.accent));
         done.setOnClickListener(v -> activity.saveRibbonOrder());
-        ribbon = new StationRibbon(activity, adapter, (station, index, count) -> {
+        browseName = editLabel(palette.ink);
+        browseName.setId(R.id.ribbon_browse_name);
+        browseName.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        browseName.setTypeface(MEDIUM);
+        browseName.setIncludeFontPadding(false);
+        browseName.setHorizontallyScrolling(false);
+        browseName.setVisibility(INVISIBLE);
+        ribbon = new StationRibbon(activity, adapter, browseName, (station, index, count) -> {
             moveName.setText(station.name.isEmpty() || station.hasGeneratedFrequencyName()
                     ? dial(station, decimal) : AppLanguage.stationName(getContext(), station.name));
             position.setText(getResources().getString(R.string.ribbon_slot, index + 1, count));
@@ -274,6 +281,7 @@ final class CarouselPanel extends ViewGroup {
         for (Button b : tabs) fit(b, 15.5f * unit, .65f);
         fit(tabs[0], 17 * unit, .75f);
         fit(title, 31.7f * unit, .61f);
+        fit(browseName, 17.5f * unit, .62f);
         fit(frequency, 14f * unit, .78f);
         fit(text, 17.6f * unit, .75f);
         fit(empty, 21 * unit, .67f);
@@ -344,6 +352,11 @@ final class CarouselPanel extends ViewGroup {
         slot(m, progress, .854f - hit / (2 * width), .07f - hit / (2 * height),
                 hit / width, hit / height);
         slot(m, ribbon, 0, .17f, 1, .478f);
+        // Use the existing gap above the largest cover, including when icons are enlarged.
+        // The text stays centred and never changes the size or position of the artwork.
+        float nameBottom = .17f + ribbon.coverTopInset() / (float) height - .012f;
+        float nameTop = Math.max(.129f, nameBottom - .064f);
+        slot(m, browseName, .18f, nameTop, .64f, nameBottom - nameTop);
         slot(m, empty, .085f, .16f, .83f, .42f);
         slot(m, cancelMove, .026f, .73f, .175f, .128f);
         slot(m, position, .33f, .674f, .34f, .062f);

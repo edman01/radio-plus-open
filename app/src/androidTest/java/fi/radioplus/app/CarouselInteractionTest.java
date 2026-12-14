@@ -315,12 +315,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
         assertEquals(stations,new StationStore(ctx).load());
     }
 
-    @Test public void changeNameAndLogoAtSameFrequency() throws Exception {
-        launch(4, "fi");
-        ViewGroup strip = activity.findViewById(R.id.station_ribbon);
-        ViewGroup tile = (ViewGroup) cover(strip, names[2]);
-        assertEquals(View.GONE, tile.getChildAt(0).getVisibility());
-        String token = StationLogoResolver.FILE_PREFIX + "carousel-test.png";
+    private void writeTestLogo(String token) throws Exception {
         java.io.File image = FavoriteLogoStore.fileForToken(ctx, token);
         assertNotNull(image);
         Bitmap sample = Bitmap.createBitmap(48, 48, Bitmap.Config.ARGB_8888);
@@ -329,6 +324,102 @@ public class CarouselInteractionTest extends CarouselTestBase {
             try (FileOutputStream stream = new FileOutputStream(image)) {
                 assertTrue(sample.compress(Bitmap.CompressFormat.PNG, 100, stream));
             }
+        } finally {
+            sample.recycle();
+        }
+    }
+
+    private void assertBrowseName(ViewGroup strip, String expected) {
+        TextView title = activity.findViewById(R.id.ribbon_browse_name);
+        assertSame(strip.getParent(), title.getParent());
+        assertEquals(expected != null, title.isShown());
+        if (expected == null) return;
+        assertEquals(expected, title.getText().toString());
+        assertEquals(1f, title.getAlpha(), .01f);
+        assertEquals(strip.getLeft() + strip.getWidth() / 2f, title.getLeft() + title.getWidth() / 2f, 1f);
+        assertTrue(title.getBottom() < strip.getTop() + cover(strip, expected).getTop());
+        assertTrue(title.getTop() > activity.findViewById(R.id.saved_button).getHeight() * .88f);
+    }
+
+    @Test public void browseNameFollowsLogoUntilLastSwipeSettles() throws Exception {
+        launch(4, "fi");
+        ViewGroup strip = activity.findViewById(R.id.station_ribbon);
+        String token = StationLogoResolver.FILE_PREFIX + "browse-name.png";
+        try {
+            writeTestLogo(token);
+            for (int i = 2; i <= 4; i++) stations.set(i, stations.get(i).withLogo(token));
+            inst.runOnMainSync(() -> new FavoriteStore(ctx).replaceOrder(stations));
+            click(R.id.saved_button);
+            // launch() tunes Charlie with an animated move. Let that label expire first.
+            waitFrame(2050);
+            assertBrowseName(strip, null);
+            float step = cover(strip, names[3]).getTranslationX();
+            float x = strip.getWidth() / 2f, y = strip.getHeight() / 2f;
+            long start = SystemClock.uptimeMillis();
+            fire(strip, start, MotionEvent.ACTION_DOWN, x, y);
+            fire(strip, start, MotionEvent.ACTION_MOVE, x - step * .3f, y);
+            assertBrowseName(strip, names[2]);
+            fire(strip, start, MotionEvent.ACTION_MOVE, x - step * .75f, y);
+            assertBrowseName(strip, names[3]);
+            waitFrame(160);
+            fire(strip, start, MotionEvent.ACTION_UP, x - step * .75f, y);
+            waitFrame(360);
+            assertEquals(names[3], centreName(strip));
+            state(2, "New metadata");
+            waitFrame(630);
+            assertBrowseName(strip, names[3]);
+            stroke(step, -.65f, 0, 85, false);
+            waitFrame(1150); // Past the first dismissal, before the second.
+            assertEquals(names[4], centreName(strip));
+            assertBrowseName(strip, names[4]);
+            assertPlaying(2);
+            int logoTop = strip.getTop() + cover(strip, names[4]).getTop();
+            waitFrame(1050);
+            assertBrowseName(strip, null);
+            assertEquals(logoTop, strip.getTop() + cover(strip, names[4]).getTop());
+            stroke(step, .65f, 0, 85, true);
+            waitFrame(330);
+            assertBrowseName(strip, null);
+            assertPlaying(2);
+        } finally {
+            FavoriteLogoStore.delete(ctx, token);
+        }
+    }
+
+    @Test public void browseNameFitsAboveLargeLogosOnLightBackground() throws Exception {
+        launch(8, "fi");
+        String token = StationLogoResolver.FILE_PREFIX + "browse-large.png";
+        String name = "Long local station name";
+        try {
+            writeTestLogo(token);
+            stations.set(3, stations.get(3).withName(name).withLogo(token));
+            inst.runOnMainSync(() -> new FavoriteStore(ctx).replaceOrder(stations));
+            Level.ICONS.set(ctx, Level.ICONS.labels(ctx).length - 1);
+            DisplayPreferences.setColor(ctx, Tone.BACKGROUND, Color.WHITE);
+            call("switchPanel");
+            waitFrame(400);
+            ViewGroup strip = activity.findViewById(R.id.station_ribbon);
+            stroke(cover(strip, name).getTranslationX(), -.65f, 0, 85, false);
+            waitFrame(380);
+            assertBrowseName(strip, name);
+            TextView title = activity.findViewById(R.id.ribbon_browse_name);
+            assertEquals(Color.BLACK, title.getCurrentTextColor());
+            assertEquals(1, title.getLineCount());
+            assertTrue(title.getLayout().getHeight() <= title.getHeight());
+            assertPlaying(2);
+        } finally {
+            FavoriteLogoStore.delete(ctx, token);
+        }
+    }
+
+    @Test public void changeNameAndLogoAtSameFrequency() throws Exception {
+        launch(4, "fi");
+        ViewGroup strip = activity.findViewById(R.id.station_ribbon);
+        ViewGroup tile = (ViewGroup) cover(strip, names[2]);
+        assertEquals(View.GONE, tile.getChildAt(0).getVisibility());
+        String token = StationLogoResolver.FILE_PREFIX + "carousel-test.png";
+        try {
+            writeTestLogo(token);
             stations.set(2, stations.get(2).withName("Local FM").withLogo(token));
             inst.runOnMainSync(() -> new FavoriteStore(ctx).replaceOrder(stations));
             click(R.id.saved_button);
@@ -345,7 +436,6 @@ public class CarouselInteractionTest extends CarouselTestBase {
             assertEquals(View.GONE, tile.getChildAt(0).getVisibility());
             assertEquals(names[2], ((TextView) tile.getChildAt(1)).getText().toString());
         } finally {
-            sample.recycle();
             FavoriteLogoStore.delete(ctx, token);
         }
     }
@@ -499,6 +589,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
         assertPlaying(2);
         assertEquals(names[4], centreName(strip));
         checkTextTile(strip, names[4]);
+        assertBrowseName(strip, null);
         checkFrame("no-artwork", 2);
         throughScreen(R.id.station_ribbon, 0, 60);
         assertCurrent(4);
