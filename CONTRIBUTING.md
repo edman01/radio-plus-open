@@ -4,6 +4,36 @@ Please open a focused issue or pull request against this community repository.
 Changes to original project code are contributed under the MIT license. Do not
 submit third-party code or assets without the necessary rights and attribution.
 
+## Build a theme
+
+Have a layout in mind? [Share a sketch or screenshot](https://github.com/edman01/radio-plus-open/issues/new?title=Theme%20idea%3A%20)
+and describe how you’d browse stations and favorites. If you already have
+a working theme, open a pull request with screenshots.
+
+Themes are part of the Android app. To add one, start with the
+[emulator preview](docs/BUILD.md#emulator-preview) and follow how Simple works.
+
+1. Add your theme to the picker in [RadioSettingsDialog](app/src/main/java/fi/radioplus/app/RadioSettingsDialog.java).
+   It currently uses a yes/no choice for Simple. Give the new theme its own
+   identifier in [DisplayPreferences](app/src/main/java/fi/radioplus/app/DisplayPreferences.java) and keep
+   the existing `classic` and `theme2` settings intact.
+2. Use [RadioPalette](app/src/main/java/fi/radioplus/app/RadioPalette.java) for colors. See how
+   [MainActivity](app/src/main/java/fi/radioplus/app/MainActivity.java) switches layouts in `attachPanel()`
+   and `switchPanel()`. [CarouselPanel](app/src/main/java/fi/radioplus/app/CarouselPanel.java) draws
+   the Simple layout.
+3. Switch between themes, restart the app and check that each theme keeps
+   its settings. Try long station names, missing logos and large text.
+   Check that browsing leaves the playing station unchanged.
+
+## Report a translation error
+
+[Open an issue](https://github.com/edman01/radio-plus-open/issues/new?title=Translation%3A%20) with the language, where the
+text appears, the current wording and your suggested correction. A screenshot
+can help if the text is cut off. Hide personal details first.
+
+To submit the change yourself, follow the
+[translation guide](docs/LOCALIZATION.md#translation-contributions).
+
 ## Report device compatibility
 
 Use the [device compatibility form](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml)

@@ -84,7 +84,7 @@ If Android shows **“App not installed”**, check for a separate Google Play P
 
 If available, link to the manufacturer’s download page for your exact firmware. If you can share the factory radio APK publicly, attach it to the issue as a ZIP file (up to 25 MB). [Device support details](docs/COMPATIBILITY.md#request-support).
 
-Want to build a new theme for Radio+? [See how to contribute](CONTRIBUTING.md).
+Want to [build a theme](CONTRIBUTING.md#build-a-theme) for Radio+? You can start with a sketch or share a working design.
 
 [Leave an optional tip on Ko-fi](https://ko-fi.com/edman01) · [Build from source](docs/BUILD.md)
 
@@ -93,6 +93,8 @@ Want to build a new theme for Radio+? [See how to contribute](CONTRIBUTING.md).
 [Open a bug report](https://github.com/edman01/radio-plus-open/issues/new?labels=bug) and include your Radio+ version, your head unit model, and the steps to reproduce the problem.
 
 If Radio+ closes on startup, open **Radio+ report** in the app list to [save the app’s own support log](docs/TESTING.md#radio-closes-on-startup-or-audio-cuts-out). If you use ADB, you can also share a short crash excerpt from the Android system log (`adb logcat`). Review both before sharing.
+
+Spotted a translation mistake? [Suggest a correction](CONTRIBUTING.md#report-a-translation-error).
 
 ---
 

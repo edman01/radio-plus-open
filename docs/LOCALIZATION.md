@@ -24,9 +24,9 @@ tuning steps, or device region.
 
 ## Suggest a correction
 
-Translations may contain mistakes. Native speakers can suggest corrections
-through an issue or pull request. Include the language, current text, suggested
-wording and where it appears in the app.
+[Report a translation error](../CONTRIBUTING.md#report-a-translation-error)
+with the language, where the text appears, the current wording and your
+suggested correction. You can also submit a pull request.
 
 ## Translation contributions
 
