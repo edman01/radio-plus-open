@@ -76,7 +76,9 @@ If Android shows **“App not installed”**, check for a separate Google Play P
 
 ## Support Radio+
 
-[Report a test result or request support](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with your model and firmware version. For a new model, link to the exact firmware if available. Otherwise, mention whether you can [share the factory radio APK and any separate radio service APK privately](docs/COMPATIBILITY.md#request-support).
+[Report a test result or request support](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with your model and firmware version.
+
+If available, link to the manufacturer’s download page for your exact firmware. If you can share the factory radio APK publicly, attach it to the issue as a ZIP file (up to 25 MB). [Device support details](docs/COMPATIBILITY.md#request-support).
 
 Want to build a new theme for Radio+? [See how to contribute](CONTRIBUTING.md).
 
@@ -86,7 +88,7 @@ Want to build a new theme for Radio+? [See how to contribute](CONTRIBUTING.md).
 
 [Open a bug report](https://github.com/edman01/radio-plus-open/issues/new?labels=bug) and include your Radio+ version, your head unit model, and the steps to reproduce the problem.
 
-If Radio+ closes on startup, open **Radio+ report** in the app list to [save the support log](docs/TESTING.md#radio-closes-on-startup-or-audio-cuts-out). Review the file before sharing it.
+If Radio+ closes on startup, open **Radio+ report** in the app list to [save the app’s own support log](docs/TESTING.md#radio-closes-on-startup-or-audio-cuts-out). If you use ADB, you can also share a short crash excerpt from the Android system log (`adb logcat`). Review both before sharing.
 
 ---
 

@@ -13,8 +13,8 @@ first and add a comment for the same model and firmware. Mark untested features
 as Not tested and distinguish audible playback from UI or RDS updates. Community
 reports are not maintainer verification or guarantees for other devices.
 
-To request support for another model, include an official firmware download
-link if available, or mention whether you have the original radio APK.
+If available, link to the manufacturer’s download page for your exact firmware.
+If you can share the factory radio APK publicly, attach it to the issue as a ZIP file (up to 25 MB).
 See [requesting support](docs/COMPATIBILITY.md#request-support).
 
 ## Report a bug
@@ -24,14 +24,14 @@ version, whether the stock radio works, reproduction steps, expected/actual
 behavior and whether the issue occurs after sleep or switching audio sources.
 For tuner problems distinguish UI changes/RDS updates from actual speaker audio.
 
-If possible, include the Radio+ diagnostic log recorded right after the problem
-occurs. If the app crashes, a short Logcat excerpt from the time of the crash is
-especially helpful. Remove personal information and device identifiers before
-sharing. Please don't upload a full device log.
+Two optional logs can help diagnose a problem.
+
+- **Radio+ support log** — Radio+ records its own diagnostic events. In Community Beta 10, open **Settings → General → Troubleshooting → Export support log**. If the app closes on startup, open **Radio+ report** from the app list to export the same log.
+- **Android system log (`adb logcat`)** — If Radio+ crashes and you use ADB, include only the lines around the crash that relate to Radio+. Remove personal information and device identifiers before sharing an excerpt.
 
 Do not post serial numbers, VINs, device/account identifiers, email addresses,
 home/work locations, passwords or complete device dumps. Redact screenshots and
-log snippets. Do not upload the stock radio APK or firmware to this repository.
+log snippets. Do not upload firmware files to this repository.
 
 ## Before a pull request
 

@@ -167,13 +167,12 @@ compatible service pair, firmware or tuner implementation.
 
 ## Request support
 
-Open a compatibility report with your head unit’s make, model, and firmware build
-number. If possible, include an official download link for that exact firmware.
-Otherwise, the starting point is the factory radio app’s APK and the matching
-radio service APK if it is packaged separately. Some units also need the tuner
-or audio service APK from the same firmware. List the packages you can provide
-in the report and arrange to share the files separately. Do not attach manufacturer
-APKs, firmware, or device dumps to a public issue.
+Open a compatibility report with your head unit’s make, model, and firmware build number.
+If available, link to the manufacturer’s download page for your exact firmware.
+If you can share the factory radio APK publicly, attach it to the issue as a ZIP file (up to 25 MB).
+
+Some units also need the matching radio service, tuner or audio service APK from the same firmware.
+Do not attach firmware files or device dumps to a public issue.
 
 ## Report your results
 

@@ -9,7 +9,7 @@ body:
         Share results from your own head unit, including partial or unsuccessful results.
         Search existing compatibility reports first; add a comment if the same model and firmware are already covered.
         Reports are public community observations, not a guarantee for every unit with the same model name.
-        Test only while parked. Do not upload stock radio APKs, firmware, full logs or device dumps.
+        Test only while parked. Do not upload firmware files, full logs or device dumps.
         Do not include VINs, serial numbers, account details, locations or other personal information.
   - type: input
     id: model
@@ -51,6 +51,11 @@ body:
       description: Enter non-unique version strings if known, or Unknown. Do not include serial numbers or device IDs.
     validations:
       required: true
+  - type: textarea
+    id: firmware-link-or-apk
+    attributes:
+      label: Firmware link or factory radio APK (optional)
+      description: If available, link to the manufacturer’s download page for your exact firmware. If you can share the factory radio APK publicly, attach it to the issue as a ZIP file (up to 25 MB).
   - type: dropdown
     id: stock-radio
     attributes:
@@ -95,6 +100,16 @@ body:
     attributes:
       label: Setup details and limitations
       description: Mention any necessary settings, optional steering-button service, stock radio app name/version if known, and steps that trigger problems. Redact screenshots before attaching them.
+  - type: textarea
+    id: radio-support-log
+    attributes:
+      label: Radio+ support log (optional)
+      description: Attach the app’s own diagnostic log. In Community Beta 10, use Settings → General → Troubleshooting → Export support log. If Radio+ closes on startup, open Radio+ report from the app list to export the same log.
+  - type: textarea
+    id: android-logcat
+    attributes:
+      label: Android system log (adb logcat, optional)
+      description: If Radio+ crashes and you use ADB, paste only the Android log lines related to Radio+ around the time of the crash. Remove personal information and device identifiers first.
   - type: checkboxes
     id: confirmation
     attributes:
