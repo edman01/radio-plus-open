@@ -1,6 +1,8 @@
 # Radio+
 
-I wasn’t quite happy with the stock radio app on my Junsun V7, so I built my own. Radio+ is a free, open-source FM/AM radio app for Android head units.
+I originally built Radio+ for my Junsun V7 because I wasn’t happy with the stock radio app. It now works on other compatible Android head units too.
+
+Radio+ is a free, open-source FM/AM radio app that uses your head unit’s built-in tuner, so you can listen without an internet connection.
 
 ![Choose between two Radio+ themes. The Classic theme shows favorites in a row. The Simple theme shows them in a carousel.](docs/images/radio-plus-theme-options-en.png)
 
