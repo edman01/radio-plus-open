@@ -34,7 +34,7 @@ body:
     attributes:
       label: Radio+ version
       description: Copy the full version from Settings → General → About app. For a Community beta, include the beta number.
-      placeholder: "For example: 0.16.1-community-beta9"
+      placeholder: "For example: 0.16.1-community-beta11"
     validations:
       required: true
   - type: input
@@ -54,8 +54,12 @@ body:
   - type: textarea
     id: firmware-link-or-apk
     attributes:
-      label: Firmware link or factory radio APK (optional)
-      description: If available, link to the manufacturer’s download page for your exact firmware. If you can share the factory radio APK publicly, attach it to the issue as a ZIP file (up to 25 MB).
+      label: Firmware link or radio APKs (optional)
+      description: >-
+        If available, link to the manufacturer’s download page for your exact firmware.
+        You can also attach the factory radio app APK. If your unit has a separate
+        radio service APK, include it from the same firmware. Only share files you
+        can post publicly. Put the APKs in a ZIP file (up to 25 MB).
   - type: dropdown
     id: stock-radio
     attributes:

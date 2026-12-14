@@ -44,7 +44,9 @@ as Not tested and distinguish audible playback from UI or RDS updates. Community
 reports are not maintainer verification or guarantees for other devices.
 
 If available, link to the manufacturer’s download page for your exact firmware.
-If you can share the factory radio APK publicly, attach it to the issue as a ZIP file (up to 25 MB).
+You can also attach the factory radio app APK. If the radio service runs in a
+separate app, include its APK from the same firmware. Only share files you
+can post publicly. Put the APKs in a ZIP file (up to 25 MB).
 See [requesting support](docs/COMPATIBILITY.md#request-support).
 
 ## Report a bug

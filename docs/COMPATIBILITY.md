@@ -171,12 +171,15 @@ under **Settings → General → About app** and report your model and firmware 
 
 ## Request support
 
-Open a compatibility report with your head unit’s make, model, and firmware build number.
-If available, link to the manufacturer’s download page for your exact firmware.
-If you can share the factory radio APK publicly, attach it to the issue as a ZIP file (up to 25 MB).
+[Open a compatibility report](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml)
+with your head unit’s make, model and firmware build number. If available,
+link to the manufacturer’s download page for that exact firmware.
 
-Some units also need the matching radio service, tuner or audio service APK from the same firmware.
-Do not attach firmware files or device dumps to a public issue.
+You can also attach the factory radio app APK. If the radio service runs in
+a separate app, include its APK from the same firmware. Some units also need
+a matching tuner or audio service APK. Only share files you can post publicly.
+Put the APKs in a ZIP file (up to 25 MB). Keep firmware files and device
+dumps out of public issues.
 
 ## Report your results
 

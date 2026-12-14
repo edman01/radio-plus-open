@@ -82,7 +82,7 @@ If Android shows **“App not installed”**, check for a separate Google Play P
 
 [Report a test result or request support](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with your model and firmware version.
 
-If available, link to the manufacturer’s download page for your exact firmware. If you can share the factory radio APK publicly, attach it to the issue as a ZIP file (up to 25 MB). [Device support details](docs/COMPATIBILITY.md#request-support).
+If available, link to your exact firmware. You can also attach the factory radio APK and any separate radio service APK in a ZIP file (up to 25 MB). Only share files you can post publicly. [Device support details](docs/COMPATIBILITY.md#request-support).
 
 Want to [build a theme](CONTRIBUTING.md#build-a-theme) for Radio+? You can start with a sketch or share a working design.
 
