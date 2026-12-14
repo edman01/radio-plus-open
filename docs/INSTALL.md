@@ -33,9 +33,9 @@ You can rename a station if its name is missing.
 
 ## Steering-wheel buttons
 
-Next/previous worked without an accessibility service on the originally tested
-Junsun V7 firmware. If Next skips stations, see the [V7 test result and parked
-retest](TESTING.md#junsun-v7-steering-wheel-next-skips-stations).
+On the [Junsun V7](COMPATIBILITY.md#tested-and-working), the Next and Previous
+buttons on the steering wheel work without enabling the accessibility service.
+
 For other compatible head units, **Steering-wheel buttons** offers an optional
 fallback. Enable it only if the buttons do not already work. It cannot receive
 commands that the firmware does not expose to Android.

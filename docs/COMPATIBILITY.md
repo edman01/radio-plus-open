@@ -20,14 +20,12 @@ under **Settings → General → About app** and report your model and firmware 
 
 ## Tested and working
 
-**Junsun V7 / Android 13 (API 33)** — radio playback and next/previous
-steering-wheel controls confirmed on the original tested firmware
-`MQ001_2025.12.29.16.58_6_6826_G`.
-The [original V7 test](https://github.com/edman01/radio-plus-open/issues/2) predates Beta 8.
+**Junsun V7 / Android 13 (API 33)** — FM playback works, and you can switch
+stations with the Next and Previous buttons on the steering wheel.
+[Tested on firmware `MQ001_2025.12.29.16.58_6_6826_G`](https://github.com/edman01/radio-plus-open/issues/2).
 
 Community Beta 5 added support for Junsun V7 firmware `MQ001_2026.09.18.19.50`
 with factory radio `com.hcn.autoradio` version `V.1.0.202609181544-mt8768-beta`.
-If the wheel skips a station, [compare it with the on-screen arrow](TESTING.md#junsun-v7-steering-wheel-next-skips-stations).
 
 <details>
 <summary>Maintainer’s original Junsun V7: hardware and firmware</summary>

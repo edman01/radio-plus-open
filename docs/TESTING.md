@@ -48,17 +48,6 @@ no other warning. It does not apply to a harmful app warning.
 
 AF lets the factory tuner follow the same FM programme to another frequency; it does not select the next favorite. Beta 11 offers direct AF control only on matching V7 HCN, TS, NWD MCU or SPD profiles when the required factory state is available. On older recognized HCN and stock-assisted Reglink profiles, Radio+ can instead offer a shortcut to the factory app. A shortcut is not an AF switch, and a switch changing state is not proof of an on-air handover. See the [firmware-specific limits](COMPATIBILITY.md#experimental-support).
 
-### Junsun V7: steering-wheel Next skips stations
-
-Next/Previous worked on the [originally tested V7](COMPATIBILITY.md#tested-and-working), but skipping was reported on a later test build. Beta 7 changed how Radio+ follows the active list. **Restore steering-wheel controls** asks Android to send media keys to Radio+; the confirmation does not prove which app received the next press.
-
-**Compare the two inputs while parked:**
-
-1. With FM playing, open **Favorites** and select a station whose next neighbor you know. For a trace, open **Settings → General → Troubleshooting → Test steering-wheel buttons** and confirm the 60-second button test.
-2. Press Next on the wheel once. Note which tile is highlighted and which station you hear five seconds later.
-3. Select the same starting station again. Tap the on-screen right arrow once and compare. Both should select the same neighbor, exactly once, and keep playing. If only one input skips or goes silent, say which one.
-4. If you recorded a trace, choose **Export support log** in Troubleshooting before closing Radio+. Include the app version and firmware with your [bug report](../CONTRIBUTING.md#report-a-bug). Do not post full device logs or personal identifiers.
-
 ## Testing another head unit
 
 While parked, check that the factory radio plays first. In Radio+, tune to a known FM station and listen. Try a favorite, pause/resume, then leave and reopen the app. Note separately if the frequency or highlight changed but the speakers stayed silent. Test AM, scanning, physical controls and sleep/wake separately, only where supported.
