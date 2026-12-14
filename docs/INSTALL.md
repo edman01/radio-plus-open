@@ -1,9 +1,9 @@
 # Install and update Radio+
 
 Radio+ requires **Android 8.1 or newer** and a compatible stock radio service.
-Radio+ was developed and tested on the **Junsun V7**. Community Beta 5 added
-support for V7 firmware `MQ001_2026.09.18.19.50`.
-Other models remain experimental; see [compatibility](COMPATIBILITY.md).
+Check the [test results and experimental support](COMPATIBILITY.md) for your
+model and firmware. Two head units with the same model name can use different
+radio services.
 
 **Keep the original radio app installed and enabled.**
 Radio+ uses the head unit's built-in tuner; it does not add a tuner to a phone or tablet.
@@ -36,9 +36,9 @@ You can rename a station if its name is missing.
 On the [Junsun V7](COMPATIBILITY.md#tested-and-working), the Next and Previous
 buttons on the steering wheel work without enabling the accessibility service.
 
-For other compatible head units, **Steering-wheel buttons** offers an optional
-fallback. Enable it only if the buttons do not already work. It cannot receive
-commands that the firmware does not expose to Android.
+On other head units, the options under **Settings → General → Troubleshooting →
+Steering-wheel buttons** depend on the radio service.
+[How media controls work](HOW_IT_WORKS.md#media-controls).
 
 ## Update
 

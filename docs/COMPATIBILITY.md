@@ -1,24 +1,14 @@
 # Compatibility
 
-Radio+ has been tested on the **Junsun V7**.
-Compatibility with other head units depends on their stock radio software and firmware.
-Keep the original radio app installed and enabled; no firmware changes are needed.
+Check your head unit’s model, firmware and factory radio service against the lists below.
+**Keep the original radio app installed and enabled.** No firmware changes are needed.
 
-## After a firmware update
-
-Open Radio+ once while your current firmware is supported. Radio+ stores the
-signing certificate fingerprint and a digest of the installed radio code and
-assets locally. It can reuse a known profile after a resource-only update if
-the package, signer and payload still match. The September 2026 Junsun V7
-fingerprint is also included for fresh installs. NWD and Reglink still require
-matching companion packages, and SPD still requires its verified framework.
-
-Changes to radio code, system services or the tuner can still require a new
-compatibility check. If Radio+ cannot recognize the radio, it shows a notice
-once per installation. Close it with **×**. You can find the information again
-under **Settings → General → About app** and report your model and firmware on GitHub.
+[Physical test results](#tested-and-working) · [Experimental support](#experimental-support) · [Request support](#request-support)
 
 ## Tested and working
+
+These reports cover individual features on specific units and earlier builds.
+Other features and firmware versions may still need testing.
 
 **Junsun V7 / Android 13 (API 33)** — FM playback works, and you can switch
 stations with the Next and Previous buttons on the steering wheel.
@@ -44,12 +34,19 @@ with factory radio `com.hcn.autoradio` version `V.1.0.202609181544-mt8768-beta`.
 
 | Head unit and firmware | What the owner confirmed |
 | --- | --- |
-| Reglink S6.02 | [FM, tuning and favorites worked](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7066907001). On that build, presets stopped responding after switching to AM and back. |
-| Reglink S6.18 | [Radio playback and station switching worked again](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7370474360) with the issue #4 test build. |
-| Junsun V1 PRO.C / MT8163, AJ `2024.09.28.12_3_2424` | [The owner confirmed that stations worked](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612); automatic scanning and AF were not separately confirmed. |
-| Unbranded MT8163, 2 GB / 32 GB | [Automatic scanning worked after a firmware update](https://github.com/edman01/radio-plus-open/issues/1#issuecomment-6001729683) to `AJ_2026.07.15.20_3_2224`. Radio+ version not specified. |
+| Junsun V1 Pro, 2 GB RAM | [Stations worked](https://www.reddit.com/r/Androidheadunits/comments/1wxcagw/comment/19tr7ja0pe90g/). The owner didn’t specify the firmware or chipset. |
+| Junsun V1 PRO.C / MT8163, AJ `2024.09.28.12_3_2424` | [Stations worked](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612). Automatic scanning and AF still need confirmation. |
+| CMZX65-U1, Reglink S6.02 | [FM, tuning and favorites worked](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7066907001). On that build, presets stopped responding after switching to AM and back. |
+| CMZX65-U1, Reglink S6.18 | [Playback and station switching worked, including the AGAMA launcher arrows](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7370474360). |
+| Unbranded MT8163, 2 GB / 32 GB, AJ `2026.07.15.20_3_2224` | [Automatic scanning worked after a firmware update](https://github.com/edman01/radio-plus-open/issues/1#issuecomment-6001729683). |
 
-These reports cover individual features on earlier builds.
+The September 2024 V1 PRO.C uses `com.hcn.autoradio` version `V.1.0.2409121625`
+with the older 25-method HCN interface.
+
+The CMZX65-U1 reports apply to units with a supported external tuner.
+Reglink requires matching versions of `com.reglink.services`,
+`com.reglink.apps.radio` and `com.reglink.apps.mtkradio` from the same
+firmware. [Reglink setup and limits](EXPERIMENTAL.md#reglink-device-test-preview--s574-s602-and-s618).
 
 ### Identify your stock radio
 
@@ -63,15 +60,15 @@ check for the HCN package. Leave the factory app installed and enabled.
 
 ## Experimental support
 
-**Experimental support — hardware results vary by firmware and tuner.**
-Included in [Community Beta 11](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta11).
-Read the [profile limitations and installation notes](EXPERIMENTAL.md) before trying them.
+[Community Beta 11](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta11)
+includes the following configurations. We still need playback tests on these
+specific versions. See [setup instructions and feature limits](EXPERIMENTAL.md)
+before testing.
 
 | Head unit / platform | Firmware version | Stock radio package |
 | --- | --- | --- |
-| Junsun V1 Pro C / MT8163 | AJ `2023.12.18.16_3` | `com.hcn.autoradio` |
-| Junsun V1 PRO.C / MT8163 | AJ `2024.09.28.12_3_2424` | `com.hcn.autoradio` |
-| Reglink (stock-assisted, external MCU only) | Matched S5.74, S6.02 or S6.18 package set | `com.reglink.services` + both stock radio packages; [setup and limits](EXPERIMENTAL.md#reglink-device-test-preview--s574-s602-and-s618) |
+| Junsun V1 PRO.C / MT8163 | AJ `2023.12.18.16_3` | `com.hcn.autoradio` |
+| Reglink, external MCU only | S5.74 | `com.reglink.services` and [both stock radio packages](EXPERIMENTAL.md#reglink-device-test-preview--s574-s602-and-s618) |
 | Junsun V1 Pro / AC8259 | UI02 V115 `20240307` | `com.ts.MainUI` |
 | Junsun 825X Pro (reported as 8257p) | UI02 V27 `20211201` | `com.ts.MainUI` |
 | Junsun / 8667Q | UI02 V23 `20221121` | `com.ts.MainUI` |
@@ -80,12 +77,8 @@ Read the [profile limitations and installation notes](EXPERIMENTAL.md) before tr
 | G5, MCU tuner type 0 only | `G5_NWD_S212851.20260916.201422`, RadioService 2.4.2 + KernelService 2.6.2 | `com.nwd.radio.service` + `com.nwd.kernel` |
 | SPD / Junsun V9 Plus profile | `19449.2730.4FBC6B6.5CC38CB.20260130.191936`, matching stock app and system framework | `com.spd.radio` |
 
-Support currently covers the inspected stock radio apps from these firmware versions.
-Radio+ recognizes the V1 PRO.C / MT8163 stock radio
-`V.1.0.2409121625` (AJ `2024.09.28.12_3_2424`, [issue #6](https://github.com/edman01/radio-plus-open/issues/6)).
-It uses the legacy 25-method HCN profile; see the [owner's test results](#owner-reports-on-other-units).
-Other versions may not be recognized. A matching model or package name alone
-does not guarantee compatibility.
+For the September 2024 V1 PRO.C and Reglink S6.02 or S6.18, see the
+[owner reports](#owner-reports-on-other-units).
 
 The [AJ002-OB / XTDA72C report](https://github.com/edman01/radio-plus-open/issues/5#issuecomment-7422124414)
 mentions MT8163 and AJ `2023.12.18.16_3_2224`. Its radio APK and operation
@@ -97,8 +90,7 @@ can help identify the installed HCN APK without sharing the APK itself.
 Automatic scanning and LOCAL/DX controls are not yet available on the AC8259,
 825X and 8667Q versions. Manual tuning and Radio+'s own favorites are implemented;
 audio playback, pause/resume and physical steering buttons still need device testing.
-Use Experimental 2 (`0.16.1-dev29`) or newer: Experimental 1 had an incorrect
-TS tuning parameter. See the [changes and remaining limitations](EXPERIMENTAL.md).
+See the [TS profile limitations](EXPERIMENTAL.md#other-experimental-profiles).
 
 The K4811 profile is a touch-control test, **not full V7-equivalent
 support**. Radio+ wheel integration is unavailable; native buttons may still
@@ -131,7 +123,7 @@ See [functions, limits and OpenRadioFM source credit](EXPERIMENTAL.md#developmen
 
 ### HIZPO/ASSURET QS8 (issue #3)
 
-**New experimental profile in Community Beta 7.** The
+The
 [QS8 report](https://github.com/edman01/radio-plus-open/issues/3) identifies
 `K4811_NWD_S212851.20260507.044024`, but the reporter's installed services
 are **RadioService 2.3.5 + KernelService 2.5.5**, not the earlier K4811 pair.
@@ -162,6 +154,20 @@ The enabled functions have synthetic protocol tests, not physical hardware verif
 See [experimental support](EXPERIMENTAL.md).
 The visible `com.nwd.radio` package name alone is insufficient to identify a
 compatible service pair, firmware or tuner implementation.
+
+## After a firmware update
+
+Open Radio+ once while your current firmware is supported. Radio+ stores the
+signing certificate fingerprint and a digest of the installed radio code and
+assets locally. It can reuse a known profile after a resource-only update if
+the package, signer and payload still match. The September 2026 Junsun V7
+fingerprint is also included for fresh installs. NWD and Reglink still require
+matching companion packages, and SPD still requires its verified framework.
+
+Changes to radio code, system services or the tuner can still require a new
+compatibility check. If Radio+ cannot recognize the radio, it shows a notice
+once per installation. Close it with **×**. You can find the information again
+under **Settings → General → About app** and report your model and firmware on GitHub.
 
 ## Request support
 

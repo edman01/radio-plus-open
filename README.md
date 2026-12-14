@@ -49,19 +49,21 @@ Radio+ requires **Android 8.1 or later**. Compatibility and available features d
 
 **Tested and reported working**
 
-- [Junsun V7](docs/COMPATIBILITY.md#tested-and-working)
-- [Junsun V1 Pro (2 GB RAM)](https://www.reddit.com/r/Androidheadunits/comments/1wxcagw/comment/19tr7ja0pe90g/)
-- [Junsun V1 PRO.C (MT8163)](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612)
-- CMZX65-U1 (Reglink [S6.02](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7066907001) and [S6.18](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7370474360))
-- Unbranded MT8163 (2 GB / 32 GB) – [automatic scanning confirmed](https://github.com/edman01/radio-plus-open/issues/1#issuecomment-6001729683)
+- [Junsun V7](docs/COMPATIBILITY.md#tested-and-working) — FM playback and station switching with the steering-wheel buttons
+- [Junsun V1 Pro (2 GB RAM)](https://www.reddit.com/r/Androidheadunits/comments/1wxcagw/comment/19tr7ja0pe90g/) — stations work (firmware unspecified)
+- [Junsun V1 PRO.C (MT8163)](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612) — stations work on the September 2024 firmware
+- CMZX65-U1 — FM, tuning and favorites on [Reglink S6.02](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7066907001), playback and station switching on [S6.18](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7370474360)
+- [Unbranded MT8163 (2 GB / 32 GB)](https://github.com/edman01/radio-plus-open/issues/1#issuecomment-6001729683) — automatic scanning
 
-**Experimental support** covers selected firmware versions on these units and platforms.
+**Experimental support**
 
-- Junsun V1 Pro C (MT8163), V1 Pro (AC8259), 825X Pro (8257p), 8667Q and V9 Plus (SPD)
-- Reglink S5.74, S6.02 and S6.18 with a supported external tuner
+These configurations still need [test results from owners](docs/COMPATIBILITY.md#report-your-results).
+
+- Junsun V1 PRO.C (MT8163, December 2023 firmware), V1 Pro (AC8259), 825X Pro (8257p), 8667Q and V9 Plus (SPD)
+- Reglink S5.74 with a supported external tuner
 - K4811, G5 and HIZPO/ASSURET QS8 with an MCU type 0 tuner
 
-Other Chinese Android head units may work if they use the same radio software and tuner. [Check firmware versions and feature limits](docs/COMPATIBILITY.md#experimental-support).
+[Check firmware versions and feature limits](docs/COMPATIBILITY.md). Two units sold under the same name can use different radio services.
 
 ## Install or update
 
