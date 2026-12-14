@@ -1,56 +1,44 @@
 # How Radio+ works
 
-Radio+ is an alternative interface for the head unit's built-in FM/AM receiver.
-It is not an internet radio player and does not replace the manufacturer's radio
-driver or firmware. This page explains how Radio+ uses the installed radio
-service and why that service is required for playback.
+Radio+ uses your head unit’s built-in FM/AM tuner. The factory radio service
+handles reception and audio, so you can listen offline. **Keep the factory
+radio app installed and enabled.** You can use Radio+ without root access
+or firmware changes.
 
 ## Connection to the stock radio
 
-Radio+ connects to the installed
-`com.hcn.autoradio.service.FMPlugService` through Android's Binder/AIDL interface,
-which allows apps to send commands to a service in another process. It uses this
-service to select frequencies, switch bands, search for stations and request
-radio playback.
+On the Junsun V7, Radio+ connects to `com.hcn.autoradio.service.FMPlugService`
+through Android’s Binder interface. It asks the service to tune a frequency,
+switch bands, scan for stations and play audio. The factory app can stay in
+the background.
 
-**The original radio app must remain installed and enabled**, but its interface
-does not need to stay open. No firmware changes, root access or system signing
-key are required on the tested configuration.
-
-The connection is defined in
 [RadioBackendContract](../app/src/main/java/fi/radioplus/app/RadioBackendContract.java)
-and the [service interface](../app/src/main/aidl/com/hcn/autoradio/IRadioServiceAPI.aidl).
+defines the service connections. The V7 uses the
+[HCN service interface](../app/src/main/aidl/com/hcn/autoradio/IRadioServiceAPI.aidl).
 
-Experimental APKs also include support for selected older Junsun radios and
-`com.ts.MainUI` versions. The experimental K4811 MCU profile uses
-`com.nwd.radio.service` for tuning and `com.nwd.kernel` for audio-source routing;
-both APKs are checked before control is enabled. These additions have not been
-tested on real head units. NWD profiles are touch-control experiments without
-Radio+ native steering-key integration, not equivalent to Junsun V7 support.
-See [supported models and limitations](COMPATIBILITY.md).
+Community Beta 11 also includes profiles for older HCN radios, TS, Reglink,
+NWD and SPD. Each profile depends on the factory software and tuner.
+For example, on supported NWD units, `com.nwd.radio.service` controls tuning
+and `com.nwd.kernel` selects the audio source. Check the
+[firmware requirements and available features](COMPATIBILITY.md) for your unit.
 
 ## Tuning and audio playback
 
-Selecting a station involves two separate operations:
+On the V7, Radio+ asks the factory service to tune the station and route the
+audio to the speakers. The tuner can report a frequency and RDS text even
+while muted or while another app is playing.
 
-1. Tune the receiver to the selected band and frequency.
-2. Activate the radio audio source and request audio focus through the stock service.
+When you press Play, Radio+ requests the radio source and audio focus and
+tries to unmute the tuner. Changing stations reuses the active audio source.
+Opening the app by itself doesn’t send a Play command.
 
-Audio focus coordinates which app should be heard. The receiver can provide
-station information and RDS text even when its audio is muted or another app is
-playing. Receiving metadata alone therefore does not confirm audible playback.
+Pause silences the live broadcast. When you resume, you hear what’s on air
+at that moment. Radio+ doesn’t record the broadcast.
 
-When the user starts radio playback, Radio+ requests the radio audio route and,
-when needed, renews the stock service's audio-focus request. It also attempts to
-clear the tuner's mute state through the available manufacturer-specific
-interface. These operations depend on the head unit's firmware; they are not a
-universal Android tuner API.
-
-Pausing live radio means **muting playback**. Radio+ does not record the broadcast
-or resume from the point where it was paused. Its pause logic coordinates audio
-focus and tuner mute rather than only changing the station's on-screen highlight.
-The experimental TS and NWD adapters instead use their own inspected source-exit
-commands; they do not apply HCN's focus or mute workarounds.
+Audio controls vary by head unit. TS and NWD use their own commands to leave
+the radio source. On [supported Reglink units](EXPERIMENTAL.md#reglink-device-test-preview--s574-s602-and-s618),
+start FM in the factory app, press Home, then open Radio+. The factory app
+keeps control of the audio.
 
 See [RadioPlaybackService](../app/src/main/java/fi/radioplus/app/RadioPlaybackService.java)
 for playback control and
@@ -59,76 +47,40 @@ for the audio-focus decision rules.
 
 ## Media controls
 
-Next and previous use the list selected in Radio+:
-**Stations** follows the saved station-list order, and **Favorites**
-follows the favorites order. The selection survives app and service restarts.
-Navigation wraps from the last entry to the first, or vice versa. An empty list
-does nothing; it does not start a frequency search or borrow another list.
+The on-screen arrows, Android media controls and supported steering-wheel
+buttons follow the selected list. Choose **Stations** to step through all
+saved stations or **Favorites** to follow your favorites in the order you set.
+Next wraps from the last station to the first. Previous does the reverse.
+Radio+ remembers your choice when it restarts.
 
-The screen arrows, Android media-session controls and supported steering-wheel
-keys use the same navigation path. Holding a media key still selects one adjacent
-station; tuner seeking remains in **Tuning**. Duplicate deliveries of the same
-identified press are ignored. Radio+ confirms the frequency reported by the
-stock service rather than displaying the requested station as if tuning succeeded.
-Tuning an unnamed station shows its frequency without interrupting playback
-with an editor. To name it, touch and hold its tile and choose **Rename**.
+Each press moves one station. If the list is empty, the station stays the
+same. Use **Tuning** to search for frequencies. To name a station, press and
+hold its card and choose **Rename**.
 
-On a verified current HCN/Junsun V7, Radio+ remembers the station from before
-a wheel press. If the stock radio also changes presets, Radio+ uses that starting
-station to find the neighbour in the selected list. If the tuner is already on
-that neighbour, it does not tune again. For consecutive keys it also accounts
-for a stock preset reported just before the next Android DOWN: the last confirmed
-wheel selection is the starting point unless another station is already established.
-If the only conflicting evidence is an old poll, navigation follows the live
-tuner just as it did in Community Beta 5.
-An already active V7 radio route is not requested again on a wheel step,
-screen arrow or station tile. Opening an already audible radio adopts its tuning and
-audio unchanged. In AF-test10, tapping a station in Favorites or Stations tunes FM
-without starting a silent Android track to claim media buttons. If the buttons
-control another player, use **Restore steering-wheel controls**.
-A frequency change alone is not a button press. In experimental builds, the
-**Export support log** report (under **General → Help & troubleshooting** in AF-test9,
-**General → About app** in Community Beta 6) distinguishes observed tuner changes
-from received list commands while the ordinary radio screen is open.
-In AGAMA 6.1.3's **Any active player** mode, its own virtual arrows step
-through the selected list immediately; they do not wait for a physical key release.
+In AGAMA 6.1.3, select **Any active player** to use the launcher’s arrows.
+A CMZX65-U1 owner [confirmed station switching on Reglink S6.18](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7370474360).
 
-Firmware must still deliver the key events to Radio+. The optional steering-key
-accessibility service can route supported physical keys while Radio+ is visible;
-it cannot handle commands that the firmware never exposes to Android.
-On V7 units that deliver next/previous through Android media controls, no
-accessibility service is needed. Enable the optional service only if the
-buttons do not work on your head unit.
+On the [tested Junsun V7](COMPATIBILITY.md#tested-and-working), Next and
+Previous work through Android media controls without the accessibility
+service. If the factory radio also changes presets, Radio+ uses the station
+you were listening to before the press to find the next one in your list.
+It skips the extra tuning command if the tuner is already there.
 
-If the V7 steering test shows only tuner changes (`keys=0`), leave the radio
-playing. In AF-test11, open **Settings → General → Troubleshooting → Steering-wheel buttons → Restore
-steering-wheel controls** to ask Android to route media buttons to Radio+ again.
-On the current V7, AF-test11 also makes this request once when FM is confirmed
-in the foreground; selecting another station does not repeat it.
-This does not enable accessibility, change presets, tune a station or
-request audio focus. With no competing playback it uses a short local audio
-marker. If Android audio is already playing on a confirmed V7 FM route,
-foreground registration or a manual restore can instead hold a silent track
-while the radio is in front.
-No marker is played repeatedly in the background. A completed request is not
-proof of delivery: test two separate presses against the displayed list while
-parked. This cannot redirect keys handled entirely inside the head unit.
+With **Settings → Radio → Auto-start** enabled on the V7, Radio+ asks
+Android to route media button presses to the app after startup or wake.
+To restore this setting manually, park first, start FM playback and choose
+**Settings → General → Troubleshooting → Steering-wheel buttons → Restore
+steering-wheel controls**. Radio+ remembers this choice even with Auto-start off.
 
-On the verified current V7, Auto-start also requests the wheel route after
-startup or ACC wake, without waiting for a station tap. A completed manual
-repair in Test Build 13 or later remembers this behavior even with Auto-start
-off; it does not enable Auto-start or launch a stopped app. The background
-request waits for the stock radio to settle, does not claim over active Android
-audio or a known external source, and is cancelled if playback stops. It does
-not repeat on every screen visit or station change.
+On other units, the options under **Steering-wheel buttons** depend on the
+firmware. The optional accessibility service can handle supported keys
+while Radio+ is visible. The head unit must pass the key presses to Android.
 
-Starting playback registers Radio+ for Android media controls. Changing stations
-during playback reuses the active radio source to avoid an unnecessary audio
-interruption. Opening the app is not treated as a Play command; playback or an
-intentional pause should continue. Tuner hardware may still briefly mute while
-changing frequency. On verified current HCN, resuming after Radio+'s own pause
-restores tuner audio without replaying the delayed audio-routing pulse used
-on cold starts. See [testing and known issues](TESTING.md).
+To check what reaches Radio+, park first and open **Settings → General →
+Troubleshooting → Test steering-wheel buttons**. Press Next and Previous
+during the 60-second test. Before closing Radio+, return to **Troubleshooting**
+and choose **Export support log**. The log distinguishes button presses from
+frequency changes. [How to share a support log](../CONTRIBUTING.md#report-a-bug).
 
 ## Station information
 
@@ -147,6 +99,16 @@ alternative frequencies (AF) and Android media information unchanged.
 
 See [RadioServiceClient](../app/src/main/java/fi/radioplus/app/RadioServiceClient.java)
 and [RadioMetadataReader](../app/src/main/java/fi/radioplus/app/RadioMetadataReader.java).
+
+## Alternative frequencies (AF)
+
+On FM, open **Settings → Radio → Alternative frequencies (AF)** where
+available. AF lets the tuner switch to a stronger frequency carrying the
+same station. Reception and station support affect how well this works.
+
+In Beta 11, some radios offer an AF switch in Radio+. On older HCN and
+supported Reglink units, the same menu may open the factory radio app
+instead. [AF is experimental](TESTING.md#experimental-fm-alternative-frequencies-af).
 
 ## Display settings
 
@@ -193,13 +155,10 @@ tuner drivers or firmware. It ships without a station-logo collection; users can
 
 ## Compatibility and limitations
 
-Confirmed working on the maintainer's **Junsun V7 running Android 13**. Other head
-units may work if they expose compatible radio services and framework interfaces,
-but compatibility is not guaranteed.
-
-The same model name or Android version does not guarantee identical firmware
-behavior. Audio routing, AM support, steering-wheel controls and sleep/wake
-behavior can differ between devices.
+Check the [device reports](COMPATIBILITY.md#tested-and-working) for features
+people have tried on their head units. Two units with the same model name
+can use different firmware. Audio routing, AM reception, steering-wheel
+controls and wake behavior can vary.
 
 Emulator tests cover app behavior and layouts, not real tuner reception or audible
 radio playback. See [testing and known limitations](TESTING.md) for details, or

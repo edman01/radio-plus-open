@@ -92,8 +92,9 @@ reported head unit still need a device test. If a pop occurs, stop band tests
 in Radio+ and use the stock radio for band changes.
 
 **Dev42: optional steering-wheel list navigation (S6.02 / external 4754 only).**
-Stock seek remains the default. Under **Settings → General → Steering-wheel
-buttons**, choose **Follow selected Radio+ list** to try it. With Radio+ on
+Stock seek remains the default. In Beta 11, open **Settings → General →
+Troubleshooting → Steering-wheel buttons** and choose **Follow selected Radio+
+list (experimental)** to try it. With Radio+ on
 screen, short Previous/Next presses follow the highlighted **Favorites** or
 **Stations** tab in saved order. If the list is empty, Radio+ does not seek.
 In AGAMA, the arrows still follow the list the playing station came from.
@@ -204,10 +205,8 @@ requires RadioService **2.4.2** and KernelService **2.6.2**, inspected in
 - ARM/SI47925 type 1 and Allwinner type 2 remain blocked. Their inspected services
   can complete delayed initialization/unmute work after an audio-source change;
   a safe cancellation mechanism has not been established. Other types are blocked too.
-- If the pair matches but the tuner type is unsupported, **Settings → General →
-  Help & troubleshooting → Radio information** in AF-test9 (**About app** in older builds)
-  reports that runtime type. Do not replace firmware or stock services
-  to force recognition.
+- In Beta 11, check **Settings → General → Troubleshooting → Radio information**
+  for the detected tuner type. Keep the original firmware and stock services installed.
 
 This is limited experimental touch-control support, **not full Junsun V7-equivalent
 support** or confirmation for all Hizpo units. Speaker audio, reception, physical
@@ -323,8 +322,8 @@ messages. **Do not use Experimental 1 for TS testing:** it used the wrong tuning
 Test while parked, at low volume. Start with manual FM tuning and sound, then
 on-screen favorites, pause/resume, FM/AM selection and switching audio sources.
 Stop if controls behave unexpectedly. **Settings → General → About app** shows
-the app version. In AF-test9, find the detected profile under
-**General → Help & troubleshooting → Radio information**; older builds show it in About.
+the app version. In Beta 11, find the detected radio under
+**Settings → General → Troubleshooting → Radio information**.
 
 [Report your results](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml)
 with the model, firmware, app version and what works or does not.
