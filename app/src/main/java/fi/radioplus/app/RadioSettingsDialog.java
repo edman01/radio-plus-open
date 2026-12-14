@@ -485,6 +485,8 @@ final class RadioSettingsDialog extends Dialog {
         int style = DisplayPreferences.arrows(activity);
         Shade shade = DisplayPreferences.arrowShade(activity);
         int edge = DisplayPreferences.arrowEdge(activity);
+        final float scale = Level.ARROWS.scale(activity);
+        boolean refreshPending;
 
         void show() {
             int width = activity.findViewById(android.R.id.content).getWidth();
@@ -555,30 +557,56 @@ final class RadioSettingsDialog extends Dialog {
             SeekBar seek = new SeekBar(activity);
             seek.setId(R.id.arrow_edge);
             title.setLabelFor(seek.getId());
-            seek.setMax(4);
-            seek.setProgress(edge / 25);
+            seek.setMax(100);
+            seek.setKeyProgressIncrement(1);
+            seek.setProgress(edge);
             seek.setProgressTintList(ColorStateList.valueOf(accent));
             seek.setThumbTintList(ColorStateList.valueOf(accent));
-            slider.addView(seek, new LinearLayout.LayoutParams(0, dp(48), 1));
             java.text.NumberFormat percent = java.text.NumberFormat.getPercentInstance(
                     activity.getResources().getConfiguration().getLocales().get(0));
+            View minus = stepButton(seek, -1, percent);
+            View plus = stepButton(seek, 1, percent);
+            slider.addView(minus, dp(48), dp(48));
+            slider.addView(seek, new LinearLayout.LayoutParams(0, dp(48), 1));
+            slider.addView(plus, dp(48), dp(48));
             TextView value = text(0, 17, WHITE);
+            value.setId(R.id.arrow_edge_value);
             value.setText(percent.format(edge / 100d));
-            value.setMinWidth((int) Math.ceil(value.getPaint().measureText(percent.format(1d))));
+            value.setMinWidth(dp(16) + (int) Math.ceil(value.getPaint().measureText(percent.format(1d))));
             value.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-            value.setPaddingRelative(0, 0, dp(8), 0);
+            value.setPaddingRelative(dp(8), 0, dp(8), 0);
             slider.addView(value);
             seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
                 @Override public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
-                    if (edge == progress * 25) return;
-                    edge = progress * 25;
+                    if (edge == progress) return;
+                    edge = progress;
                     value.setText(percent.format(edge / 100d));
+                    minus.setEnabled(edge > 0);
+                    plus.setEnabled(edge < bar.getMax());
                     updateSamples();
                 }
                 @Override public void onStartTrackingTouch(SeekBar bar) {}
                 @Override public void onStopTrackingTouch(SeekBar bar) {}
             });
             return bar;
+        }
+
+        View stepButton(SeekBar seek, int step, java.text.NumberFormat percent) {
+            android.widget.Button button = new android.widget.Button(activity);
+            button.setId(step < 0 ? R.id.arrow_edge_decrease : R.id.arrow_edge_increase);
+            String sign = step < 0 ? "−" : "+";
+            button.setText(sign);
+            button.setContentDescription(activity.getString(R.string.arrow_edge) + " "
+                    + sign + percent.format(.01d));
+            button.setTextSize(24);
+            button.setGravity(Gravity.CENTER);
+            button.setPadding(0, 0, 0, 0);
+            button.setBackground(interactive());
+            button.setTextColor(new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}},
+                    new int[]{0xff627183, accent}));
+            button.setEnabled(step < 0 ? edge > 0 : edge < seek.getMax());
+            button.setOnClickListener(v -> seek.setProgress(seek.getProgress() + step));
+            return button;
         }
 
         StateListDrawable shadeBackground() {
@@ -591,17 +619,22 @@ final class RadioSettingsDialog extends Dialog {
         }
 
         View pair(int style) {
-            return StationArrows.pair(activity, style, WHITE, compact ? 42 : 50,
-                    DisplayPreferences.Level.ARROWS.scale(activity), shade, edge);
+            return StationArrows.pair(activity, style, WHITE, compact ? 42 : 50, scale, shade, edge);
         }
 
         void updateSamples() {
-            // Keep the focused row and scroll position when changing color.
-            for (int i = 0; i < options.getChildCount(); i++) {
-                LinearLayout option = (LinearLayout) options.getChildAt(i);
-                option.removeViewAt(1);
-                option.addView(pair(StationArrows.styleAt(i)), 1);
-            }
+            // A drag can deliver several values per frame. Keep the preview views in place.
+            if (refreshPending) return;
+            refreshPending = true;
+            options.postOnAnimation(() -> {
+                refreshPending = false;
+                if (!dialog.isShowing()) return;
+                for (int i = 0; i < options.getChildCount(); i++) {
+                    LinearLayout option = (LinearLayout) options.getChildAt(i);
+                    StationArrows.updatePair((LinearLayout) option.getChildAt(1),
+                            StationArrows.styleAt(i), WHITE, scale, shade, edge);
+                }
+            });
         }
 
         void save() {

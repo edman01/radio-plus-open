@@ -186,13 +186,7 @@ final class StationArrows extends Drawable {
                 top = 0xffb4edff; bottom = 0xff77bcdd; edge = 0xff5089a6;
             }
         }
-        if (strength > 50) edge = RadioPalette.mix(edge, ink, (strength - 50) / 75f);
-        GradientDrawable bezel = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{top, bottom});
-        bezel.setSize(120, 120);
-        if (square) bezel.setCornerRadius(28);
-        else bezel.setShape(GradientDrawable.OVAL);
-        if (strength > 0) bezel.setStroke(strength / 25, edge);
+        Drawable bezel = new Bezel(square, top, bottom, edge, ink, strength);
         Drawable glyph;
         if (square) {
             glyph = new StationArrows(style == GRAPHITE ? 2 : 1, back, ink, 0, 0);
@@ -206,6 +200,42 @@ final class StationArrows extends Drawable {
         layers.setLayerSize(1, size, size);
         layers.setLayerGravity(1, Gravity.CENTER);
         return live ? new RippleDrawable(ColorStateList.valueOf(0x7094ddff), layers, null) : layers;
+    }
+
+    // GradientDrawable.setStroke accepts whole pixels only. Draw the outline separately
+    // so the preview and live button both support intermediate strengths.
+    private static final class Bezel extends GradientDrawable {
+        private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final int opacity;
+
+        Bezel(boolean square, int top, int bottom, int edge, int ink, int strength) {
+            super(Orientation.TOP_BOTTOM, new int[]{top, bottom});
+            setSize(120, 120);
+            if (square) setCornerRadius(28);
+            else setShape(OVAL);
+            int alpha = Color.alpha(edge);
+            if (strength > 50) {
+                // Preserve the translucent default without jumping to opaque at 51%.
+                alpha += Math.round((255 - alpha) * Math.min(1f, (strength - 50) / 25f));
+                edge = RadioPalette.mix(edge, ink, (strength - 50) / 75f);
+            }
+            float width = strength * .04f;
+            opacity = Math.round(alpha * Math.min(1f, width));
+            stroke.setStyle(Paint.Style.STROKE);
+            stroke.setColor(edge);
+            stroke.setStrokeWidth(Math.max(1f, width));
+        }
+
+        @Override public void draw(Canvas canvas) {
+            super.draw(canvas);
+            if (opacity == 0) return;
+            Rect b = getBounds();
+            float gap = stroke.getStrokeWidth() * .5f;
+            float radius = getShape() == OVAL ? b.width() * .5f - gap : getCornerRadius();
+            stroke.setAlpha(opacity * getAlpha() / 255);
+            canvas.drawRoundRect(b.left + gap, b.top + gap, b.right - gap, b.bottom - gap,
+                    radius, radius, stroke);
+        }
     }
 
     static void apply(ImageView button, int style, boolean back, int color) {
@@ -236,18 +266,25 @@ final class StationArrows extends Drawable {
         row.setGravity(Gravity.CENTER);
         row.setLayoutDirection(android.view.View.LAYOUT_DIRECTION_LTR);
         int d = Math.round(context.getResources().getDisplayMetrics().density * sizeDp);
-        for (boolean back : new boolean[]{true, false}) {
+        for (int i = 0; i < 2; i++) {
             ImageView glyph = new ImageView(context);
             glyph.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             glyph.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            glyph.setImageDrawable(design(context, style, back, color, false, scale, shade, edge));
             if (!hasFrame(style, DisplayPreferences.theme2(context))) {
                 int pad = d / 8;
                 glyph.setPadding(pad,pad,pad,pad);
             }
             row.addView(glyph, d + d/5, d);
         }
+        updatePair(row, style, color, scale, shade, edge);
         return row;
+    }
+
+    static void updatePair(LinearLayout row, int style, int color, float scale, Shade shade, int edge) {
+        for (int i = 0; i < row.getChildCount(); i++) {
+            ImageView glyph = (ImageView) row.getChildAt(i);
+            glyph.setImageDrawable(design(row.getContext(), style, i == 0, color, false, scale, shade, edge));
+        }
     }
 
     @Override public int getIntrinsicWidth() { return classic ? 58 : 64; }

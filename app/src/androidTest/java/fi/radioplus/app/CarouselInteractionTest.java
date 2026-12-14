@@ -1383,6 +1383,65 @@ public class CarouselInteractionTest extends CarouselTestBase {
         }
     }
 
+    @Test public void preciseEdgeStepsSaveOnlyWithApply() throws Exception {
+        launch(4, "fi");
+        RadioSettingsDialog menu = appearanceMenu();
+        menuClick(menu, R.id.settings_arrows);
+        android.app.Dialog picker = menu.currentChoice();
+        android.widget.SeekBar slider = picker.findViewById(R.id.arrow_edge);
+        assertEquals(100, slider.getMax());
+        assertEquals(1, slider.getKeyProgressIncrement());
+        assertEquals(50, slider.getProgress());
+        inst.runOnMainSync(() -> slider.setProgress(36));
+        touchItem(picker.findViewById(R.id.arrow_edge_increase), 55);
+        assertEquals(37, slider.getProgress());
+        assertTrue(((TextView)picker.findViewById(R.id.arrow_edge_value)).getText().toString().contains("37"));
+        assertEquals(50, DisplayPreferences.arrowEdge(ctx));
+        menuClick(picker, R.id.arrow_save);
+        assertEquals(37, DisplayPreferences.arrowEdge(ctx));
+        menuClick(menu, R.id.settings_arrows);
+        picker = menu.currentChoice();
+        android.widget.SeekBar reopened = picker.findViewById(R.id.arrow_edge);
+        assertEquals(37, reopened.getProgress());
+        touchItem(picker.findViewById(R.id.arrow_edge_decrease), 55);
+        assertEquals(36, reopened.getProgress());
+        inst.runOnMainSync(() -> reopened.setProgress(0));
+        assertFalse(picker.findViewById(R.id.arrow_edge_decrease).isEnabled());
+        inst.runOnMainSync(() -> reopened.setProgress(100));
+        assertFalse(picker.findViewById(R.id.arrow_edge_increase).isEnabled());
+        menuClick(picker, R.id.arrow_cancel);
+        assertEquals(37, DisplayPreferences.arrowEdge(ctx));
+        choose(menu, false);
+        assertEquals(50, DisplayPreferences.arrowEdge(ctx));
+        choose(menu, true);
+        assertEquals(37, DisplayPreferences.arrowEdge(ctx));
+    }
+
+    @Test public void adjacentEdgeValuesChangeBothFramedAndPlainArrows() throws Exception {
+        launch(4, "fi");
+        inst.runOnMainSync(() -> {
+            for (int style : new int[]{0, StationArrows.CIRCLE, StationArrows.GRAPHITE,
+                    StationArrows.CHEVRON}) {
+                android.widget.LinearLayout pair = StationArrows.pair(activity, style, Color.WHITE,
+                        50, 1f, Shade.DEFAULT, 37);
+                android.widget.ImageView glyph = (android.widget.ImageView) pair.getChildAt(0);
+                Bitmap first = Bitmap.createBitmap(120, 120, Bitmap.Config.ARGB_8888);
+                Bitmap second = Bitmap.createBitmap(120, 120, Bitmap.Config.ARGB_8888);
+                try {
+                    glyph.getDrawable().setBounds(0, 0, 120, 120);
+                    glyph.getDrawable().draw(new Canvas(first));
+                    StationArrows.updatePair(pair, style, Color.WHITE, 1f, Shade.DEFAULT, 38);
+                    glyph.getDrawable().setBounds(0, 0, 120, 120);
+                    glyph.getDrawable().draw(new Canvas(second));
+                    assertFalse("Identical 37% and 38% for style " + style, first.sameAs(second));
+                } finally {
+                    first.recycle();
+                    second.recycle();
+                }
+            }
+        });
+    }
+
     @Test public void legacyArrowButtonsKeepTheirColorsAndSkipCanUseEitherShade() throws Exception {
         launch(4, "fi");
         android.content.SharedPreferences prefs = ctx.getSharedPreferences("radio_plus_ui", 0);
@@ -1412,7 +1471,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
             inst.runOnMainSync(skip::performClick);
             menuClick(picker, shade.id);
             android.widget.SeekBar slider = picker.findViewById(R.id.arrow_edge);
-            inst.runOnMainSync(() -> slider.setProgress(4));
+            inst.runOnMainSync(() -> slider.setProgress(100));
             assertTrue(skip.isSelected());
             assertNotEquals(shade, DisplayPreferences.arrowShade(ctx));
             menuClick(picker, R.id.arrow_save);

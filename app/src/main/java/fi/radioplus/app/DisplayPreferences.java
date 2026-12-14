@@ -148,7 +148,7 @@ final class DisplayPreferences {
 
     static int arrowEdge(Context context) {
         int value = prefs(context).getInt(key(context, "arrow_edge"), 50);
-        return value >= 0 && value <= 100 && value % 25 == 0 ? value : 50;
+        return value >= 0 && value <= 100 ? value : 50;
     }
 
     static void setArrows(Context context, int style, StationArrows.Shade shade, int edge) {

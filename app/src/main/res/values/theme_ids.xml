@@ -33,6 +33,9 @@
     <item type="id" name="arrow_save" />
     <item type="id" name="arrow_cancel" />
     <item type="id" name="arrow_edge" />
+    <item type="id" name="arrow_edge_decrease" />
+    <item type="id" name="arrow_edge_increase" />
+    <item type="id" name="arrow_edge_value" />
     <item type="id" name="classic_dial" />
     <item type="id" name="palette_dial" />
     <string name="sample_frequency" translatable="false">%1$s\u2002%2$s</string>
