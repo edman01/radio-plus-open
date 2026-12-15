@@ -360,13 +360,14 @@ final class SplitPanel extends StationPanel {
         slot(m, listUnit, rtl ? RAIL + margin : DIVIDER - margin - column, 0, column, HEADER);
         float side = Math.min(.25f * width, .35f * height) * logoSize;
         float x = side / width, y = side / height;
-        float logoTop = .37f - y / 2;
+        // Keep room for two lines each of station name and RadioText even with the largest logo.
+        float logoCenter = frequency.getVisibility() == VISIBLE ? .40f : .37f;
+        float logoTop = Math.min(logoCenter - y / 2, .60f - y);
         slot(m, frequency, .558f, 0, .424f, hasLogo ? Math.min(HEADER, logoTop - .01f) : HEADER);
         slot(m, logo, .77f - x / 2, logoTop, x, y);
-        boolean withTrack = track.getVisibility() == VISIBLE;
-        // Anchor the first line to the logo so wrapping and RadioText don't move the name.
-        float titleTop = hasLogo ? logoTop + y + .024f : (withTrack ? .251f : .351f);
-        float titleHeight = hasLogo ? (.81f - titleTop) * (withTrack ? .52f : 1f) : .232f;
+        // Reserve the same boxes even while RadioText is empty so the name never moves or resizes.
+        float titleTop = hasLogo ? logoTop + y + .024f : .351f;
+        float titleHeight = hasLogo ? (.81f - titleTop) * .52f : .232f;
         if (m) fit(title, (hasLogo ? 27 : 36) * unit * scale);
         slot(m, title, .558f, titleTop, .424f, titleHeight);
         slot(m, track, .558f, titleTop + titleHeight, .424f, hasLogo ? .81f - titleTop - titleHeight : .148f);

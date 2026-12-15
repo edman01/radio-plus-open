@@ -949,15 +949,23 @@ public class CarouselInteractionTest extends CarouselTestBase {
             assertEquals(logo.getLeft() + logo.getWidth() / 2f, title.getLeft() + title.getWidth() / 2f, 1f);
             int gap = title.getTop() + title.getTotalPaddingTop() - logo.getBottom();
             assertTrue(gap > 0 && gap < .04f * panel.getHeight());
-            int firstLine = title.getTop() + title.getTotalPaddingTop();
+            int top = logo.getTop();
+            int baseline = title.getTop() + title.getBaseline();
+            float nameSize = title.getTextSize();
             inst.runOnMainSync(() -> {
                 track.setText("Example artist – First track");
                 track.setVisibility(View.VISIBLE);
             });
             waitFrame(180);
-            assertEquals(firstLine, title.getTop() + title.getTotalPaddingTop());
+            assertEquals(top, logo.getTop());
+            assertEquals(baseline, title.getTop() + title.getBaseline());
+            assertEquals(nameSize, title.getTextSize(), 0f);
             assertTrue(title.getBottom() <= track.getTop());
             assertTrue(track.getBottom() < panel.findViewById(R.id.seek_up_button).getTop());
+            inst.runOnMainSync(() -> track.setVisibility(View.GONE));
+            waitFrame(180);
+            assertEquals(top, logo.getTop());
+            assertEquals(baseline, title.getTop() + title.getBaseline());
         } finally {
             FavoriteLogoStore.delete(ctx, token);
         }

@@ -94,9 +94,10 @@ firmware. Missing information cannot always be supplied by the app.
 
 **Settings → Radio → Show RDS RadioText** controls the line below the station
 name. Classic and Simple share this setting and start with it on. Split
-remembers its own choice and starts with it off. When the station sends no
-text or only dashes, Radio+ centers the station name. Hiding this line leaves station names,
-alternative frequencies (AF) and Android media information unchanged.
+remembers its own choice and starts with it off. Split reserves space below
+the name so the logo and station name stay in place when RadioText appears
+or disappears. Hiding RadioText leaves station names, alternative frequencies
+(AF) and Android media information unchanged.
 
 See [RadioServiceClient](../app/src/main/java/fi/radioplus/app/RadioServiceClient.java)
 and [RadioMetadataReader](../app/src/main/java/fi/radioplus/app/RadioMetadataReader.java).
