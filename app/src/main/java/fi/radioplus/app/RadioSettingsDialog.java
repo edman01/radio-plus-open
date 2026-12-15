@@ -49,6 +49,7 @@ final class RadioSettingsDialog extends Dialog {
         void onAutoStartChanged(boolean enabled);
         default void onRadioTextChanged(boolean enabled) { }
         default void onAfChanged(boolean enabled) { }
+        default void onSessionAf() { }
         default void onFactoryRadio() { }
     }
 
@@ -60,7 +61,7 @@ final class RadioSettingsDialog extends Dialog {
     private Boolean localMode;
     private boolean localModePending;
     private Boolean af;
-    private boolean afPending, factoryAf;
+    private boolean afPending, factoryAf, sessionAf;
     private int selectedCategory;
     private final LinearLayout content;
     private final TextView[] categories = new TextView[3];
@@ -202,7 +203,9 @@ final class RadioSettingsDialog extends Dialog {
             addAction(R.id.settings_sensitivity, R.string.settings_sensitivity,
                     activity.getString(sensitivity) + (localModePending ? "…" : ""),
                     listener::onSensitivity, localMode == null);
-            if (factoryAf) {
+            if (sessionAf) {
+                addAction(R.id.settings_af, R.string.af_title, R.string.af_session, listener::onSessionAf);
+            } else if (factoryAf) {
                 addAction(R.id.settings_af, R.string.af_title, R.string.af_factory, listener::onFactoryRadio);
             } else if (af != null) {
                 addToggle(R.id.settings_af, R.string.af_title, R.string.af_hint, af, listener::onAfChanged);
@@ -893,8 +896,17 @@ final class RadioSettingsDialog extends Dialog {
     }
 
     void updateAf(Boolean confirmed, boolean factory, boolean pending) {
-        if (java.util.Objects.equals(af, confirmed) && factoryAf == factory && afPending == pending) return;
+        if (!sessionAf && java.util.Objects.equals(af, confirmed) && factoryAf == factory && afPending == pending) return;
+        sessionAf = false;
         af = confirmed; factoryAf = factory; afPending = pending;
+        if (selectedCategory == 0) showCategory(0);
+    }
+
+    void showSessionAf() {
+        if (sessionAf) return;
+        sessionAf = true;
+        af = null;
+        factoryAf = afPending = false;
         if (selectedCategory == 0) showCategory(0);
     }
 

@@ -7,13 +7,16 @@ import com.hcn.autoradio.IRadioServiceAPI;
 
 /** Optional FM setting, independent of station selection and audio ownership. */
 final class AlternativeFrequencies {
-    enum Kind { NONE, FACTORY_HCN, FACTORY_REGLINK, HCN, TS, NWD, SPD }
+    enum Kind { NONE, FACTORY_HCN, FACTORY_REGLINK, HCN, TS, NWD, SPD, HCN_SESSION }
 
     static Kind kind(RadioApiFactory.Detection d) {
         if (d == null || d.profile == RadioBackendProfile.UNKNOWN
                 || RadioBackendProfile.forApkSha256(d.sha256) != d.profile) return Kind.NONE;
         if (RadioBackendProfile.V7_20260918_APK_SHA256.equalsIgnoreCase(d.sha256)
                 || RadioBackendProfile.MT8163_20260617_APK_SHA256.equalsIgnoreCase(d.sha256)) return Kind.HCN;
+        // Issue 6: the 25-call service has no AF transactions. The factory UI
+        // calls the framework setter and saves its own preference privately.
+        if (RadioBackendProfile.MT8163_20240912_APK_SHA256.equalsIgnoreCase(d.sha256)) return Kind.HCN_SESSION;
         if (d.profile.isHcn()) return Kind.FACTORY_HCN;
         if (d.profile.isTs()) return Kind.TS;
         if (d.profile.isNwd()) return Kind.NWD;

@@ -25,6 +25,38 @@ public final class HcnFrameworkCompatibilityTest {
         public BasicInfo getRadioInfo() { return new BasicInfo(); }
     }
 
+    public static final class UnsupportedAf {
+        public boolean setAF(boolean enabled) { throw new AssertionError("Wrong result type"); }
+    }
+
+    public static final class SessionPlayer {
+        int requests;
+        boolean last;
+        public void setAF(boolean enabled) {
+            if (++requests == 3) throw new SecurityException("Unavailable on this ROM");
+            last = enabled;
+        }
+    }
+
+    @Test public void sessionAfUsesOnlyAnExplicitBooleanSetterAndNeverInventsReadback() {
+        RadioMetadataReader reader = new RadioMetadataReader();
+        reader.configurePlayer(new BasicPlayer(), BasicPlayer.class, null, null, null);
+        assertFalse(reader.sessionAf(true, () -> true));
+        reader.configurePlayer(new UnsupportedAf(), UnsupportedAf.class, null, null, null);
+        assertFalse(reader.sessionAf(true, () -> true));
+        SessionPlayer player = new SessionPlayer();
+        reader.configurePlayer(player, SessionPlayer.class, null, null, null);
+        assertTrue(reader.sessionAf(null, () -> true));
+        assertFalse(reader.sessionAf(true, () -> false));
+        assertEquals(0, player.requests);
+        assertTrue(reader.sessionAf(true, () -> true));
+        assertTrue(player.last);
+        assertTrue(reader.sessionAf(false, () -> true));
+        assertFalse(player.last);
+        assertFalse(reader.sessionAf(true, () -> true));
+        assertEquals(3, player.requests);
+    }
+
     @Test public void frameworkCanKeepListenersInASetAndRemoveThem() {
         RadioMetadataReader reader = new RadioMetadataReader();
         Events listener = (Events) reader.eventListener(Events.class);

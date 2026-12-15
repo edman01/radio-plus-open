@@ -4,4 +4,6 @@
     <string name="af_hint">Switch to a stronger FM signal from the same station when available.</string>
     <string name="af_factory">Open the factory radio to adjust AF there.</string>
     <string name="af_failed">The radio did not confirm the AF setting.</string>
+    <string name="af_session">Set AF for this session. The radio cannot report the current setting.</string>
+    <string name="af_sent">AF request sent.</string>
 </resources>

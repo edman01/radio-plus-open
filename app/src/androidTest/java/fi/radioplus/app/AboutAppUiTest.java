@@ -253,6 +253,55 @@ public final class AboutAppUiTest {
         }
     }
 
+    @Test public void issue6AfMenuSendsOnAndOffWithoutPresentingAnUnverifiedSwitch() throws Exception {
+        assumeTrue(BuildConfig.AF_TEST && android.os.Build.VERSION.SDK_INT >= 29);
+        RadioServiceClient client = (RadioServiceClient) field(MainActivity.class, "radioClient", activity);
+        Field detection = RadioServiceClient.class.getDeclaredField("boundDetection");
+        Field service = RadioServiceClient.class.getDeclaredField("service");
+        detection.setAccessible(true);
+        service.setAccessible(true);
+        RadioBackendInteropTest.SessionPlayer player = new RadioBackendInteropTest.SessionPlayer();
+        RadioMetadataReader metadata = (RadioMetadataReader) field(RadioServiceClient.class, "metadataReader", client);
+        metadata.configurePlayer(player, player.getClass(), null, null, null);
+        String hash = RadioBackendProfile.MT8163_20240912_APK_SHA256;
+        RadioBackendProfile profile = RadioBackendProfile.forApkSha256(hash);
+        detection.set(client, new RadioApiFactory.Detection(profile, "V.1.0.2409121625", hash, ""));
+        service.set(client, RadioApiFactory.create(profile, new RadioBackendInteropTest.Tuner(true)));
+        try {
+            instrumentation.runOnMainSync(() -> activity.findViewById(R.id.more_button).performClick());
+            RadioSettingsDialog settings = (RadioSettingsDialog) field(MainActivity.class, "settingsDialog", activity);
+            await(() -> {
+                AtomicBoolean ready = new AtomicBoolean();
+                instrumentation.runOnMainSync(() -> ready.set(settings.findViewById(R.id.settings_af) != null));
+                return ready.get();
+            }, "AF action missing");
+            assertTrue(player.calls.isEmpty());
+            for (int index = 0; index < 2; index++) {
+                int choice = index;
+                clickSettingsAction(settings, R.id.settings_af);
+                instrumentation.runOnMainSync(() -> {
+                    assertFalse(settings.findViewById(R.id.settings_af) instanceof Switch);
+                    int listId = activity.getResources().getIdentifier("select_dialog_listview", "id", "android");
+                    for (View root : WindowInspector.getGlobalWindowViews()) {
+                        ListView list = root.findViewById(listId);
+                        if (list == null || !list.isShown()) continue;
+                        assertEquals(activity.getString(choice == 0 ? R.string.settings_toggle_on
+                                : R.string.settings_toggle_off), list.getItemAtPosition(choice));
+                        list.performItemClick(list.getChildAt(choice), choice, list.getItemIdAtPosition(choice));
+                        return;
+                    }
+                    fail("Missing AF choices");
+                });
+                await(() -> player.calls.size() == choice + 1, "AF request missing");
+                instrumentation.waitForIdleSync();
+            }
+            assertEquals(java.util.Arrays.asList(true, false), player.calls);
+        } finally {
+            service.set(client, null);
+            detection.set(client, null);
+        }
+    }
+
     @Test public void unsupportedScanIsHiddenButTsManualTuningRemainsReachable() throws Exception {
         checkTuningMenu(false, TsRadioInteropTest.tsProfiles());
         checkTuningMenu(false, RadioBackendProfile.UNKNOWN);

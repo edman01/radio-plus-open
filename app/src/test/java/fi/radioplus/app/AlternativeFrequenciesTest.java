@@ -12,7 +12,7 @@ public class AlternativeFrequenciesTest {
     @Test public void gatesByExactFirmwareNotTheSharedHcnDescriptor() {
         assertEquals(Kind.HCN, classify(RadioBackendProfile.V7_20260918_APK_SHA256));
         assertEquals(Kind.FACTORY_HCN, classify(RadioBackendProfile.V7_APK_SHA256));
-        assertEquals(Kind.FACTORY_HCN, classify(RadioBackendProfile.MT8163_20240912_APK_SHA256));
+        assertEquals(Kind.HCN_SESSION, classify(RadioBackendProfile.MT8163_20240912_APK_SHA256));
         assertEquals(Kind.FACTORY_HCN, classify(RadioBackendProfile.MT8163_APK_SHA256));
         assertEquals(Kind.FACTORY_HCN, classify(RadioBackendProfile.MT8163_20250919_APK_SHA256));
         assertEquals(Kind.HCN, classify(RadioBackendProfile.MT8163_20260617_APK_SHA256));

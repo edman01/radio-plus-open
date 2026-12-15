@@ -4,4 +4,6 @@
     <string name="af_hint">"Αλλαγή σε άλλη συχνότητα FM του ίδιου σταθμού όταν το σήμα της είναι ισχυρότερο."</string>
     <string name="af_factory">"Ανοίξτε την εργοστασιακή εφαρμογή ραδιοφώνου για να ρυθμίσετε το AF."</string>
     <string name="af_failed">"Το ραδιόφωνο δεν επιβεβαίωσε τη ρύθμιση AF."</string>
+    <string name="af_session">Ρυθμίστε το AF για αυτή την ακρόαση. Το ραδιόφωνο δεν αναφέρει την τρέχουσα κατάσταση.</string>
+    <string name="af_sent">Το αίτημα AF στάλθηκε.</string>
 </resources>

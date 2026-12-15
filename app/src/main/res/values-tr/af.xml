@@ -4,4 +4,6 @@
     <string name="af_hint">Sinyal daha güçlüyse aynı istasyonun başka bir FM frekansına geç.</string>
     <string name="af_factory">AF ayarını değiştirmek için orijinal radyoyu açın.</string>
     <string name="af_failed">Radyo AF ayarını doğrulamadı.</string>
+    <string name="af_session">Bu oturum için AF ayarını yapın. Radyo mevcut durumu bildirmiyor.</string>
+    <string name="af_sent">AF isteği gönderildi.</string>
 </resources>

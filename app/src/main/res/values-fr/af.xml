@@ -4,4 +4,6 @@
     <string name="af_hint">Passer à une fréquence FM offrant une meilleure réception de la même station.</string>
     <string name="af_factory">Ouvrir la radio d’origine pour y régler la fonction AF.</string>
     <string name="af_failed">La radio n’a pas confirmé le réglage AF.</string>
+    <string name="af_session">Réglez AF pour cette écoute. La radio ne communique pas le réglage actuel.</string>
+    <string name="af_sent">Demande de réglage AF envoyée.</string>
 </resources>

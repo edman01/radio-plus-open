@@ -47,12 +47,13 @@ public class AlternativeFrequenciesInteropTest {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("preview",true));
         try {
             inst.runOnMainSync(() -> {
-                int[] changes = {0}, launches = {0};
+                    int[] changes = {0}, launches = {0}, sessions = {0};
                 RadioSettingsDialog d = new RadioSettingsDialog(activity,null,new RadioSettingsDialog.Listener() {
                     public void onAutoStartChanged(boolean b) {} public void onAbout() {}
                     public void onLanguage() {} public void onSensitivity() {}
                     public void onAfChanged(boolean b) { assertTrue(b); changes[0]++; }
                     public void onFactoryRadio() { launches[0]++; }
+                    public void onSessionAf() { sessions[0]++; }
                 });
                 d.show();
                 try {
@@ -68,6 +69,11 @@ public class AlternativeFrequenciesInteropTest {
                     d.updateAf(null,true,false);
                     assertFalse(d.findViewById(R.id.settings_af) instanceof Switch);
                     d.findViewById(R.id.settings_af).performClick();
+                    assertEquals(1,launches[0]); assertEquals(1,changes[0]);
+                    d.showSessionAf();
+                    assertFalse(d.findViewById(R.id.settings_af) instanceof Switch);
+                    d.findViewById(R.id.settings_af).performClick();
+                    assertEquals(1,sessions[0]);
                     assertEquals(1,launches[0]); assertEquals(1,changes[0]);
                     d.updateAf(null,false,false); assertNull(d.findViewById(R.id.settings_af));
                 } finally { d.dismiss(); }

@@ -4,4 +4,6 @@
     <string name="af_hint">Bei schwachem Empfang zu einer UKW-Frequenz desselben Senders mit besserem Empfang wechseln.</string>
     <string name="af_factory">Werksradio öffnen, um AF dort einzustellen.</string>
     <string name="af_failed">Das Radio hat die AF-Einstellung nicht bestätigt.</string>
+    <string name="af_session">AF für diese Sitzung einstellen. Das Radio meldet den aktuellen Status nicht.</string>
+    <string name="af_sent">AF-Anfrage gesendet.</string>
 </resources>

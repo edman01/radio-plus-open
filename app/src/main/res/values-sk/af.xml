@@ -4,4 +4,6 @@
     <string name="af_hint">"Preladiť na inú frekvenciu FM tej istej stanice, ak je na nej silnejší signál."</string>
     <string name="af_factory">"Ak chcete nastaviť AF, otvorte pôvodnú aplikáciu rádia."</string>
     <string name="af_failed">"Rádio nepotvrdilo nastavenie AF."</string>
+    <string name="af_session">Nastavte AF pre toto počúvanie. Rádio nehlási aktuálny stav.</string>
+    <string name="af_sent">Požiadavka na nastavenie AF bola odoslaná.</string>
 </resources>

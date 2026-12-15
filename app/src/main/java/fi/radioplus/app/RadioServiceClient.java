@@ -343,6 +343,29 @@ final class RadioServiceClient {
                 : AlternativeFrequencies.Kind.NONE;
     }
 
+    // The result is availability (probe) or delivery (explicit action), never the AF state.
+    void sessionAf(Boolean desired, java.util.function.Consumer<Boolean> done) {
+        IRadioServiceAPI current = service;
+        long generation = pollingGeneration;
+        if (!(current instanceof LegacyHcnRadioApi) || afKind() != AlternativeFrequencies.Kind.HCN_SESSION) {
+            done.accept(false);
+            return;
+        }
+        try {
+            actionExecutor.execute(() -> {
+                boolean sent = false;
+                try {
+                    if (isCurrentPoll(current, generation) && FrequencyRules.isFm(current.getCurrentBand())) {
+                        sent = metadataReader.sessionAf(desired, () -> isCurrentPoll(current, generation)
+                                && current.asBinder().isBinderAlive());
+                    }
+                } catch (RemoteException | RuntimeException ignored) { }
+                boolean result = sent;
+                mainHandler.post(() -> done.accept(result && isCurrentPoll(current, generation)));
+            });
+        } catch (RejectedExecutionException ignored) { done.accept(false); }
+    }
+
     void alternativeFrequencies(Boolean desired, java.util.function.Consumer<Boolean> done) {
         final IRadioServiceAPI current = service;
         final long generation = pollingGeneration;

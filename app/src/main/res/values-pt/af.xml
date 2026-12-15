@@ -4,4 +4,6 @@
     <string name="af_hint">Mudar para outra frequência FM da mesma estação se o sinal for mais forte.</string>
     <string name="af_factory">Abrir o rádio de origem para ajustar a função AF.</string>
     <string name="af_failed">O rádio não confirmou a definição de AF.</string>
+    <string name="af_session">Ajuste a função AF para esta sessão. O rádio não indica o estado atual.</string>
+    <string name="af_sent">Pedido de AF enviado.</string>
 </resources>

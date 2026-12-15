@@ -4,4 +4,6 @@
     <string name="af_hint">Byt till en annan FM-frekvens för samma station om signalen är starkare där.</string>
     <string name="af_factory">Öppna originalradion för att ändra AF där.</string>
     <string name="af_failed">Radion bekräftade inte AF-inställningen.</string>
+    <string name="af_session">Ställ in AF för den här lyssningen. Radion visar inte aktuell inställning.</string>
+    <string name="af_sent">AF-begäran skickad.</string>
 </resources>

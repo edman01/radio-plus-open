@@ -4,4 +4,6 @@
     <string name="af_hint">"Перемикатися на іншу частоту FM тієї самої станції, якщо на ній сильніший сигнал."</string>
     <string name="af_factory">"Щоб налаштувати AF, відкрийте штатний застосунок радіо."</string>
     <string name="af_failed">"Радіо не підтвердило налаштування AF."</string>
+    <string name="af_session">Налаштуйте AF для цього сеансу. Радіо не повідомляє поточний стан.</string>
+    <string name="af_sent">Запит AF надіслано.</string>
 </resources>

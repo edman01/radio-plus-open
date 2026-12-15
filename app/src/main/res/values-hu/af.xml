@@ -4,4 +4,6 @@
     <string name="af_hint">"A rádió ugyanannak az adónak egy másik FM-frekvenciájára vált, ha ott erősebb a jel."</string>
     <string name="af_factory">"Az AF beállításához nyisd meg a gyári rádióalkalmazást."</string>
     <string name="af_failed">"A rádió nem erősítette meg az AF beállítását."</string>
+    <string name="af_session">AF beállítása erre a munkamenetre. A rádió nem jelzi az aktuális állapotot.</string>
+    <string name="af_sent">AF-kérés elküldve.</string>
 </resources>

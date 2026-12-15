@@ -4,4 +4,6 @@
     <string name="af_hint">Przełącz na inną częstotliwość FM tej samej stacji, jeśli sygnał jest silniejszy.</string>
     <string name="af_factory">Otwórz radio fabryczne, aby zmienić ustawienie AF.</string>
     <string name="af_failed">Radio nie potwierdziło ustawienia AF.</string>
+    <string name="af_session">Ustaw AF na czas tej sesji. Radio nie podaje bieżącego stanu.</string>
+    <string name="af_sent">Wysłano żądanie ustawienia AF.</string>
 </resources>

@@ -23,7 +23,7 @@ import static org.junit.Assert.*;
 
 /** Only synthetic Binder endpoints are used; no OEM APK/code is included in these tests. */
 public final class RadioBackendInteropTest {
-    private static final class Tuner extends Binder {
+    static final class Tuner extends Binder {
         final List<Integer> calls = new ArrayList<>();
         final boolean legacy;
         int frequency = 98_100;
@@ -108,6 +108,57 @@ public final class RadioBackendInteropTest {
         assertFalse(api.IsAS()); assertFalse(api.IsPS()); assertFalse(api.IsScan()); assertFalse(api.IsSeek());
         assertTrue(api.IsStereo()); assertTrue(api.IsDxLocal()); assertTrue(api.requestPlayAudio());
         assertEquals(Arrays.asList(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,18,19,20,21,22,23,24,25), tuner.calls);
+    }
+
+    public static final class SessionPlayer {
+        final List<Boolean> calls = new java.util.concurrent.CopyOnWriteArrayList<>();
+        public void setAF(boolean enabled) { calls.add(enabled); }
+    }
+
+    private static boolean sessionAf(RadioServiceClient client, Boolean desired) throws Exception {
+        CountDownLatch done = new CountDownLatch(1);
+        boolean[] result = {false};
+        client.sessionAf(desired, delivered -> { result[0] = delivered; done.countDown(); });
+        assertTrue(done.await(5, TimeUnit.SECONDS));
+        return result[0];
+    }
+
+    @Test public void issue6AfOnlySendsExplicitFmRequestsOnTheMatchingFirmware() throws Exception {
+        org.junit.Assume.assumeTrue(BuildConfig.AF_TEST);
+        RadioServiceClient client = new RadioServiceClient(
+                InstrumentationRegistry.getInstrumentation().getTargetContext(), new RadioServiceClient.Listener() {
+            @Override public void onConnectionChanged(boolean connected, String message) { }
+            @Override public void onStateChanged(RadioServiceClient.RadioState state) { }
+            @Override public void onRadioError(String message) { fail(message); }
+        });
+        Tuner tuner = new Tuner(true);
+        SessionPlayer player = new SessionPlayer();
+        try {
+            Field service = RadioServiceClient.class.getDeclaredField("service");
+            Field detection = RadioServiceClient.class.getDeclaredField("boundDetection");
+            Field metadata = RadioServiceClient.class.getDeclaredField("metadataReader");
+            service.setAccessible(true); detection.setAccessible(true); metadata.setAccessible(true);
+            ((RadioMetadataReader) metadata.get(client)).configurePlayer(player, SessionPlayer.class, null, null, null);
+            RadioBackendProfile profile = RadioBackendProfile.HCN_LEGACY_25;
+            service.set(client, RadioApiFactory.create(profile, tuner));
+            detection.set(client, new RadioApiFactory.Detection(profile, "",
+                    RadioBackendProfile.MT8163_20250919_APK_SHA256, ""));
+            assertFalse(sessionAf(client, true));
+            detection.set(client, new RadioApiFactory.Detection(profile, "",
+                    RadioBackendProfile.MT8163_20240912_APK_SHA256, ""));
+            assertTrue(sessionAf(client, null));
+            assertTrue(player.calls.isEmpty());
+            assertTrue(sessionAf(client, true));
+            assertTrue(sessionAf(client, false));
+            tuner.legacyBand = 3;
+            assertFalse(sessionAf(client, true));
+            tuner.omitValue = true;
+            assertFalse(sessionAf(client, true));
+            service.set(client, null);
+            assertFalse(sessionAf(client, true));
+            assertEquals(Arrays.asList(true, false), player.calls);
+            assertEquals(Arrays.asList(17,17,17,17,17), tuner.calls);
+        } finally { client.close(); }
     }
 
     @Test public void legacyStatePollingCannotAccidentallyPlayAudio() throws Exception {

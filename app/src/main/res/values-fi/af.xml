@@ -4,4 +4,6 @@
     <string name="af_hint">Vaihda saman aseman toiselle FM-taajuudelle, jos sen signaali on vahvempi.</string>
     <string name="af_factory">Avaa tehdasradio ja säädä AF-asetusta siellä.</string>
     <string name="af_failed">Radio ei vahvistanut AF-asetusta.</string>
+    <string name="af_session">Aseta AF tälle kuuntelukerralle. Radio ei ilmoita asetuksen nykyistä tilaa.</string>
+    <string name="af_sent">AF-pyyntö lähetetty.</string>
 </resources>

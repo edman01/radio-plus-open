@@ -4,4 +4,6 @@
     <string name="af_hint">Schakel over naar een andere FM-frequentie van dezelfde zender als het signaal daar sterker is.</string>
     <string name="af_factory">Open de fabrieksradio om AF daar in te stellen.</string>
     <string name="af_failed">De radio heeft de AF-instelling niet bevestigd.</string>
+    <string name="af_session">Stel AF in voor deze sessie. De radio geeft de huidige stand niet door.</string>
+    <string name="af_sent">AF-verzoek verzonden.</string>
 </resources>

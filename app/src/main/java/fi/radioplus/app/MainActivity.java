@@ -831,6 +831,19 @@ public final class MainActivity extends Activity implements
                         renderRadioText(currentState);
                     }
                     @Override public void onAfChanged(boolean enabled) { refreshAf(enabled); }
+                    @Override public void onSessionAf() {
+                        if (radioClient.afKind() != AlternativeFrequencies.Kind.HCN_SESSION) return;
+                        String on = getString(R.string.settings_toggle_on);
+                        String off = getString(R.string.settings_toggle_off);
+                        String[] choices = afFactoryIntent(radioClient.afKind()) == null
+                                ? new String[]{on, off} : new String[]{on, off, getString(R.string.af_factory)};
+                        showCarDialog(new AlertDialog.Builder(MainActivity.this).setTitle(R.string.af_title)
+                                .setItems(choices, (dialog, index) -> {
+                                    if (radioClient.afKind() != AlternativeFrequencies.Kind.HCN_SESSION) return;
+                                    if (index == 2) onFactoryRadio();
+                                    else requestSessionAf(index == 0);
+                                }));
+                    }
                     @Override public void onFactoryRadio() {
                         Intent intent = afFactoryIntent(radioClient.afKind());
                         if (intent != null) {
@@ -847,7 +860,8 @@ public final class MainActivity extends Activity implements
     }
 
     private Intent afFactoryIntent(AlternativeFrequencies.Kind kind) {
-        String pkg = kind == AlternativeFrequencies.Kind.FACTORY_HCN ? "com.hcn.autoradio"
+        String pkg = (kind == AlternativeFrequencies.Kind.FACTORY_HCN
+                || kind == AlternativeFrequencies.Kind.HCN_SESSION) ? "com.hcn.autoradio"
                 : kind == AlternativeFrequencies.Kind.FACTORY_REGLINK ? "com.reglink.apps.radio" : null;
         if (pkg == null) return null;
         Intent launch = getPackageManager().getLaunchIntentForPackage(pkg);
@@ -855,11 +869,30 @@ public final class MainActivity extends Activity implements
                 && pkg.equals(launch.getComponent().getPackageName()) ? launch : null;
     }
 
+    private void requestSessionAf(Boolean desired) {
+        RadioSettingsDialog dialog = settingsDialog;
+        if (destroyed || dialog == null || !dialog.isShowing()) return;
+        long request = ++afRequest;
+        radioClient.sessionAf(desired, available -> {
+            if (request != afRequest || destroyed || dialog != settingsDialog || !dialog.isShowing()) return;
+            if (available) dialog.showSessionAf();
+            else dialog.updateAf(null, afFactoryIntent(radioClient.afKind()) != null, false);
+            if (desired != null) {
+                android.widget.Toast.makeText(this, available ? R.string.af_sent : R.string.af_failed,
+                        android.widget.Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
     private void refreshAf(Boolean desired) {
         RadioSettingsDialog dialog = settingsDialog;
         if (dialog == null || !dialog.isShowing() || destroyed || !BuildConfig.AF_TEST) return;
-        long request = ++afRequest;
         AlternativeFrequencies.Kind kind = radioClient.afKind();
+        if (kind == AlternativeFrequencies.Kind.HCN_SESSION) {
+            requestSessionAf(null);
+            return;
+        }
+        long request = ++afRequest;
         if (kind == AlternativeFrequencies.Kind.NONE || kind == AlternativeFrequencies.Kind.FACTORY_HCN
                 || kind == AlternativeFrequencies.Kind.FACTORY_REGLINK) {
             dialog.updateAf(null, afFactoryIntent(kind) != null, false);
