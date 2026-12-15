@@ -3,6 +3,8 @@
     <string name="ribbon_done">Xong</string>
     <string name="settings_appearance">Giao diện</string>
     <string name="settings_icon_size">Kích thước logo đài</string>
+    <string name="settings_list_logo_size">Kích thước logo trong danh sách</string>
+    <string name="settings_current_logo_size">Kích thước logo đài đang phát</string>
     <string name="settings_background_color">Màu nền</string>
     <string name="settings_accent_color">Màu nhấn của radio</string>
     <string name="settings_menu_accent">Màu nhấn của phần cài đặt</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Mũi tên chuyển đài</string>
     <string name="appearance_background">Nền và màu nhấn</string>
     <string name="appearance_station">Thông tin đài</string>
-    <string name="appearance_shared">Dùng chung cho cả hai giao diện</string>
+    <string name="appearance_shared">Dùng chung cho mọi giao diện</string>
     <string name="arrow_color">Màu mũi tên</string>
     <string name="arrow_circle">Hình tròn</string>
     <string name="arrow_bold">Đậm</string>

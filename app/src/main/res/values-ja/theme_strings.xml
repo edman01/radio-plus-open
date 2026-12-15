@@ -3,6 +3,8 @@
     <string name="ribbon_done">完了</string>
     <string name="settings_appearance">外観</string>
     <string name="settings_icon_size">放送局ロゴのサイズ</string>
+    <string name="settings_list_logo_size">リストのロゴサイズ</string>
+    <string name="settings_current_logo_size">受信中の放送局のロゴサイズ</string>
     <string name="settings_background_color">背景色</string>
     <string name="settings_accent_color">ラジオのアクセントカラー</string>
     <string name="settings_menu_accent">設定のアクセントカラー</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">選局用の矢印</string>
     <string name="appearance_background">背景とアクセント</string>
     <string name="appearance_station">放送局情報</string>
-    <string name="appearance_shared">両方のテーマに共通の設定</string>
+    <string name="appearance_shared">すべてのテーマに共通の設定</string>
     <string name="arrow_color">矢印の色</string>
     <string name="arrow_circle">丸形</string>
     <string name="arrow_bold">太線</string>

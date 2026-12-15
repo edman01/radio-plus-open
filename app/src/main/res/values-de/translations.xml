@@ -145,6 +145,8 @@
     <string name="action_setup">"Einstellungen"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Senderseite %1$d von %2$d"</string>
+    <string name="content_page_up">"Vorherige Seite"</string>
+    <string name="content_page_down">"Nächste Seite"</string>
     <string name="widget_name">"Radio+ Sender"</string>
     <string name="widget_description">"Radio+-Favoriten oder Senderliste auf dem Startbildschirm anzeigen und Sender wählen."</string>
     <string name="widget_configure_title">"Widget-Inhalt wählen"</string>

@@ -21,7 +21,7 @@ import android.widget.LinearLayout;
 /** The setting preview and the actual controls share the same vector paths. */
 final class StationArrows extends Drawable {
     // Values are stored per theme. The order in the chooser is independent of these IDs.
-    static final int OTHER_THEME = 5;
+    static final int SKIP = 4, OTHER_THEME = 5;
     static final int CHEVRON = 6, CIRCLE = 7, GRAPHITE = 8, LEGACY_LIGHT = 9;
     private static final int BOLD = 10, FAST = 11, TRACK = 12, SQUARE = 13, THIN = 14;
     private static final int[] ORDER = {0, OTHER_THEME, CHEVRON, CIRCLE, GRAPHITE, SQUARE,
@@ -55,10 +55,13 @@ final class StationArrows extends Drawable {
     }
 
     static String label(Context context, int style) {
-        boolean simple = DisplayPreferences.theme2(context);
-        if (style == 0) return DisplayPreferences.themeName(context, simple)
-                + " (" + context.getString(R.string.color_default) + ")";
-        if (style == OTHER_THEME) return DisplayPreferences.themeName(context, !simple);
+        DisplayPreferences.Theme theme = DisplayPreferences.theme(context);
+        if (style == (theme == DisplayPreferences.Theme.SPLIT ? SKIP : 0)) {
+            return context.getString(theme.label) + " (" + context.getString(R.string.color_default) + ")";
+        }
+        if (style == 0) return context.getString(R.string.theme_classic);
+        if (style == OTHER_THEME) return context.getString(theme == DisplayPreferences.Theme.SIMPLE
+                ? R.string.theme_classic : R.string.theme_two);
         return context.getString(NAMES[style]);
     }
 
@@ -66,6 +69,11 @@ final class StationArrows extends Drawable {
         return (simple ? style == 0 : style == OTHER_THEME)
                 || style == CIRCLE || style == GRAPHITE || style == SQUARE;
     }
+
+    static Drawable chevron(int color) {
+        return new StationArrows(CHEVRON, false, color, 0, 0);
+    }
+
     private final Paint pen = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
     private final Paint contour;
@@ -150,7 +158,7 @@ final class StationArrows extends Drawable {
     // On a bare arrow the symbol itself is the surface.
     private static Drawable design(Context context, int style, boolean back, int foreground,
                                    boolean live, float scale, Shade shade, int strength) {
-        if (!hasFrame(style, DisplayPreferences.theme2(context))) {
+        if (!hasFrame(style, DisplayPreferences.theme(context) == DisplayPreferences.Theme.SIMPLE)) {
             int fill = shade == Shade.DEFAULT ? foreground
                     : shade == Shade.DARK ? 0xff0a1620 : 0xfff8fbff;
             boolean lowContrast = RadioPalette.contrast(fill, foreground) > 3f;
@@ -243,7 +251,7 @@ final class StationArrows extends Drawable {
         // An explicitly null ImageView tint is still applied to every new drawable.
         // Leave tinting to the glyph, including when it sits inside a ripple.
         button.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        if (hasFrame(style, DisplayPreferences.theme2(context))) {
+        if (hasFrame(style, DisplayPreferences.theme(context) == DisplayPreferences.Theme.SIMPLE)) {
             button.setPadding(0,0,0,0);
             button.setBackground(null);
         }
@@ -270,7 +278,7 @@ final class StationArrows extends Drawable {
             ImageView glyph = new ImageView(context);
             glyph.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             glyph.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            if (!hasFrame(style, DisplayPreferences.theme2(context))) {
+            if (!hasFrame(style, DisplayPreferences.theme(context) == DisplayPreferences.Theme.SIMPLE)) {
                 int pad = d / 8;
                 glyph.setPadding(pad,pad,pad,pad);
             }

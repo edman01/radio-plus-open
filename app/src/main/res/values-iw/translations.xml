@@ -64,6 +64,8 @@
     <string name="action_setup">"הגדרות"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"תחנות · %1$d/%2$d"</string>
+    <string name="content_page_up">"הדף הקודם"</string>
+    <string name="content_page_down">"הדף הבא"</string>
     <string name="widget_name">"Radio+\u200E · תחנות"</string>
     <string name="widget_description">"בחר תחנה אהובה או תחנה מהרשימה על מסך הבית."</string>
     <string name="widget_configure_title">"בחירת תוכן הווידג׳ט"</string>

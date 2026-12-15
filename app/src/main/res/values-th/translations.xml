@@ -64,6 +64,8 @@
     <string name="action_setup">"การตั้งค่า"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"สถานี · %1$d/%2$d"</string>
+    <string name="content_page_up">"หน้าก่อนหน้า"</string>
+    <string name="content_page_down">"หน้าถัดไป"</string>
     <string name="widget_name">"Radio+ · สถานี"</string>
     <string name="widget_description">"เลือกสถานีโปรด หรือ สถานีจากรายการบนหน้าจอหลัก"</string>
     <string name="widget_configure_title">"เลือกเนื้อหาวิดเจ็ต"</string>

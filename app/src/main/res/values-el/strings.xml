@@ -25,6 +25,8 @@
     <string name="action_setup">"Ρυθμίσεις"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Σελίδα σταθμών %1$d από %2$d"</string>
+    <string name="content_page_up">"Προηγούμενη σελίδα"</string>
+    <string name="content_page_down">"Επόμενη σελίδα"</string>
     <string name="widget_name">"Σταθμοί Radio+"</string>
     <string name="widget_description">"Δείτε και επιλέξτε αγαπημένα ή σταθμούς από τη λίστα του Radio+ στην αρχική οθόνη."</string>
     <string name="widget_configure_title">"Επιλογή περιεχομένου γραφικού στοιχείου"</string>

@@ -64,6 +64,8 @@
     <string name="action_setup">"設定"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"放送局 · %1$d/%2$d"</string>
+    <string name="content_page_up">"前のページ"</string>
+    <string name="content_page_down">"次のページ"</string>
     <string name="widget_name">"Radio+ · 放送局"</string>
     <string name="widget_description">"ホーム画面からお気に入りや放送局一覧を表示し、選局できます。"</string>
     <string name="widget_configure_title">"ウィジェットの内容を選択"</string>

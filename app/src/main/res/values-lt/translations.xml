@@ -64,6 +64,8 @@
     <string name="action_setup">"Nustatymai"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Stotys · %1$d/%2$d"</string>
+    <string name="content_page_up">"Ankstesnis puslapis"</string>
+    <string name="content_page_down">"Kitas puslapis"</string>
     <string name="widget_name">"Radio+ · Stotys"</string>
     <string name="widget_description">"Pasirinkite mėgstamą stotį arba stotį iš sąrašo pagrindiniame ekrane."</string>
     <string name="widget_configure_title">"Pasirinkite valdiklio turinį"</string>

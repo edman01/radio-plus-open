@@ -3,6 +3,8 @@
     <string name="ribbon_done">Fine</string>
     <string name="settings_appearance">Aspetto</string>
     <string name="settings_icon_size">Dimensione dei loghi delle stazioni</string>
+    <string name="settings_list_logo_size">Dimensione dei loghi in elenco</string>
+    <string name="settings_current_logo_size">Dimensione del logo della stazione attuale</string>
     <string name="settings_background_color">Colore di sfondo</string>
     <string name="settings_accent_color">Colore di risalto della radio</string>
     <string name="settings_menu_accent">Colore di risalto delle impostazioni</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Frecce per cambiare stazione</string>
     <string name="appearance_background">Sfondo e colori in risalto</string>
     <string name="appearance_station">Informazioni sulla stazione</string>
-    <string name="appearance_shared">Impostazioni comuni ai due temi</string>
+    <string name="appearance_shared">Impostazioni comuni a tutti i temi</string>
     <string name="arrow_color">Colore delle frecce</string>
     <string name="arrow_circle">Cerchio</string>
     <string name="arrow_bold">Spessa</string>

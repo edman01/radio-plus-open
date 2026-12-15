@@ -3,6 +3,8 @@
     <string name="ribbon_done">Hotovo</string>
     <string name="settings_appearance">Vzhled</string>
     <string name="settings_icon_size">Velikost log stanic</string>
+    <string name="settings_list_logo_size">Velikost log v seznamu</string>
+    <string name="settings_current_logo_size">Velikost loga aktuální stanice</string>
     <string name="settings_background_color">Barva pozadí</string>
     <string name="settings_accent_color">Barva zvýraznění rádia</string>
     <string name="settings_menu_accent">Barva zvýraznění v nastavení</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Šipky pro změnu stanice</string>
     <string name="appearance_background">Pozadí a zvýraznění</string>
     <string name="appearance_station">Informace o stanici</string>
-    <string name="appearance_shared">Společné pro oba motivy</string>
+    <string name="appearance_shared">Společné pro všechny motivy</string>
     <string name="arrow_color">Barva šipek</string>
     <string name="arrow_circle">Kruh</string>
     <string name="arrow_bold">Silná</string>

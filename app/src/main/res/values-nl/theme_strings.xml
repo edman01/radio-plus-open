@@ -3,6 +3,8 @@
     <string name="ribbon_done">Klaar</string>
     <string name="settings_appearance">Weergave</string>
     <string name="settings_icon_size">Grootte van zenderlogo’s</string>
+    <string name="settings_list_logo_size">Grootte van logo’s in de lijst</string>
+    <string name="settings_current_logo_size">Logogrootte van de huidige zender</string>
     <string name="settings_background_color">Achtergrondkleur</string>
     <string name="settings_accent_color">Accentkleur van de radio</string>
     <string name="settings_menu_accent">Accentkleur van de instellingen</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Pijlen voor zenderkeuze</string>
     <string name="appearance_background">Achtergrond en accenten</string>
     <string name="appearance_station">Zenderinformatie</string>
-    <string name="appearance_shared">Voor beide thema’s</string>
+    <string name="appearance_shared">Voor alle thema’s</string>
     <string name="arrow_color">Pijlkleur</string>
     <string name="arrow_circle">Cirkel</string>
     <string name="arrow_bold">Dik</string>

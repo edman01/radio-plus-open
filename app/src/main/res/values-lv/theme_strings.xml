@@ -3,6 +3,8 @@
     <string name="ribbon_done">Gatavs</string>
     <string name="settings_appearance">Izskats</string>
     <string name="settings_icon_size">Staciju logotipu izmērs</string>
+    <string name="settings_list_logo_size">Logotipu izmērs sarakstā</string>
+    <string name="settings_current_logo_size">Pašreizējās stacijas logotipa izmērs</string>
     <string name="settings_background_color">Fona krāsa</string>
     <string name="settings_accent_color">Radio izcēluma krāsa</string>
     <string name="settings_menu_accent">Iestatījumu izcēluma krāsa</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Staciju pārslēgšanas bultiņas</string>
     <string name="appearance_background">Fons un izcēlumi</string>
     <string name="appearance_station">Stacijas informācija</string>
-    <string name="appearance_shared">Kopīgs abiem motīviem</string>
+    <string name="appearance_shared">Kopīgs visiem motīviem</string>
     <string name="arrow_color">Bultiņu krāsa</string>
     <string name="arrow_circle">Aplis</string>
     <string name="arrow_bold">Bieza</string>

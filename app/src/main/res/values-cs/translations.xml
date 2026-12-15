@@ -51,6 +51,8 @@
     <string name="action_setup">"Nastavení"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Stránka stanic %1$d z %2$d"</string>
+    <string name="content_page_up">"Předchozí stránka"</string>
+    <string name="content_page_down">"Další stránka"</string>
     <string name="widget_name">"Stanice Radio+"</string>
     <string name="widget_description">"Zobrazujte oblíbené nebo seznam stanic Radio+ a vybírejte stanice z domovské obrazovky."</string>
     <string name="widget_configure_title">"Vyberte obsah widgetu"</string>

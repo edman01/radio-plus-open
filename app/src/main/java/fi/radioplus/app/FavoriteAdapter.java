@@ -239,6 +239,15 @@ final class FavoriteAdapter extends BaseAdapter {
         return convertView;
     }
 
+    boolean splitCover(ImageView view, FavoriteStation item, String name) {
+        if (!cover(view, item, name)) return false;
+        // Split has no separate tile behind the artwork like the Simple carousel does.
+        Drawable logo = view.getDrawable();
+        view.setBackgroundColor(logo instanceof StationLogoDrawable
+                ? ((StationLogoDrawable) logo).backdrop() : 0xfff8fbff);
+        return true;
+    }
+
     boolean cover(ImageView view, FavoriteStation item, String name) {
         Bitmap bitmap = customLogoBitmap(item.logo);
         int resource = StationLogoResolver.resolveForStation(item.logo, bitmap != null,

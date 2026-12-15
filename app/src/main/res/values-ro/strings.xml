@@ -25,6 +25,8 @@
     <string name="action_setup">"Setări"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Pagina de posturi %1$d din %2$d"</string>
+    <string name="content_page_up">"Pagina anterioară"</string>
+    <string name="content_page_down">"Pagina următoare"</string>
     <string name="widget_name">"Posturi Radio+"</string>
     <string name="widget_description">"Vezi și selectează favoritele sau posturile din lista Radio+ direct pe ecranul principal."</string>
     <string name="widget_configure_title">"Alege conținutul widgetului"</string>

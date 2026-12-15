@@ -64,6 +64,8 @@
     <string name="action_setup">"Cilësimet"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Stacionet · %1$d/%2$d"</string>
+    <string name="content_page_up">"Faqja e mëparshme"</string>
+    <string name="content_page_down">"Faqja tjetër"</string>
     <string name="widget_name">"Radio+ · Stacionet"</string>
     <string name="widget_description">"Zgjidh një stacion të preferuar ose një stacion nga lista në ekranin e fillimit."</string>
     <string name="widget_configure_title">"Zgjidhni përmbajtjen e miniaplikacionit"</string>

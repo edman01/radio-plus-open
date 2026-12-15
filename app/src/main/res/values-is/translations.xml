@@ -64,6 +64,8 @@
     <string name="action_setup">"Stillingar"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Stöðvar · %1$d/%2$d"</string>
+    <string name="content_page_up">"Fyrri síða"</string>
+    <string name="content_page_down">"Næsta síða"</string>
     <string name="widget_name">"Radio+ · Stöðvar"</string>
     <string name="widget_description">"Veldu uppáhalds stöð eða stöð úr listanum á heimaskjánum."</string>
     <string name="widget_configure_title">"Veldu efni græju"</string>

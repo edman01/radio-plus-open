@@ -14,12 +14,10 @@ import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.animation.PathInterpolator;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.text.DecimalFormatSymbols;
@@ -27,7 +25,7 @@ import java.util.List;
 
 /** Alternative landscape layout. MainActivity remains the sole owner of tuning and stored stations. */
 @android.annotation.SuppressLint("ViewConstructor") // Composed by the activity with its live controls.
-final class CarouselPanel extends ViewGroup {
+final class CarouselPanel extends StationPanel {
     private final RadioPalette palette;
     private static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
     private final Paint ink = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -60,14 +58,10 @@ final class CarouselPanel extends ViewGroup {
         decimal = DecimalFormatSymbols.getInstance(getResources().getConfiguration()
                 .getLocales().get(0)).getDecimalSeparator();
         adapter.roundedArtwork = true;
-        LinearLayout root = activity.findViewById(R.id.app_root);
-        root.findViewById(R.id.primary_pane).setVisibility(GONE);
-        root.findViewById(R.id.stations_pane).setVisibility(GONE);
-        root.getChildAt(2).setVisibility(GONE);
         int[] ids = {R.id.band_button, R.id.stations_button, R.id.saved_button,
                 R.id.auto_scan_button, R.id.more_button};
         for (int i = 0; i < tabs.length; i++) {
-            Button b = take(root, ids[i]);
+            Button b = take(ids[i]);
             tabs[i] = b;
             b.setStateListAnimator(null);
             b.setBackground(ripple());
@@ -87,11 +81,11 @@ final class CarouselPanel extends ViewGroup {
         tabs[4].setText("");
         settingsIcon = headerIcon(R.drawable.theme2_gear);
         tabs[0].setTextColor(primary);
-        progress = take(root, R.id.scan_progress);
+        progress = take(R.id.scan_progress);
         ((android.widget.ProgressBar) progress).setIndeterminateTintList(ColorStateList.valueOf(RadioPalette.readable(palette.accent, palette.paper)));
-        title = take(root, R.id.station_text);
-        text = take(root, R.id.radio_text);
-        empty = take(root, R.id.empty_favorites);
+        title = take(R.id.station_text);
+        text = take(R.id.radio_text);
+        empty = take(R.id.empty_favorites);
         title.setTypeface(MEDIUM);
         title.setTextColor(palette.ink);
         title.setLetterSpacing(-.015f);
@@ -107,8 +101,8 @@ final class CarouselPanel extends ViewGroup {
         frequency.setLetterSpacing(.055f);
         frequency.setIncludeFontPadding(false);
         addView(frequency);
-        back = take(root, R.id.seek_down_button);
-        next = take(root, R.id.seek_up_button);
+        back = take(R.id.seek_down_button);
+        next = take(R.id.seek_up_button);
         for (ImageButton b : new ImageButton[]{back, next}) {
             b.setScaleType(ImageView.ScaleType.FIT_CENTER);
             b.setStateListAnimator(null);
@@ -148,8 +142,7 @@ final class CarouselPanel extends ViewGroup {
             underline = (float) a.getAnimatedValue();
             invalidate();
         });
-        root.addView(this, 0, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT,
-                LayoutParams.MATCH_PARENT));
+        attach();
     }
 
     @android.annotation.SuppressLint("ClickableViewAccessibility") // Browsing, no hidden click action.
@@ -158,13 +151,6 @@ final class CarouselPanel extends ViewGroup {
         title.setOnTouchListener(swipe);
         text.setOnTouchListener(swipe);
         frequency.setOnTouchListener(swipe);
-    }
-
-    private <T extends View> T take(ViewGroup root, int id) {
-        T view = root.findViewById(id);
-        ((ViewGroup) view.getParent()).removeView(view);
-        addView(view, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
-        return view;
     }
 
     static RippleDrawable ripple() {
@@ -184,7 +170,7 @@ final class CarouselPanel extends ViewGroup {
         return station.frequencyLabel().replace('.', separator);
     }
 
-    void bind(RadioServiceClient.RadioState state, String name) {
+    @Override void bind(RadioServiceClient.RadioState state, String name, FavoriteStation known) {
         boolean haveState = FrequencyRules.isValid(state.band, state.frequency) && !state.autoScanning && !state.scanning;
         String key = state.band + ":" + state.frequency;
         FavoriteStation station = new FavoriteStation(state.band, state.frequency, "");
@@ -243,7 +229,7 @@ final class CarouselPanel extends ViewGroup {
         text.setVisibility(!editing && text.length() > 0 ? VISIBLE : GONE);
     }
 
-    void showStations(List<FavoriteStation> items, boolean favorites, String moveKey, String key, String tunedKey) {
+    @Override void showStations(List<FavoriteStation> items, boolean favorites, String moveKey, String key, String tunedKey) {
         boolean switching = initialized && tabs[2].isSelected() != favorites;
         updateEditor(!moveKey.isEmpty());
         if (switching && ValueAnimator.areAnimatorsEnabled()) {
@@ -264,7 +250,7 @@ final class CarouselPanel extends ViewGroup {
         ribbon.submit(items, key, tunedKey, switching, moveKey);
     }
 
-    void restoreEditorAnchor() {
+    @Override void restoreEditorAnchor() {
         ribbon.restoreEditorAnchor();
     }
 

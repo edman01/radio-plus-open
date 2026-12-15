@@ -9,12 +9,19 @@ final class RadioTextPreferences {
 
     private RadioTextPreferences() {}
 
+    // Keep Classic and Simple on their existing shared setting.
+    private static boolean split(Context context) {
+        return DisplayPreferences.theme(context) == DisplayPreferences.Theme.SPLIT;
+    }
+
     static boolean isEnabled(Context context) {
-        return context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).getBoolean(KEY, true);
+        boolean split = split(context);
+        return context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+                .getBoolean(split ? "split." + KEY : KEY, !split);
     }
 
     static void setEnabled(Context context, boolean enabled) {
         context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
-                .edit().putBoolean(KEY, enabled).apply();
+                .edit().putBoolean(split(context) ? "split." + KEY : KEY, enabled).apply();
     }
 }

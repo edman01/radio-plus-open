@@ -199,7 +199,7 @@ final class RadioColorDialog extends Dialog {
                 preview.setText(R.string.action_saved);
                 break;
             case BACKGROUND:
-                preview.setText(DisplayPreferences.themeName(screen, DisplayPreferences.theme2(screen)));
+                preview.setText(DisplayPreferences.theme(screen).label);
                 break;
         }
         int sampleWidth = dp(tone == Tone.FRAME ? 340 : 262);
@@ -237,7 +237,11 @@ final class RadioColorDialog extends Dialog {
             }
             preview.setTextColor(tone == Tone.METADATA ? palette.rds : palette.ink);
             dial.setTextColor(palette.dial);
-            if (tone == Tone.FRAME) {
+            if (palette.split && (tone == Tone.ACCENT || tone == Tone.FRAME)) {
+                boolean row = tone == Tone.FRAME;
+                preview.setBackground(palette.splitSelection(row));
+                preview.setTextColor(row ? palette.splitRowInk() : palette.ink);
+            } else if (tone == Tone.FRAME) {
                 preview.setBackground(shape(Color.TRANSPARENT, palette.marker, 3, 10));
             } else if (tone == Tone.ACCENT && palette.simple) {
                 GradientDrawable bar = shape(palette.accent, 0, 0, 2);

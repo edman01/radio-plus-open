@@ -64,6 +64,8 @@
     <string name="action_setup">"الإعدادات"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"المحطات · %1$d/%2$d"</string>
+    <string name="content_page_up">"الصفحة السابقة"</string>
+    <string name="content_page_down">"الصفحة التالية"</string>
     <string name="widget_name">"Radio+\u200E · المحطات"</string>
     <string name="widget_description">"انقر على محطة مفضلة أو محطة من القائمة على الشاشة الرئيسية."</string>
     <string name="widget_configure_title">"اختر محتوى الأداة"</string>

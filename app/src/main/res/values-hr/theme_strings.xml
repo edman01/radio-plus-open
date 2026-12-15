@@ -3,6 +3,8 @@
     <string name="ribbon_done">Gotovo</string>
     <string name="settings_appearance">Izgled</string>
     <string name="settings_icon_size">Veličina logotipa postaja</string>
+    <string name="settings_list_logo_size">Veličina logotipa na popisu</string>
+    <string name="settings_current_logo_size">Veličina logotipa trenutačne postaje</string>
     <string name="settings_background_color">Boja pozadine</string>
     <string name="settings_accent_color">Boja isticanja na radiju</string>
     <string name="settings_menu_accent">Boja isticanja u postavkama</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Strelice za promjenu postaje</string>
     <string name="appearance_background">Pozadina i isticanje</string>
     <string name="appearance_station">Podaci o postaji</string>
-    <string name="appearance_shared">Zajedničko za obje teme</string>
+    <string name="appearance_shared">Zajedničko za sve teme</string>
     <string name="arrow_color">Boja strelica</string>
     <string name="arrow_circle">Krug</string>
     <string name="arrow_bold">Debela</string>

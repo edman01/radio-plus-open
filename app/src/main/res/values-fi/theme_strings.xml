@@ -3,6 +3,8 @@
     <string name="ribbon_done">Valmis</string>
     <string name="settings_appearance">Ulkoasu</string>
     <string name="settings_icon_size">Asemalogojen koko</string>
+    <string name="settings_list_logo_size">Listan logojen koko</string>
+    <string name="settings_current_logo_size">Soivan aseman logon koko</string>
     <string name="settings_background_color">Taustaväri</string>
     <string name="settings_accent_color">Radion korostusväri</string>
     <string name="settings_menu_accent">Asetusten korostusväri</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Asemanvaihtonuolet</string>
     <string name="appearance_background">Tausta ja korostukset</string>
     <string name="appearance_station">Asematiedot</string>
-    <string name="appearance_shared">Molemmille teemoille yhteiset</string>
+    <string name="appearance_shared">Kaikille teemoille yhteiset</string>
     <string name="arrow_color">Nuolten väri</string>
     <string name="arrow_circle">Ympyrä</string>
     <string name="arrow_bold">Paksu</string>

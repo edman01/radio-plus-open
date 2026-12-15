@@ -3,6 +3,8 @@
     <string name="ribbon_done">Atlikta</string>
     <string name="settings_appearance">Išvaizda</string>
     <string name="settings_icon_size">Stočių logotipų dydis</string>
+    <string name="settings_list_logo_size">Logotipų dydis sąraše</string>
+    <string name="settings_current_logo_size">Klausomos stoties logotipo dydis</string>
     <string name="settings_background_color">Fono spalva</string>
     <string name="settings_accent_color">Radijo paryškinimo spalva</string>
     <string name="settings_menu_accent">Nustatymų paryškinimo spalva</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Stočių perjungimo rodyklės</string>
     <string name="appearance_background">Fonas ir paryškinimai</string>
     <string name="appearance_station">Stoties informacija</string>
-    <string name="appearance_shared">Bendra abiem temoms</string>
+    <string name="appearance_shared">Bendra visoms temoms</string>
     <string name="arrow_color">Rodyklių spalva</string>
     <string name="arrow_circle">Apskritimas</string>
     <string name="arrow_bold">Stora</string>

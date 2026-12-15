@@ -36,7 +36,7 @@ import fi.radioplus.app.StationArrows.Shade;
 final class RadioSettingsDialog extends Dialog {
     interface Listener {
         void onLanguage();
-        default void onTheme(boolean simple) { }
+        default void onTheme(DisplayPreferences.Theme theme) { }
         default void onAppearanceChanged() { }
         default void onResetAppearance() { }
         default void onLevel(Level level) { }
@@ -258,11 +258,11 @@ final class RadioSettingsDialog extends Dialog {
         refreshAppearance();
     }
 
-    private RadioButton themeChoice(boolean simple, boolean selected, Dialog picker) {
+    private RadioButton themeChoice(DisplayPreferences.Theme theme, boolean selected, Dialog picker) {
         RadioButton option = new RadioButton(activity);
-        option.setId(simple ? R.id.choose_simple : R.id.choose_classic);
+        option.setId(theme.id);
         option.setButtonDrawable(null);
-        option.setText(DisplayPreferences.themeName(activity, simple));
+        option.setText(theme.label);
         option.setTextColor(selected ? accent : WHITE);
         option.setTextSize(21);
         option.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
@@ -277,7 +277,7 @@ final class RadioSettingsDialog extends Dialog {
         option.setBackground(categoryBackground());
         option.setOnClickListener(v -> {
             picker.dismiss();
-            if (simple != DisplayPreferences.theme2(activity)) listener.onTheme(simple);
+            if (theme != DisplayPreferences.theme(activity)) listener.onTheme(theme);
         });
         return option;
     }
@@ -287,29 +287,64 @@ final class RadioSettingsDialog extends Dialog {
         Dialog picker = new Dialog(activity, R.style.RadioDialogTheme);
         RadioGroup styles = new RadioGroup(activity);
         styles.setOrientation(LinearLayout.VERTICAL);
-        boolean current = DisplayPreferences.theme2(activity);
-        for (boolean simple : new boolean[]{false, true}) {
+        DisplayPreferences.Theme current = DisplayPreferences.theme(activity);
+        for (DisplayPreferences.Theme theme : DisplayPreferences.Theme.values()) {
             RadioGroup.LayoutParams slot = new RadioGroup.LayoutParams(-1, dp(compact ? 60 : 68));
-            if (simple) slot.topMargin = dp(4);
-            styles.addView(themeChoice(simple, simple == current, picker), slot);
+            if (styles.getChildCount() != 0) slot.topMargin = dp(4);
+            styles.addView(themeChoice(theme, theme == current, picker), slot);
         }
-        styles.check(current ? R.id.choose_simple : R.id.choose_classic);
-        showPicker(picker, R.string.settings_theme, styles, compact ? 256 : 272);
+        styles.check(current.id);
+        showPicker(picker, R.string.settings_theme, styles, 134 + styles.getChildCount() * (compact ? 64 : 72));
+    }
+
+    private void addThemeControls(RadioPalette palette) {
+        View theme = action(R.id.settings_theme, R.string.settings_theme,
+                activity.getString(palette.theme.label), null, this::showThemePicker);
+        theme.setBackground(interactive());
+        theme.setMinimumHeight(rowHeight);
+        theme.setPaddingRelative(dp(16),dp(4),dp(12),dp(4));
+
+        TextView reset = text(R.string.reset_appearance, compact ? 17 : 18, WHITE);
+        reset.setId(R.id.settings_reset_appearance);
+        reset.setGravity(Gravity.CENTER);
+        reset.setBackground(interactive());
+        reset.setMinHeight(rowHeight);
+        reset.setPadding(dp(16),dp(4),dp(16),dp(4));
+        reset.setFocusable(true);
+        reset.setContentDescription(activity.getString(palette.theme.label) + ", " + reset.getText());
+        reset.setOnClickListener(v -> listener.onResetAppearance());
+
+        LinearLayout controls = paired ? row() : column();
+        int gap = dp(compact ? 8 : 12);
+        if (paired) {
+            controls.addView(theme, new LinearLayout.LayoutParams(0, -1, 1));
+            // Let longer translations wrap without squeezing the theme selector.
+            reset.setMaxWidth(dp(240));
+            LinearLayout.LayoutParams button = new LinearLayout.LayoutParams(-2, -1);
+            button.setMarginStart(gap);
+            controls.addView(reset, button);
+        } else {
+            controls.addView(theme, new LinearLayout.LayoutParams(-1, -2));
+            LinearLayout.LayoutParams button = new LinearLayout.LayoutParams(-1, -2);
+            button.topMargin = gap;
+            controls.addView(reset, button);
+        }
+        LinearLayout.LayoutParams bar = new LinearLayout.LayoutParams(-1, -2);
+        bar.bottomMargin = gap;
+        content.addView(controls, bar);
     }
 
     private void showStyleControls() {
         RadioPalette palette = new RadioPalette(activity);
-        View theme = action(R.id.settings_theme, R.string.settings_theme,
-                DisplayPreferences.themeName(activity, palette.simple), null, this::showThemePicker);
-        theme.setBackground(interactive());
-        theme.setMinimumHeight(rowHeight);
-        theme.setPaddingRelative(dp(16),dp(4),dp(12),dp(4));
-        LinearLayout.LayoutParams bar = new LinearLayout.LayoutParams(-1, -2);
-        bar.bottomMargin = dp(compact ? 8 : 12);
-        content.addView(theme,bar);
+        addThemeControls(palette);
 
         appearanceHeading(R.string.appearance_sizes);
-        group(levelRow(Level.TEXT), levelRow(Level.ICONS));
+        if (palette.split) {
+            group(levelRow(Level.TEXT), null);
+            group(levelRow(Level.LIST_LOGOS), levelRow(Level.CURRENT_LOGO));
+        } else {
+            group(levelRow(Level.TEXT), levelRow(Level.ICONS));
+        }
         appearanceHeading(R.string.appearance_arrows);
         int arrows = DisplayPreferences.arrows(activity);
         View arrow = action(R.id.settings_arrows, R.string.settings_arrows, "",
@@ -325,19 +360,6 @@ final class RadioSettingsDialog extends Dialog {
                     DisplayPreferences.setFrequency(activity, show);
                     listener.onAppearanceChanged();
                 }));
-        TextView reset = text(R.string.reset_appearance, compact ? 17 : 18, WHITE);
-        reset.setId(R.id.settings_reset_appearance);
-        reset.setGravity(Gravity.CENTER);
-        reset.setBackground(interactive());
-        reset.setMinHeight(dp(48));
-        reset.setPadding(dp(16),dp(4),dp(16),dp(4));
-        reset.setFocusable(true);
-        reset.setOnClickListener(v -> listener.onResetAppearance());
-        LinearLayout.LayoutParams resetParams = new LinearLayout.LayoutParams(-2,-2);
-        resetParams.gravity = Gravity.END;
-        resetParams.topMargin = dp(compact ? 6 : 12);
-        content.addView(reset,resetParams);
-
         // These two choices are shared and deliberately outside the theme reset.
         appearanceHeading(R.string.appearance_shared);
         group(colorRow(palette, Tone.SETTINGS), null);

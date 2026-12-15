@@ -4,6 +4,8 @@
     <string name="ribbon_done">Done</string>
     <string name="settings_appearance">Appearance</string>
     <string name="settings_icon_size">Station logo size</string>
+    <string name="settings_list_logo_size">List logo size</string>
+    <string name="settings_current_logo_size">Current station logo size</string>
     <string name="settings_background_color">Background color</string>
     <string name="settings_accent_color">Radio accent color</string>
     <string name="settings_menu_accent">Settings accent color</string>
@@ -30,7 +32,7 @@
     <string name="appearance_arrows">Station arrows</string>
     <string name="appearance_background">Background and accents</string>
     <string name="appearance_station">Station information</string>
-    <string name="appearance_shared">Shared by both themes</string>
+    <string name="appearance_shared">Shared by all themes</string>
     <string name="arrow_color">Arrow color</string>
     <string name="arrow_circle">Circle</string>
     <string name="arrow_bold">Bold</string>

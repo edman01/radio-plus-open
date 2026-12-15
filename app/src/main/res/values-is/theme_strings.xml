@@ -3,6 +3,8 @@
     <string name="ribbon_done">Lokið</string>
     <string name="settings_appearance">Útlit</string>
     <string name="settings_icon_size">Stærð merkja útvarpsstöðva</string>
+    <string name="settings_list_logo_size">Stærð merkja á lista</string>
+    <string name="settings_current_logo_size">Stærð merkis núverandi stöðvar</string>
     <string name="settings_background_color">Bakgrunnslitur</string>
     <string name="settings_accent_color">Áherslulitur útvarps</string>
     <string name="settings_menu_accent">Áherslulitur stillinga</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Örvar til að skipta um stöð</string>
     <string name="appearance_background">Bakgrunnur og áherslur</string>
     <string name="appearance_station">Upplýsingar um stöð</string>
-    <string name="appearance_shared">Sameiginlegt fyrir bæði þemu</string>
+    <string name="appearance_shared">Sameiginlegt fyrir öll þemu</string>
     <string name="arrow_color">Litur örva</string>
     <string name="arrow_circle">Hringur</string>
     <string name="arrow_bold">Þykk</string>

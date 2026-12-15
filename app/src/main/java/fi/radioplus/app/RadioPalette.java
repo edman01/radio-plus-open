@@ -16,14 +16,17 @@ final class RadioPalette {
     final int menuChoice, menuAccent, menuSelection;
     final int surface, highlight, frameChoice, metatext, dial, rds;
     final int paper, ink, secondary, marker, accent, outline;
-    final boolean simple;
+    final DisplayPreferences.Theme theme;
+    final boolean simple, split;
 
     RadioPalette(Context context) {
         this(context, null, 0);
     }
 
     RadioPalette(Context context, Tone editing, int draft) {
-        simple = DisplayPreferences.theme2(context);
+        theme = DisplayPreferences.theme(context);
+        simple = theme == DisplayPreferences.Theme.SIMPLE;
+        split = theme == DisplayPreferences.Theme.SPLIT;
         int requested = editing == Tone.SETTINGS ? draft : DisplayPreferences.color(context, Tone.SETTINGS);
         menuChoice = requested == 0 ? context.getColor(R.color.accent) : requested;
         menuAccent = legibleAccent(menuChoice);
@@ -32,14 +35,33 @@ final class RadioPalette {
         highlight = editing == Tone.ACCENT ? draft : DisplayPreferences.color(context, Tone.ACCENT);
         frameChoice = editing == Tone.FRAME ? draft : DisplayPreferences.color(context, Tone.FRAME);
         metatext = editing == Tone.METADATA ? draft : DisplayPreferences.color(context, Tone.METADATA);
-        paper = surface != 0 ? surface : simple ? 0xff08243e : 0xff070b13;
+        paper = surface != 0 ? surface : split ? 0xff0a0b0e : simple ? 0xff08243e : 0xff070b13;
         ink = surface == 0 ? 0xfff8fbff : textOn(paper);
         secondary = readable(simple ? 0xffc7dced : context.getColor(R.color.text_secondary), paper);
-        marker = frameChoice == 0 ? context.getColor(R.color.accent) : frameChoice;
-        accent = highlight == 0 ? context.getColor(R.color.accent) : highlight;
+        int defaultAccent = split ? 0xffff5145 : context.getColor(R.color.accent);
+        accent = highlight == 0 ? defaultAccent : highlight;
+        marker = frameChoice == 0 ? (split ? accent : defaultAccent) : frameChoice;
         outline = contrast(marker, paper) >= 3f ? 0xff061728 : textOn(paper);
-        dial = readable(metatext == 0 ? FREQUENCY_DEFAULT : metatext, paper);
+        dial = readable(metatext == 0 ? (split ? 0xffc7c9d4 : FREQUENCY_DEFAULT) : metatext, paper);
         rds = metatext == 0 ? secondary : dial;
+    }
+
+    int splitRowColor() {
+        return mix(paper, marker, .085f);
+    }
+
+    int splitRowInk() {
+        return readable(ink, splitRowColor());
+    }
+
+    GradientDrawable splitSelection(boolean row) {
+        if (!row) return new GradientDrawable(GradientDrawable.Orientation.RIGHT_LEFT,
+                new int[]{paper, mix(paper, accent, .24f)});
+        GradientDrawable fill = new GradientDrawable();
+        int base = splitRowColor();
+        fill.setColor(base);
+        fill.setStroke(2, contrast(marker, base) >= 3f ? marker : mix(marker, textOn(base), .6f));
+        return fill;
     }
 
     int swatch(Tone tone) {

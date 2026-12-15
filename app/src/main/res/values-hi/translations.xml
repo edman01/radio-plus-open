@@ -64,6 +64,8 @@
     <string name="action_setup">"सेटिंग"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"स्टेशन · %1$d/%2$d"</string>
+    <string name="content_page_up">"पिछला पेज"</string>
+    <string name="content_page_down">"अगला पेज"</string>
     <string name="widget_name">"Radio+ · स्टेशन"</string>
     <string name="widget_description">"पसंदीदा स्टेशन या होम स्क्रीन पर सूची में से एक स्टेशन चुनें."</string>
     <string name="widget_configure_title">"विजेट की सामग्री चुनें"</string>

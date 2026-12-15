@@ -3,6 +3,8 @@
     <string name="ribbon_done">Klar</string>
     <string name="settings_appearance">Utseende</string>
     <string name="settings_icon_size">Storlek på stationslogotyper</string>
+    <string name="settings_list_logo_size">Logotypstorlek i listan</string>
+    <string name="settings_current_logo_size">Logotypstorlek för aktuell station</string>
     <string name="settings_background_color">Bakgrundsfärg</string>
     <string name="settings_accent_color">Accentfärg för radion</string>
     <string name="settings_menu_accent">Accentfärg för inställningarna</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Pilar för stationsbyte</string>
     <string name="appearance_background">Bakgrund och markeringar</string>
     <string name="appearance_station">Stationsinformation</string>
-    <string name="appearance_shared">Gemensamt för båda temana</string>
+    <string name="appearance_shared">Gemensamt för alla teman</string>
     <string name="arrow_color">Pilfärg</string>
     <string name="arrow_circle">Cirkel</string>
     <string name="arrow_bold">Tjock</string>

@@ -134,6 +134,7 @@
     </FrameLayout>
 
     <FrameLayout
+        android:id="@+id/classic_nav"
         android:layout_width="match_parent"
         android:layout_height="@dimen/bottom_bar_height"
         android:layout_marginBottom="0dp">

@@ -64,6 +64,8 @@
     <string name="action_setup">"Iestatījumi"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Stacijas · %1$d/%2$d"</string>
+    <string name="content_page_up">"Iepriekšējā lapa"</string>
+    <string name="content_page_down">"Nākamā lapa"</string>
     <string name="widget_name">"Radio+ · Stacijas"</string>
     <string name="widget_description">"Izvēlieties iecienītāko staciju vai staciju no saraksta sākuma ekrānā."</string>
     <string name="widget_configure_title">"Izvēlēties logrīka saturu"</string>

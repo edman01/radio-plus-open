@@ -3,6 +3,8 @@
     <string name="ribbon_done">완료</string>
     <string name="settings_appearance">화면 설정</string>
     <string name="settings_icon_size">방송국 로고 크기</string>
+    <string name="settings_list_logo_size">목록의 로고 크기</string>
+    <string name="settings_current_logo_size">현재 방송국 로고 크기</string>
     <string name="settings_background_color">배경색</string>
     <string name="settings_accent_color">라디오 강조색</string>
     <string name="settings_menu_accent">설정 강조색</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">방송국 전환 화살표</string>
     <string name="appearance_background">배경 및 강조색</string>
     <string name="appearance_station">방송국 정보</string>
-    <string name="appearance_shared">두 테마의 공통 설정</string>
+    <string name="appearance_shared">모든 테마의 공통 설정</string>
     <string name="arrow_color">화살표 색상</string>
     <string name="arrow_circle">원형</string>
     <string name="arrow_bold">굵게</string>

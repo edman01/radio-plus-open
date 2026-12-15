@@ -3,6 +3,8 @@
     <string name="ribbon_done">Tapos na</string>
     <string name="settings_appearance">Hitsura</string>
     <string name="settings_icon_size">Laki ng logo ng istasyon</string>
+    <string name="settings_list_logo_size">Laki ng mga logo sa listahan</string>
+    <string name="settings_current_logo_size">Laki ng logo ng kasalukuyang istasyon</string>
     <string name="settings_background_color">Kulay ng background</string>
     <string name="settings_accent_color">Kulay ng highlight sa radyo</string>
     <string name="settings_menu_accent">Kulay ng highlight sa mga setting</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Mga arrow para magpalit ng istasyon</string>
     <string name="appearance_background">Background at mga highlight</string>
     <string name="appearance_station">Impormasyon ng istasyon</string>
-    <string name="appearance_shared">Para sa parehong tema</string>
+    <string name="appearance_shared">Para sa lahat ng tema</string>
     <string name="arrow_color">Kulay ng arrow</string>
     <string name="arrow_circle">Bilog</string>
     <string name="arrow_bold">Makapal</string>

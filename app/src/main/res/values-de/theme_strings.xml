@@ -3,6 +3,8 @@
     <string name="ribbon_done">Fertig</string>
     <string name="settings_appearance">Darstellung</string>
     <string name="settings_icon_size">Größe der Senderlogos</string>
+    <string name="settings_list_logo_size">Logogröße in der Liste</string>
+    <string name="settings_current_logo_size">Logogröße des aktuellen Senders</string>
     <string name="settings_background_color">Hintergrundfarbe</string>
     <string name="settings_accent_color">Akzentfarbe im Radio</string>
     <string name="settings_menu_accent">Akzentfarbe in den Einstellungen</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Pfeile für den Senderwechsel</string>
     <string name="appearance_background">Hintergrund und Akzente</string>
     <string name="appearance_station">Senderinformationen</string>
-    <string name="appearance_shared">Für beide Designs</string>
+    <string name="appearance_shared">Für alle Designs</string>
     <string name="arrow_color">Pfeilfarbe</string>
     <string name="arrow_circle">Kreis</string>
     <string name="arrow_bold">Fett</string>

@@ -140,7 +140,7 @@ public final class MainActivity extends Activity implements
     private StationStore stationStore;
     private StationNavigationStore stationNavigationStore;
     private FavoriteAdapter favoriteAdapter;
-    private CarouselPanel panel;
+    private StationPanel panel;
     private RadioServiceClient radioClient;
     private RadioServiceClient.RadioState currentState;
     private Boolean settingsReportedLocalMode;
@@ -353,7 +353,7 @@ public final class MainActivity extends Activity implements
     protected void onStop() {
         activityStarted = false;
         mainHandler.removeCallbacks(stationNameCaptureTask);
-        // An interruption must not commit a batch of carousel edits.
+        // An interruption must not commit a draft order in Simple or Split.
         if (favoriteReordering && panel == null) finishFavoriteReorder(false);
         else cancelPendingFavoriteReorder();
         cancelPendingFavoriteOptions();
@@ -442,6 +442,7 @@ public final class MainActivity extends Activity implements
                     favoriteAdapter.invalidateCustomLogo(token);
                     saveStationMetadata(latest.withLogo(token));
                     refreshFavorites();
+                    refreshPlayingLogo(latest);
                     toast(tr("Oma logo tallennettu", "Custom logo saved"));
                 });
             } catch (Exception exception) {
@@ -523,8 +524,8 @@ public final class MainActivity extends Activity implements
         classicDial = null;
         bindViews();
         configureControls();
-        if (palette.simple) {
-            panel = new CarouselPanel(this, favoriteAdapter);
+        if (palette.theme != DisplayPreferences.Theme.CLASSIC) {
+            panel = palette.split ? new SplitPanel(this, favoriteAdapter) : new CarouselPanel(this, favoriteAdapter);
             setRadioControlsEnabled(false);
             return;
         }
@@ -798,7 +799,7 @@ public final class MainActivity extends Activity implements
                 settingsSensitivity(),
                 new RadioSettingsDialog.Listener() {
                     @Override public void onLanguage() { showLanguageDialog(); }
-                    @Override public void onTheme(boolean simple) { chooseTheme(simple); }
+                    @Override public void onTheme(DisplayPreferences.Theme theme) { chooseTheme(theme); }
                     @Override public void onAppearanceChanged() { applyAppearance(); }
                     @Override public void onResetAppearance() { confirmResetAppearance(); }
                     @Override public void onLevel(DisplayPreferences.Level level) { showLevelPicker(level); }
@@ -1098,13 +1099,13 @@ public final class MainActivity extends Activity implements
     }
 
     private void confirmResetAppearance() {
-        boolean simple = DisplayPreferences.theme2(this);
-        String name = DisplayPreferences.themeName(this, simple);
+        DisplayPreferences.Theme theme = DisplayPreferences.theme(this);
+        String name = getString(theme.label);
         showCarDialog(new AlertDialog.Builder(this)
                 .setMessage(getString(R.string.reset_theme_question, name))
                 .setNegativeButton(R.string.message_017, null)
                 .setPositiveButton(R.string.reset_appearance, (dialog, which) -> {
-                    if (DisplayPreferences.theme2(this) != simple) return;
+                    if (DisplayPreferences.theme(this) != theme) return;
                     float before = DisplayPreferences.scale(this);
                     DisplayPreferences.resetCurrentTheme(this);
                     if (before != DisplayPreferences.scale(this)) restartAppearance();
@@ -1112,10 +1113,10 @@ public final class MainActivity extends Activity implements
                 }));
     }
 
-    private void chooseTheme(boolean simple) {
-        if (simple == DisplayPreferences.theme2(this)) return;
+    private void chooseTheme(DisplayPreferences.Theme theme) {
+        if (theme == DisplayPreferences.theme(this)) return;
         float before = DisplayPreferences.scale(this);
-        DisplayPreferences.setThemeTwo(this, simple);
+        DisplayPreferences.setTheme(this, theme);
         if (before == DisplayPreferences.scale(this)) applyAppearance();
         else restartAppearance();
     }
@@ -2539,7 +2540,7 @@ public final class MainActivity extends Activity implements
             ));
             return;
         }
-        // Classic highlights the request. The carousel frame follows the same tuner
+        // Classic highlights the request. Simple and Split follow the same tuner
         // confirmation as the station name and frequency, including a delayed tune.
         if (panel == null) showActiveFavorite(station.key(), true);
         pendingTuneKey = station.key();
@@ -2624,7 +2625,7 @@ public final class MainActivity extends Activity implements
         if (favorite == null) {
             stationStore.save(station);
             favoriteStore.save(station);
-            if (currentlyPlaying && !currentState.oemFavorite) {
+            if (!debugPreview && currentlyPlaying && !currentState.oemFavorite) {
                 runRadio(remote -> {
                     if (RadioApiFactory.supportsOemFavorites(remote)) remote.favoriteCurrentFreq();
                 });
@@ -2632,7 +2633,7 @@ public final class MainActivity extends Activity implements
             toast(tr("Lisätty suosikkeihin", "Added to favorites"));
         } else {
             favoriteStore.delete(favorite);
-            if (currentlyPlaying && currentState.oemFavorite) {
+            if (!debugPreview && currentlyPlaying && currentState.oemFavorite) {
                 runRadio(remote -> {
                     if (RadioApiFactory.supportsOemFavorites(remote)) remote.favoriteCurrentFreq();
                 });
@@ -2650,6 +2651,11 @@ public final class MainActivity extends Activity implements
                 () -> openLogoPicker(station), token -> setFavoriteLogo(station, token));
     }
 
+    private void refreshPlayingLogo(FavoriteStation station) {
+        if (palette.split && currentState != null && currentState.band == station.band
+                && currentState.frequency == station.frequency) renderState(currentState);
+    }
+
     private void setFavoriteLogo(FavoriteStation station, String logoToken) {
         FavoriteStation latest = findKnownStation(station.band, station.frequency);
         if (latest == null) {
@@ -2660,6 +2666,7 @@ public final class MainActivity extends Activity implements
         }
         saveStationMetadata(latest.withLogo(logoToken));
         refreshFavorites();
+        refreshPlayingLogo(latest);
         toast(StationLogoResolver.NO_LOGO.equals(logoToken)
                 ? tr("Logo poistettu", "Logo removed")
                 : logoToken.isEmpty()
@@ -2941,7 +2948,7 @@ public final class MainActivity extends Activity implements
                 ? tr("Manuaalinen viritys", "Manual tuning")
                 : formatFrequency(state.band, state.frequency)));
         if (panel != null) {
-            panel.bind(state, displayName);
+            panel.bind(state, displayName, local);
         } else {
             stationText.setText(displayName.toUpperCase(Locale.getDefault()));
             if (classicDial != null) {
@@ -3111,7 +3118,7 @@ public final class MainActivity extends Activity implements
         updateCatalogNavigation();
     }
 
-    private FavoriteStation findFavorite(int band, int frequency) {
+    FavoriteStation findFavorite(int band, int frequency) {
         for (FavoriteStation station : favoriteStations) {
             if (station.band == band && station.frequency == frequency) {
                 return station;
@@ -3612,6 +3619,22 @@ public final class MainActivity extends Activity implements
         renderFavoritePage();
     }
 
+    // A direct Split drag is a single operation. The options dialog still supports
+    // editing several positions before committing with Done.
+    void moveInSplit(String key, String target, boolean favorites) {
+        if (!(panel instanceof SplitPanel) || showingFavorites != favorites) return;
+        List<FavoriteStation> list = displayedStations();
+        int from = StationOrder.indexOf(list, key);
+        int to = StationOrder.indexOf(list, target);
+        if (from < 0 || to < 0 || from == to) return;
+        if (favoriteReordering) {
+            pickInRibbon(key);
+            dropInRibbon(target);
+        } else if (StationOrder.move(list, from, to)) {
+            saveStationOrder(false);
+        }
+    }
+
     // Only Done commits the draft. A tap selects a card without changing its position.
     void dropInRibbon(String target) {
         if (panel == null || !favoriteReordering) return;
@@ -3643,9 +3666,13 @@ public final class MainActivity extends Activity implements
             panel.restoreEditorAnchor();
             return;
         }
+        clearFavoriteReorderSession();
+        saveStationOrder(announce);
+    }
+
+    private void saveStationOrder(boolean announce) {
         List<FavoriteStation> ordered = StationOrder.withLatestStations(displayedStations(),
                 showingFavorites ? favoriteStore.load() : stationStore.load());
-        clearFavoriteReorderSession();
         if (showingFavorites) {
             favoriteStore.replaceOrder(ordered);
         } else {

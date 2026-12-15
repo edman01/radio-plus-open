@@ -7,6 +7,7 @@
     <item type="id" name="ribbon_position" />
     <string name="ribbon_slot" translatable="false">%1$d / %2$d</string>
     <item type="id" name="settings_icon_size" />
+    <item type="id" name="settings_current_logo_size" />
     <item type="id" name="settings_background_color" />
     <item type="id" name="settings_accent_color" />
     <item type="id" name="palette_reset" />
@@ -40,4 +41,16 @@
     <item type="id" name="palette_dial" />
     <string name="sample_frequency" translatable="false">%1$s\u2002%2$s</string>
     <item type="id" name="settings_menu_accent" />
+    <string name="theme_classic" translatable="false">Classic</string>
+    <string name="theme_split" translatable="false">Split</string>
+    <item type="id" name="choose_split" />
+    <item type="id" name="split_rows" />
+    <item type="id" name="split_title" />
+    <item type="id" name="split_page_up" />
+    <item type="id" name="split_page_down" />
+    <item type="id" name="split_unit" />
+    <item type="id" name="split_logo" />
+    <item type="id" name="split_favorite" />
+    <item type="id" name="split_number" />
+    <item type="id" name="split_row_name" />
 </resources>

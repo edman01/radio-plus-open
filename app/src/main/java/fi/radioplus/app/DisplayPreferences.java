@@ -22,26 +22,41 @@ final class DisplayPreferences {
         return context.getSharedPreferences("radio_plus_ui", Context.MODE_PRIVATE);
     }
 
-    // An upgrade from a version without a theme picker keeps the original layout.
-    static boolean theme2(Context context) {
-        return "theme2".equals(prefs(context).getString("theme", "classic"));
+    enum Theme {
+        CLASSIC("classic", R.string.theme_classic, R.id.choose_classic),
+        SIMPLE("theme2", R.string.theme_two, R.id.choose_simple),
+        SPLIT("split", R.string.theme_split, R.id.choose_split);
+
+        final String key;
+        final int label, id;
+        Theme(String key, int label, int id) {
+            this.key = key;
+            this.label = label;
+            this.id = id;
+        }
     }
 
-    static void setThemeTwo(Context context, boolean enabled) {
-        prefs(context).edit().putString("theme", enabled ? "theme2" : "classic").apply();
+    // Existing Classic and Simple installs keep their selection and all their keys.
+    static Theme theme(Context context) {
+        String key = prefs(context).getString("theme", Theme.CLASSIC.key);
+        for (Theme theme : Theme.values()) if (theme.key.equals(key)) return theme;
+        return Theme.CLASSIC;
     }
 
-    static String themeName(Context context, boolean enabled) {
-        return enabled ? context.getString(R.string.theme_two) : "Classic";
+    static void setTheme(Context context, Theme theme) {
+        prefs(context).edit().putString("theme", theme.key).apply();
     }
 
     private static String key(Context context, String option) {
-        return (theme2(context) ? "theme2." : "classic.") + option;
+        return theme(context).key + "." + option;
     }
 
     enum Level {
         TEXT(TEXT_SIZE, R.string.settings_text_size, R.id.settings_text_size, 80, 85, 90, 95, 100, 105, 110, 115, 120),
         ICONS("station_size", R.string.settings_icon_size, R.id.settings_icon_size, 80, 85, 90, 95, 100, 105, 110),
+        LIST_LOGOS("list_logo_size", R.string.settings_list_logo_size, R.id.settings_icon_size, ICONS.choices),
+        CURRENT_LOGO("current_logo_size", R.string.settings_current_logo_size, R.id.settings_current_logo_size,
+                70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130),
         ARROWS("arrow_size", R.string.settings_arrow_size, R.id.settings_arrow_size, 70, 80, 90, 100, 110, 120, 130),
         GLOW("glow", R.string.settings_glow, R.id.settings_glow, 0, 25, 50, 75, 100);
 
@@ -59,6 +74,10 @@ final class DisplayPreferences {
         int selected(Context context) {
             // Older versions used a shared text size. Keep it until this theme is adjusted.
             int fallback = this == TEXT ? prefs(context).getInt(TEXT_SIZE, 100) : 100;
+            // Split previously shared one size. Use it until each logo size is adjusted separately.
+            if (this == LIST_LOGOS || this == CURRENT_LOGO) {
+                fallback = prefs(context).getInt(key(context, ICONS.name), 100);
+            }
             int value = prefs(context).getInt(key(context, name), fallback);
             int index = java.util.Arrays.binarySearch(choices, value);
             return index >= 0 ? index : java.util.Arrays.binarySearch(choices, 100);
@@ -86,7 +105,7 @@ final class DisplayPreferences {
     }
 
     static float iconScale(Context context) {
-        return Level.ICONS.scale(context);
+        return (theme(context) == Theme.SPLIT ? Level.LIST_LOGOS : Level.ICONS).scale(context);
     }
 
     private static String[] percentages(Context context, int[] choices) {
@@ -131,7 +150,8 @@ final class DisplayPreferences {
     }
 
     static int arrows(Context context) {
-        return StationArrows.storedStyle(prefs(context).getInt(key(context, "arrows"), 0));
+        int fallback = theme(context) == Theme.SPLIT ? StationArrows.SKIP : 0;
+        return StationArrows.storedStyle(prefs(context).getInt(key(context, "arrows"), fallback));
     }
 
     static StationArrows.Shade arrowShade(Context context) {
@@ -147,8 +167,9 @@ final class DisplayPreferences {
     }
 
     static int arrowEdge(Context context) {
-        int value = prefs(context).getInt(key(context, "arrow_edge"), 50);
-        return value >= 0 && value <= 100 ? value : 50;
+        int fallback = theme(context) == Theme.SPLIT ? 0 : 50;
+        int value = prefs(context).getInt(key(context, "arrow_edge"), fallback);
+        return value >= 0 && value <= 100 ? value : fallback;
     }
 
     static void setArrows(Context context, int style, StationArrows.Shade shade, int edge) {
@@ -158,7 +179,7 @@ final class DisplayPreferences {
     }
 
     static boolean showFrequency(Context context) {
-        return prefs(context).getBoolean(key(context,"frequency"), theme2(context));
+        return prefs(context).getBoolean(key(context,"frequency"), theme(context) != Theme.CLASSIC);
     }
 
     static void setFrequency(Context context, boolean show) {
@@ -173,7 +194,7 @@ final class DisplayPreferences {
         for (Level level : Level.values()) {
             if (level != Level.TEXT) edit.remove(key(context, level.name));
         }
-        // Override the legacy shared size for this theme only. The other theme can still use it.
+        // Override the legacy shared size for this theme only. The other themes can still use it.
         edit.putInt(key(context, TEXT_SIZE), 100)
                 .remove(key(context, "arrows"))
                 .remove(key(context, "arrow_shade"))

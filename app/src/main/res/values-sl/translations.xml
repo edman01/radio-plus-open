@@ -64,6 +64,8 @@
     <string name="action_setup">"Nastavitve"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Postaje · %1$d/%2$d"</string>
+    <string name="content_page_up">"Prejšnja stran"</string>
+    <string name="content_page_down">"Naslednja stran"</string>
     <string name="widget_name">"Radio+ · Postaje"</string>
     <string name="widget_description">"Izberite priljubljeno postajo ali postajo s seznama na začetnem zaslonu."</string>
     <string name="widget_configure_title">"Izberite vsebino gradnika"</string>

@@ -27,6 +27,8 @@
     <string name="frequency_hint" translatable="false">101.7</string>
     <string name="station_meta">%1$s  •  %2$s</string>
     <string name="station_page_description">Station page %1$d of %2$d</string>
+    <string name="content_page_up">Previous page</string>
+    <string name="content_page_down">Next page</string>
     <string name="widget_name">Radio+ stations</string>
     <string name="widget_description">View and tune Radio+ favorites or the station list from the home screen.</string>
     <string name="widget_configure_title">Select widget content</string>

@@ -3,6 +3,8 @@
     <string name="ribbon_done">Дайын</string>
     <string name="settings_appearance">Көрініс</string>
     <string name="settings_icon_size">Станция логотипінің өлшемі</string>
+    <string name="settings_list_logo_size">Тізімдегі логотиптер өлшемі</string>
+    <string name="settings_current_logo_size">Ағымдағы станция логотипінің өлшемі</string>
     <string name="settings_background_color">Фон түсі</string>
     <string name="settings_accent_color">Радиодағы бөлектеу түсі</string>
     <string name="settings_menu_accent">Параметрлердегі бөлектеу түсі</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Станция ауыстыру көрсеткілері</string>
     <string name="appearance_background">Фон және ерекшелеу</string>
     <string name="appearance_station">Станция туралы ақпарат</string>
-    <string name="appearance_shared">Екі тақырыпқа да ортақ</string>
+    <string name="appearance_shared">Барлық тақырыптарға ортақ</string>
     <string name="arrow_color">Көрсеткілер түсі</string>
     <string name="arrow_circle">Шеңбер</string>
     <string name="arrow_bold">Қалың</string>

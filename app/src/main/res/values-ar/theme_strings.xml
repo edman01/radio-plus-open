@@ -3,6 +3,8 @@
     <string name="ribbon_done">تم</string>
     <string name="settings_appearance">العرض</string>
     <string name="settings_icon_size">حجم شعارات المحطات</string>
+    <string name="settings_list_logo_size">حجم الشعارات في القائمة</string>
+    <string name="settings_current_logo_size">حجم شعار المحطة الحالية</string>
     <string name="settings_background_color">لون الخلفية</string>
     <string name="settings_accent_color">لون التمييز في الراديو</string>
     <string name="settings_menu_accent">لون التمييز في الإعدادات</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">أسهم تغيير المحطة</string>
     <string name="appearance_background">الخلفية والتمييز</string>
     <string name="appearance_station">معلومات المحطة</string>
-    <string name="appearance_shared">إعدادات مشتركة بين المظهرين</string>
+    <string name="appearance_shared">إعدادات مشتركة بين جميع المظاهر</string>
     <string name="arrow_color">لون الأسهم</string>
     <string name="arrow_circle">دائرة</string>
     <string name="arrow_bold">سميك</string>

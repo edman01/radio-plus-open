@@ -64,6 +64,8 @@
     <string name="action_setup">"설정"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"방송국 · %1$d/%2$d"</string>
+    <string name="content_page_up">"이전 페이지"</string>
+    <string name="content_page_down">"다음 페이지"</string>
     <string name="widget_name">"Radio+ · 방송국"</string>
     <string name="widget_description">"홈 화면의 목록에서 좋아하는 방송국 또는 방송국을 선택합니다."</string>
     <string name="widget_configure_title">"위젯 콘텐츠 선택"</string>

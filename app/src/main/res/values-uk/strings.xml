@@ -25,6 +25,8 @@
     <string name="action_setup">"Налаштування"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Сторінка станцій %1$d із %2$d"</string>
+    <string name="content_page_up">"Попередня сторінка"</string>
+    <string name="content_page_down">"Наступна сторінка"</string>
     <string name="widget_name">"Станції Radio+"</string>
     <string name="widget_description">"Переглядайте й вибирайте станції зі списку або з обраного Radio+ на головному екрані."</string>
     <string name="widget_configure_title">"Виберіть вміст віджета"</string>

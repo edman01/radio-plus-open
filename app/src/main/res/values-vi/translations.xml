@@ -64,6 +64,8 @@
     <string name="action_setup">"Cài đặt"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Đài · %1$d/%2$d"</string>
+    <string name="content_page_up">"Trang trước"</string>
+    <string name="content_page_down">"Trang tiếp theo"</string>
     <string name="widget_name">"Radio+ · Đài"</string>
     <string name="widget_description">"Chọn một đài ưa thích hoặc một đài từ danh sách trên màn hình chính."</string>
     <string name="widget_configure_title">"Chọn nội dung tiện ích"</string>

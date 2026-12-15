@@ -3,6 +3,8 @@
     <string name="ribbon_done">Gata</string>
     <string name="settings_appearance">Aspect</string>
     <string name="settings_icon_size">Dimensiunea siglelor posturilor</string>
+    <string name="settings_list_logo_size">Dimensiunea siglelor din listă</string>
+    <string name="settings_current_logo_size">Dimensiunea siglei postului curent</string>
     <string name="settings_background_color">Culoarea fundalului</string>
     <string name="settings_accent_color">Culoarea de accent a radioului</string>
     <string name="settings_menu_accent">Culoarea de accent a setărilor</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Săgeți pentru schimbarea postului</string>
     <string name="appearance_background">Fundal și accente</string>
     <string name="appearance_station">Informații despre post</string>
-    <string name="appearance_shared">Comune ambelor teme</string>
+    <string name="appearance_shared">Comune tuturor temelor</string>
     <string name="arrow_color">Culoarea săgeților</string>
     <string name="arrow_circle">Cerc</string>
     <string name="arrow_bold">Groasă</string>

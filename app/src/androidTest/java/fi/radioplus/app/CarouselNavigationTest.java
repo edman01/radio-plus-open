@@ -180,7 +180,7 @@ public class CarouselNavigationTest extends CarouselTestBase {
         method.setAccessible(true);
         for (boolean second : new boolean[]{false,true,false,true}) {
             inst.runOnMainSync(()->{
-                DisplayPreferences.setThemeTwo(ctx,second);
+                DisplayPreferences.setTheme(ctx, second ? DisplayPreferences.Theme.SIMPLE : DisplayPreferences.Theme.CLASSIC);
                 try {method.invoke(activity);} catch(Exception e){throw new AssertionError(e);}
             });
             waitFrame(260);

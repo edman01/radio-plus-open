@@ -3,6 +3,8 @@
     <string name="ribbon_done">Listo</string>
     <string name="settings_appearance">Apariencia</string>
     <string name="settings_icon_size">Tamaño de los logos de las emisoras</string>
+    <string name="settings_list_logo_size">Tamaño de los logos de la lista</string>
+    <string name="settings_current_logo_size">Tamaño del logo de la emisora actual</string>
     <string name="settings_background_color">Color de fondo</string>
     <string name="settings_accent_color">Color de énfasis de la radio</string>
     <string name="settings_menu_accent">Color de énfasis de los ajustes</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Flechas para cambiar de emisora</string>
     <string name="appearance_background">Fondo y colores de acento</string>
     <string name="appearance_station">Información de la emisora</string>
-    <string name="appearance_shared">Común a ambos temas</string>
+    <string name="appearance_shared">Común a todos los temas</string>
     <string name="arrow_color">Color de las flechas</string>
     <string name="arrow_circle">Círculo</string>
     <string name="arrow_bold">Gruesa</string>

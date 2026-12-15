@@ -3,6 +3,8 @@
     <string name="ribbon_done">Τέλος</string>
     <string name="settings_appearance">Εμφάνιση</string>
     <string name="settings_icon_size">Μέγεθος λογοτύπων σταθμών</string>
+    <string name="settings_list_logo_size">Μέγεθος λογοτύπων στη λίστα</string>
+    <string name="settings_current_logo_size">Μέγεθος λογοτύπου τρέχοντος σταθμού</string>
     <string name="settings_background_color">Χρώμα φόντου</string>
     <string name="settings_accent_color">Χρώμα επισήμανσης ραδιοφώνου</string>
     <string name="settings_menu_accent">Χρώμα επισήμανσης ρυθμίσεων</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Βέλη αλλαγής σταθμού</string>
     <string name="appearance_background">Φόντο και επισημάνσεις</string>
     <string name="appearance_station">Πληροφορίες σταθμού</string>
-    <string name="appearance_shared">Κοινές ρυθμίσεις και για τα δύο θέματα</string>
+    <string name="appearance_shared">Κοινές ρυθμίσεις για όλα τα θέματα</string>
     <string name="arrow_color">Χρώμα βελών</string>
     <string name="arrow_circle">Κύκλος</string>
     <string name="arrow_bold">Παχύ</string>

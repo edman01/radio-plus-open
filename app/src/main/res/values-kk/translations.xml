@@ -64,6 +64,8 @@
     <string name="action_setup">"Баптаулар"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Станциялар · %1$d/%2$d"</string>
+    <string name="content_page_up">"Алдыңғы бет"</string>
+    <string name="content_page_down">"Келесі бет"</string>
     <string name="widget_name">"Radio+ · Станциялар"</string>
     <string name="widget_description">"Мейірімді радиостанцияны немесе мекен экранындағы тізімнен радиостанцияны таңдау."</string>
     <string name="widget_configure_title">"Виджет мазмұнын таңдаңыз"</string>

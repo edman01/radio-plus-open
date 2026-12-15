@@ -51,6 +51,8 @@
     <string name="action_setup">"Instellingen"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Zenderpagina %1$d van %2$d"</string>
+    <string name="content_page_up">"Vorige pagina"</string>
+    <string name="content_page_down">"Volgende pagina"</string>
     <string name="widget_name">"Radio+ zenders"</string>
     <string name="widget_description">"Bekijk Radio+-favorieten of de zenderlijst op het startscherm en stem af op een zender."</string>
     <string name="widget_configure_title">"Widgetinhoud kiezen"</string>

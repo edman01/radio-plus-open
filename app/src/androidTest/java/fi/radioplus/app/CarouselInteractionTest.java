@@ -270,7 +270,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
         inst.getUiAutomation();
         for (boolean theme2 : new boolean[]{true,false}) {
             if(!theme2) {
-                DisplayPreferences.setThemeTwo(ctx,false);
+                DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.CLASSIC);
                 call("switchPanel");
                 waitFrame(260);
             }
@@ -443,17 +443,17 @@ public class CarouselInteractionTest extends CarouselTestBase {
     @Test public void classicUnlessChosen() {
         android.content.SharedPreferences prefs=ctx.getSharedPreferences("radio_plus_ui",0);
         assertTrue(prefs.edit().clear().commit());
-        assertFalse(DisplayPreferences.theme2(ctx));
+        assertEquals(DisplayPreferences.Theme.CLASSIC, DisplayPreferences.theme(ctx));
         DisplayPreferences.setFullScreen(ctx,true);
         DisplayPreferences.Level.TEXT.set(ctx,4);
-        assertFalse(DisplayPreferences.theme2(ctx));
+        assertEquals(DisplayPreferences.Theme.CLASSIC, DisplayPreferences.theme(ctx));
         assertTrue(prefs.edit().putString("theme","another").commit());
-        assertFalse(DisplayPreferences.theme2(ctx));
+        assertEquals(DisplayPreferences.Theme.CLASSIC, DisplayPreferences.theme(ctx));
         assertEquals("another",prefs.getString("theme",""));
-        DisplayPreferences.setThemeTwo(ctx,true);
-        assertTrue(DisplayPreferences.theme2(ctx));
-        DisplayPreferences.setThemeTwo(ctx,false);
-        assertFalse(DisplayPreferences.theme2(ctx));
+        DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.SIMPLE);
+        assertEquals(DisplayPreferences.Theme.SIMPLE, DisplayPreferences.theme(ctx));
+        DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.CLASSIC);
+        assertEquals(DisplayPreferences.Theme.CLASSIC, DisplayPreferences.theme(ctx));
         assertTrue(DisplayPreferences.fullScreen(ctx));
         assertEquals(4,DisplayPreferences.Level.TEXT.selected(ctx));
     }
@@ -822,7 +822,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
 
     private void verifyChoice(RadioSettingsDialog menu, boolean simple) {
         assertTrue(menu.isShowing());
-        assertEquals(simple,DisplayPreferences.theme2(ctx));
+        assertEquals(simple,(DisplayPreferences.theme(ctx) == DisplayPreferences.Theme.SIMPLE));
         assertNull(menu.findViewById(R.id.choose_classic));
         assertNull(menu.findViewById(R.id.choose_simple));
         TextView summary=menu.findViewById(R.id.settings_theme).findViewById(android.R.id.summary);
@@ -833,14 +833,14 @@ public class CarouselInteractionTest extends CarouselTestBase {
         menuClick(menu,R.id.settings_theme);
         android.app.Dialog picker=dialogField(menu,"choiceDialog",android.app.Dialog.class);
         android.graphics.Rect prior=null;
-        for (int id : new int[]{R.id.choose_classic,R.id.choose_simple}) {
+        for (int id : new int[]{R.id.choose_classic, R.id.choose_simple, R.id.choose_split}) {
             android.widget.RadioButton button = picker.findViewById(id);
             android.graphics.Rect visible = new android.graphics.Rect();
             assertTrue(button.getGlobalVisibleRect(visible));
             assertEquals(button.getHeight(),visible.height());
             if (prior!=null) assertTrue(prior.bottom < visible.top && prior.left==visible.left);
             prior=visible;
-            assertEquals(DisplayPreferences.theme2(ctx) == (id==R.id.choose_simple),button.isChecked());
+            assertEquals(DisplayPreferences.theme(ctx).id == id, button.isChecked());
             assertEquals(button.isChecked(),button.isSelected());
             assertNull(button.getCompoundDrawablesRelative()[0]);
             assertEquals(button.isChecked(),button.getCompoundDrawablesRelative()[2]!=null);
@@ -855,6 +855,238 @@ public class CarouselInteractionTest extends CarouselTestBase {
         touchItem(picker.findViewById(simple ? R.id.choose_simple : R.id.choose_classic),60);
         assertFalse(picker.isShowing());
         verifyChoice(menu,simple);
+    }
+
+    private SplitRows launchSplit() throws Exception {
+        launch(4, "fi");
+        RadioSettingsDialog menu = appearanceMenu();
+        touchItem(themePicker(menu).findViewById(R.id.choose_split), 60);
+        assertEquals(DisplayPreferences.Theme.SPLIT, DisplayPreferences.theme(ctx));
+        assertEquals(StationArrows.SKIP, DisplayPreferences.arrows(ctx));
+        assertTrue(DisplayPreferences.showFrequency(ctx));
+        inst.runOnMainSync(menu::dismiss);
+        waitFrame(320);
+        SplitRows rows = activity.findViewById(R.id.split_rows);
+        assertTrue(rows.isShown());
+        return rows;
+    }
+
+    private void verticalGesture(SplitRows rows, float from, float to, boolean hold, boolean cancel) {
+        float x = rows.getWidth() * .5f;
+        long start = SystemClock.uptimeMillis();
+        fire(rows, start, MotionEvent.ACTION_DOWN, x, from);
+        if (hold) waitFrame(android.view.ViewConfiguration.getLongPressTimeout() + 220);
+        for (int i = 1; i <= 12; i++) {
+            fire(rows, start, MotionEvent.ACTION_MOVE, x, from + (to - from) * i / 12f);
+            SystemClock.sleep(17);
+        }
+        waitFrame(160);
+        // Give the velocity tracker a stationary sample before lifting. This gesture
+        // tests a precise partial scroll, so it must not start a fling.
+        if (!hold) fire(rows, start, MotionEvent.ACTION_MOVE, x, to);
+        fire(rows, start, cancel ? MotionEvent.ACTION_CANCEL : MotionEvent.ACTION_UP, x, to);
+        waitFrame(240);
+    }
+
+    @Test public void splitDragSavesOnlyTheSelectedListAndDoesNotTune() throws Exception {
+        SplitRows rows = launchSplit();
+        float h = rows.getChildAt(0).getHeight();
+        FavoriteStore favorites = new FavoriteStore(ctx);
+        StationStore catalog = new StationStore(ctx);
+        verticalGesture(rows, 1.5f * h, 3.5f * h, true, false);
+        ArrayList<FavoriteStation> expected = new ArrayList<>(stations);
+        StationOrder.move(expected, 1, 3);
+        assertEquals(expected, favorites.load());
+        assertEquals(stations, catalog.load());
+        assertEquals(names[2], label(R.id.station_text));
+        verticalGesture(rows, 3.5f * h, 1.5f * h, true, true);
+        assertEquals(expected, favorites.load());
+        verticalGesture(rows, 3.5f * h, 1.5f * h, true, false);
+        assertEquals(stations, favorites.load());
+        click(R.id.stations_button);
+        waitFrame(180);
+        verticalGesture(rows, 1.5f * h, 3.5f * h, true, false);
+        assertEquals(expected, catalog.load());
+        assertEquals(stations, favorites.load());
+        assertEquals(names[2], label(R.id.station_text));
+    }
+
+    @Test public void splitLongStationNameFitsBesideStarAndInList() throws Exception {
+        names[2] = "Northern Lights Community Radio International";
+        SplitRows rows = launchSplit();
+        TextView title = activity.findViewById(R.id.station_text);
+        TextView row = rows.getChildAt(2).findViewById(R.id.split_row_name);
+        for (TextView name : new TextView[]{title, row}) {
+            assertEquals(names[2], name.getText().toString());
+            assertEquals(2, name.getLineCount());
+            assertTrue(name.getLayout().getHeight() <= name.getHeight());
+            assertEquals(name.length(), name.getLayout().getLineEnd(1));
+            for (int i = 0; i < name.getLineCount(); i++) {
+                assertEquals(0, name.getLayout().getEllipsisCount(i));
+                assertTrue(name.getLayout().getLineMax(i) <= name.getWidth() + 1);
+            }
+        }
+        assertTrue(title.getRight() <= activity.findViewById(R.id.split_favorite).getLeft());
+    }
+
+    @Test public void splitPageButtonsScrollOnlyTheListAndHideWhenItFits() throws Exception {
+        SplitRows rows = launchSplit();
+        View up = activity.findViewById(R.id.split_page_up);
+        View down = activity.findViewById(R.id.split_page_down);
+        int capacity = rows.getChildCount();
+        assertTrue(up.isShown() && down.isShown());
+        assertFalse(up.isEnabled());
+        assertTrue(down.isEnabled());
+        click(R.id.split_page_down);
+        waitFrame(440);
+        // ListView may retain a child whose bottom edge is exactly at the top of the viewport.
+        assertEquals(Math.min(capacity, stations.size() - capacity), rows.pointToPosition(1, 0));
+        assertTrue(up.isEnabled());
+        if (stations.size() > 2 * capacity) {
+            click(R.id.split_page_down);
+            waitFrame(440);
+        }
+        assertFalse(down.isEnabled());
+        assertEquals(names[2], label(R.id.station_text));
+        assertTrue(label(R.id.dial_frequency).contains("88,7 MHz"));
+        click(R.id.split_page_up);
+        waitFrame(440);
+        assertTrue(down.isEnabled());
+        assertEquals(names[2], label(R.id.station_text));
+
+        SplitPanel panel = (SplitPanel) rows.getParent();
+        String key = stations.get(2).key();
+        inst.runOnMainSync(() -> panel.showStations(stations.subList(0, capacity), false, "", key, key));
+        waitFrame(180);
+        assertFalse(up.isShown());
+        assertFalse(down.isShown());
+        inst.runOnMainSync(() -> panel.showStations(stations.subList(0, capacity + 1), false, "", key, key));
+        waitFrame(180);
+        assertTrue(up.isShown() && down.isShown());
+        assertFalse(up.isEnabled());
+        assertTrue(down.isEnabled());
+    }
+
+    @Test public void splitCanBrowseWithoutTuningAndShowsCurrentFrequency() throws Exception {
+        SplitRows rows = launchSplit();
+        assertSplitRailVisible((ViewGroup) rows.getParent());
+        assertTrue(rows.getChildAt(2).isActivated());
+        TextView dial = rows.getChildAt(2).findViewById(R.id.split_number);
+        assertTrue(dial.isShown());
+        assertEquals("88,7", dial.getText().toString());
+        assertEquals("MHz", label(R.id.split_unit));
+        assertTrue(label(R.id.dial_frequency).contains("88,7 MHz"));
+        View star = activity.findViewById(R.id.split_favorite);
+        View title = activity.findViewById(R.id.station_text);
+        assertTrue(star.isSelected());
+        assertTrue(star.getLeft() >= title.getRight());
+        assertEquals(title.getTop() + title.getHeight() / 2f, star.getTop() + star.getHeight() / 2f, 1f);
+        assertTrue(star.getBottom() <= activity.findViewById(R.id.seek_up_button).getTop());
+        assertFalse(activity.findViewById(R.id.radio_text).isShown());
+        float h = rows.getChildAt(0).getHeight();
+        verticalGesture(rows, 4.1f * h, 2.45f * h, false, false);
+        int first = rows.getFirstVisiblePosition(), top = rows.getChildAt(0).getTop();
+        assertEquals(1, first);
+        assertTrue(top < 0 && top > -h);
+        assertTrue(activity.findViewById(R.id.split_page_up).isEnabled());
+        assertTrue(activity.findViewById(R.id.split_page_down).isEnabled());
+        state(2, "New text");
+        waitFrame(120);
+        assertEquals(first, rows.getFirstVisiblePosition());
+        assertEquals(top, rows.getChildAt(0).getTop());
+        assertFalse(activity.findViewById(R.id.radio_text).isShown());
+        assertEquals(names[2], label(R.id.station_text));
+        assertEquals(stations, new FavoriteStore(ctx).load());
+        click(R.id.seek_up_button);
+        waitFrame(120);
+        assertEquals(names[3], label(R.id.station_text));
+        click(R.id.seek_down_button);
+        waitFrame(120);
+        assertEquals(names[2], label(R.id.station_text));
+        click(R.id.split_favorite);
+        waitFrame(120);
+        assertFalse(activity.findViewById(R.id.split_favorite).isSelected());
+        assertNull(new FavoriteStore(ctx).find(0, freq[2]));
+        click(R.id.split_favorite);
+        waitFrame(120);
+        assertNotNull(new FavoriteStore(ctx).find(0, freq[2]));
+    }
+
+    private void assertSplitRailVisible(ViewGroup panel) {
+        Bitmap image = render(panel, false);
+        try {
+            for (int id : new int[]{R.id.stations_button, R.id.saved_button,
+                    R.id.auto_scan_button, R.id.more_button}) {
+                View tab = panel.findViewById(id);
+                int min = 255, max = 0;
+                // Ignore the selected stripe and separators. Disabled icons are dimmed.
+                for (int y = tab.getTop() + tab.getHeight() / 4; y < tab.getBottom() - tab.getHeight() / 4; y++) {
+                    for (int x = tab.getLeft() + tab.getWidth() / 4; x < tab.getRight() - tab.getWidth() / 4; x++) {
+                        int value = Color.green(image.getPixel(x, y));
+                        min = Math.min(min, value);
+                        max = Math.max(max, value);
+                    }
+                }
+                assertTrue("No visible icon for " + tab.getContentDescription(), max - min > 55);
+            }
+        } finally {
+            image.recycle();
+        }
+    }
+
+    @Test public void splitLogoSizesStartFromTheOldSettingAndChangeIndependently() throws Exception {
+        launchSplit();
+        Level.ICONS.set(ctx, 6); // The former shared Split size was 110%.
+        assertEquals(1.1f, Level.CURRENT_LOGO.scale(ctx), .001f);
+        assertEquals(1.1f, DisplayPreferences.iconScale(ctx), .001f);
+        RadioSettingsDialog menu = appearanceMenu();
+        assertTrue(menu.findViewById(R.id.settings_current_logo_size).isShown());
+        Level.LIST_LOGOS.set(ctx, 0);
+        assertEquals(.8f, DisplayPreferences.iconScale(ctx), .001f);
+        assertEquals(1.1f, Level.CURRENT_LOGO.scale(ctx), .001f);
+        Level.CURRENT_LOGO.set(ctx, Level.CURRENT_LOGO.labels(ctx).length - 1);
+        assertEquals(1.3f, Level.CURRENT_LOGO.scale(ctx), .001f);
+        assertEquals(.8f, DisplayPreferences.iconScale(ctx), .001f);
+        choose(menu, true);
+        assertNull(menu.findViewById(R.id.settings_current_logo_size));
+        assertEquals(1f, DisplayPreferences.iconScale(ctx), .001f);
+        choose(menu, false);
+        assertNull(menu.findViewById(R.id.settings_current_logo_size));
+        DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.SPLIT);
+        assertEquals(1.3f, Level.CURRENT_LOGO.scale(ctx), .001f);
+        assertEquals(.8f, DisplayPreferences.iconScale(ctx), .001f);
+        DisplayPreferences.resetCurrentTheme(ctx);
+        assertEquals(1f, Level.CURRENT_LOGO.scale(ctx), .001f);
+        assertEquals(1f, DisplayPreferences.iconScale(ctx), .001f);
+    }
+
+    @Test public void splitResetPreservesBothOlderPalettesAndSharedSettings() throws Exception {
+        launch(4, "en");
+        DisplayPreferences.setColor(ctx, Tone.ACCENT, 0xff6a86cf);
+        DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.CLASSIC);
+        DisplayPreferences.setColor(ctx, Tone.ACCENT, 0xffa4edbb);
+        DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.SPLIT);
+        for (Tone tone : Tone.values()) DisplayPreferences.setColor(ctx, tone, 0xff518cdf + tone.ordinal());
+        DisplayPreferences.setFrequency(ctx, false);
+        DisplayPreferences.setArrows(ctx, StationArrows.CIRCLE, StationArrows.Shade.LIGHT, 37);
+        DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.SIMPLE);
+        assertEquals(0xff6a86cf, DisplayPreferences.color(ctx, Tone.ACCENT));
+        DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.SPLIT);
+        assertFalse(DisplayPreferences.showFrequency(ctx));
+        assertEquals(37, DisplayPreferences.arrowEdge(ctx));
+        for (Tone tone : Tone.values()) assertEquals(0xff518cdf + tone.ordinal(), DisplayPreferences.color(ctx, tone));
+        DisplayPreferences.resetCurrentTheme(ctx);
+        assertTrue(DisplayPreferences.showFrequency(ctx));
+        assertEquals(0, DisplayPreferences.arrowEdge(ctx));
+        assertEquals(StationArrows.SKIP, DisplayPreferences.arrows(ctx));
+        assertTrue(DisplayPreferences.fullScreen(ctx));
+        for (Tone tone : Tone.values()) {
+            assertEquals(tone == Tone.SETTINGS ? 0xff518cdf + tone.ordinal() : 0, DisplayPreferences.color(ctx, tone));
+        }
+        DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.CLASSIC);
+        assertEquals(0xffa4edbb, DisplayPreferences.color(ctx, Tone.ACCENT));
+        DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.SIMPLE);
+        assertEquals(0xff6a86cf, DisplayPreferences.color(ctx, Tone.ACCENT));
     }
 
     @Test public void themeCardsAndFrequencyRemainIndependent() throws Exception {
@@ -966,13 +1198,13 @@ public class CarouselInteractionTest extends CarouselTestBase {
 
     @Test public void resetOnlyCurrentThemeAndKeepSharedPreferences() throws Exception {
         launch(4,"fi");
-        DisplayPreferences.setThemeTwo(ctx,false);
+        DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.CLASSIC);
         DisplayPreferences.setArrows(ctx, StationArrows.GRAPHITE, Shade.DARK, 25);
         DisplayPreferences.setColor(ctx, DisplayPreferences.Tone.FRAME,0xff8844aa);
         DisplayPreferences.setFrequency(ctx,true);
         DisplayPreferences.Level.ICONS.set(ctx,0);
         ctx.getSharedPreferences("radio_plus_ui",0).edit().putInt("text_size_percent", 95).apply();
-        DisplayPreferences.setThemeTwo(ctx,true);
+        DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.SIMPLE);
         DisplayPreferences.setFrequency(ctx,false);
         DisplayPreferences.Level.ICONS.set(ctx,6);
         DisplayPreferences.setArrows(ctx, StationArrows.CIRCLE, Shade.LIGHT, 75);
@@ -981,6 +1213,12 @@ public class CarouselInteractionTest extends CarouselTestBase {
         call("switchPanel");
         waitFrame(310);
         RadioSettingsDialog menu = appearanceMenu();
+        View theme = menu.findViewById(R.id.settings_theme);
+        View reset = menu.findViewById(R.id.settings_reset_appearance);
+        assertTrue("Reset belongs to the selected theme", theme.getParent() == reset.getParent());
+        assertTrue("Reset must be beside or below the selector",
+                theme.getRight() <= reset.getLeft() || theme.getBottom() <= reset.getTop());
+        assertTrue(reset.getContentDescription().toString().contains("Simple"));
         menuClick(menu,R.id.settings_reset_appearance);
         pressText("Peruuta");
         waitFrame(310);
@@ -1006,7 +1244,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
         assertEquals(stations,new FavoriteStore(ctx).load());
         assertEquals(stations,new StationStore(ctx).load());
         assertPlaying(2);
-        DisplayPreferences.setThemeTwo(ctx,false);
+        DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.CLASSIC);
         assertTrue(DisplayPreferences.showFrequency(ctx));
         assertEquals(StationArrows.GRAPHITE, DisplayPreferences.arrows(ctx));
         assertEquals(Shade.DARK, DisplayPreferences.arrowShade(ctx));
@@ -1360,7 +1598,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
         menuClick(arrows, R.id.arrow_save);
         assertEquals(StationArrows.OTHER_THEME,DisplayPreferences.arrows(ctx));
         menuClick(menu,R.id.settings_close);
-        assertFalse(DisplayPreferences.theme2(ctx));
+        assertEquals(DisplayPreferences.Theme.CLASSIC, DisplayPreferences.theme(ctx));
         assertEquals("CHARLIE",label(R.id.station_text));
         click(R.id.seek_up_button);
         waitFrame(380);
@@ -1494,7 +1732,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
         launch(4, "fi");
         inst.runOnMainSync(() -> {
             for (boolean simple : new boolean[]{true, false}) {
-                DisplayPreferences.setThemeTwo(ctx, simple);
+                DisplayPreferences.setTheme(ctx, simple ? DisplayPreferences.Theme.SIMPLE : DisplayPreferences.Theme.CLASSIC);
                 java.util.HashSet<Integer> styles = new java.util.HashSet<>();
                 for (int i = 0; i < StationArrows.COUNT; i++) {
                     int style = StationArrows.styleAt(i);
@@ -1630,7 +1868,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
         RadioColorDialog editor=dialogField(activity,"colorDialog",RadioColorDialog.class);
         menuClick(editor,R.id.palette_cancel);
         menuClick(menu,R.id.settings_close);
-        DisplayPreferences.setThemeTwo(ctx,false);
+        DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.CLASSIC);
         DisplayPreferences.Level.TEXT.set(ctx,8);
         DisplayPreferences.Level.ICONS.set(ctx,6);
         DisplayPreferences.setFrequency(ctx,true);

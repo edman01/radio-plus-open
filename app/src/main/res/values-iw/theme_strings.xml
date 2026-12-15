@@ -3,6 +3,8 @@
     <string name="ribbon_done">סיום</string>
     <string name="settings_appearance">תצוגה</string>
     <string name="settings_icon_size">גודל הלוגו של התחנה</string>
+    <string name="settings_list_logo_size">גודל הסמלים ברשימה</string>
+    <string name="settings_current_logo_size">גודל הלוגו של התחנה הנוכחית</string>
     <string name="settings_background_color">צבע רקע</string>
     <string name="settings_accent_color">צבע הדגשה ברדיו</string>
     <string name="settings_menu_accent">צבע הדגשה בהגדרות</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">חיצים למעבר בין תחנות</string>
     <string name="appearance_background">רקע והדגשות</string>
     <string name="appearance_station">פרטי התחנה</string>
-    <string name="appearance_shared">משותף לשתי ערכות הנושא</string>
+    <string name="appearance_shared">משותף לכל ערכות הנושא</string>
     <string name="arrow_color">צבע החיצים</string>
     <string name="arrow_circle">עיגול</string>
     <string name="arrow_bold">עבה</string>

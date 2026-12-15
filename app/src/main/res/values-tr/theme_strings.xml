@@ -3,6 +3,8 @@
     <string name="ribbon_done">Bitti</string>
     <string name="settings_appearance">Görünüm</string>
     <string name="settings_icon_size">İstasyon logosu boyutu</string>
+    <string name="settings_list_logo_size">Listedeki logo boyutu</string>
+    <string name="settings_current_logo_size">Çalan istasyonun logo boyutu</string>
     <string name="settings_background_color">Arka plan rengi</string>
     <string name="settings_accent_color">Radyo vurgu rengi</string>
     <string name="settings_menu_accent">Ayarlar vurgu rengi</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">İstasyon değiştirme okları</string>
     <string name="appearance_background">Arka plan ve vurgular</string>
     <string name="appearance_station">İstasyon bilgileri</string>
-    <string name="appearance_shared">Her iki tema için ortak</string>
+    <string name="appearance_shared">Tüm temalar için ortak</string>
     <string name="arrow_color">Ok rengi</string>
     <string name="arrow_circle">Daire</string>
     <string name="arrow_bold">Kalın</string>

@@ -51,6 +51,8 @@
     <string name="action_setup">"Ayarlar"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"İstasyon sayfası %1$d / %2$d"</string>
+    <string name="content_page_up">"Önceki sayfa"</string>
+    <string name="content_page_down">"Sonraki sayfa"</string>
     <string name="widget_name">"Radio+ istasyonları"</string>
     <string name="widget_description">"Ana ekrandan Radio+ favorilerini veya istasyon listesini görüntüleyin ve istasyon seçin."</string>
     <string name="widget_configure_title">"Widget içeriğini seçin"</string>

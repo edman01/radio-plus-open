@@ -51,6 +51,8 @@
     <string name="action_setup">"Inställningar"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Stationssida %1$d av %2$d"</string>
+    <string name="content_page_up">"Föregående sida"</string>
+    <string name="content_page_down">"Nästa sida"</string>
     <string name="widget_name">"Radio+ stationer"</string>
     <string name="widget_description">"Visa och välj Radio+-favoriter eller stationer från stationslistan på startskärmen."</string>
     <string name="widget_configure_title">"Välj widgetinnehåll"</string>

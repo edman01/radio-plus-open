@@ -18,7 +18,7 @@ final class RadioBackdrop extends Drawable {
     private final Paint base = new Paint();
     private final Paint glow = new Paint();
     private final Paint lines = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final boolean simple;
+    private final boolean simple, split;
     private final int surface, washColor;
     private final float intensity, spacing;
 
@@ -28,6 +28,7 @@ final class RadioBackdrop extends Drawable {
 
     RadioBackdrop(Context context, RadioPalette palette, float intensity) {
         simple = palette.simple;
+        split = palette.split;
         surface = palette.surface;
         // Darken near-threshold backgrounds when a white label would lose contrast.
         int wash = 0x14ffffff;
@@ -49,7 +50,7 @@ final class RadioBackdrop extends Drawable {
     @Override protected void onBoundsChange(Rect bounds) {
         if (bounds.isEmpty()) return;
         float w = bounds.width(), h = bounds.height();
-        if (surface == 0) {
+        if (surface == 0 && !split) {
             base.setShader(simple
                     ? new LinearGradient(0, 0, 0, h, 0xff041328, 0xff010916, Shader.TileMode.CLAMP)
                     : new LinearGradient(0, 0, 0, h, new int[]{0xff080e1b, 0xff02050c, 0xff010207},
@@ -59,7 +60,7 @@ final class RadioBackdrop extends Drawable {
         float cy = h * (simple ? .409f : .46f);
         float radius = w * (simple ? .63f : .66f);
         RadialGradient halo;
-        if (surface != 0) {
+        if (surface != 0 || split) {
             // A neutral wash leaves the hue of a custom background intact.
             halo = new RadialGradient(w / 2f, cy, radius, washColor,
                     washColor & 0x00ffffff, Shader.TileMode.CLAMP);
@@ -86,7 +87,7 @@ final class RadioBackdrop extends Drawable {
         int w = bounds.width(), h = bounds.height();
         canvas.drawRect(0, 0, w, h, base);
         if (intensity > 0f) canvas.drawRect(0, 0, w, h, glow);
-        if (!simple && surface == 0) {
+        if (!simple && !split && surface == 0) {
             canvas.clipRect(0, 0, w, h);
             float run = h * .48f;
             for (float x = -run; x < w; x += spacing) {

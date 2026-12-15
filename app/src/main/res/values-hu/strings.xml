@@ -25,6 +25,8 @@
     <string name="action_setup">"Beállítások"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Állomások, %1$d/%2$d. oldal"</string>
+    <string name="content_page_up">"Előző oldal"</string>
+    <string name="content_page_down">"Következő oldal"</string>
     <string name="widget_name">"Radio+ állomások"</string>
     <string name="widget_description">"A kezdőképernyőről elérheted a Radio+ kedvenceit vagy állomáslistáját, és kiválaszthatod az adót."</string>
     <string name="widget_configure_title">"Modul tartalmának kiválasztása"</string>

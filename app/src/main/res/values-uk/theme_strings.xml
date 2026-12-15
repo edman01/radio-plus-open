@@ -3,6 +3,8 @@
     <string name="ribbon_done">Готово</string>
     <string name="settings_appearance">Вигляд</string>
     <string name="settings_icon_size">Розмір логотипів станцій</string>
+    <string name="settings_list_logo_size">Розмір логотипів у списку</string>
+    <string name="settings_current_logo_size">Розмір логотипа поточної станції</string>
     <string name="settings_background_color">Колір тла</string>
     <string name="settings_accent_color">Колір акценту радіо</string>
     <string name="settings_menu_accent">Колір акценту в налаштуваннях</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Стрілки перемикання станцій</string>
     <string name="appearance_background">Тло й акценти</string>
     <string name="appearance_station">Відомості про станцію</string>
-    <string name="appearance_shared">Спільні для обох тем</string>
+    <string name="appearance_shared">Спільні для всіх тем</string>
     <string name="arrow_color">Колір стрілок</string>
     <string name="arrow_circle">Коло</string>
     <string name="arrow_bold">Товста</string>

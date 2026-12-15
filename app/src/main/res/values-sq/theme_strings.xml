@@ -3,6 +3,8 @@
     <string name="ribbon_done">U krye</string>
     <string name="settings_appearance">Pamja</string>
     <string name="settings_icon_size">Madhësia e logove të stacioneve</string>
+    <string name="settings_list_logo_size">Madhësia e logove në listë</string>
+    <string name="settings_current_logo_size">Madhësia e logos së stacionit aktual</string>
     <string name="settings_background_color">Ngjyra e sfondit</string>
     <string name="settings_accent_color">Ngjyra e theksimit në radio</string>
     <string name="settings_menu_accent">Ngjyra e theksimit te cilësimet</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Shigjetat për ndërrimin e stacionit</string>
     <string name="appearance_background">Sfondi dhe theksimet</string>
     <string name="appearance_station">Të dhënat e stacionit</string>
-    <string name="appearance_shared">Të përbashkëta për të dyja temat</string>
+    <string name="appearance_shared">Të përbashkëta për të gjitha temat</string>
     <string name="arrow_color">Ngjyra e shigjetave</string>
     <string name="arrow_circle">Rreth</string>
     <string name="arrow_bold">E trashë</string>

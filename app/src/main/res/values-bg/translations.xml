@@ -64,6 +64,8 @@
     <string name="action_setup">"Настройки"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Станции · %1$d/%2$d"</string>
+    <string name="content_page_up">"Предишна страница"</string>
+    <string name="content_page_down">"Следваща страница"</string>
     <string name="widget_name">"Radio+ · Станции"</string>
     <string name="widget_description">"Изберете любима станция или станция от списъка на началния екран."</string>
     <string name="widget_configure_title">"Избор на съдържание за уиджета"</string>

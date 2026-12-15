@@ -25,6 +25,8 @@
     <string name="action_setup">"Nastavenia"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Strana staníc %1$d z %2$d"</string>
+    <string name="content_page_up">"Predchádzajúca strana"</string>
+    <string name="content_page_down">"Nasledujúca strana"</string>
     <string name="widget_name">"Stanice Radio+"</string>
     <string name="widget_description">"Na ploche si môžete prezerať a ladiť stanice zo zoznamu alebo z obľúbených v Radio+."</string>
     <string name="widget_configure_title">"Vyberte obsah miniaplikácie"</string>

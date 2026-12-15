@@ -45,7 +45,7 @@ public abstract class CarouselTestBase {
         new FavoriteStore(ctx).replaceOrder(stations);
         new StationNavigationStore(ctx).setFavoritesSelected(true);
         RadioTextPreferences.setEnabled(ctx,true);
-        DisplayPreferences.setThemeTwo(ctx,true);
+        DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.SIMPLE);
         DisplayPreferences.setFullScreen(ctx,true);
         DisplayPreferences.Level.TEXT.set(ctx,scale);
         AppLanguage.set(ctx,language);

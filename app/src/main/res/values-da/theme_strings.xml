@@ -3,6 +3,8 @@
     <string name="ribbon_done">Færdig</string>
     <string name="settings_appearance">Udseende</string>
     <string name="settings_icon_size">Størrelse på stationslogoer</string>
+    <string name="settings_list_logo_size">Logostørrelse på listen</string>
+    <string name="settings_current_logo_size">Logostørrelse for den aktuelle station</string>
     <string name="settings_background_color">Baggrundsfarve</string>
     <string name="settings_accent_color">Fremhævningsfarve i radioen</string>
     <string name="settings_menu_accent">Fremhævningsfarve i indstillinger</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Pile til stationsskift</string>
     <string name="appearance_background">Baggrund og fremhævning</string>
     <string name="appearance_station">Stationsoplysninger</string>
-    <string name="appearance_shared">Fælles for begge temaer</string>
+    <string name="appearance_shared">Fælles for alle temaer</string>
     <string name="arrow_color">Pilefarve</string>
     <string name="arrow_circle">Cirkel</string>
     <string name="arrow_bold">Tyk</string>

@@ -25,6 +25,8 @@
     <string name="action_setup">Asetukset</string>
     <string name="station_meta">%1$s  •  %2$s</string>
     <string name="station_page_description">Asemasivu %1$d / %2$d</string>
+    <string name="content_page_up">Edellinen sivu</string>
+    <string name="content_page_down">Seuraava sivu</string>
     <string name="widget_name">Radio+ asemat</string>
     <string name="widget_description">Näytä ja viritä Radio+:n suosikit tai asemalista kotinäytöltä.</string>
     <string name="widget_configure_title">Valitse widgetin sisältö</string>

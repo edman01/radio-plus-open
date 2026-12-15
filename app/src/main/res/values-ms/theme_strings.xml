@@ -3,6 +3,8 @@
     <string name="ribbon_done">Selesai</string>
     <string name="settings_appearance">Paparan</string>
     <string name="settings_icon_size">Saiz logo stesen</string>
+    <string name="settings_list_logo_size">Saiz logo dalam senarai</string>
+    <string name="settings_current_logo_size">Saiz logo stesen semasa</string>
     <string name="settings_background_color">Warna latar belakang</string>
     <string name="settings_accent_color">Warna penegasan radio</string>
     <string name="settings_menu_accent">Warna penegasan tetapan</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Anak panah tukar stesen</string>
     <string name="appearance_background">Latar belakang dan sorotan</string>
     <string name="appearance_station">Maklumat stesen</string>
-    <string name="appearance_shared">Dikongsi oleh kedua-dua tema</string>
+    <string name="appearance_shared">Dikongsi oleh semua tema</string>
     <string name="arrow_color">Warna anak panah</string>
     <string name="arrow_circle">Bulatan</string>
     <string name="arrow_bold">Tebal</string>

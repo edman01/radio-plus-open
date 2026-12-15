@@ -64,6 +64,8 @@
     <string name="action_setup">"Indstillinger"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Stationer · %1$d/%2$d"</string>
+    <string name="content_page_up">"Forrige side"</string>
+    <string name="content_page_down">"Næste side"</string>
     <string name="widget_name">"Radio+ · Stationer"</string>
     <string name="widget_description">"Vælg en favoritstation eller en station fra listen på startskærmen."</string>
     <string name="widget_configure_title">"Vælg widgetindhold"</string>

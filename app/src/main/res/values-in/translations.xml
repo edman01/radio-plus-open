@@ -64,6 +64,8 @@
     <string name="action_setup">"Setelan"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Stasiun · %1$d/%2$d"</string>
+    <string name="content_page_up">"Halaman sebelumnya"</string>
+    <string name="content_page_down">"Halaman berikutnya"</string>
     <string name="widget_name">"Radio+ · Stasiun"</string>
     <string name="widget_description">"Pilih stasiun favorit atau stasiun dari daftar di layar utama."</string>
     <string name="widget_configure_title">"Pilih konten widget"</string>

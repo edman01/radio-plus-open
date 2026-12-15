@@ -145,6 +145,8 @@
     <string name="action_setup">"Ajustes"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Página de emisoras %1$d de %2$d"</string>
+    <string name="content_page_up">"Página anterior"</string>
+    <string name="content_page_down">"Página siguiente"</string>
     <string name="widget_name">"Emisoras Radio+"</string>
     <string name="widget_description">"Consulta y sintoniza los favoritos de Radio+ o la lista de emisoras desde la pantalla de inicio."</string>
     <string name="widget_configure_title">"Elige el contenido del widget"</string>

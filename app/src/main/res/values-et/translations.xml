@@ -64,6 +64,8 @@
     <string name="action_setup">"Seaded"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Jaamad · %1$d/%2$d"</string>
+    <string name="content_page_up">"Eelmine leht"</string>
+    <string name="content_page_down">"Järgmine leht"</string>
     <string name="widget_name">"Radio+ · Jaamad"</string>
     <string name="widget_description">"Valige avakuval lemmikjaam või jaam loendist."</string>
     <string name="widget_configure_title">"Vali vidina sisu"</string>

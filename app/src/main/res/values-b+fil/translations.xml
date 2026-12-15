@@ -64,6 +64,8 @@
     <string name="action_setup">"Mga setting"</string>
     <string name="station_meta">"%1$s  •  %2$s"</string>
     <string name="station_page_description">"Mga istasyon · %1$d/%2$d"</string>
+    <string name="content_page_up">"Nakaraang pahina"</string>
+    <string name="content_page_down">"Susunod na pahina"</string>
     <string name="widget_name">"Radio+ · Mga istasyon"</string>
     <string name="widget_description">"Pumili ng paborito o istasyon mula sa listahan sa home screen."</string>
     <string name="widget_configure_title">"Piliin ang nilalaman ng widget"</string>

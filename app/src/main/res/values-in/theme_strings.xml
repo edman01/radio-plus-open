@@ -3,6 +3,8 @@
     <string name="ribbon_done">Selesai</string>
     <string name="settings_appearance">Tampilan</string>
     <string name="settings_icon_size">Ukuran logo stasiun</string>
+    <string name="settings_list_logo_size">Ukuran logo di daftar</string>
+    <string name="settings_current_logo_size">Ukuran logo stasiun saat ini</string>
     <string name="settings_background_color">Warna latar belakang</string>
     <string name="settings_accent_color">Warna aksen radio</string>
     <string name="settings_menu_accent">Warna aksen setelan</string>
@@ -29,7 +31,7 @@
     <string name="appearance_arrows">Panah untuk berpindah stasiun</string>
     <string name="appearance_background">Latar belakang dan sorotan</string>
     <string name="appearance_station">Informasi stasiun</string>
-    <string name="appearance_shared">Berlaku untuk kedua tema</string>
+    <string name="appearance_shared">Berlaku untuk semua tema</string>
     <string name="arrow_color">Warna panah</string>
     <string name="arrow_circle">Lingkaran</string>
     <string name="arrow_bold">Tebal</string>
