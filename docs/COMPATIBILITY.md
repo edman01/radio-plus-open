@@ -119,6 +119,17 @@ The two AJ radio apps use different command numbers. Unlisted AJ versions,
 including [the October 2026 report](https://github.com/edman01/radio-plus-open/issues/12),
 need a separate APK check.
 
+### ATOTO A5L
+
+**Experimental support is planned for Community Beta 15.** Beta 14 does not include it.
+Radio+ recognizes the factory radio APK from the [Android 9 A5L report](https://www.reddit.com/r/Androidheadunits/comments/1ykti9c/comment/19u673wivj55u/)
+(`com.hcn.autoradio` version `V.1.0.2504251037`). It uses the 25-method HCN
+interface. Other A5L firmware versions may use a different radio service.
+
+Playback still needs [testing on the head unit](TESTING.md#testing-another-head-unit).
+Please check whether you can hear an FM station through the speakers, switch
+stations, pause and resume playback.
+
 ### G5 development profile
 
 The G5 profile requires the inspected

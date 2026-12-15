@@ -15,6 +15,7 @@ public class AlternativeFrequenciesTest {
         assertEquals(Kind.HCN_SESSION, classify(RadioBackendProfile.MT8163_20240912_APK_SHA256));
         assertEquals(Kind.FACTORY_HCN, classify(RadioBackendProfile.MT8163_APK_SHA256));
         assertEquals(Kind.FACTORY_HCN, classify(RadioBackendProfile.MT8163_20250919_APK_SHA256));
+        assertEquals(Kind.FACTORY_HCN, classify(RadioBackendProfile.ATOTO_A5L_APK_SHA256));
         assertEquals(Kind.HCN, classify(RadioBackendProfile.MT8163_20260617_APK_SHA256));
         assertEquals(Kind.NONE, kind(new RadioApiFactory.Detection(RadioBackendProfile.HCN_LEGACY_25,
                 "", RadioBackendProfile.MT8163_20260617_APK_SHA256, "")));

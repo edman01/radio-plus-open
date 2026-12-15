@@ -1,6 +1,6 @@
 # Experimental APK builds
 
-Test profiles for additional radio implementations, included in Community Beta 14.
+Experimental support for the [ATOTO A5L](COMPATIBILITY.md#atoto-a5l) is planned for Community Beta 15.
 Hardware reports and remaining limitations are specific to each firmware.
 Keep the original radio app and its services installed and enabled.
 
@@ -282,7 +282,8 @@ switching and pause on the head unit. V7-specific wheel handling stays disabled.
 The NWD UI package `com.nwd.radio` is not the tuner service. The matching
 `com.nwd.radio.service` and `com.nwd.kernel` APKs are both required for recognition.
 RadioService 2.1.8, the Allwinner 2.2.2 profile and other unrecognized NWD
-variants are not enabled. Xtrons and ATOTO support is not included.
+variants are not enabled. The ATOTO A5L uses HCN on the inspected firmware.
+Xtrons and other ATOTO models remain unverified.
 
 The app's supported range remains FM 87.5–108.0 MHz in 100 kHz steps and AM
 522–1620 kHz in 9 kHz steps. Targets must also exist on the stock tuner's grid;
@@ -295,7 +296,7 @@ not supported. The same UI on two devices does not prove the same tuner contract
 for NWD/QS6 and other tuner implementations. Its device list is not Radio+'s
 compatibility list: each stock-service contract needs separate verification.
 The G5 profile above remains limited to the inspected MCU service pair.
-Other G5 tuner types, FYT, Xtrons and ATOTO are not enabled by this work.
+Other G5 tuner types, FYT and Xtrons are not enabled by this work.
 
 ## Download
 
@@ -303,7 +304,7 @@ Other G5 tuner types, FYT, Xtrons and ATOTO are not enabled by this work.
 
 [Download older Experimental 3](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-experimental3)
 
-This is an older build. For current V7 support and all enabled experimental
+This is an older build. For current V7 support and the latest released experimental
 profiles, use [Community Beta 14](#current-download--community-beta-14).
 Experimental 3 includes older HCN, TS and K4811 MCU profiles, but not G5 or SPD.
 

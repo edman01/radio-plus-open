@@ -4,7 +4,7 @@ import android.content.ComponentName;
 import android.content.Intent;
 
 /**
- * Identifies the stock radio service already present in the Junsun ROM.
+ * Identifies the stock radio service for each verified factory interface.
  *
  * Radio+ only binds its exported tuner API. It does not launch, replace or
  * modify the stock radio user interface. Keeping the service in its original

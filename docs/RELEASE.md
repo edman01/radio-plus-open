@@ -1,3 +1,9 @@
+# Radio+ Community Beta 15 (unreleased)
+
+- Added **experimental support for the [ATOTO A5L](COMPATIBILITY.md#atoto-a5l)** with AutoRadio `V.1.0.2504251037`. FM playback still needs testing on the head unit.
+
+---
+
 # Radio+ v0.16.1 – Community Beta 14
 
 ## Experimental radio support

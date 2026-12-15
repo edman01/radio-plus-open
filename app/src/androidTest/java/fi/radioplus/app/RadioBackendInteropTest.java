@@ -1,6 +1,7 @@
 package fi.radioplus.app;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Binder;
 import android.os.IBinder;
 import android.os.Looper;
@@ -75,12 +76,17 @@ public final class RadioBackendInteropTest {
 
     @Test public void legacyUsesVerifiedTransactionMapAndParcelTypes() throws Exception {
         for (String hash : new String[]{RadioBackendProfile.MT8163_APK_SHA256,
-                RadioBackendProfile.MT8163_20240912_APK_SHA256, RadioBackendProfile.MT8163_20250919_APK_SHA256}) {
+                RadioBackendProfile.MT8163_20240912_APK_SHA256, RadioBackendProfile.MT8163_20250919_APK_SHA256,
+                RadioBackendProfile.ATOTO_A5L_APK_SHA256}) {
             checkLegacyTuner(RadioBackendProfile.forApkSha256(hash));
         }
     }
 
     private void checkLegacyTuner(RadioBackendProfile profile) throws Exception {
+        Intent intent = RadioBackendContract.serviceIntent(profile);
+        assertEquals("com.hcn.autoradio", intent.getComponent().getPackageName());
+        assertEquals("com.hcn.autoradio.service.FMPlugService", intent.getComponent().getClassName());
+        assertEquals("com.hcn.autoradio.FM_PLUG_SERVICE", intent.getAction());
         Tuner tuner = new Tuner(true);
         IRadioServiceAPI api = RadioApiFactory.create(profile, tuner);
         assertTrue(profile.isEnabledForDeviceControl());

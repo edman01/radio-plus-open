@@ -144,6 +144,21 @@ public final class RadioBackendProfileTest {
         assertEquals(RadioBackendProfile.UNKNOWN, RadioBackendProfile.forApkSha256(reportedApk.substring(1)));
         assertEquals(RadioBackendProfile.UNKNOWN, RadioBackendProfile.forApkSha256("V.1.0.2409121625"));
     }
+
+    @Test public void atotoA5lRequiresTheInspectedLegacyRadioApk() {
+        String hash = "ffecf326da79c5d64e794f9cca4418e80f80eb30d341b4e173a8ddf36d8c6d1e";
+        RadioBackendProfile profile = RadioBackendProfile.forApkSha256(hash);
+        assertEquals(RadioBackendProfile.HCN_LEGACY_25, profile);
+        assertTrue(profile.experimental);
+        assertTrue(profile.isEnabledForDeviceControl());
+        assertTrue(StockRadioUpdate.known("com.hcn.autoradio", hash));
+        assertFalse(StockRadioUpdate.known("com.ts.MainUI", hash));
+        for (String other : new String[]{"ATOTO A5L", "V.1.0.2504251037", "com.hcn.autoradio",
+                hash.substring(0, 63) + "f"}) {
+            assertEquals(RadioBackendProfile.UNKNOWN, RadioBackendProfile.forApkSha256(other));
+        }
+    }
+
     @Test public void ajUpdateChangesServiceContractWithoutEnablingV7Behavior() {
         String oldApk = "928dbcf773acefbddb778014a0a017768d593f2ede0d1557df225f85ab9ee53e";
         String newApk = "cfd33701bef5876949f1b3abcdadb3d488f34c870088d9290d9d031f7fafc46d";

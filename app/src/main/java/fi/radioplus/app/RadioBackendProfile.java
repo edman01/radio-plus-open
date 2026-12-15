@@ -51,6 +51,9 @@ enum RadioBackendProfile {
     // Issue #6: V1 PRO.C V.1.0.2409121625 exports the same 25-method service.
     static final String MT8163_20240912_APK_SHA256 =
             "43f1a458b3c741b8d0e2896e678cce064740ff6d240c5de8116826951dc059c0";
+    // ATOTO A5L, AutoRadio V.1.0.2504251037: FMPlugService uses the 25-call HCN interface.
+    static final String ATOTO_A5L_APK_SHA256 =
+            "ffecf326da79c5d64e794f9cca4418e80f80eb30d341b4e173a8ddf36d8c6d1e";
     // AJ 20251011 still uses 25 calls. The 20260715 OTA changes their numbering.
     static final String MT8163_20250919_APK_SHA256 =
             "928dbcf773acefbddb778014a0a017768d593f2ede0d1557df225f85ab9ee53e";
@@ -119,6 +122,7 @@ enum RadioBackendProfile {
                 || V7_20260918_APK_SHA256.equalsIgnoreCase(hash)) return HCN_CURRENT_31;
         if (MT8163_APK_SHA256.equalsIgnoreCase(hash)
                 || MT8163_20240912_APK_SHA256.equalsIgnoreCase(hash)
+                || ATOTO_A5L_APK_SHA256.equalsIgnoreCase(hash)
                 || MT8163_20250919_APK_SHA256.equalsIgnoreCase(hash)) return HCN_LEGACY_25;
         if (MT8163_20260617_APK_SHA256.equalsIgnoreCase(hash)) return HCN_AJ_31;
         for (RadioBackendProfile profile : values()) {
