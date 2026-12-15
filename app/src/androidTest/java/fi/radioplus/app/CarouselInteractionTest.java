@@ -1905,6 +1905,47 @@ public class CarouselInteractionTest extends CarouselTestBase {
         assertEquals(5,bounds.size());
     }
 
+    private void tapAt(View parent, float x, float y) {
+        long start = SystemClock.uptimeMillis();
+        fire(parent, start, MotionEvent.ACTION_DOWN, x, y);
+        waitFrame(65);
+        fire(parent, start, MotionEvent.ACTION_UP, x, y);
+        waitFrame(450);
+    }
+
+    @Test public void smallLogosKeepGenerousTouchTargets() throws Exception {
+        launch(4, "fi");
+        Level.ICONS.set(ctx, 0);
+        call("switchPanel");
+        waitFrame(400);
+        ViewGroup strip = activity.findViewById(R.id.station_ribbon);
+        for (int index : new int[]{3, 5, 4}) {
+            View card = cover(strip, names[index]);
+            float cx = card.getX() + card.getWidth() / 2f;
+            float cy = card.getY() + card.getHeight() / 2f;
+            float y = cy - card.getHeight() * .52f;
+            assertTrue(y < cy - card.getHeight() * card.getScaleY() / 2f);
+            tapAt(strip, cx, y);
+            assertCurrent(index);
+        }
+        DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.CLASSIC);
+        Level.ICONS.set(ctx, 0);
+        call("switchPanel");
+        waitFrame(400);
+        android.widget.GridView grid = activity.findViewById(R.id.favorites_list);
+        View tile = grid.getChildAt(1);
+        tapAt(grid, tile.getRight() + 2, tile.getTop() + tile.getHeight() / 2f);
+        assertEquals("BRAVO", label(R.id.station_text));
+        DisplayPreferences.setTheme(ctx, DisplayPreferences.Theme.SPLIT);
+        Level.LIST_LOGOS.set(ctx, 0);
+        call("switchPanel");
+        waitFrame(400);
+        SplitRows list = activity.findViewById(R.id.split_rows);
+        View row = list.getChildAt(2);
+        tapAt(list, row.getWidth() - 8, row.getTop() + row.getHeight() / 2f);
+        assertEquals(names[2], label(R.id.station_text));
+    }
+
     @Test public void sizeExtremesKeepCardsAndTextSeparate() throws Exception {
         launch(8,"fi");
         int prev = 0;

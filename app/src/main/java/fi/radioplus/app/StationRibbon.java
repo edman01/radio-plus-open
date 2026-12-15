@@ -62,6 +62,7 @@ final class StationRibbon extends FrameLayout {
     // Fractional index at screen centre. Only an explicit tap or a tuner update changes playback.
     private float centre, destination, glowOpacity, frameOpacity;
     private float downX, downY, origin;
+    private float touchOffsetX, touchOffsetY;
     private boolean tracking, dragging, rejected;
     private VelocityTracker tracker;
 
@@ -440,16 +441,24 @@ final class StationRibbon extends FrameLayout {
         place();
     }
 
-    private int hit(float x, float y) {
+    // Keep a full-size target for small covers. Visible artwork wins first, then the
+    // closest centre wins in the gap between adjacent stations.
+    private Cover touchCover(float x, float y) {
+        float radius = Math.max(baseSize * .5f, 24 * getResources().getDisplayMetrics().density);
+        float nearest = Float.MAX_VALUE;
+        Cover match = null;
         for (Cover c : covers) {
             if (c.getVisibility() != VISIBLE) continue;
-            if (Math.abs(x - c.getX() - size * .5f) <= size * c.getScaleX() * .5f
-                    && Math.abs(y - c.getY() - size * .5f) <= size * c.getScaleY() * .5f) {
-                grabOffset = c.getX() + size * .5f - x;
-                return Math.round(centre + c.offset);
+            float dx = Math.abs(x - c.getX() - size * .5f);
+            float dy = Math.abs(y - c.getY() - size * .5f);
+            float half = size * c.getScaleX() * .5f;
+            if (dx <= half && dy <= half) return c;
+            if (dx <= radius && dy <= radius && dx < nearest) {
+                nearest = dx;
+                match = c;
             }
         }
-        return -1;
+        return match;
     }
 
     private boolean editTouch(MotionEvent event) {
@@ -458,8 +467,10 @@ final class StationRibbon extends FrameLayout {
         if (action == MotionEvent.ACTION_DOWN) {
             stopEditorTouch();
             downX = x;
-            int slot = hit(x, y);
-            if (slot < 0) return true;
+            Cover cover = touchCover(x, y);
+            if (cover == null) return true;
+            int slot = Math.round(centre + cover.offset);
+            grabOffset = cover.getX() + size * .5f - x;
             // Selecting a card synchronously refreshes the draft, resetting pressedSlot.
             // Start the gesture afterwards so the very first drag can move this card.
             if (slot != source) listener.pickInRibbon(stations.get(slot).key());
@@ -536,7 +547,7 @@ final class StationRibbon extends FrameLayout {
                 place();
             }
         }
-        boolean handled = caption || super.dispatchTouchEvent(event);
+        boolean handled = caption || dispatchCoverTouch(event);
         if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
             if (dragging) {
                 tracker.computeCurrentVelocity(1000);
@@ -563,6 +574,31 @@ final class StationRibbon extends FrameLayout {
             recycleTracker();
         }
         return handled;
+    }
+
+    private boolean dispatchCoverTouch(MotionEvent event) {
+        // Only offset the events sent to the child. Swipe distance, velocity and
+        // cancellation use the original coordinates for the entire gesture.
+        if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+            touchOffsetX = touchOffsetY = 0;
+            Cover cover = touchCover(downX, downY);
+            if (cover != null) {
+                float dx = cover.getX() + size * .5f - downX;
+                float dy = cover.getY() + size * .5f - downY;
+                if (Math.max(Math.abs(dx), Math.abs(dy)) > size * cover.getScaleX() * .5f) {
+                    touchOffsetX = dx;
+                    touchOffsetY = dy;
+                }
+            }
+        }
+        if (touchOffsetX == 0 && touchOffsetY == 0) return super.dispatchTouchEvent(event);
+        MotionEvent shifted = MotionEvent.obtain(event);
+        try {
+            shifted.offsetLocation(touchOffsetX, touchOffsetY);
+            return super.dispatchTouchEvent(shifted);
+        } finally {
+            shifted.recycle();
+        }
     }
 
     private float constrain(float pos) {

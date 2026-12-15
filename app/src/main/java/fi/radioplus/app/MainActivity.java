@@ -200,6 +200,7 @@ public final class MainActivity extends Activity implements
     private boolean favoritePageAnimating;
     private boolean favoriteReordering;
     private int favoriteTouchDownPosition = GridView.INVALID_POSITION;
+    private int favoriteTouchWidth, favoriteTouchHeight;
     private int favoriteReorderIndex = -1;
     private long favoriteReorderPageChangedAt;
     private String favoriteReorderKey = "";
@@ -3249,6 +3250,25 @@ public final class MainActivity extends Activity implements
         );
     }
 
+    private int favoriteTouchPosition(MotionEvent event) {
+        int x = Math.round(event.getX()), y = Math.round(event.getY());
+        int position = favoritesList.pointToPosition(x, y);
+        if (position != GridView.INVALID_POSITION) return position;
+        // Classic uses a single row. Give the space around reduced tiles to the nearest station.
+        int best = favoriteTouchWidth + 1;
+        for (int i = 0; i < favoritesList.getChildCount(); i++) {
+            View tile = favoritesList.getChildAt(i);
+            if (!tile.isShown()) continue;
+            int dx = Math.abs(2 * x - tile.getLeft() - tile.getRight());
+            int dy = Math.abs(2 * y - tile.getTop() - tile.getBottom());
+            if (dx < best && dy <= favoriteTouchHeight) {
+                position = favoritesList.getFirstVisiblePosition() + i;
+                best = dx;
+            }
+        }
+        return position;
+    }
+
     private boolean handleFavoritePageTouch(View ignored, MotionEvent event) {
         if (favoritePageAnimating) {
             return true;
@@ -3265,10 +3285,7 @@ public final class MainActivity extends Activity implements
             favoriteTouchDownAt = event.getEventTime();
             favoriteTouchDragging = false;
             favoriteOptionsShown = false;
-            favoriteTouchDownPosition = favoritesList.pointToPosition(
-                    Math.round(event.getX()),
-                    Math.round(event.getY())
-            );
+            favoriteTouchDownPosition = favoriteTouchPosition(event);
             if (favoriteReordering) {
                 favoriteReorderHasPointer = true;
                 favoritesList.getParent().requestDisallowInterceptTouchEvent(true);
@@ -3356,10 +3373,7 @@ public final class MainActivity extends Activity implements
         if (!horizontalSwipe) {
             boolean stationaryTouch = Math.abs(deltaX) <= dp(24)
                     && Math.abs(deltaY) <= dp(24);
-            int position = favoritesList.pointToPosition(
-                    Math.round(event.getX()),
-                    Math.round(event.getY())
-            );
+            int position = favoriteTouchPosition(event);
             if (stationaryTouch && position != GridView.INVALID_POSITION) {
                 FavoriteStation station = favoriteAdapter.getItem(position);
                 long pressDuration = event.getEventTime() - favoriteTouchDownAt;
@@ -3827,6 +3841,8 @@ public final class MainActivity extends Activity implements
                 sp(28),
                 sp(36)
         );
+        favoriteTouchWidth = Math.max(dp(48), defaultWidth);
+        favoriteTouchHeight = Math.max(dp(48), Math.round(tileHeight / Math.min(1f, iconScale)));
         int gridWidth = columns * tileWidth + Math.max(0, columns - 1) * gap;
         int horizontalPadding = Math.max(0, (availableWidth - gridWidth) / 2);
         int verticalPadding = Math.min(
