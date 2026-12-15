@@ -6,7 +6,7 @@ I originally built Radio+ because I wasn’t happy with the stock radio app on m
 
 ![Radio+ has three built-in themes. Classic shows stations in a row, Simple uses a carousel, and Split shows the station list beside the current station.](docs/images/radio-plus-three-themes-en.png)
 
-[Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 12](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta12)
+[Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 13](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta13)
 
 ## Features
 
@@ -73,9 +73,9 @@ Set up Radio+ while parked.
 - **First install** — Open the APK in the head unit’s file manager. In Radio+, open **Tuning** to find stations. Press and hold a station to add it to **Favorites**.
 - **Update** — Install over your existing Community version to keep your stations, favorites, logos and settings.
 
-[![Download Community Beta 12 APK](docs/images/download-apk-beta12.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta12/RadioPlus-0.16.1-community-beta12.apk)
+[![Download Community Beta 13 APK](docs/images/download-apk-beta13.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta13/RadioPlus-0.16.1-community-beta13.apk)
 
-[Installation guide](docs/INSTALL.md) · [SHA-256 checksums](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta12/SHA256SUMS.txt) · [Known issues](docs/TESTING.md#known-issues)
+[Installation guide](docs/INSTALL.md) · [SHA-256 checksums](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta13/SHA256SUMS.txt) · [Known issues](docs/TESTING.md#known-issues)
 
 If Android shows **“App not installed”**, check for a separate Google Play Protect message. [Troubleshoot installation and verify the APK](docs/TESTING.md#google-play-protect-blocks-the-apk-during-installation).
 
