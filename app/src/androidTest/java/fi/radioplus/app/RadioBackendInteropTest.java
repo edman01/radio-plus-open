@@ -18,7 +18,9 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import static org.junit.Assert.*;
 
@@ -164,6 +166,45 @@ public final class RadioBackendInteropTest {
             assertFalse(sessionAf(client, true));
             assertEquals(Arrays.asList(true, false), player.calls);
             assertEquals(Arrays.asList(17,17,17,17,17), tuner.calls);
+        } finally { client.close(); }
+    }
+
+    @Test public void atotoDoesNotRequestPlaybackWhenBandChangeFails() throws Exception {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        Tuner tuner = new Tuner(true);
+        BlockingQueue<Integer> frequencies = new LinkedBlockingQueue<>();
+        List<String> errors = new ArrayList<>();
+        RadioServiceClient client = new RadioServiceClient(context, new RadioServiceClient.Listener() {
+            @Override public void onConnectionChanged(boolean connected, String message) { }
+            @Override public void onStateChanged(RadioServiceClient.RadioState state) {
+                frequencies.add(state.frequency);
+            }
+            @Override public void onRadioError(String message) { errors.add(message); }
+        });
+        try {
+            RadioBackendProfile profile = RadioBackendProfile.forApkSha256(RadioBackendProfile.ATOTO_A5L_APK_SHA256);
+            Field service = RadioServiceClient.class.getDeclaredField("service");
+            service.setAccessible(true);
+            service.set(client, RadioApiFactory.create(profile, tuner));
+            // No direct band setter on this simulated head unit.
+            Field metadata = RadioServiceClient.class.getDeclaredField("metadataReader");
+            metadata.setAccessible(true);
+            ((RadioMetadataReader) metadata.get(client)).configurePlayer(
+                    new SessionPlayer(), SessionPlayer.class, null, null, null);
+
+            client.tuneTo(0, 101_700, () -> true);
+            assertEquals(Integer.valueOf(101_700), frequencies.poll(5, TimeUnit.SECONDS));
+            assertTrue(errors.isEmpty());
+            assertEquals(Arrays.asList(17, 14, 25), tuner.calls.subList(0, 3));
+
+            // The tuner stays on FM despite the AM request. Wait for the post-command poll.
+            tuner.calls.clear();
+            client.tuneTo(3, 999, () -> true);
+            assertEquals(Integer.valueOf(101_700), frequencies.poll(5, TimeUnit.SECONDS));
+            assertEquals(1, errors.size());
+            assertTrue(tuner.calls.contains(5));
+            assertFalse(tuner.calls.contains(14));
+            assertFalse("Do not start the previous FM station", tuner.calls.contains(25));
         } finally { client.close(); }
     }
 

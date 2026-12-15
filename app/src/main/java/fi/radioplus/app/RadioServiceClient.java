@@ -586,10 +586,12 @@ final class RadioServiceClient {
             if (normalizeBand(currentBand) == normalizedTarget) {
                 remote.gotoFreq(frequency);
             } else if (!metadataReader.tuneToBand(normalizedTarget, frequency)) {
+                if (!mayTune.getAsBoolean()) return;
                 notifyError(remote, generation, tr(
                         "Valittua radiokaistaa ei voitu avata",
                         "The selected radio band could not be opened"
                 ));
+                return;
             }
             if (mayTune.getAsBoolean()) remote.requestPlayAudio();
         });
