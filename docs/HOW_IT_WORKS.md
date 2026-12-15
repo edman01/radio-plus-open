@@ -154,7 +154,8 @@ still has Classic and Simple.
 Swipe through **Stations** or **Favorites** on the left. If the list extends
 beyond one screen, use the arrows above it to scroll one screen at a time.
 The current station stays on the right until you tap a row or use the station
-controls. Tap the star beside its name to add or remove a favorite.
+controls. To add or remove a favorite, press and hold a row, then release
+it without dragging to open the station menu.
 
 Hold a row and drag it to change the order. Hold near the top or bottom edge
 to scroll farther. Lift your finger to save the move. Each list keeps its own

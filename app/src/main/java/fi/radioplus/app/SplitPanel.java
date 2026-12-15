@@ -37,17 +37,15 @@ final class SplitPanel extends StationPanel {
     private final Button[] tabs = new Button[5];
     private final Drawable[] tabIcons = new Drawable[tabs.length];
     private final TextView listTitle, listUnit, frequency, title, track, empty, position, hint;
-    private final ImageButton previous, next, star, earlier, later, pageUp, pageDown;
+    private final ImageButton previous, next, earlier, later, pageUp, pageDown;
     private final ImageView logo;
     private final ProgressBar progress;
     private final Button cancel, done;
     private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint titleMeasure = new Paint();
     private final char decimal;
     private final float scale, logoSize;
     private final boolean framed;
     private int width, height, index;
-    private float nameWidth;
     private List<FavoriteStation> stations;
     private FavoriteStation current;
     private boolean hasLogo;
@@ -142,12 +140,6 @@ final class SplitPanel extends StationPanel {
             b.setBackground(CarouselPanel.ripple());
             StationArrows.apply(b, style, b == previous, palette.ink);
         }
-        star = iconButton();
-        star.setId(R.id.split_favorite);
-        star.setVisibility(GONE);
-        star.setOnClickListener(v -> {
-            if (current != null && !rows.editing()) host.onToggleFavorite(current);
-        });
         position = label(R.id.ribbon_position, Gravity.CENTER, palette.ink);
         hint = label(NO_ID, Gravity.CENTER, palette.secondary);
         hint.setText(R.string.message_088);
@@ -276,21 +268,10 @@ final class SplitPanel extends StationPanel {
 
     private void updateArtwork() {
         boolean available = current != null && !rows.editing();
-        star.setVisibility(available ? VISIBLE : GONE);
-        if (available) {
-            boolean saved = host.findFavorite(current.band, current.frequency) != null;
-            if (star.getDrawable() == null || star.isSelected() != saved) {
-                star.setSelected(saved);
-                star.setImageResource(saved ? R.drawable.split_star : R.drawable.simple_favorite);
-                star.setImageTintList(ColorStateList.valueOf(saved
-                        ? RadioPalette.readable(palette.accent, palette.paper) : palette.ink));
-                star.setContentDescription(getResources().getString(saved
-                        ? R.string.content_remove_favorite : R.string.content_add_favorite));
-            }
-        }
         boolean visible = available && artwork.splitCover(logo, current, title.getText().toString());
         if (visible != hasLogo) {
             hasLogo = visible;
+            title.setGravity(visible ? Gravity.TOP | Gravity.CENTER_HORIZONTAL : Gravity.CENTER);
             requestLayout();
         }
         logo.setVisibility(visible ? VISIBLE : GONE);
@@ -318,9 +299,9 @@ final class SplitPanel extends StationPanel {
         fit(position, 22 * text);
         fit(done, 16 * text);
         fit(cancel, 16 * text);
-        for (ImageButton action : new ImageButton[]{previous, next, star, earlier, later, pageUp, pageDown}) {
+        for (ImageButton action : new ImageButton[]{previous, next, earlier, later, pageUp, pageDown}) {
             boolean transport = action == previous || action == next;
-            int inset = Math.round(unit * (transport ? (framed ? 2 : 12) : action == star ? 8 : 10));
+            int inset = Math.round(unit * (transport ? (framed ? 2 : 12) : 10));
             action.setPadding(inset, inset, inset, inset);
         }
         int pad = Math.round(10 * unit);
@@ -377,28 +358,15 @@ final class SplitPanel extends StationPanel {
         slot(m, listUnit, rtl ? RAIL + margin : DIVIDER - margin - column, 0, column, HEADER);
         float side = Math.min(.25f * width, .35f * height) * logoSize;
         float x = side / width, y = side / height;
-        float logoTop = .337f - y / 2;
+        float logoTop = .37f - y / 2;
         slot(m, frequency, .558f, 0, .424f, hasLogo ? Math.min(HEADER, logoTop - .01f) : HEADER);
         slot(m, logo, .77f - x / 2, logoTop, x, y);
         boolean withTrack = track.getVisibility() == VISIBLE;
-        // Keep the gap below the logo constant and share the remaining space with RadioText.
-        float titleTop = hasLogo ? logoTop + y + (withTrack ? .028f : .04f) : (withTrack ? .251f : .351f);
-        float titleHeight = hasLogo ? (withTrack ? (.81f - titleTop) * .52f : .18f) : .232f;
-        float titleCenter = titleTop + titleHeight / 2;
-        // Centre the pair using the preferred text size, not the previous station's fitted size.
-        float buttonSize = (hasLogo ? 41 : 44) * unit;
-        float buttonWidth = star.getVisibility() == VISIBLE ? buttonSize / width : 0;
-        if (m) {
-            fit(title, (hasLogo ? 27 : 36) * unit * scale);
-            titleMeasure.set(title.getPaint());
-            titleMeasure.setTextSize(title.getAutoSizeMaxTextSize());
-            nameWidth = Math.min(.424f - buttonWidth,
-                    (titleMeasure.measureText(title.getText(), 0, title.length()) + 2 * unit) / width);
-        }
-        float nameLeft = .77f - (nameWidth + buttonWidth) / 2;
-        slot(m, title, nameLeft, titleTop, nameWidth, titleHeight);
-        slot(m, star, nameLeft + nameWidth, titleCenter - buttonSize / height / 2,
-                buttonWidth, buttonSize / height);
+        // Anchor the first line to the logo so wrapping and RadioText don't move the name.
+        float titleTop = hasLogo ? logoTop + y + .024f : (withTrack ? .251f : .351f);
+        float titleHeight = hasLogo ? (.81f - titleTop) * (withTrack ? .52f : 1f) : .232f;
+        if (m) fit(title, (hasLogo ? 27 : 36) * unit * scale);
+        slot(m, title, .558f, titleTop, .424f, titleHeight);
         slot(m, track, .558f, titleTop + titleHeight, .424f, hasLogo ? .81f - titleTop - titleHeight : .148f);
         slot(m, previous, .562f, .833f, .196f, .154f);
         slot(m, next, .782f, .833f, .196f, .154f);

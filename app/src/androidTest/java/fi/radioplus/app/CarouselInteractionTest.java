@@ -911,7 +911,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
         assertEquals(names[2], label(R.id.station_text));
     }
 
-    @Test public void splitLongStationNameFitsBesideStarAndInList() throws Exception {
+    @Test public void splitLongStationNameFitsInTheRightPaneAndList() throws Exception {
         names[2] = "Northern Lights Community Radio International";
         SplitRows rows = launchSplit();
         TextView title = activity.findViewById(R.id.station_text);
@@ -926,7 +926,38 @@ public class CarouselInteractionTest extends CarouselTestBase {
                 assertTrue(name.getLayout().getLineMax(i) <= name.getWidth() + 1);
             }
         }
-        assertTrue(title.getRight() <= activity.findViewById(R.id.split_favorite).getLeft());
+        assertEquals((rows.getRight() + ((View) rows.getParent()).getWidth()) / 2f,
+                title.getLeft() + title.getWidth() / 2f, 1f);
+    }
+
+    @Test public void splitNameStaysCenteredJustBelowTheLogo() throws Exception {
+        SplitPanel panel = (SplitPanel) launchSplit().getParent();
+        String token = StationLogoResolver.FILE_PREFIX + "split-title.png";
+        try {
+            writeTestLogo(token);
+            View logo = panel.findViewById(R.id.split_logo);
+            TextView title = panel.findViewById(R.id.station_text);
+            TextView track = panel.findViewById(R.id.radio_text);
+            RadioServiceClient.RadioState station = new RadioServiceClient.RadioState(0, freq[2],
+                    names[2], "", "", true, true, false, false, false, false, true);
+            inst.runOnMainSync(() -> panel.bind(station, names[2], stations.get(2).withLogo(token)));
+            waitFrame(180);
+            assertTrue(logo.isShown());
+            assertEquals(logo.getLeft() + logo.getWidth() / 2f, title.getLeft() + title.getWidth() / 2f, 1f);
+            int gap = title.getTop() + title.getTotalPaddingTop() - logo.getBottom();
+            assertTrue(gap > 0 && gap < .04f * panel.getHeight());
+            int firstLine = title.getTop() + title.getTotalPaddingTop();
+            inst.runOnMainSync(() -> {
+                track.setText("Example artist – First track");
+                track.setVisibility(View.VISIBLE);
+            });
+            waitFrame(180);
+            assertEquals(firstLine, title.getTop() + title.getTotalPaddingTop());
+            assertTrue(title.getBottom() <= track.getTop());
+            assertTrue(track.getBottom() < panel.findViewById(R.id.seek_up_button).getTop());
+        } finally {
+            FavoriteLogoStore.delete(ctx, token);
+        }
     }
 
     @Test public void splitPageButtonsScrollOnlyTheListAndHideWhenItFits() throws Exception {
@@ -976,12 +1007,6 @@ public class CarouselInteractionTest extends CarouselTestBase {
         assertEquals("88,7", dial.getText().toString());
         assertEquals("MHz", label(R.id.split_unit));
         assertTrue(label(R.id.dial_frequency).contains("88,7 MHz"));
-        View star = activity.findViewById(R.id.split_favorite);
-        View title = activity.findViewById(R.id.station_text);
-        assertTrue(star.isSelected());
-        assertTrue(star.getLeft() >= title.getRight());
-        assertEquals(title.getTop() + title.getHeight() / 2f, star.getTop() + star.getHeight() / 2f, 1f);
-        assertTrue(star.getBottom() <= activity.findViewById(R.id.seek_up_button).getTop());
         assertFalse(activity.findViewById(R.id.radio_text).isShown());
         float h = rows.getChildAt(0).getHeight();
         verticalGesture(rows, 4.1f * h, 2.45f * h, false, false);
@@ -1003,13 +1028,22 @@ public class CarouselInteractionTest extends CarouselTestBase {
         click(R.id.seek_down_button);
         waitFrame(120);
         assertEquals(names[2], label(R.id.station_text));
-        click(R.id.split_favorite);
-        waitFrame(120);
-        assertFalse(activity.findViewById(R.id.split_favorite).isSelected());
+    }
+
+    @Test public void splitRowMenuCanRemoveAndRestoreAFavoriteWithoutTuning() throws Exception {
+        SplitRows rows = launchSplit();
+        click(R.id.stations_button);
+        waitFrame(320);
+        int hold = android.view.ViewConfiguration.getLongPressTimeout() + 220;
+        touchItem(rows.getChildAt(2), hold);
+        pressText("Poista suosikeista");
+        waitFrame(400);
         assertNull(new FavoriteStore(ctx).find(0, freq[2]));
-        click(R.id.split_favorite);
-        waitFrame(120);
+        touchItem(rows.getChildAt(2), hold);
+        pressText("Lisää suosikiksi");
+        waitFrame(400);
         assertNotNull(new FavoriteStore(ctx).find(0, freq[2]));
+        assertEquals(names[2], label(R.id.station_text));
     }
 
     private void assertSplitRailVisible(ViewGroup panel) {

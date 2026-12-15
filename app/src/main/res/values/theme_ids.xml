@@ -50,7 +50,6 @@
     <item type="id" name="split_page_down" />
     <item type="id" name="split_unit" />
     <item type="id" name="split_logo" />
-    <item type="id" name="split_favorite" />
     <item type="id" name="split_number" />
     <item type="id" name="split_row_name" />
 </resources>
