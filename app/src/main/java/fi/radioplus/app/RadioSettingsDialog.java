@@ -25,6 +25,7 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
+import android.widget.Space;
 import android.widget.Switch;
 import android.widget.TextView;
 
@@ -338,30 +339,31 @@ final class RadioSettingsDialog extends Dialog {
         RadioPalette palette = new RadioPalette(activity);
         addThemeControls(palette);
 
-        appearanceHeading(R.string.appearance_sizes);
+        appearanceHeading(R.string.appearance_sizes, false);
         if (palette.split) {
             group(levelRow(Level.TEXT), null);
             group(levelRow(Level.LIST_LOGOS), levelRow(Level.CURRENT_LOGO));
         } else {
             group(levelRow(Level.TEXT), levelRow(Level.ICONS));
         }
-        appearanceHeading(R.string.appearance_arrows);
+        appearanceHeading(R.string.appearance_arrows, true);
         int arrows = DisplayPreferences.arrows(activity);
         View arrow = action(R.id.settings_arrows, R.string.settings_arrows, "",
                 StationArrows.pair(activity, arrows, WHITE, compact ? 31 : 36), this::showArrows);
         arrow.setContentDescription(arrowDescription(arrows) + ", " + activity.getString(DisplayPreferences.arrowShade(activity).label));
         group(arrow, levelRow(Level.ARROWS));
-        appearanceHeading(R.string.appearance_background);
+        appearanceHeading(R.string.appearance_background, true);
         group(colorRow(palette, Tone.BACKGROUND), levelRow(Level.GLOW));
         group(colorRow(palette, Tone.ACCENT), colorRow(palette, Tone.FRAME));
-        appearanceHeading(R.string.appearance_station);
+        appearanceHeading(R.string.appearance_station, true);
         group(colorRow(palette, Tone.METADATA), switchRow(R.id.settings_frequency, R.string.settings_frequency, 0,
                 DisplayPreferences.showFrequency(activity), show -> {
                     DisplayPreferences.setFrequency(activity, show);
                     listener.onAppearanceChanged();
                 }));
         // These two choices are shared and deliberately outside the theme reset.
-        appearanceHeading(R.string.appearance_shared);
+        if (paired) addHorizontalRule();
+        appearanceHeading(R.string.appearance_shared, false);
         group(colorRow(palette, Tone.SETTINGS), null);
         group(switchRow(R.id.settings_full_screen, R.string.settings_full_screen,
                 R.string.settings_full_screen_hint, DisplayPreferences.fullScreen(activity), enabled -> {
@@ -370,18 +372,22 @@ final class RadioSettingsDialog extends Dialog {
                 }), null);
     }
 
-    private void appearanceHeading(int title) {
+    private void appearanceHeading(int title, boolean betweenPairedRows) {
         TextView name = text(title, compact ? 16 : 17, accent);
         name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         name.setPaddingRelative(dp(4), dp(compact ? 6 : 10), dp(4), dp(5));
         heading(name);
-        content.addView(name);
+        if (paired && betweenPairedRows) {
+            addPairedRow(name, new Space(activity));
+        } else {
+            content.addView(name);
+        }
     }
 
     private LinearLayout switchRow(int id, int label, int hint, boolean checked, ToggleListener listener) {
         LinearLayout row = row();
         bindToggle(row, id, label, hint, checked, listener);
-        styleRow(row);
+        styleRow(row, hint == 0 ? 2 : 12);
         return row;
     }
 
@@ -407,9 +413,10 @@ final class RadioSettingsDialog extends Dialog {
         return row;
     }
 
-    private void styleRow(LinearLayout line) {
+    private void styleRow(LinearLayout line, int verticalPaddingDp) {
         line.setMinimumHeight(rowHeight);
-        line.setPaddingRelative(dp(compact ? 8 : 14),dp(2),dp(8),dp(2));
+        int vertical = dp(verticalPaddingDp);
+        line.setPaddingRelative(dp(compact ? 8 : 14), vertical, dp(8), vertical);
         StateListDrawable state = new StateListDrawable();
         state.addState(new int[]{android.R.attr.state_pressed}, shape(0xff24394a,0,4));
         state.addState(new int[]{android.R.attr.state_focused}, shape(0xff192c3e,accent,4));
@@ -419,7 +426,7 @@ final class RadioSettingsDialog extends Dialog {
 
     private View action(int id, int title, String value, View icon, Runnable open) {
         LinearLayout line = row();
-        styleRow(line);
+        styleRow(line, 2);
         line.setId(id);
         line.setFocusable(true);
         line.setOnClickListener(v -> open.run());
@@ -444,14 +451,22 @@ final class RadioSettingsDialog extends Dialog {
         return line;
     }
 
+    private void addHorizontalRule() {
+        content.addView(line(), new LinearLayout.LayoutParams(-1, dp(1)));
+    }
+
+    private void addPairedRow(View left, View right) {
+        LinearLayout pair = row();
+        pair.addView(left, new LinearLayout.LayoutParams(0, -1, 1));
+        pair.addView(line(), new LinearLayout.LayoutParams(dp(1), -1));
+        pair.addView(right, new LinearLayout.LayoutParams(0, -1, 1));
+        content.addView(pair, new LinearLayout.LayoutParams(-1, -2));
+    }
+
     private void group(View left, View right) {
-        content.addView(line(),new LinearLayout.LayoutParams(-1,dp(1)));
+        addHorizontalRule();
         if (paired && right != null) {
-            LinearLayout pair = row();
-            pair.addView(left, new LinearLayout.LayoutParams(0,-1,1));
-            pair.addView(line(),new LinearLayout.LayoutParams(dp(1),-1));
-            pair.addView(right,new LinearLayout.LayoutParams(0,-1,1));
-            content.addView(pair,new LinearLayout.LayoutParams(-1,-2));
+            addPairedRow(left, right);
         } else {
             content.addView(left,new LinearLayout.LayoutParams(-1,-2));
             if (right != null) group(right,null);
