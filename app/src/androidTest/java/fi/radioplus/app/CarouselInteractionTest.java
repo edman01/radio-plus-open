@@ -460,9 +460,12 @@ public class CarouselInteractionTest extends CarouselTestBase {
 
     @Test public void sideCardsKeepTheirAspectRatio() throws Exception {
         launch(4,"fi");
+        ViewGroup strip=activity.findViewById(R.id.station_ribbon);
+        assertEquals(1f, cover(strip, names[2]).getScaleX(), .01f);
+        assertEquals(.775f, cover(strip, names[1]).getScaleX(), .01f);
+        assertEquals(.775f, cover(strip, names[3]).getScaleX(), .01f);
         state(5,"Track title");
         waitFrame(440);
-        ViewGroup strip=activity.findViewById(R.id.station_ribbon);
         for(int i=0;i<strip.getChildCount();i++) {
             View c=strip.getChildAt(i);
             assertEquals(0,c.getRotationY(),0);

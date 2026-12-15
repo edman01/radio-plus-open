@@ -314,7 +314,7 @@ final class StationRibbon extends FrameLayout {
             float near = Math.min(1f, distance);
             float far = Math.max(0, distance - 1f);
             // Reserve a gap for the playing frame even at the largest size.
-            float scale = 1f - (.195f + .40f * enlargement) * near - (.16f - .08f * enlargement) * far;
+            float scale = 1f - (.225f + .40f * enlargement) * near - (.16f - .08f * enlargement) * far;
             float x = Math.copySign(step() * (near + .78f * far), c.offset);
             // Square, pixel-aligned resting edges avoid stair-stepping on head-unit displays.
             if (centre == Math.round(centre)) {
