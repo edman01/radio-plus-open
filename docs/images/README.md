@@ -1,10 +1,12 @@
 # Project images
 
-The [README cover](radio-plus-theme-options-en.png) compares
-[Classic](radio-plus-classic-en.png) and [Simple](radio-plus-simple-en.png). Both are full-screen captures
-from the Android 13 emulator at 1280 × 720, with Radio+ in English. The app ran
-in preview mode with the same sample favorites, imported logos and song in both
-themes. The screenshots show the interface with simulated station data.
+The [README cover](radio-plus-three-themes-en.png) shows Classic, Simple and
+Split side by side. All three screenshots use the same sample favorites,
+station logos and RDS text in preview mode on an Android 13 emulator
+(1280 × 720, English).
+
+Separate screenshots are available for [Classic](radio-plus-classic-en.png)
+and [Simple](radio-plus-simple-en.png).
 
 The app view in `radio-plus-emulator.png` and the logo import menu in
 `logo-import-menu.png` are AI-assisted illustrations with fictional station data.

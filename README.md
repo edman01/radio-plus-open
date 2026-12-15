@@ -4,7 +4,7 @@ Radio+ is a free, open-source FM/AM radio app for the Junsun V7 and other compat
 
 I originally built Radio+ because I wasn’t happy with the stock radio app on my V7. Since then, I’ve added support for several other models with help from the community.
 
-![Classic shows favorites in a row. Simple shows them in a carousel.](docs/images/radio-plus-theme-options-en.png)
+![Radio+ has three built-in themes. Classic shows stations in a row, Simple uses a carousel, and Split shows the station list beside the current station.](docs/images/radio-plus-three-themes-en.png)
 
 [Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 12](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta12)
 
