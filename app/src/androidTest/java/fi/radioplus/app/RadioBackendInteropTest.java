@@ -32,6 +32,9 @@ public final class RadioBackendInteropTest {
         IBinder binderArgument;
         boolean reject;
         boolean throwError;
+        boolean afEnabled;
+        int legacyBand;
+        boolean omitValue;
 
         Tuner(boolean legacy) {
             this.legacy = legacy;
@@ -51,10 +54,11 @@ public final class RadioBackendInteropTest {
             if (code == 15) stringArgument = data.readString();
             if (!legacy && code == 16) intArgument = data.readInt();
             if (!legacy && code == 21) { data.readInt(); data.readInt(); }
+            if (!legacy && code == 65) afEnabled = data.readInt() != 0;
             assertEquals("Unexpected arguments for transaction " + code, 0, data.dataAvail());
             reply.writeNoException();
             if (legacy) {
-                if (code == 17) reply.writeInt(0);
+                if (code == 17 && !omitValue) reply.writeInt(legacyBand);
                 if (code == 18) reply.writeInt(frequency);
                 if (code >= 19 && code <= 25) reply.writeInt(code >= 23 ? 1 : 0);
             } else {
@@ -62,6 +66,8 @@ public final class RadioBackendInteropTest {
                 if (code == 19) reply.writeInt(frequency);
                 if (code == 20) reply.writeString("QA station");
                 if (code >= 21 && code <= 29) reply.writeInt(1);
+                if (code == 53) reply.writeInt(1);
+                if (code == 66) reply.writeInt(afEnabled ? 1 : 0);
             }
             return true;
         }
@@ -69,7 +75,7 @@ public final class RadioBackendInteropTest {
 
     @Test public void legacyUsesVerifiedTransactionMapAndParcelTypes() throws Exception {
         for (String hash : new String[]{RadioBackendProfile.MT8163_APK_SHA256,
-                RadioBackendProfile.MT8163_20240912_APK_SHA256}) {
+                RadioBackendProfile.MT8163_20240912_APK_SHA256, RadioBackendProfile.MT8163_20250919_APK_SHA256}) {
             checkLegacyTuner(RadioBackendProfile.forApkSha256(hash));
         }
     }
@@ -162,9 +168,9 @@ public final class RadioBackendInteropTest {
         assertEquals(Arrays.asList(17,18,19,20,23,25,29,30,31), tuner.calls);
     }
 
-    @Test public void bothV7FirmwareFingerprintsUseTheSameFull31MethodPrefix() throws Exception {
+    @Test public void v7AndUpdatedAjUseTheSameFull31MethodPrefix() throws Exception {
         for (String hash : new String[]{RadioBackendProfile.V7_APK_SHA256,
-                RadioBackendProfile.V7_20260918_APK_SHA256}) {
+                RadioBackendProfile.V7_20260918_APK_SHA256, RadioBackendProfile.MT8163_20260617_APK_SHA256}) {
             Tuner tuner = new Tuner(false);
             IRadioServiceAPI api = RadioApiFactory.create(RadioBackendProfile.forApkSha256(hash), tuner);
             IRadioCallBack callback = new IRadioCallBack.Stub() {
@@ -192,6 +198,20 @@ public final class RadioBackendInteropTest {
             assertTrue(RadioApiFactory.supportsSeparateAudioFocus(api));
             assertTrue(RadioApiFactory.supportsOemFavorites(api));
         }
+    }
+
+    @Test public void updatedAjUsesTheHcnServiceAndReadsBackAfChanges() throws Exception {
+        String hash = RadioBackendProfile.MT8163_20260617_APK_SHA256;
+        RadioBackendProfile profile = RadioBackendProfile.forApkSha256(hash);
+        assertEquals(RadioBackendContract.SERVICE_COMPONENT, RadioBackendContract.serviceIntent(profile).getComponent());
+        Tuner tuner = new Tuner(false);
+        IRadioServiceAPI api = RadioApiFactory.create(profile, tuner);
+        AlternativeFrequencies.Kind kind = AlternativeFrequencies.kind(
+                new RadioApiFactory.Detection(profile, "", hash, ""));
+        AlternativeFrequencies.Wire wire = AlternativeFrequencies.wire(api, kind);
+        assertEquals(Boolean.TRUE, AlternativeFrequencies.access(kind, wire, true));
+        assertEquals(Boolean.FALSE, AlternativeFrequencies.access(kind, wire, false));
+        assertEquals(Arrays.asList(53,66,65,53,66, 53,66,65,53,66), tuner.calls);
     }
 
     @Test public void unknownAndMismatchingBindersFailClosed() throws Exception {

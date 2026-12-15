@@ -21,6 +21,11 @@ import static org.junit.Assert.*;
 
 /** Synthetic endpoints only: no stock APK, JNI library or vendor implementation. */
 public final class TsRadioInteropTest {
+    static RadioBackendProfile[] tsProfiles() {
+        return Arrays.stream(RadioBackendProfile.values())
+                .filter(RadioBackendProfile::isTs).toArray(RadioBackendProfile[]::new);
+    }
+
     static final class Endpoint extends Binder {
         final List<Integer> commonCalls = new CopyOnWriteArrayList<>();
         final List<Integer> radioCalls = new CopyOnWriteArrayList<>();
@@ -38,6 +43,9 @@ public final class TsRadioInteropTest {
         int lastTuningIndex = -1;
         boolean wrongRoundTrip;
         boolean changeBandDuringGridRead;
+        int emptyReply = -1;
+        int bandChangeOnRead = -1;
+        int bandReads;
         IBinder nested;
 
         Endpoint() {
@@ -52,7 +60,10 @@ public final class TsRadioInteropTest {
                     if (denied) { reply.writeException(new SecurityException("denied")); return true; }
                     reply.writeNoException();
                     switch (code) {
-                        case 3: reply.writeInt(rawBand); break;
+                        case 3:
+                            if (++bandReads == bandChangeOnRead) rawBand = 1;
+                            if (emptyReply != code) reply.writeInt(rawBand);
+                            break;
                         case 8: reply.writeInt(rawBand < 4 ? fmCount : 123); break;
                         case 9:
                             int index = data.readInt();
@@ -65,10 +76,12 @@ public final class TsRadioInteropTest {
                         case 15: if (!stuckBand) rawBand = 4; break;
                         case 19: if (!stuckBand) rawBand = rawBand == 2 ? 4 : rawBand >= 5 ? 0 : rawBand + 1; break;
                         case 20: seekDirection = data.readInt(); break;
+                        case 22: flags ^= 0x20; break;
                         case 25: assertEquals(1, data.readInt()); reply.writeInt(rawFrequency); break;
                         case 27: reply.writeInt(flags); break;
                         case 29: mode = data.readInt(); break;
                         case 30: reply.writeString("QA\u0000\u0000  "); break;
+                        case 37: reply.writeInt(1); break;
                         case 34:
                             lastTuningIndex = data.readInt();
                             assertTrue("TuneFset takes a zero-based grid index", lastTuningIndex >= 0
@@ -113,8 +126,7 @@ public final class TsRadioInteropTest {
         assertThrows(RemoteException.class, () -> RadioApiFactory.create(RadioBackendProfile.UNKNOWN, endpoint));
         assertThrows(RemoteException.class, () -> RadioApiFactory.create(RadioBackendProfile.HCN_CURRENT_31, endpoint));
         assertTrue(endpoint.radioCalls.isEmpty());
-        for (RadioBackendProfile profile : new RadioBackendProfile[]{RadioBackendProfile.TS_AC8259_V115,
-                RadioBackendProfile.TS_825X_V27, RadioBackendProfile.TS_8667Q_V23}) {
+        for (RadioBackendProfile profile : tsProfiles()) {
             Endpoint recognized = new Endpoint();
             assertTrue(RadioApiFactory.create(profile, recognized) instanceof TsRadioApi);
             assertEquals(Arrays.asList(55), recognized.commonCalls);
@@ -169,8 +181,7 @@ public final class TsRadioInteropTest {
     }
 
     @Test public void allTsProfilesUseOemStepIndicesAndVerifyTheRoundTrip() throws Exception {
-        for (RadioBackendProfile profile : new RadioBackendProfile[]{RadioBackendProfile.TS_AC8259_V115,
-                RadioBackendProfile.TS_825X_V27, RadioBackendProfile.TS_8667Q_V23}) {
+        for (RadioBackendProfile profile : tsProfiles()) {
             Endpoint endpoint = new Endpoint();
             TsRadioApi api = (TsRadioApi) RadioApiFactory.create(profile, endpoint);
             api.gotoFreq(98100);
@@ -181,6 +192,54 @@ public final class TsRadioInteropTest {
             assertEquals(9810, endpoint.rawFrequency);
             api.gotoFreq(87500); assertEquals(0, endpoint.lastTuningIndex);
             api.gotoFreq(108000); assertEquals(410, endpoint.lastTuningIndex);
+        }
+    }
+
+    @Test public void everySelectableFrequencyRoundTripsOnEachMainUiProfile() throws Exception {
+        for (RadioBackendProfile profile : tsProfiles()) {
+            Endpoint endpoint = new Endpoint();
+            TsRadioApi api = (TsRadioApi) RadioApiFactory.create(profile, endpoint);
+            for (int band = 0; band <= 3; band++) {
+                boolean fm = FrequencyRules.isFm(band);
+                int first = fm ? FrequencyRules.FM_MIN : FrequencyRules.AM_MIN;
+                int last = fm ? FrequencyRules.FM_MAX : FrequencyRules.AM_MAX;
+                int step = fm ? FrequencyRules.FM_STEP : FrequencyRules.AM_STEP;
+                for (int target = first; target <= last; target += step) {
+                    endpoint.radioCalls.clear();
+                    assertTrue(profile.label, api.tuneToBand(band, target));
+                    assertEquals(profile.label, band, api.getCurrentBand());
+                    assertEquals(profile.label, target, api.getCurrentFreq());
+                    assertEquals(1, java.util.Collections.frequency(endpoint.radioCalls, 34));
+                }
+            }
+        }
+    }
+
+    @Test public void allTsProfilesConfirmTuningAfAndAudioSourceChanges() throws Exception {
+        for (RadioBackendProfile profile : tsProfiles()) {
+            Endpoint endpoint = new Endpoint();
+            endpoint.mode = 0;
+            TsRadioApi api = (TsRadioApi) RadioApiFactory.create(profile, endpoint);
+            assertTrue(api.requestPlayAudio());
+            assertTrue(api.readHealth().radioOwnsSource());
+            assertTrue(api.tuneToBand(0, 101700));
+            assertEquals(101700, api.getCurrentFreq());
+            assertEquals("QA", api.getCurrentFreqRdsPs());
+            AlternativeFrequencies.Kind kind = AlternativeFrequencies.Kind.TS;
+            AlternativeFrequencies.Wire wire = AlternativeFrequencies.wire(api, kind);
+            assertEquals(Boolean.FALSE, AlternativeFrequencies.access(kind, wire, null));
+            assertEquals(Boolean.TRUE, AlternativeFrequencies.access(kind, wire, true));
+            assertEquals(Boolean.TRUE, AlternativeFrequencies.access(kind, wire, true));
+            assertTrue(api.tuneToBand(3, 999));
+            assertEquals(3, api.getCurrentBand());
+            assertEquals(999, api.getCurrentFreq());
+            assertNull(AlternativeFrequencies.access(kind, wire, false));
+            assertEquals(1, java.util.Collections.frequency(endpoint.radioCalls, 22));
+            assertTrue(api.pauseRadioSource());
+            assertEquals(0, endpoint.mode);
+            endpoint.mode = 5;
+            assertFalse(api.pauseRadioSource());
+            assertEquals(5, endpoint.mode);
         }
     }
 
@@ -195,6 +254,30 @@ public final class TsRadioInteropTest {
             assertThrows(RemoteException.class, () -> api.gotoFreq(98100));
             assertFalse(endpoint.radioCalls.contains(34));
             assertFalse(endpoint.radioCalls.contains(29));
+        }
+    }
+
+    @Test public void emptyRepliesOrAChangedFmBankNeverRetuneAnotherList() throws Exception {
+        for (RadioBackendProfile profile : tsProfiles()) {
+            Endpoint e = new Endpoint();
+            TsRadioApi api = (TsRadioApi) RadioApiFactory.create(profile, e);
+            e.emptyReply = 3;
+            assertThrows(RemoteException.class, () -> api.gotoFreq(98100));
+            e.emptyReply = -1;
+            e.bandChangeOnRead = e.bandReads + 2;
+            assertFalse(api.tuneToBand(0, 101700));
+            assertFalse(e.radioCalls.contains(34));
+        }
+    }
+
+    @Test public void allProfilesRejectIncompleteGridsBeforeQueryingAnInvalidIndex() throws Exception {
+        for (RadioBackendProfile profile : tsProfiles()) {
+            Endpoint e = new Endpoint();
+            TsRadioApi api = (TsRadioApi) RadioApiFactory.create(profile, e);
+            e.fmCount = 1;
+            assertThrows(RemoteException.class, () -> api.gotoFreq(98100));
+            assertFalse(e.radioCalls.contains(9));
+            assertFalse(e.radioCalls.contains(34));
         }
     }
 
@@ -243,8 +326,7 @@ public final class TsRadioInteropTest {
         Field latest = RadioApiFactory.class.getDeclaredField("latest"); latest.setAccessible(true);
         Object before = latest.get(null);
         try {
-            for (RadioBackendProfile profile : new RadioBackendProfile[]{RadioBackendProfile.TS_AC8259_V115,
-                    RadioBackendProfile.TS_825X_V27, RadioBackendProfile.TS_8667Q_V23}) {
+            for (RadioBackendProfile profile : tsProfiles()) {
                 latest.set(null, new RadioApiFactory.Detection(profile, "1.1", "test", ""));
                 assertFalse(RadioApiFactory.selectedSupportsScanning());
                 assertFalse(RadioApiFactory.selectedSupportsLocalMode());

@@ -35,6 +35,7 @@ public final class K4811InteropTest {
         int normalAfterStateReads, stateReads, refreshes;
         boolean fmAvailable = true, amAvailable = true, near;
         boolean pending, neverAcknowledge, rejectTune;
+        int emptyReply = -1;
         boolean handoffOnTune, handoffOnBand, cancelOnTune, stuckBand;
 
         Endpoint() { attachInterface(null, NwdRadioApi.DESCRIPTOR); }
@@ -76,6 +77,7 @@ public final class K4811InteropTest {
             }
             assertEquals(0, flags);
             assertNotNull(reply);
+            if (code == emptyReply) return true;
             reply.writeNoException();
             switch (code) {
                 case 2:
@@ -183,6 +185,17 @@ public final class K4811InteropTest {
                 RadioBackendProfile.NWD_KERNEL_SHA256));
         assertFalse(RadioBackendProfile.verifiedNwdPair(RadioBackendProfile.NWD_RADIO_SHA256,
                 RadioBackendProfile.NWD_230_KERNEL_SHA256));
+    }
+
+    @Test public void emptyTunerAndGridResponsesCannotSelectMcuOrTune() throws Exception {
+        Endpoint endpoint = new Endpoint();
+        endpoint.emptyReply = 29;
+        assertThrows(RemoteException.class, endpoint::api);
+        endpoint.emptyReply = 22;
+        NwdRadioApi radio = endpoint.api();
+        assertThrows(RemoteException.class, () -> radio.tuneToBand(0, 101700, () -> true));
+        assertEquals(0, endpoint.count(1));
+        assertEquals(0, endpoint.count(5));
     }
 
     @Test public void constructorOnlyAcceptsMcuRuntimeAndQueriesWithoutMutation() throws Exception {

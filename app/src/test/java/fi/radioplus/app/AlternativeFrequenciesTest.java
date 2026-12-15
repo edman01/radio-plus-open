@@ -13,6 +13,11 @@ public class AlternativeFrequenciesTest {
         assertEquals(Kind.HCN, classify(RadioBackendProfile.V7_20260918_APK_SHA256));
         assertEquals(Kind.FACTORY_HCN, classify(RadioBackendProfile.V7_APK_SHA256));
         assertEquals(Kind.FACTORY_HCN, classify(RadioBackendProfile.MT8163_20240912_APK_SHA256));
+        assertEquals(Kind.FACTORY_HCN, classify(RadioBackendProfile.MT8163_APK_SHA256));
+        assertEquals(Kind.FACTORY_HCN, classify(RadioBackendProfile.MT8163_20250919_APK_SHA256));
+        assertEquals(Kind.HCN, classify(RadioBackendProfile.MT8163_20260617_APK_SHA256));
+        assertEquals(Kind.NONE, kind(new RadioApiFactory.Detection(RadioBackendProfile.HCN_LEGACY_25,
+                "", RadioBackendProfile.MT8163_20260617_APK_SHA256, "")));
         assertEquals(Kind.FACTORY_REGLINK, classify(RadioBackendProfile.REGLINK_S618_SERVICE_SHA256));
         assertEquals(Kind.NONE, classify("unknown"));
         assertEquals(Kind.NONE, kind(new RadioApiFactory.Detection(RadioBackendProfile.HCN_CURRENT_31,
@@ -34,8 +39,9 @@ public class AlternativeFrequenciesTest {
         assertNull(access(Kind.HCN,(c,a)->{ assertEquals(53,c); return out(0); },true));
     }
     @Test public void tsUsesFlagNotChangeMaskAndTogglesOnlyOnce() throws Exception {
-        for (String hash : new String[]{RadioBackendProfile.AC8259_APK_SHA256, RadioBackendProfile.TS_825X_APK_SHA256,
-                RadioBackendProfile.TS_8667Q_APK_SHA256}) assertEquals(Kind.TS, classify(hash));
+        for (RadioBackendProfile profile : RadioBackendProfile.values()) {
+            if (profile.isTs()) assertEquals(Kind.TS, classify(profile.mainUiSha256));
+        }
         int[] toggles = {0};
         Wire ts = (c,a) -> {
             if (c==3) return out(0);

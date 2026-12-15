@@ -42,8 +42,7 @@ final class RadioBackendContract {
             return new Intent("android.intent.action.MAIN_UI").setComponent(
                     new ComponentName("com.ts.MainUI", "com.ts.main.common.MainUI"));
         }
-        if (profile == RadioBackendProfile.HCN_CURRENT_31
-                || profile == RadioBackendProfile.HCN_LEGACY_25) {
+        if (profile.isHcn()) {
             return new Intent(SERVICE_ACTION).setComponent(SERVICE_COMPONENT);
         }
         throw new IllegalArgumentException("Unrecognized radio endpoint");

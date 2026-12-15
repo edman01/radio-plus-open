@@ -27,10 +27,13 @@ final class LegacyHcnRadioApi implements IRadioServiceAPI {
         try {
             data.writeInterfaceToken(RadioApiFactory.DESCRIPTOR);
             if (writer != null) writer.write(data);
-            if (!binder.transact(code, data, reply, 0)) {
+            if (!binder.transact(code, data, reply, 0) || reply.dataAvail() < 4) {
                 throw new RemoteException("Legacy radio rejected transaction " + code);
             }
             reply.readException();
+            if (reply.dataAvail() != (returnsInteger ? 4 : 0)) {
+                throw new RemoteException("Invalid legacy HCN reply for " + code);
+            }
             return returnsInteger ? reply.readInt() : 0;
         } finally {
             reply.recycle();

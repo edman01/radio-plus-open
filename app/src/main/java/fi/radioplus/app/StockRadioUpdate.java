@@ -27,6 +27,7 @@ final class StockRadioUpdate {
             case "com.nwd.kernel":
                 return RadioBackendProfile.NWD_KERNEL_SHA256.equals(hash)
                         || RadioBackendProfile.NWD_230_KERNEL_SHA256.equals(hash)
+                        || RadioBackendProfile.NWD_230_KERNEL_263_SHA256.equals(hash)
                         || RadioBackendProfile.NWD_QS8_KERNEL_SHA256.equals(hash)
                         || RadioBackendProfile.NWD_G5_KERNEL_SHA256.equals(hash);
             case "com.reglink.apps.radio":

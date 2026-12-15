@@ -260,8 +260,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 }
                 radio = api;
                 audioTrace.connection(SystemClock.elapsedRealtime(), true);
-                if (detection.profile == RadioBackendProfile.HCN_CURRENT_31
-                        || detection.profile == RadioBackendProfile.HCN_LEGACY_25) {
+                if (detection.profile.isHcn()) {
                     // HCN firmware can construct a Handler inside SourceInfo.getInstance().
                     // Resolve it on the main looper before the first tuner-executor read.
                     playbackHealthReader.initializeSource();

@@ -39,11 +39,14 @@ final class TsRadioApi implements IRadioServiceAPI {
         try {
             data.writeInterfaceToken(descriptor);
             if (writer != null) writer.write(data);
-            if (!binder.transact(code, data, reply, 0)) {
+            if (!binder.transact(code, data, reply, 0) || reply.dataAvail() < 4) {
                 throw new RemoteException("TS radio rejected transaction " + code);
             }
             reply.readException();
-            return reader == null ? null : reader.read(reply);
+            if (reader != null && reply.dataAvail() < 4) throw new RemoteException("Truncated TS reply");
+            T value = reader == null ? null : reader.read(reply);
+            if (reply.dataAvail() != 0) throw new RemoteException("Unexpected TS reply layout");
+            return value;
         } finally {
             reply.recycle(); data.recycle();
         }
@@ -58,6 +61,7 @@ final class TsRadioApi implements IRadioServiceAPI {
     private int nativeBand() throws RemoteException { return readInt(3, null); }
     private int flags() throws RemoteException { return readInt(27, null); }
     private int frequency(int rawBand) throws RemoteException {
+        appBand(rawBand);
         int raw = readInt(25, data -> data.writeInt(1));
         // Stock UI displays FM as raw/100 MHz, AM as raw kHz.
         return rawBand < 4 ? Math.multiplyExact(raw, 10) : raw;
@@ -74,16 +78,16 @@ final class TsRadioApi implements IRadioServiceAPI {
     @Override public int getCurrentBand() throws RemoteException { return appBand(nativeBand()); }
     @Override public int getCurrentFreq() throws RemoteException { return frequency(nativeBand()); }
     @Override public void gotoFreq(int khz) throws RemoteException {
-        tuneFrequency(khz, () -> true);
+        tuneFrequency(nativeBand(), khz, () -> true);
     }
-    private boolean tuneFrequency(int khz, BooleanSupplier stillCurrent) throws RemoteException {
-        int rawBand = nativeBand();
+    private boolean tuneFrequency(int rawBand, int khz, BooleanSupplier stillCurrent) throws RemoteException {
         int band = appBand(rawBand);
         if (!FrequencyRules.isValid(band, khz)) throw new RemoteException("Invalid TS frequency");
         int rawFrequency = rawBand < 4 ? khz / 10 : khz;
         // TuneFset accepts a STEP INDEX, unlike GetDisp(1)'s absolute frequency.
         // Read the stock grid rather than assuming a regional minimum or spacing.
         int count = readInt(8, null);
+        if (!TsTuningGrid.validCount(count)) throw new RemoteException("Invalid TS grid size");
         int first = readInt(9, data -> data.writeInt(0));
         int second = readInt(9, data -> data.writeInt(1));
         int index = TsTuningGrid.indexFor(rawFrequency, first, second, count);
@@ -139,7 +143,10 @@ final class TsRadioApi implements IRadioServiceAPI {
             observed = appBand(rawBand);
         }
         if (observed != band) return false;
-        return tuneFrequency(khz, stillCurrent);
+        // A wheel or stock UI change between selection and tuning can put us on
+        // a different FM bank that accepts the very same frequency.
+        if (!canContinue(stillCurrent) || nativeBand() != rawBand) return false;
+        return tuneFrequency(rawBand, khz, stillCurrent);
     }
     private static boolean canContinue(BooleanSupplier stillCurrent) {
         return !Thread.currentThread().isInterrupted() && stillCurrent.getAsBoolean();

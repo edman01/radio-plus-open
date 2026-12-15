@@ -4,9 +4,12 @@ package fi.radioplus.app;
 enum RadioBackendProfile {
     HCN_CURRENT_31("HCN / 31", false),
     HCN_LEGACY_25("HCN / 25 (experimental)", true),
-    TS_AC8259_V115("TS / AC8259 V115 (experimental)", true),
-    TS_825X_V27("TS / 825X UI02 V27 (experimental)", true),
-    TS_8667Q_V23("TS / 8667Q UI02 V23 (experimental)", true),
+    TS_AC8259_V115("TS / AC8259 V115 (experimental)",
+            "0c9af15504740594734b21e472abb9edbd6875feb50e1b98a8e97e1b6cbbc4cf"),
+    TS_825X_V27("TS / 825X UI02 V27 (experimental)",
+            "ad6bb86af9ec4b660e2edf38febc51ed04b4c9865aea28f841cace01fdcc6abc"),
+    TS_8667Q_V23("TS / 8667Q UI02 V23 (experimental)",
+            "9b164f151e7d74ac1b430372a7b75533a43753298d2ac1aaef145df50dfd7918"),
     NWD_222("NWD / RadioService 2.2.2 (experimental)", true),
     NWD_230("K4811 / MCU RadioService 2.3.0 (experimental)", true),
     NWD_G5_242("G5 / MCU RadioService 2.4.2 (experimental)", true),
@@ -17,7 +20,21 @@ enum RadioBackendProfile {
     // Append profiles so previously exported diagnostic ordinals remain meaningful.
     REGLINK_S602_ASSISTED("Reglink / S6.02 (stock-assisted test)", true),
     REGLINK_S618_ASSISTED("Reglink / S6.18 (stock-assisted test)", true),
-    NWD_QS8_235("HIZPO/ASSURET QS8 / MCU RadioService 2.3.5 (experimental)", true);
+    NWD_QS8_235("HIZPO/ASSURET QS8 / MCU RadioService 2.3.5 (experimental)", true),
+    TS_8667Q_V22("TS / 8667Q UI02 V22 (experimental)",
+            "b10030b68be9413a5ca5b74f7c38220cb4fd6daf8e602315e0cf6b6d9be66b14"),
+    TS_8667Q_V28("TS / 8667Q UI02 V28 (experimental)",
+            "c00cbf1df0b028020451449dbc84ebfd1a5081271bdf2b08e6d10cbf6800962c"),
+    TS_8667Q_V48("TS / 8667Q UI02 V48 (experimental)",
+            "158c29a329521061e15f8df1b94533bdb13fc7a93c77b27e5ff079bd372a76ab"),
+    TS_8667Q_UI05_V36("TS / 8667Q UI05 V36 (experimental)",
+            "0e36c7c46f0464eff57fb2ea7b2ff0754028dadf3dfbf1fe8b87500a44e5c67e"),
+    TS_8667Q_UI05_V45("TS / 8667Q UI05 V45 (experimental)",
+            "939630a6bf96bf6d9e1c0df65bbe321edbf5e4dff5fbbab7b3c0162a7b96a87d"),
+    TS_8259P_V94("TS / 8259P UI02 V94 (experimental)",
+            "1e7442fa628b2d30e822620bf1e49c9dd26a7b905f1761dd3076ad9bce045b95"),
+    // Shares the V7 service prefix, but not its verified steering-wheel behavior.
+    HCN_AJ_31("HCN / MT8163 AJ 20260715 (experimental)", true);
 
     // Inspected APK fingerprints only; no vendor binaries or implementations are bundled.
     static final String NWD_QS8_RADIO_SHA256 =
@@ -34,12 +51,11 @@ enum RadioBackendProfile {
     // Issue #6: V1 PRO.C V.1.0.2409121625 exports the same 25-method service.
     static final String MT8163_20240912_APK_SHA256 =
             "43f1a458b3c741b8d0e2896e678cce064740ff6d240c5de8116826951dc059c0";
-    static final String AC8259_APK_SHA256 =
-            "0c9af15504740594734b21e472abb9edbd6875feb50e1b98a8e97e1b6cbbc4cf";
-    static final String TS_825X_APK_SHA256 =
-            "ad6bb86af9ec4b660e2edf38febc51ed04b4c9865aea28f841cace01fdcc6abc";
-    static final String TS_8667Q_APK_SHA256 =
-            "9b164f151e7d74ac1b430372a7b75533a43753298d2ac1aaef145df50dfd7918";
+    // AJ 20251011 still uses 25 calls. The 20260715 OTA changes their numbering.
+    static final String MT8163_20250919_APK_SHA256 =
+            "928dbcf773acefbddb778014a0a017768d593f2ede0d1557df225f85ab9ee53e";
+    static final String MT8163_20260617_APK_SHA256 =
+            "cfd33701bef5876949f1b3abcdadb3d488f34c870088d9290d9d031f7fafc46d";
     static final String NWD_RADIO_SHA256 =
             "0eb6df5e6b090c45895369bdee7112f2ec83042f8d5e37fc5e701ee24e0e7842";
     static final String NWD_KERNEL_SHA256 =
@@ -48,6 +64,9 @@ enum RadioBackendProfile {
             "0bd82481535166987f37d1d876d2d697393afcef3b46f979ec1a60209ac1fcf8";
     static final String NWD_230_KERNEL_SHA256 =
             "429685bf6410ae04f6410a62a5c03be2fb57466a0d5d9615f522d1000da6280b";
+    // K4811_NWD_S212851-20261117_192459 retains the same RadioService 2.3.0 APK.
+    static final String NWD_230_KERNEL_263_SHA256 =
+            "6a6e0343f387b81c560c76727b11c85feeb06dc433229f046b753c12616cb610";
     static final String NWD_G5_RADIO_SHA256 =
             "c25dae04c2819cc7e8267b44432928aa4594c131a28562d57cef7148b9262b07";
     static final String NWD_G5_KERNEL_SHA256 =
@@ -81,20 +100,30 @@ enum RadioBackendProfile {
 
     final String label;
     final boolean experimental;
+    final String mainUiSha256;
 
     RadioBackendProfile(String label, boolean experimental) {
         this.label = label;
         this.experimental = experimental;
+        this.mainUiSha256 = null;
+    }
+
+    RadioBackendProfile(String label, String mainUiSha256) {
+        this.label = label;
+        this.experimental = true;
+        this.mainUiSha256 = mainUiSha256;
     }
 
     static RadioBackendProfile forApkSha256(String hash) {
         if (V7_APK_SHA256.equalsIgnoreCase(hash)
                 || V7_20260918_APK_SHA256.equalsIgnoreCase(hash)) return HCN_CURRENT_31;
         if (MT8163_APK_SHA256.equalsIgnoreCase(hash)
-                || MT8163_20240912_APK_SHA256.equalsIgnoreCase(hash)) return HCN_LEGACY_25;
-        if (AC8259_APK_SHA256.equalsIgnoreCase(hash)) return TS_AC8259_V115;
-        if (TS_825X_APK_SHA256.equalsIgnoreCase(hash)) return TS_825X_V27;
-        if (TS_8667Q_APK_SHA256.equalsIgnoreCase(hash)) return TS_8667Q_V23;
+                || MT8163_20240912_APK_SHA256.equalsIgnoreCase(hash)
+                || MT8163_20250919_APK_SHA256.equalsIgnoreCase(hash)) return HCN_LEGACY_25;
+        if (MT8163_20260617_APK_SHA256.equalsIgnoreCase(hash)) return HCN_AJ_31;
+        for (RadioBackendProfile profile : values()) {
+            if (profile.isTs() && profile.mainUiSha256.equalsIgnoreCase(hash)) return profile;
+        }
         if (NWD_RADIO_SHA256.equalsIgnoreCase(hash)) return NWD_222;
         if (NWD_230_RADIO_SHA256.equalsIgnoreCase(hash)) return NWD_230;
         if (NWD_QS8_RADIO_SHA256.equalsIgnoreCase(hash)) return NWD_QS8_235;
@@ -120,7 +149,8 @@ enum RadioBackendProfile {
                 || (NWD_QS8_RADIO_SHA256.equalsIgnoreCase(radioHash)
                 && NWD_QS8_KERNEL_SHA256.equalsIgnoreCase(kernelHash))
                 || (NWD_230_RADIO_SHA256.equalsIgnoreCase(radioHash)
-                && NWD_230_KERNEL_SHA256.equalsIgnoreCase(kernelHash))
+                && (NWD_230_KERNEL_SHA256.equalsIgnoreCase(kernelHash)
+                || NWD_230_KERNEL_263_SHA256.equalsIgnoreCase(kernelHash)))
                 || (NWD_G5_RADIO_SHA256.equalsIgnoreCase(radioHash)
                 && NWD_G5_KERNEL_SHA256.equalsIgnoreCase(kernelHash));
     }
@@ -169,7 +199,11 @@ enum RadioBackendProfile {
         return this != UNKNOWN && this != NWD_222 && !isReglink();
     }
 
+    boolean isHcn() {
+        return this == HCN_CURRENT_31 || this == HCN_LEGACY_25 || this == HCN_AJ_31;
+    }
+
     boolean isTs() {
-        return this == TS_AC8259_V115 || this == TS_825X_V27 || this == TS_8667Q_V23;
+        return mainUiSha256 != null;
     }
 }

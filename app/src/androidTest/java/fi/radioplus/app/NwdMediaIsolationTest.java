@@ -1,6 +1,7 @@
 package fi.radioplus.app;
 
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.Intent;
 import android.os.Handler;
@@ -37,8 +38,17 @@ public final class NwdMediaIsolationTest {
         assertNull("Stop Radio+ before instrumentation", previousRunning);
         endpoint = new NwdRadioInteropTest.Endpoint();
         NwdRadioApi api = endpoint.api();
+        // The audio trace compares the current source with the app package.
+        // Provide the context Android normally attaches before service startup.
+        Method attach = ContextWrapper.class.getDeclaredMethod("attachBaseContext", Context.class);
+        attach.setAccessible(true);
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
             service = new RadioPlaybackService();
+            try {
+                attach.invoke(service, InstrumentationRegistry.getInstrumentation().getTargetContext());
+            } catch (ReflectiveOperationException error) {
+                throw new AssertionError(error);
+            }
             write(RadioPlaybackService.class, "runningInstance", null, service);
             write(RadioPlaybackService.class, "radio", service, api);
             write(RadioPlaybackService.class, "playbackRequested", service, true);

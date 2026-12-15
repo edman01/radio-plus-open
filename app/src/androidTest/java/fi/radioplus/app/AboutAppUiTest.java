@@ -254,12 +254,13 @@ public final class AboutAppUiTest {
     }
 
     @Test public void unsupportedScanIsHiddenButTsManualTuningRemainsReachable() throws Exception {
-        checkTuningMenu(false, RadioBackendProfile.TS_AC8259_V115,
-                RadioBackendProfile.TS_825X_V27, RadioBackendProfile.TS_8667Q_V23, RadioBackendProfile.UNKNOWN);
+        checkTuningMenu(false, TsRadioInteropTest.tsProfiles());
+        checkTuningMenu(false, RadioBackendProfile.UNKNOWN);
     }
 
     @Test public void issue6Mt8163OpensAutomaticAndManualTuning() throws Exception {
-        checkTuningMenu(true, RadioBackendProfile.forApkSha256(RadioBackendProfile.MT8163_20240912_APK_SHA256));
+        checkTuningMenu(true, RadioBackendProfile.forApkSha256(RadioBackendProfile.MT8163_20240912_APK_SHA256),
+                RadioBackendProfile.HCN_AJ_31);
     }
 
     private void checkTuningMenu(boolean scanAvailable, RadioBackendProfile... profiles) throws Exception {

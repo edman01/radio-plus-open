@@ -12,9 +12,9 @@ final class AlternativeFrequencies {
     static Kind kind(RadioApiFactory.Detection d) {
         if (d == null || d.profile == RadioBackendProfile.UNKNOWN
                 || RadioBackendProfile.forApkSha256(d.sha256) != d.profile) return Kind.NONE;
-        if (RadioBackendProfile.V7_20260918_APK_SHA256.equalsIgnoreCase(d.sha256)) return Kind.HCN;
-        if (d.profile == RadioBackendProfile.HCN_CURRENT_31 || d.profile == RadioBackendProfile.HCN_LEGACY_25)
-            return Kind.FACTORY_HCN; // Those stock APIs have no AF methods.
+        if (RadioBackendProfile.V7_20260918_APK_SHA256.equalsIgnoreCase(d.sha256)
+                || RadioBackendProfile.MT8163_20260617_APK_SHA256.equalsIgnoreCase(d.sha256)) return Kind.HCN;
+        if (d.profile.isHcn()) return Kind.FACTORY_HCN;
         if (d.profile.isTs()) return Kind.TS;
         if (d.profile.isNwd()) return Kind.NWD;
         if (d.profile.isSpd()) return Kind.SPD;

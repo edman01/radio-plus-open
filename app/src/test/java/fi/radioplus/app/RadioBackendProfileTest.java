@@ -61,7 +61,7 @@ public final class RadioBackendProfileTest {
         assertEquals(RadioBackendProfile.UNKNOWN,
                 RadioBackendProfile.forApkSha256(RadioBackendProfile.REGLINK_S540_TUNER_SHA256));
     }
-    @Test public void k4811RequiresExactMatched230And250Pair() {
+    @Test public void k4811RequiresAnInspectedKernelWithRadio230() {
         assertEquals(RadioBackendProfile.NWD_230,
                 RadioBackendProfile.forApkSha256(RadioBackendProfile.NWD_230_RADIO_SHA256));
         assertTrue(RadioBackendProfile.NWD_230.isNwd());
@@ -78,6 +78,21 @@ public final class RadioBackendProfileTest {
         assertFalse(RadioBackendProfile.verifiedNwdPair(RadioBackendProfile.NWD_RADIO_SHA256,
                 RadioBackendProfile.NWD_230_KERNEL_SHA256));
         assertFalse(RadioBackendProfile.verifiedNwdPair("K4811", RadioBackendProfile.NWD_230_KERNEL_SHA256));
+    }
+    @Test public void novemberK4811KernelOnlyMatchesTheInspectedRadio230() {
+        String radio = "0bd82481535166987f37d1d876d2d697393afcef3b46f979ec1a60209ac1fcf8";
+        String kernel = "6a6e0343f387b81c560c76727b11c85feeb06dc433229f046b753c12616cb610";
+        assertTrue(RadioBackendProfile.verifiedNwdPair(radio, kernel));
+        assertTrue(RadioBackendProfile.verifiedNwdPair(radio, kernel.toUpperCase(Locale.ROOT)));
+        assertEquals(RadioBackendProfile.UNKNOWN, RadioBackendProfile.forApkSha256(kernel));
+        for (String other : new String[]{null, "", RadioBackendProfile.NWD_RADIO_SHA256,
+                RadioBackendProfile.NWD_QS8_RADIO_SHA256, RadioBackendProfile.NWD_G5_RADIO_SHA256,
+                kernel, radio.substring(1)}) {
+            assertFalse(RadioBackendProfile.verifiedNwdPair(other, kernel));
+        }
+        for (String other : new String[]{null, "", "2.6.3", kernel.substring(1), kernel + "0"}) {
+            assertFalse(RadioBackendProfile.verifiedNwdPair(radio, other));
+        }
     }
     @Test public void nwdRequiresBothExactServiceFingerprints() {
         assertEquals(RadioBackendProfile.NWD_222,
@@ -129,26 +144,60 @@ public final class RadioBackendProfileTest {
         assertEquals(RadioBackendProfile.UNKNOWN, RadioBackendProfile.forApkSha256(reportedApk.substring(1)));
         assertEquals(RadioBackendProfile.UNKNOWN, RadioBackendProfile.forApkSha256("V.1.0.2409121625"));
     }
+    @Test public void ajUpdateChangesServiceContractWithoutEnablingV7Behavior() {
+        String oldApk = "928dbcf773acefbddb778014a0a017768d593f2ede0d1557df225f85ab9ee53e";
+        String newApk = "cfd33701bef5876949f1b3abcdadb3d488f34c870088d9290d9d031f7fafc46d";
+        assertEquals(RadioBackendProfile.HCN_LEGACY_25, RadioBackendProfile.forApkSha256(oldApk));
+        assertEquals(RadioBackendProfile.HCN_AJ_31, RadioBackendProfile.forApkSha256(newApk));
+        for (String hash : new String[]{oldApk, newApk}) {
+            RadioBackendProfile profile = RadioBackendProfile.forApkSha256(hash);
+            assertTrue(profile.experimental);
+            assertTrue(profile.isHcn());
+            assertTrue(profile.isEnabledForDeviceControl());
+            assertTrue(StockRadioUpdate.known("com.hcn.autoradio", hash));
+            assertFalse(StockRadioUpdate.known("com.ts.MainUI", hash));
+            assertEquals(RadioBackendProfile.UNKNOWN, RadioBackendProfile.forApkSha256(hash.substring(1)));
+        }
+        assertEquals(RadioBackendProfile.UNKNOWN, RadioBackendProfile.forApkSha256("AJ_2026.07.15.20"));
+        assertFalse(RadioBackendProfile.UNKNOWN.isHcn());
+    }
+
     @Test public void hashComparisonAllowsUppercaseHex() {
         assertEquals(RadioBackendProfile.HCN_CURRENT_31,
                 RadioBackendProfile.forApkSha256(RadioBackendProfile.V7_APK_SHA256.toUpperCase(Locale.ROOT)));
     }
-    @Test public void inspectedAc8259SelectsTsNotHcn() {
-        assertEquals(RadioBackendProfile.TS_AC8259_V115,
-                RadioBackendProfile.forApkSha256(RadioBackendProfile.AC8259_APK_SHA256));
-        assertEquals("com.ts.MainUI", RadioBackendProfile.TS_AC8259_V115.stockPackage());
-        assertTrue(RadioBackendProfile.TS_AC8259_V115.experimental);
+    private static void assertMainUi(RadioBackendProfile expected, String hash) {
+        assertEquals(expected, RadioBackendProfile.forApkSha256(hash));
+        assertEquals(expected, RadioBackendProfile.forApkSha256(hash.toUpperCase(Locale.ROOT)));
+        assertTrue(expected.isTs());
+        assertTrue(expected.experimental);
+        assertTrue(expected.isEnabledForDeviceControl());
+        assertEquals("com.ts.MainUI", expected.stockPackage());
+        assertTrue(StockRadioUpdate.known("com.ts.MainUI", hash));
+        assertFalse(StockRadioUpdate.known("com.hcn.autoradio", hash));
+        String changed = (hash.startsWith("0") ? "1" : "0") + hash.substring(1);
+        assertEquals(RadioBackendProfile.UNKNOWN, RadioBackendProfile.forApkSha256(changed));
     }
-    @Test public void inspected825xAnd8667SelectOnlyTheirExactTsProfiles() {
-        assertEquals(RadioBackendProfile.TS_825X_V27,
-                RadioBackendProfile.forApkSha256(RadioBackendProfile.TS_825X_APK_SHA256));
-        assertEquals(RadioBackendProfile.TS_8667Q_V23,
-                RadioBackendProfile.forApkSha256(RadioBackendProfile.TS_8667Q_APK_SHA256));
-        for (RadioBackendProfile profile : new RadioBackendProfile[]{RadioBackendProfile.TS_AC8259_V115,
-                RadioBackendProfile.TS_825X_V27, RadioBackendProfile.TS_8667Q_V23}) {
-            assertTrue(profile.isTs()); assertTrue(profile.experimental);
-            assertEquals("com.ts.MainUI", profile.stockPackage());
-        }
+
+    @Test public void inspectedMainUiVersionsOnlyEnableTheirOwnTsProfile() {
+        assertMainUi(RadioBackendProfile.TS_8667Q_V22,
+                "b10030b68be9413a5ca5b74f7c38220cb4fd6daf8e602315e0cf6b6d9be66b14");
+        assertMainUi(RadioBackendProfile.TS_8667Q_V28,
+                "c00cbf1df0b028020451449dbc84ebfd1a5081271bdf2b08e6d10cbf6800962c");
+        assertMainUi(RadioBackendProfile.TS_8667Q_V48,
+                "158c29a329521061e15f8df1b94533bdb13fc7a93c77b27e5ff079bd372a76ab");
+        assertMainUi(RadioBackendProfile.TS_8667Q_UI05_V36,
+                "0e36c7c46f0464eff57fb2ea7b2ff0754028dadf3dfbf1fe8b87500a44e5c67e");
+        assertMainUi(RadioBackendProfile.TS_8667Q_UI05_V45,
+                "939630a6bf96bf6d9e1c0df65bbe321edbf5e4dff5fbbab7b3c0162a7b96a87d");
+        assertMainUi(RadioBackendProfile.TS_8259P_V94,
+                "1e7442fa628b2d30e822620bf1e49c9dd26a7b905f1761dd3076ad9bce045b95");
+        assertMainUi(RadioBackendProfile.TS_AC8259_V115,
+                "0c9af15504740594734b21e472abb9edbd6875feb50e1b98a8e97e1b6cbbc4cf");
+        assertMainUi(RadioBackendProfile.TS_825X_V27,
+                "ad6bb86af9ec4b660e2edf38febc51ed04b4c9865aea28f841cace01fdcc6abc");
+        assertMainUi(RadioBackendProfile.TS_8667Q_V23,
+                "9b164f151e7d74ac1b430372a7b75533a43753298d2ac1aaef145df50dfd7918");
         assertFalse(RadioBackendProfile.HCN_CURRENT_31.isTs());
         assertFalse(RadioBackendProfile.UNKNOWN.isTs());
         assertEquals(RadioBackendProfile.UNKNOWN, RadioBackendProfile.forApkSha256("com.ts.MainUI"));

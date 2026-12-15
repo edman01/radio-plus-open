@@ -86,7 +86,7 @@ final class NwdRadioApi implements IRadioServiceAPI {
         try {
             data.writeInterfaceToken(DESCRIPTOR);
             if (writer != null) writer.write(data);
-            if (!binder.transact(code, data, reply, 0)) {
+            if (!binder.transact(code, data, reply, 0) || reply.dataAvail() < 4) {
                 throw new RemoteException("NWD radio rejected transaction " + code);
             }
             reply.readException();

@@ -170,7 +170,7 @@ final class RadioApiFactory {
         if (profile.isNwd()) {
             throw new RemoteException("NWD requires its verified audio-routing dependency");
         }
-        if (binder == null || !DESCRIPTOR.equals(binder.getInterfaceDescriptor())) {
+        if (!profile.isHcn() || binder == null || !DESCRIPTOR.equals(binder.getInterfaceDescriptor())) {
             throw new RemoteException("Unexpected stock radio Binder descriptor");
         }
         return profile == RadioBackendProfile.HCN_LEGACY_25
@@ -379,8 +379,7 @@ final class RadioApiFactory {
     static boolean selectedSupportsScanning() {
         Detection detection = latest;
         NwdRadioApi api = resolvedNwd;
-        return detection != null && (detection.profile == RadioBackendProfile.HCN_CURRENT_31
-                || detection.profile == RadioBackendProfile.HCN_LEGACY_25
+        return detection != null && (detection.profile.isHcn()
                 || (detection.profile.isAssistedReglink() && liveReglink())
                 || (detection.profile.isNwd() && api != null && api.asBinder().isBinderAlive() && api.supportsScanning()));
     }
