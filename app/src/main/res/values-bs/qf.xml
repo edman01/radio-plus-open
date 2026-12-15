@@ -1,0 +1,6 @@
+<resources>
+    <string name="qf_start">Povezivanje s QF radiom</string>
+    <string name="qf_instructions">Dok ste parkirani, pustite FM stanicu u fabričkoj aplikaciji za radio. Pritisnite tipku za početni ekran i vratite se u Radio+ bez zatvaranja radija. Za pauzu ili promjenu opsega koristite fabričku aplikaciju.</string>
+    <string name="qf_open">Otvori fabrički radio</string>
+    <string name="qf_no_reply">Fabrički radio nije potvrdio FM frekvenciju</string>
+</resources>

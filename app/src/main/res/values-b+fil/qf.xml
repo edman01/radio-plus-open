@@ -1,0 +1,6 @@
+<resources>
+    <string name="qf_start">Kumonekta sa radyong QF</string>
+    <string name="qf_instructions">Habang nakaparada, magpatugtog ng istasyon ng FM sa orihinal na app ng radyo. Pindutin ang Home at bumalik sa Radio+ nang hindi isinasara ang radyo. Gamitin ang orihinal na app para mag-pause o magpalit ng band.</string>
+    <string name="qf_open">Buksan ang orihinal na radyo</string>
+    <string name="qf_no_reply">Hindi kinumpirma ng orihinal na radyo ang frequency ng FM</string>
+</resources>

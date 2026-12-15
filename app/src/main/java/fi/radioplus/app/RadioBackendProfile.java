@@ -35,10 +35,14 @@ enum RadioBackendProfile {
             "1e7442fa628b2d30e822620bf1e49c9dd26a7b905f1761dd3076ad9bce045b95"),
     // Shares the V7 service prefix, but not its verified steering-wheel behavior.
     HCN_AJ_31("HCN / MT8163 AJ 20260715 (experimental)", true),
-    SYU_250613("FYT / SYU MainServer 25.0613 (experimental)", true);
+    SYU_250613("FYT / SYU MainServer 25.0613 (experimental)", true),
+    QF_EXT("QF / FM (stock-assisted test)", true);
 
     static final String SYU_SERVER_SHA256 = "369f9cbad17464534e576f767107e17a589f2beff5f6cef016ebfefcf28d4e1e";
     static final String SYU_RADIO_SHA256 = "053e170a1fef02afc939161baa1ff016a21643d7fdb2d9aceaec6da2528baa89";
+
+    static final String QF_PACKAGE = "com.android.fmradio.ext";
+    static final String QF_SHA256 = "a24ee7a764f0c36df14f36b048dd97afe267d5c9ea21b5cec87366308d60bda7";
 
     // Inspected APK fingerprints only; no vendor binaries or implementations are bundled.
     static final String NWD_QS8_RADIO_SHA256 =
@@ -123,6 +127,7 @@ enum RadioBackendProfile {
 
     static RadioBackendProfile forApkSha256(String hash) {
         if (SYU_SERVER_SHA256.equalsIgnoreCase(hash)) return SYU_250613;
+        if (QF_SHA256.equalsIgnoreCase(hash)) return QF_EXT;
         if (V7_APK_SHA256.equalsIgnoreCase(hash)
                 || V7_20260918_APK_SHA256.equalsIgnoreCase(hash)) return HCN_CURRENT_31;
         if (MT8163_APK_SHA256.equalsIgnoreCase(hash)
@@ -147,6 +152,7 @@ enum RadioBackendProfile {
 
     String stockPackage() {
         if (isSyu()) return "com.syu.ms";
+        if (this == QF_EXT) return QF_PACKAGE;
         if (isSpd()) return "com.spd.radio";
         if (isReglink()) return "com.reglink.services";
         if (isNwd()) return "com.nwd.radio.service";
@@ -208,6 +214,7 @@ enum RadioBackendProfile {
     }
 
     boolean isEnabledForDeviceControl() {
+        if (this == QF_EXT) return BuildConfig.QF_TEST;
         // An inspected ABI is not proof of safe audio/key ownership. Reglink's
         // stock teardown can mute another client; its native FM path also
         // requires the stock "radio" client name. Do not claim that singleton.

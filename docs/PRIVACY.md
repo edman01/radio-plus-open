@@ -24,8 +24,8 @@ the next launch to offer the report after a Java crash. On Android 11 and later,
 the report can include Android’s last exit category for the main Radio+ process.
 The app does not read the system crash dump.
 
-The support log can include the SHA-256 fingerprint of the installed HCN radio
-APK, which features its radio framework exposes, and actions such as starting
+The support log can include the SHA-256 fingerprint of the installed factory radio
+APK (including HCN and QF), which features its radio framework exposes, and actions such as starting
 a scan or importing a logo. Changes in audio source category, mute state and
 radio service connection also appear under `RadioPlusAudio` in Android Logcat.
 These events include no source app names or recorded audio. Nothing is sent

@@ -235,7 +235,8 @@ final class RadioServiceClient {
             if (generation != connectionGeneration) return;
             inspecting = false;
             if (closed || !shouldBeBound) return;
-            if (detection.profile == RadioBackendProfile.UNKNOWN) {
+            if (detection.profile == RadioBackendProfile.UNKNOWN
+                    || detection.profile == RadioBackendProfile.QF_EXT) {
                 notifyUnsupported(generation);
                 return;
             }

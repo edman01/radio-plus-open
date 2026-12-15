@@ -1,0 +1,6 @@
+<resources>
+    <string name="qf_start">الاتصال براديو QF</string>
+    <string name="qf_instructions">بعد ركن السيارة، شغّل محطة FM في تطبيق الراديو الأصلي. اضغط على زر الشاشة الرئيسية ثم ارجع إلى Radio+ من دون إغلاق الراديو. استخدم التطبيق الأصلي للإيقاف المؤقت أو تبديل النطاق.</string>
+    <string name="qf_open">فتح الراديو الأصلي</string>
+    <string name="qf_no_reply">لم يؤكد الراديو الأصلي تردد FM</string>
+</resources>

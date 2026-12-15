@@ -1,0 +1,6 @@
+<resources>
+    <string name="qf_start">Kết nối với radio QF</string>
+    <string name="qf_instructions">Sau khi đỗ xe, hãy bật một đài FM trong ứng dụng radio gốc. Nhấn Home rồi quay lại Radio+ mà không đóng ứng dụng radio. Dùng ứng dụng gốc để tạm dừng hoặc chuyển băng tần.</string>
+    <string name="qf_open">Mở ứng dụng radio gốc</string>
+    <string name="qf_no_reply">Radio gốc chưa xác nhận tần số FM</string>
+</resources>

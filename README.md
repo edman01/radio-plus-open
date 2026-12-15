@@ -64,7 +64,7 @@ See [firmware versions added in Beta 14](docs/COMPATIBILITY.md#new-in-community-
 - Reglink S5.74 with a supported external tuner
 - K4811, G5 and HIZPO/ASSURET QS8 with an MCU type 0 tuner
 
-**Planned for Community Beta 15** — Experimental support for the [ATOTO A5L](docs/COMPATIBILITY.md#atoto-a5l) with AutoRadio `V.1.0.2504251037` and the [Junson 10.6″](docs/COMPATIBILITY.md#junson-106-inch) with SYU MainServer `25.0613`. Both need testing in a car.
+**Planned for Community Beta 15** — Experimental support for the [ATOTO A5L](docs/COMPATIBILITY.md#atoto-a5l) with AutoRadio `V.1.0.2504251037`, [Junson 10.6″](docs/COMPATIBILITY.md#junson-106-inch) with SYU MainServer `25.0613`, and [QF 7862S](docs/COMPATIBILITY.md#qf-7862s) with the matching factory FM app. All three need testing in a car.
 
 [Check firmware versions and feature limits](docs/COMPATIBILITY.md). Two units sold under the same name can use different radio services.
 

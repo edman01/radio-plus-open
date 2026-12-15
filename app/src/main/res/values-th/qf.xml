@@ -1,0 +1,6 @@
+<resources>
+    <string name="qf_start">เชื่อมต่อกับวิทยุ QF</string>
+    <string name="qf_instructions">เมื่อจอดรถแล้ว ให้เปิดฟังสถานี FM ในแอปวิทยุเดิม กดปุ่ม Home แล้วกลับไปที่ Radio+ โดยไม่ต้องปิดแอปวิทยุ ใช้แอปเดิมเพื่อหยุดเล่นชั่วคราวหรือเปลี่ยนย่านความถี่</string>
+    <string name="qf_open">เปิดแอปวิทยุเดิม</string>
+    <string name="qf_no_reply">แอปวิทยุเดิมไม่ได้ยืนยันความถี่ FM</string>
+</resources>

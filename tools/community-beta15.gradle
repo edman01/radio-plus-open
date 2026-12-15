@@ -1,9 +1,11 @@
-// Use with -PafTest=true -PsyuTest=true for the Community Beta 15 build only.
+// Use with -PafTest=true -PsyuTest=true -PqfTest=true for the Community Beta 15 build only.
 beforeProject { project ->
     if (project.path == ':app') {
         project.plugins.withId('com.android.application') {
-            if (project.findProperty('afTest') != 'true' || project.findProperty('syuTest') != 'true') {
-                throw new GradleException('Community Beta 15 requires -PafTest=true -PsyuTest=true')
+            if (project.findProperty('afTest') != 'true'
+                    || project.findProperty('syuTest') != 'true'
+                    || project.findProperty('qfTest') != 'true') {
+                throw new GradleException('Community Beta 15 requires -PafTest=true -PsyuTest=true -PqfTest=true')
             }
             project.extensions.getByName('androidComponents').finalizeDsl { dsl ->
                 dsl.defaultConfig.versionCode = 142

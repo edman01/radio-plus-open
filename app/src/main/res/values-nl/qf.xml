@@ -1,0 +1,6 @@
+<resources>
+    <string name="qf_start">Verbinding maken met de QF-radio</string>
+    <string name="qf_instructions">Stem met de fabrieksradio af op een FM-zender terwijl de auto geparkeerd staat. Druk op de Home-knop en ga terug naar Radio+ zonder de radio-app te sluiten. Gebruik de fabrieksradio om te pauzeren of van frequentieband te wisselen.</string>
+    <string name="qf_open">Fabrieksradio openen</string>
+    <string name="qf_no_reply">De fabrieksradio heeft de FM-frequentie niet bevestigd</string>
+</resources>

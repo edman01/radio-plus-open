@@ -145,6 +145,23 @@ frequency if the tuner does not confirm the change. The factory app may
 need to stay open in the background. Automatic scanning is unavailable.
 [Check playback, tuning and RDS in the car](TESTING.md#junson-fm-checks).
 
+### QF 7862S
+
+**Planned for Community Beta 15.** The [owner](https://www.reddit.com/r/Androidheadunits/comments/1wxcagw/comment/19u62uqnte90l/)
+reported a 7862S head unit with a TDA7708 tuner. The firmware version is unknown.
+The supplied `Radio.apk` (`com.android.fmradio.ext`) has no version name.
+Radio+ checks its full SHA-256 fingerprint before enabling control.
+
+`a24ee7a764f0c36df14f36b048dd97afe267d5c9ea21b5cec87366308d60bda7`
+
+Keep the factory radio running in the background. It controls the tuner and audio.
+Radio+ can request FM stations from 87.5 to 108.0 MHz in 0.1 MHz steps and
+display 0.05 MHz steps reported by the radio. A saved name can appear in place
+of the frequency. Live RDS, AF, AM, automatic scanning and steering wheel
+controls are unavailable in this profile. Use the factory app to pause playback.
+
+[Check tuning and speaker audio in the car](TESTING.md#qf-fm-checks).
+
 ### G5 development profile
 
 The G5 profile requires the inspected

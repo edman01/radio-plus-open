@@ -1,0 +1,6 @@
+<resources>
+    <string name="qf_start">Připojení k rádiu QF</string>
+    <string name="qf_instructions">Po zaparkování si v původní aplikaci rádia pusťte stanici FM. Stiskněte tlačítko Domů a vraťte se do Radio+. Rádio nezavírejte. K pozastavení přehrávání nebo změně pásma použijte původní aplikaci.</string>
+    <string name="qf_open">Otevřít původní rádio</string>
+    <string name="qf_no_reply">Původní rádio nepotvrdilo frekvenci FM</string>
+</resources>

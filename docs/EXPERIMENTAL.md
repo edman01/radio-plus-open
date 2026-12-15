@@ -1,7 +1,8 @@
 # Experimental APK builds
 
-Community Beta 15 will add experimental support for the [ATOTO A5L](COMPATIBILITY.md#atoto-a5l)
-and [Junson 10.6″ with SYU MainServer 25.0613](COMPATIBILITY.md#junson-106-inch).
+Community Beta 15 will add experimental support for the [ATOTO A5L](COMPATIBILITY.md#atoto-a5l),
+[Junson 10.6″ with SYU MainServer 25.0613](COMPATIBILITY.md#junson-106-inch)
+and [QF 7862S with the matching factory FM app](COMPATIBILITY.md#qf-7862s).
 Hardware reports and remaining limitations are specific to each firmware.
 Keep the original radio app and its services installed and enabled.
 

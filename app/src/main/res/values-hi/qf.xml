@@ -1,0 +1,6 @@
+<resources>
+    <string name="qf_start">QF रेडियो से कनेक्ट करें</string>
+    <string name="qf_instructions">गाड़ी पार्क करने के बाद मूल रेडियो ऐप में कोई FM स्टेशन चलाएँ। होम बटन दबाएँ और रेडियो बंद किए बिना Radio+ पर लौटें। प्लेबैक रोकने या बैंड बदलने के लिए मूल ऐप का इस्तेमाल करें।</string>
+    <string name="qf_open">मूल रेडियो खोलें</string>
+    <string name="qf_no_reply">मूल रेडियो ने FM फ़्रीक्वेंसी की पुष्टि नहीं की</string>
+</resources>

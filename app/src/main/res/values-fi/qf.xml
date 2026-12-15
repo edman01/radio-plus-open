@@ -1,0 +1,6 @@
+<resources>
+    <string name="qf_start">Yhdistä QF-radioon</string>
+    <string name="qf_instructions">Kun auto on pysäköity, käynnistä FM-asema vakioradiossa. Paina Koti ja palaa Radio+:aan sulkematta vakioradiota. Tauotus ja taajuusalueen vaihto tehdään vakioradiossa.</string>
+    <string name="qf_open">Avaa vakioradio</string>
+    <string name="qf_no_reply">Vakioradio ei vahvistanut FM-taajuutta</string>
+</resources>

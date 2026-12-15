@@ -1,0 +1,6 @@
+<resources>
+    <string name="qf_start">Підключитися до радіо QF</string>
+    <string name="qf_instructions">Припаркуйтеся й увімкніть FM-станцію в штатному застосунку радіо. Натисніть Home і поверніться до Radio+, не закриваючи радіо. Щоб призупинити відтворення або змінити діапазон, скористайтеся штатним застосунком.</string>
+    <string name="qf_open">Відкрити штатне радіо</string>
+    <string name="qf_no_reply">Штатне радіо не підтвердило частоту FM</string>
+</resources>

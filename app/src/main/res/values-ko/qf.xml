@@ -1,0 +1,6 @@
+<resources>
+    <string name="qf_start">QF 라디오에 연결</string>
+    <string name="qf_instructions">주차한 상태에서 기본 라디오 앱으로 FM 방송을 켜세요. 앱을 닫지 말고 홈 버튼을 누른 다음 Radio+로 돌아오세요. 일시 정지나 주파수 대역 변경은 기본 라디오 앱에서 하세요.</string>
+    <string name="qf_open">기본 라디오 열기</string>
+    <string name="qf_no_reply">기본 라디오에서 FM 주파수를 확인할 수 없습니다</string>
+</resources>

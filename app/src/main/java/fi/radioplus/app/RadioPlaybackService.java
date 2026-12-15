@@ -525,10 +525,29 @@ public final class RadioPlaybackService extends MediaBrowserService {
         // bind; onStartCommand and explicit station/media commands bind it when
         // actual playback has been requested.
         mainHandler.post(metadataRefreshTask);
+        if (RadioApiFactory.hasQfPackage(this)) {
+            RadioApiFactory.detect(this, detection -> {
+                if (!stopping && detection.profile == RadioBackendProfile.QF_EXT) stopForQf();
+            });
+        }
+    }
+
+    private void stopForQf() {
+        stopping = true;
+        foregroundStarted = false;
+        setPlaybackRequested(false);
+        mainHandler.removeCallbacks(metadataRefreshTask);
+        if (mediaSession != null) mediaSession.setActive(false);
+        stopForeground(STOP_FOREGROUND_REMOVE);
+        stopSelf();
     }
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        if (BuildConfig.QF_TEST && RadioApiFactory.selectedUsesQf()) {
+            stopForQf();
+            return START_NOT_STICKY;
+        }
         // START_STICKY used to restart the process with a null Intent and the
         // old default playbackRequested=true. That could seize or reset the
         // stock radio's audio long after the user had left Radio+. A killed
@@ -753,6 +772,11 @@ public final class RadioPlaybackService extends MediaBrowserService {
             // A connection may have become usable while APK inspection ran.
             // Never let an obsolete detection replace an established backend.
             if (stopping || bound || radio != null) return;
+            // The QF factory activity owns focus, buttons and playback. It has no exported service.
+            if (detection.profile == RadioBackendProfile.QF_EXT) {
+                stopForQf();
+                return;
+            }
             if (detection.profile == RadioBackendProfile.UNKNOWN) {
                 Log.w(TAG, "Stock radio APK not recognized; binding and control blocked");
                 setPlaybackRequested(false);
@@ -2829,7 +2853,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
 
     static boolean shouldIgnoreRawMediaKeys() {
         RadioPlaybackService current = runningInstance;
-        return RadioApiFactory.selectedUsesNwd() || RadioApiFactory.selectedUsesConfirmedSource() || RadioApiFactory.selectedUsesReglink()
+        return RadioApiFactory.selectedUsesQf() || RadioApiFactory.selectedUsesNwd()
+                || RadioApiFactory.selectedUsesConfirmedSource() || RadioApiFactory.selectedUsesReglink()
                 || (current != null && (current.radio instanceof NwdRadioApi || current.radio instanceof ConfirmedSourceRadio || current.radio instanceof ReglinkRadioApi
                 || (current.boundDetection != null && (current.boundDetection.profile.isNwd()
                         || current.boundDetection.profile.usesConfirmedSource() || current.boundDetection.profile.isReglink()))));

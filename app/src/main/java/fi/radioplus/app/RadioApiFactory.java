@@ -198,8 +198,10 @@ final class RadioApiFactory {
         Detection recognized = null;
         Detection lastUnknown = null;
         for (String stockPackage : new String[]{RadioBackendContract.PACKAGE_NAME, "com.ts.MainUI",
-                "com.nwd.radio.service", "com.spd.radio", "com.reglink.services", "com.syu.ms"}) {
+                "com.nwd.radio.service", "com.spd.radio", "com.reglink.services", "com.syu.ms",
+                RadioBackendProfile.QF_PACKAGE}) {
             if ("com.syu.ms".equals(stockPackage) && !BuildConfig.SYU_TEST) continue;
+            if (RadioBackendProfile.QF_PACKAGE.equals(stockPackage) && !BuildConfig.QF_TEST) continue;
             Detection candidate = inspectPackage(context, stockPackage);
             if (candidate == null) continue;
             if (candidate.profile.isSyu()) {
@@ -296,7 +298,8 @@ final class RadioApiFactory {
                 return unknown(stockPackage, version, "The stock radio changed during inspection; reopen Radio+");
             }
             String contractHash = hash;
-            if (!codeIdentity.isEmpty()) {
+            // QF broadcasts are reviewed only for the exact stock APK, never a derived identity.
+            if (!codeIdentity.isEmpty() && !RadioBackendProfile.QF_PACKAGE.equals(stockPackage)) {
                 SharedPreferences verified = context.getSharedPreferences("stock_radio_v1", Context.MODE_PRIVATE);
                 if (StockRadioUpdate.known(stockPackage, hash)) {
                     verified.edit().putString(stockPackage, codeIdentity + ":" + hash).apply();
@@ -412,6 +415,21 @@ final class RadioApiFactory {
         NwdRadioApi api = resolvedNwd;
         return api != null && api.asBinder().isBinderAlive();
     }
+    // Avoid a second full backend inspection on every start of a non-QF radio.
+    // Package presence only selects the startup path. Detection still checks the exact APK.
+    static boolean hasQfPackage(Context context) {
+        if (!BuildConfig.QF_TEST) return false;
+        try {
+            return context.getPackageManager().getApplicationInfo(RadioBackendProfile.QF_PACKAGE, 0).enabled;
+        } catch (PackageManager.NameNotFoundException | RuntimeException unavailable) {
+            return false;
+        }
+    }
+
+    static boolean selectedUsesQf() {
+        Detection detection = latest;
+        return detection != null && detection.profile == RadioBackendProfile.QF_EXT;
+    }
     static boolean selectedUsesNwd() {
         Detection detection = latest;
         return detection != null && "com.nwd.radio.service".equals(detection.stockPackage);
@@ -444,6 +462,7 @@ final class RadioApiFactory {
     static boolean selectedSupportsStationSeek() {
         Detection detection = latest;
         return detection != null && detection.profile != RadioBackendProfile.UNKNOWN
+                && detection.profile != RadioBackendProfile.QF_EXT
                 && !detection.profile.isReglink()
                 && !detection.profile.usesConfirmedSource()
                 && !detection.profile.isNwdMcu();

@@ -1,0 +1,6 @@
+<resources>
+    <string name="qf_start">QFラジオに接続</string>
+    <string name="qf_instructions">駐車中に純正ラジオアプリでFM放送を受信してください。アプリを閉じずにホームボタンを押し、Radio+に戻ってください。一時停止やバンドの切り替えは純正アプリで行います。</string>
+    <string name="qf_open">純正ラジオを開く</string>
+    <string name="qf_no_reply">純正ラジオからFM周波数の確認が得られませんでした</string>
+</resources>

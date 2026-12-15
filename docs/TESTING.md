@@ -73,6 +73,20 @@ support log before closing Radio+. Review it for personal information and
 [share the results in issue #14](https://github.com/edman01/radio-plus-open/issues/14).
 Include the build number and whether the factory radio was already running.
 
+## QF FM checks
+
+For the [reported 7862S unit](https://www.reddit.com/r/Androidheadunits/comments/1wxcagw/comment/19u62uqnte90l/),
+first check that the [factory app matches](COMPATIBILITY.md#qf-7862s).
+
+1. Park the car, open Radio+ and choose **Open stock radio**. Play a local FM station.
+2. Press **Home** and reopen Radio+ while the stock radio keeps running.
+   Compare the displayed frequency with the stock radio.
+3. Tune to a different known station in Radio+. Check that the programme changes
+   through the speakers. Try a saved station, a favorite and both arrows.
+4. If Radio+ reports no confirmation, note whether the sound changed anyway.
+   Reopen the stock radio and check its actual frequency. Include the firmware
+   version and whether the stock app was still running when reporting results.
+
 ## Community Beta 12 checks
 
 The signed Beta 12 APK installed over Beta 11 on an Android 13 emulator

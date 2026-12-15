@@ -1,0 +1,6 @@
+<resources>
+    <string name="qf_start">Mit dem QF-Radio verbinden</string>
+    <string name="qf_instructions">Starte bei geparktem Auto einen UKW-Sender in der vorinstallierten Radio-App. Drücke die Home-Taste und kehre zu Radio+ zurück, ohne die Radio-App zu schließen. Nutze die vorinstallierte App zum Pausieren und zum Wechseln des Frequenzbands.</string>
+    <string name="qf_open">Radio-App öffnen</string>
+    <string name="qf_no_reply">Die Radio-App hat die UKW-Frequenz nicht bestätigt</string>
+</resources>

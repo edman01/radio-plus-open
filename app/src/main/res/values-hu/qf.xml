@@ -1,0 +1,6 @@
+<resources>
+    <string name="qf_start">Csatlakozás a QF-rádióhoz</string>
+    <string name="qf_instructions">Parkolás után kapcsolj be egy FM-adót a gyári rádióalkalmazásban. Nyomd meg a Kezdőlap gombot, majd térj vissza a Radio+ alkalmazásba a gyári rádió bezárása nélkül. A lejátszást a gyári rádióban szüneteltetheted, és ott válthatsz hullámsávot is.</string>
+    <string name="qf_open">Gyári rádió megnyitása</string>
+    <string name="qf_no_reply">A gyári rádió nem erősítette meg az FM-frekvenciát</string>
+</resources>

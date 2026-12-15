@@ -147,6 +147,9 @@ public final class MainActivity extends Activity implements
     private FavoriteAdapter favoriteAdapter;
     private StationPanel panel;
     private RadioServiceClient radioClient;
+    private QfRadio qf;
+    private int startGeneration;
+    private AlertDialog qfNotice;
     private RadioServiceClient.RadioState currentState;
     private Boolean settingsReportedLocalMode;
     private Boolean pendingLocalMode;
@@ -300,20 +303,80 @@ public final class MainActivity extends Activity implements
         activityStarted = true;
         if (debugPreview) {
             showDebugPreview();
+        } else if (qf != null || RadioApiFactory.hasQfPackage(this)) {
+            int generation = ++startGeneration;
+            RadioApiFactory.detect(this, detection -> {
+                if (destroyed || !activityStarted || isFinishing() || startGeneration != generation) return;
+                if (QfRadio.verified(detection)) {
+                    if (qf == null) qf = new QfRadio(this, new QfRadio.Listener() {
+                        @Override public void onFrequency(int khz) {
+                            if (qfNotice != null) qfNotice.dismiss();
+                            if (!radioConnected) onConnectionChanged(true, "QF FM");
+                            // Factory FM1/2/3 are preset banks. QF tunes the active bank only.
+                            onStateChanged(new RadioServiceClient.RadioState(0, khz, "", "", "",
+                                    false, false, false, false, false, false, false));
+                        }
+
+                        @Override public void onUnavailable(boolean timeout) {
+                            showQfSetup(timeout);
+                        }
+                    });
+                    updateWheelSession();
+                    qf.start();
+                } else {
+                    if (qf != null) qf.close();
+                    qf = null;
+                    if (qfNotice != null) qfNotice.dismiss();
+                    startBoundRadio();
+                }
+            });
         } else {
-            requestPlaybackNotificationPermission();
-            playbackPausedByStationTap = false;
-            try {
-                RadioPlaybackService.ensureRunningForUi(this);
-            } catch (RuntimeException exception) {
-                android.util.Log.w(
-                        "JunsunRadioPlus",
-                        "Background playback service could not be started",
-                        exception
-                );
-            }
-            radioClient.bind();
+            startBoundRadio();
         }
+    }
+
+    private void startBoundRadio() {
+        requestPlaybackNotificationPermission();
+        playbackPausedByStationTap = false;
+        try {
+            RadioPlaybackService.ensureRunningForUi(this);
+        } catch (RuntimeException exception) {
+            android.util.Log.w(
+                    "JunsunRadioPlus",
+                    "Background playback service could not be started",
+                    exception
+            );
+        }
+        radioClient.bind();
+    }
+
+    private void showQfSetup(boolean timeout) {
+        if (destroyed || !activityStarted || isFinishing()) return;
+        currentState = null;
+        clearPendingStationSelection();
+        pendingManualCatalogBand = pendingManualCatalogFrequency = -1;
+        manualTunePerformed = false;
+        if (manualTuningDialog != null) manualTuningDialog.dismiss();
+        onConnectionChanged(false, "QF FM");
+        showActiveFavorite("", false);
+        if (qfNotice != null) return;
+        AlertDialog notice = new AlertDialog.Builder(this)
+                .setTitle(timeout ? R.string.qf_no_reply : R.string.qf_start)
+                .setMessage(R.string.qf_instructions)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.qf_open, (dialog, which) -> {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+                                .setClassName(RadioBackendProfile.QF_PACKAGE, "com.android.fmradio.FmMainActivity")
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    } catch (ActivityNotFoundException | SecurityException unavailable) {
+                        toast(getString(R.string.qf_no_reply));
+                    }
+                }).create();
+        qfNotice = notice;
+        notice.setOnDismissListener(ignored -> { if (qfNotice == notice) qfNotice = null; });
+        notice.show();
+        styleCarDialog(notice);
     }
 
     private void requestPlaybackNotificationPermission() {
@@ -360,6 +423,13 @@ public final class MainActivity extends Activity implements
         activityStarted = false;
         syuSelection = "";
         if (syuRecovery != null) syuRecovery.dismiss();
+        ++startGeneration;
+        if (qf != null) {
+            qf.stop();
+            pendingManualCatalogBand = pendingManualCatalogFrequency = -1;
+            manualTunePerformed = false;
+            if (manualTuningDialog != null) manualTuningDialog.dismiss();
+        }
         mainHandler.removeCallbacks(stationNameCaptureTask);
         // An interruption must not commit a draft order in Simple or Split.
         if (favoriteReordering && panel == null) finishFavoriteReorder(false);
@@ -380,6 +450,8 @@ public final class MainActivity extends Activity implements
     @Override
     protected void onDestroy() {
         destroyed = true;
+        if (qf != null) qf.close();
+        if (qfNotice != null) qfNotice.dismiss();
         if (colorDialog != null) colorDialog.dismiss();
         if (firmwareNotice != null) firmwareNotice.dismiss();
         if (wheelSession != null) wheelSession.close();
@@ -702,18 +774,20 @@ public final class MainActivity extends Activity implements
     private boolean tuneAdjacentStation(boolean next) {
         WheelFieldTrace.INSTANCE.line(next ? "ui-arrow=next" : "ui-arrow=prev");
         List<FavoriteStation> stations = stationNavigationStore.load();
+        if (qf != null) stations = QfTuning.fmStations(stations);
         if (stations.isEmpty()) {
             toast(getString(showingFavorites ? R.string.favorites_empty : R.string.stations_empty));
             return true;
         }
         clearPendingStationSelection();
-        if (!debugPreview) {
+        if (!debugPreview && qf == null) {
             // Use the same serialized, hardware-confirmed path as steering controls.
             RadioPlaybackService.skipStation(this, next);
             return true;
         }
         int band = currentState == null ? -1 : currentState.band;
         int frequency = currentState == null ? -1 : currentState.frequency;
+        if (qf != null) frequency = qf.navigationFrequency();
         FavoriteStation target = FavoriteNavigator.selectInStoredOrder(
                 stations,
                 band,
@@ -744,7 +818,19 @@ public final class MainActivity extends Activity implements
         playbackPausedByStationTap = false;
     }
 
+    private boolean tuneQf(int band, int frequency) {
+        // A superseded manual request must not save a late, unrelated status.
+        if (pendingManualCatalogFrequency != frequency) {
+            pendingManualCatalogBand = pendingManualCatalogFrequency = -1;
+        }
+        return qf.tune(band, frequency);
+    }
+
     private void stepLowerFrequency() {
+        if (qf != null) {
+            if (currentState != null) tuneQf(0, FrequencyRules.stepFrom(0, qf.navigationFrequency(), -1));
+            return;
+        }
         StationNameResolutionPolicy.userSelectedPlayback();
         manualTuneKey = "";
         if (debugPreview) {
@@ -755,6 +841,10 @@ public final class MainActivity extends Activity implements
     }
 
     private void stepHigherFrequency() {
+        if (qf != null) {
+            if (currentState != null) tuneQf(0, FrequencyRules.stepFrom(0, qf.navigationFrequency(), 1));
+            return;
+        }
         StationNameResolutionPolicy.userSelectedPlayback();
         manualTuneKey = "";
         if (debugPreview) {
@@ -1168,7 +1258,8 @@ public final class MainActivity extends Activity implements
 
     private void updateWheelSession() {
         if (!BuildConfig.REGLINK_STOCK_ASSISTED) return;
-        boolean active = wheelResumed && !destroyed && !debugPreview && hasWindowFocus()
+        boolean active = wheelResumed && !destroyed && !debugPreview && !RadioApiFactory.selectedUsesQf()
+                && hasWindowFocus()
                 && getSharedPreferences("radio_plus_navigation", MODE_PRIVATE).getBoolean(WHEEL_FOLLOW_LIST, false);
         if (active && wheelSession == null) wheelSession = new ReglinkWheelSession(this);
         if (wheelSession != null) wheelSession.visible(active);
@@ -1497,7 +1588,7 @@ public final class MainActivity extends Activity implements
         bandChoices.setPadding(padding, dp(2), padding, 0);
         manualFmChoice = createManualChoice("FM");
         manualAmChoice = createManualChoice("AM");
-        manualAmChoice.setEnabled(radioClient == null || radioClient.canSwitchBand());
+        manualAmChoice.setEnabled(qf == null && (radioClient == null || radioClient.canSwitchBand()));
         bandChoices.addView(manualFmChoice, manualChoiceLayoutParams());
         bandChoices.addView(manualAmChoice, manualChoiceLayoutParams());
         manualChoiceUiUpdating = true;
@@ -1659,6 +1750,10 @@ public final class MainActivity extends Activity implements
             if (event != null && (event.getAction() != KeyEvent.ACTION_DOWN || event.getRepeatCount() != 0)) return true;
             Integer frequency = parseManualFrequency(input, manualTuningBand);
             if (frequency != null) {
+                if (qf != null) {
+                    InputMethodManager keyboard = getSystemService(InputMethodManager.class);
+                    if (keyboard != null) keyboard.hideSoftInputFromWindow(input.getWindowToken(), 0);
+                }
                 requestManualCatalogTune(input, manualTuningBand, frequency);
             }
             return true;
@@ -1696,8 +1791,8 @@ public final class MainActivity extends Activity implements
                 }
                 requestManualCatalogTune(input, selectedBand, frequency);
             });
-            // SYU already selects the source for an explicit Tune.
-            if (!radioClient.isSyuRadio()) RadioPlaybackService.ensureRunning(this);
+            // QF uses the stock app for audio. SYU selects the source on an explicit Tune.
+            if (qf == null && !radioClient.isSyuRadio()) RadioPlaybackService.ensureRunning(this);
             updateManualTuningDialog(currentState);
         });
         dialog.show();
@@ -1850,6 +1945,11 @@ public final class MainActivity extends Activity implements
             return;
         }
         boolean busy = state.seeking || state.scanning || state.autoScanning;
+        if (qf != null && !qf.isTuning() && manualTuningRequestedFrequency != state.frequency) {
+            // The stock radio changed station. Show its dial without saving it on close.
+            manualTunePerformed = false;
+            manualTuningRequestedFrequency = state.frequency;
+        }
         if (manualTuningRequestedFrequency < 0 && !busy) {
             manualTuningRequestedFrequency = state.frequency;
         }
@@ -1882,14 +1982,14 @@ public final class MainActivity extends Activity implements
             FavoriteStation known = findKnownStation(state.band, state.frequency);
             String stationName = known == null ? "" : stationName(known.name);
             if (stationName.isEmpty()) {
-                stationName = state.rdsName;
+                stationName = qf == null ? state.rdsName : qf.nameAt(state.frequency);
             }
             StringBuilder message = new StringBuilder()
                     .append(tr("Viritetty • ", "Tuned • "))
                     .append(formatFrequency(state.band, state.frequency));
             if (!stationName.isEmpty()) {
                 message.append(" • ").append(stationName);
-            } else {
+            } else if (qf == null) {
                 message.append(" • ").append(tr(
                         "Ei RDS-nimeä — kuuntele vastaanottoa",
                         "No RDS name — listen to the reception"
@@ -1919,8 +2019,10 @@ public final class MainActivity extends Activity implements
     private void persistFinalManualSelectionIfNeeded() {
         RadioServiceClient.RadioState state = currentState;
         if (!manualTunePerformed
+                || (qf != null && qf.isTuning())
                 || state == null
-                || stationStore.find(state.band, state.frequency) != null
+                || (qf == null ? stationStore.find(state.band, state.frequency)
+                        : QfTuning.atFrequency(catalogStations, state.frequency)) != null
                 || !ManualTuneConfirmation.isConfirmed(
                 manualTuningBand,
                 manualTuningRequestedFrequency,
@@ -1971,9 +2073,13 @@ public final class MainActivity extends Activity implements
                 ? RadioMetadataReader.clean(state.rdsName)
                 : existing.name;
         String logo = existing == null ? "" : existing.logo;
+        if (qf != null && QfTuning.atFrequency(catalogStations, state.frequency) != null) {
+            // A QF preset bank switch does not create another station. Keep the saved entry intact.
+            return;
+        }
         boolean added = stationStore.find(state.band, state.frequency) == null;
         stationStore.save(new FavoriteStation(
-                state.band,
+                qf != null && existing != null ? existing.band : state.band,
                 state.frequency,
                 name,
                 logo
@@ -2062,6 +2168,7 @@ public final class MainActivity extends Activity implements
             ));
             return true;
         }
+        if (qf != null) return tuneQf(band, frequency);
         if (!radioClient.isConnected()) {
             toast(tr(
                     "Radio ei vastaa — viritystä ei tehty",
@@ -2554,18 +2661,12 @@ public final class MainActivity extends Activity implements
             if (!FrequencyRules.isValid(currentState.band, frequency)) {
                 throw new NumberFormatException();
             }
-            if (!radioClient.isConnected()) {
-                toast(tr(
-                        "Radio ei vastaa — viritystä ei tehty",
-                        "The radio is not responding — tuning was not performed"
-                ));
-                return;
-            }
-            manualTuneKey = currentState.band + ":" + frequency;
             pendingManualCatalogBand = currentState.band;
             pendingManualCatalogFrequency = frequency;
-            if (radioClient.isSyuRadio()) syuSelection = manualTuneKey;
-            radioClient.tuneTo(currentState.band, frequency);
+            if (!liveTuneManualFrequency(currentState.band, frequency)) {
+                pendingManualCatalogBand = pendingManualCatalogFrequency = -1;
+                return;
+            }
             manualFrequency.setText("");
             hideKeyboard();
         } catch (NumberFormatException error) {
@@ -2631,6 +2732,14 @@ public final class MainActivity extends Activity implements
                     "Tallennetun aseman taajuus ei ole kelvollinen",
                     "The saved station frequency is invalid"
             ));
+            return;
+        }
+        if (qf != null) {
+            if (!radioConnected) showQfSetup(false);
+            else if (!FrequencyRules.isFm(station.band)) showUnverifiedBackendFeature();
+            else if (!qf.isTuning() && currentState != null && currentState.frequency == station.frequency)
+                toast(tr("Käytä tauotukseen vakioradion ohjausta.", "Use the stock radio controls to pause."));
+            else tuneQf(station.band, station.frequency);
             return;
         }
         SupportTestLog.event(SupportTestLog.Event.STATION_SELECT, station.band, station.frequency);
@@ -3002,12 +3111,9 @@ public final class MainActivity extends Activity implements
         refreshSettingsSensitivity();
         captureManualStationIfReady(state);
         updateManualTuningDialog(state);
-        RadioPlaybackService.publishMediaState(
-                state.band,
-                state.frequency,
-                state.rdsName,
-                state.radioText
-        );
+        if (qf == null) {
+            RadioPlaybackService.publishMediaState(state.band, state.frequency, state.rdsName, state.radioText);
+        }
         String stateKey = state.band + ":" + state.frequency;
         if (!pendingTuneKey.isEmpty()) {
             if (pendingTuneKey.equals(stateKey)) {
@@ -3059,7 +3165,7 @@ public final class MainActivity extends Activity implements
                 ? !playbackPausedByStationTap
                 : RadioPlaybackService.isPlaybackRequested();
         showActiveFavorite(
-                playbackActive ? stateKey : "",
+                (qf != null || playbackActive) ? stateKey : "",
                 !state.autoScanning && !state.scanning && !autoScanRequested
         );
     }
@@ -3073,6 +3179,7 @@ public final class MainActivity extends Activity implements
     }
 
     boolean isValidReadback(RadioServiceClient.RadioState state) {
+        if (qf != null) return QfTuning.isDisplayable(state.band, state.frequency);
         return FrequencyRules.isValidReadback(state.band, state.frequency,
                 radioClient != null && radioClient.isSyuRadio());
     }
@@ -3095,6 +3202,7 @@ public final class MainActivity extends Activity implements
 
         FavoriteStation local = findKnownStation(state.band, state.frequency);
         String localName = local == null ? "" : stationName(local.name);
+        if (localName.isEmpty() && qf != null) localName = qf.nameAt(state.frequency);
         String displayName = !localName.isEmpty()
                 ? localName
                 : (!state.rdsName.isEmpty()
@@ -3126,8 +3234,8 @@ public final class MainActivity extends Activity implements
             rdsStatusText.setText("RDS —");
             rdsStatusText.setTextColor(getColor(R.color.text_muted));
         }
-        stereoText.setText(state.stereo ? "STEREO" : "MONO");
-        receptionText.setText(state.localMode ? "LOCAL" : "DX");
+        stereoText.setText(qf != null ? "—" : state.stereo ? "STEREO" : "MONO");
+        receptionText.setText(qf != null ? "—" : state.localMode ? "LOCAL" : "DX");
         if (state.autoScanning || autoScanRequested || autoScanFinalizing) {
             activityText.setText(tr("Autohaku", "Auto scan"));
         } else if (state.scanning) {
@@ -3196,7 +3304,8 @@ public final class MainActivity extends Activity implements
                     || id == R.id.saved_button
                     || id == R.id.more_button;
             boolean controlEnabled = enabled || locallyAvailable;
-            if ((id == R.id.band_button && radioClient != null && !radioClient.canSwitchBand())
+            if ((qf != null && (id == R.id.band_button || id == R.id.play_button))
+                    || (id == R.id.band_button && radioClient != null && !radioClient.canSwitchBand())
                     || (id == R.id.scan_button && !RadioApiFactory.selectedSupportsScanning())
                     || (id == R.id.auto_scan_button && !RadioApiFactory.selectedSupportsTuning())
                     || (id == R.id.local_button && !RadioApiFactory.selectedSupportsLocalMode())) {
@@ -3213,7 +3322,7 @@ public final class MainActivity extends Activity implements
     }
 
     private void showActiveFavorite(String stationKey, boolean followStationPage) {
-        String normalizedKey = stationKey == null ? "" : stationKey;
+        String normalizedKey = displayedStationKey(stationKey);
         int previousPage = favoritePage;
         if (!favoriteReordering && !normalizedKey.isEmpty()) {
             List<FavoriteStation> displayed = displayedStations();
@@ -3283,7 +3392,17 @@ public final class MainActivity extends Activity implements
         return null;
     }
 
+    private String displayedStationKey(String key) {
+        if (key == null || key.isEmpty()) return "";
+        return qf != null && currentState != null
+                ? QfTuning.displayedKey(displayedStations(), currentState.frequency) : key;
+    }
+
     private FavoriteStation findKnownStation(int band, int frequency) {
+        if (qf != null && FrequencyRules.isFm(band)) {
+            FavoriteStation saved = QfTuning.atFrequency(favoriteStations, frequency);
+            return saved != null ? saved : QfTuning.atFrequency(catalogStations, frequency);
+        }
         FavoriteStation favorite = favoriteStore.find(band, frequency);
         return favorite == null ? stationStore.find(band, frequency) : favorite;
     }
@@ -3339,7 +3458,7 @@ public final class MainActivity extends Activity implements
         stationNavigationStore.setFavoritesSelected(favorites);
         if (showingFavorites != favorites) {
             showingFavorites = favorites;
-            int index = panel == null ? -1 : StationOrder.indexOf(displayedStations(), activeFavoriteKey);
+            int index = panel == null ? -1 : StationOrder.indexOf(displayedStations(), displayedStationKey(activeFavoriteKey));
             favoritePage = Math.max(0, index) / FAVORITES_PER_PAGE;
             favoritePageManuallySelected = false;
         }
@@ -3359,9 +3478,10 @@ public final class MainActivity extends Activity implements
 
     private void renderFavoritePage() {
         List<FavoriteStation> displayed = displayedStations();
-        String currentKey = activeFavoriteKey;
+        String currentKey = displayedStationKey(activeFavoriteKey);
         if (panel != null) {
-            String tunedKey = currentState == null ? "" : currentState.band + ":" + currentState.frequency;
+            String tunedKey = currentState == null ? ""
+                    : displayedStationKey(currentState.band + ":" + currentState.frequency);
             // A pending tune request only becomes the playing station after confirmation.
             renderedFavoriteKey = currentKey.isEmpty() ? "" : tunedKey;
             panel.showStations(displayed, showingFavorites, favoriteReorderKey, renderedFavoriteKey, tunedKey);
