@@ -390,7 +390,7 @@ final class SplitPanel extends StationPanel {
         canvas.drawLine(rail, 0, rail, height, line);
         canvas.drawLine(boundary, 0, boundary, height, line);
         canvas.drawLine(rail, height * HEADER, boundary, height * HEADER, line);
-        canvas.drawLine(.565f * width, height * FOOTER, .975f * width, height * FOOTER, line);
+        canvas.drawLine(boundary, height * FOOTER, width, height * FOOTER, line);
     }
 
     @Override protected void dispatchDraw(Canvas canvas) {
