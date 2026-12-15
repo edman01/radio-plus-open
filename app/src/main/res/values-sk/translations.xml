@@ -131,5 +131,7 @@
     <string name="reglink_pause_stock">"Na pozastavenie použite ovládacie prvky pôvodného rádia."</string>
     <string name="reglink_pause_unavailable">"V tejto testovacej verzii pre Reglink nie je pozastavenie dostupné. Použite ovládacie prvky pôvodného rádia."</string>
     <string name="reglink_start_stock">"Najprv spustite pôvodnú aplikáciu rádia a nechajte ju bežať na pozadí."</string>
+    <string name="settings_syu_radio">Otvoriť pôvodné rádio</string>
+    <string name="settings_syu_radio_hint">Nalaďte stanicu FM, stlačte tlačidlo Domov a znova otvorte Radio+.</string>
     <string name="language_automatic">Automaticky</string>
 </resources>

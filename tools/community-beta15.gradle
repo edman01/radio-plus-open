@@ -1,0 +1,15 @@
+// Use with -PafTest=true -PsyuTest=true for the Community Beta 15 build only.
+beforeProject { project ->
+    if (project.path == ':app') {
+        project.plugins.withId('com.android.application') {
+            if (project.findProperty('afTest') != 'true' || project.findProperty('syuTest') != 'true') {
+                throw new GradleException('Community Beta 15 requires -PafTest=true -PsyuTest=true')
+            }
+            project.extensions.getByName('androidComponents').finalizeDsl { dsl ->
+                dsl.defaultConfig.versionCode = 142
+                dsl.defaultConfig.versionName = '0.16.1-community-beta15'
+                dsl.productFlavors.getByName('play').versionNameSuffix = ''
+            }
+        }
+    }
+}

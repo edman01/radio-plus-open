@@ -239,6 +239,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             mainHandler.removeCallbacks(oemBindWatchdogTask);
             rebindDelayMs = MIN_REBIND_DELAY_MS;
             radioBinder = binder;
+            RadioApiFactory.release(radio);
             radio = null;
             hcnWheelHistory = new HcnWheelHistory();
             hcnResumeEpoch.set(-1L);
@@ -252,13 +253,18 @@ public final class RadioPlaybackService extends MediaBrowserService {
             }
             int generation = ++backendGeneration;
             RadioApiFactory.resolve(RadioPlaybackService.this, boundDetection, binder, (api, detection) -> {
-                if (stopping || !bound || radioBinder != binder || generation != backendGeneration) return;
+                if (stopping || !bound || radioBinder != binder || generation != backendGeneration) {
+                    RadioApiFactory.release(api);
+                    return;
+                }
                 if (api == null) {
                     Log.w(TAG, "Stock radio contract not recognized; no control calls sent");
                     setPlaybackRequested(false);
                     return;
                 }
                 radio = api;
+                // A pending command may have arrived before we identified the backend.
+                if (api instanceof SyuRadioApi && playbackRequested) updatePlaybackState();
                 audioTrace.connection(SystemClock.elapsedRealtime(), true);
                 if (detection.profile.isHcn()) {
                     // HCN firmware can construct a Handler inside SourceInfo.getInstance().
@@ -400,7 +406,30 @@ public final class RadioPlaybackService extends MediaBrowserService {
 
     static boolean isPlaybackRequested() {
         RadioPlaybackService current = runningInstance;
-        return current != null && !current.stopping && current.playbackRequested;
+        return current != null && !current.stopping && current.playbackRequested
+                && current.hasConfirmedSyuPlayback();
+    }
+
+    private boolean hasConfirmedSyuPlayback() {
+        IRadioServiceAPI current = radio;
+        return !(current instanceof SyuRadioApi) || ((SyuRadioApi) current).playbackReady();
+    }
+
+    // Only the foreground client's successful, current manual tune can adopt
+    // playback after an earlier unconfirmed cold start. Never send another Play.
+    static void adoptSyuTune(SyuRadioApi endpoint, BooleanSupplier current) {
+        RadioPlaybackService service = runningInstance;
+        if (service == null || service.stopping || service.radio != endpoint) return;
+        long revision = service.playbackRequestRevision;
+        service.mainHandler.post(() -> {
+            if (service.stopping || service.radio != endpoint || !current.getAsBoolean()
+                    || service.playbackRequestRevision != revision || !endpoint.playbackReady()) return;
+            if (!service.playbackRequested) service.setPlaybackRequested(true, InputGain.DISABLE);
+            service.activatedPlaybackEpoch = service.playbackEpoch;
+            service.oemRouteActive = true;
+            service.updatePlaybackState();
+            if (service.foregroundStarted) service.refreshNotification();
+        });
     }
 
     static ReglinkRadioApi activeWheelRadio() {
@@ -776,6 +805,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             }
         }
         bound = false;
+        RadioApiFactory.release(radio);
         radio = null;
         radioBinder = null;
         resetOemPlaybackOwnership();
@@ -787,8 +817,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
         }
         Log.w(TAG, "Stock radio connection lost: " + reason);
         audioTrace.connection(SystemClock.elapsedRealtime(), false);
-        if (radio instanceof NwdRadioApi || radio instanceof SpdRadioApi || radio instanceof ReglinkRadioApi
-                || (boundDetection != null && (boundDetection.profile.isNwd() || boundDetection.profile.isSpd()
+        if (radio instanceof NwdRadioApi || radio instanceof ConfirmedSourceRadio || radio instanceof ReglinkRadioApi
+                || (boundDetection != null && (boundDetection.profile.isNwd() || boundDetection.profile.usesConfirmedSource()
                     || boundDetection.profile.isReglink()))) {
             // The shared backend cache can return this same API object after a
             // rebind. Identity alone must not revive a pre-loss queued tune
@@ -802,6 +832,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
         }
         backendGeneration++;
         inspectingBackend = false;
+        RadioApiFactory.release(radio);
         radio = null;
         resetOemPlaybackOwnership();
         // Leave the ServiceConnection callback before unbinding. Several
@@ -856,7 +887,11 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     || playbackRequestRevision != requestRevision) return;
             boolean v7 = isVerifiedV7(current);
             if (deviceStart && !v7) {
-                activateOemPlayback(current, true, epoch); // Preserve other backends' auto-start.
+                // Auto-start may wake idle SYU FM but cannot take over an external source.
+                boolean takeOver = !(current instanceof SyuRadioApi)
+                        || (health.sourceKnown && (health.radioOwnsSource()
+                                || "syu.source/0".equals(health.sourcePackage)));
+                activateOemPlayback(current, takeOver, epoch);
                 return;
             }
             boolean rememberedUi = !deviceStart && v7 && AutoStartPreferences.remembersWheelRestore(this);
@@ -914,7 +949,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
         boolean ownV7Pause = isVerifiedV7(current) &&
                 (playbackRequested ? activatedPlaybackEpoch == playbackEpoch
                         : hcnResumeEpoch.get() == playbackEpoch + 1);
-        if (current instanceof SpdRadioApi) ((SpdRadioApi) current).cancelPendingAudioStart();
+        if (current instanceof ConfirmedSourceRadio) ((ConfirmedSourceRadio) current).cancelPendingAudioStart();
         pendingNwdPause = current instanceof NwdRadioApi
                 && ((NwdRadioApi) current).markPendingAudioCancellation()
                 ? new PendingNwdPause((NwdRadioApi) current,
@@ -1120,11 +1155,22 @@ public final class RadioPlaybackService extends MediaBrowserService {
         boolean ownResume = isVerifiedV7(current)
                 && hcnResumeEpoch.compareAndSet(epoch, -1L)
                 && (!snapshot.sourceKnown || isRadioOrOwnSource(snapshot));
-        if (current instanceof SpdRadioApi && !explicitTakeover
+        if (current instanceof SyuRadioApi) {
+            SyuRadioApi syu = (SyuRadioApi) current;
+            BooleanSupplier active = () -> isCurrentPlayback(epoch, current);
+            if (!explicitTakeover && !syu.playbackReady()) {
+                throw new ConfirmedSourceRadio.CommandRejectedException("SYU playback not confirmed");
+            }
+            if (!syu.requestPlayAudio(active, explicitTakeover)) return false;
+            syu.awaitPlayback(active);
+            publishSyuPlayback(syu, epoch);
+            return false;
+        }
+        if (current instanceof ConfirmedSourceRadio && !explicitTakeover
                 && !(snapshot.radioOwnsSource() && snapshot.muteKnown && !snapshot.muted)) {
             // A rebind or app reopen is observation, not new permission to
             // switch away from another source or resume a paused stock radio.
-            throw new SpdRadioApi.CommandRejectedException("SPD resume requires an explicit playback request");
+            throw new ConfirmedSourceRadio.CommandRejectedException("Radio resume requires an explicit playback request");
         }
         boolean requestFocus = oemFocusState.shouldRequestFocus(
                 snapshot.sourceKnown,
@@ -1138,15 +1184,15 @@ public final class RadioPlaybackService extends MediaBrowserService {
         if (OemFocusInteropPolicy.shouldRequestRoute(oemRouteActive, requestFocus)) {
             // Match the stock RadioAppManager: select the analog radio source
             // before asking FMPlugService to unmute it through audio focus.
-            oemRouteActive = current instanceof SpdRadioApi
-                    ? ((SpdRadioApi) current).requestPlayAudio(
+            oemRouteActive = current instanceof ConfirmedSourceRadio
+                    ? ((ConfirmedSourceRadio) current).requestPlayAudio(
                             () -> isCurrentPlayback(epoch, current), explicitTakeover)
                     : current.requestPlayAudio();
             if (current instanceof NwdRadioApi && !oemRouteActive) {
                 throw new NwdRadioApi.CommandRejectedException("NWD source takeover is not available");
             }
-            if (current instanceof SpdRadioApi && !oemRouteActive) {
-                throw new SpdRadioApi.CommandRejectedException("SPD playback source was not confirmed");
+            if (current instanceof ConfirmedSourceRadio && !oemRouteActive) {
+                throw new ConfirmedSourceRadio.CommandRejectedException("Radio playback source was not confirmed");
             }
             oemFocusState.markRouteRequested();
             Log.i(TAG, oemRouteActive
@@ -1479,6 +1525,16 @@ public final class RadioPlaybackService extends MediaBrowserService {
         long requestRevision = playbackRequestRevision;
         executeRadioCommand("playback ownership", (connected, commandEpoch) -> {
             RadioPlaybackHealthReader.Snapshot health = readPlaybackHealth();
+            if (connected instanceof SyuRadioApi && oemRouteActive
+                    && !((SyuRadioApi) connected).playbackReady()) {
+                mainHandler.post(() -> {
+                    if (!isCurrentPlayback(epoch, current) || playbackRequestRevision != requestRevision
+                            || ((SyuRadioApi) connected).playbackReady()) return;
+                    oemRouteActive = false;
+                    setPlaybackRequested(false, InputGain.DISABLE);
+                });
+                return;
+            }
             if (connected instanceof NwdRadioApi) {
                 if (!isCurrentNwdRequest(connected, commandEpoch, requestRevision)
                         || !playbackOwnership.shouldYield(SystemClock.elapsedRealtime(),
@@ -1574,9 +1630,9 @@ public final class RadioPlaybackService extends MediaBrowserService {
     }
 
     private boolean usesSourceExitBackend() {
-        return radio instanceof TsRadioApi || radio instanceof NwdRadioApi || radio instanceof SpdRadioApi || radio instanceof ReglinkRadioApi
+        return radio instanceof TsRadioApi || radio instanceof NwdRadioApi || radio instanceof ConfirmedSourceRadio || radio instanceof ReglinkRadioApi
                 || (boundDetection != null && (boundDetection.profile.isTs()
-                    || boundDetection.profile.isNwd() || boundDetection.profile.isSpd() || boundDetection.profile.isReglink()));
+                    || boundDetection.profile.isNwd() || boundDetection.profile.usesConfirmedSource() || boundDetection.profile.isReglink()));
     }
 
     private RadioPlaybackHealthReader.Snapshot readPlaybackHealth() {
@@ -1595,8 +1651,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
     private RadioPlaybackHealthReader.Snapshot readPlaybackHealth(IRadioServiceAPI current) {
         if (current instanceof ReglinkRadioApi) return ((ReglinkRadioApi) current).readHealth();
         if (current instanceof NwdRadioApi) return ((NwdRadioApi) current).readHealth();
-        if (current instanceof SpdRadioApi) {
-            try { return ((SpdRadioApi) current).readHealth(); }
+        if (current instanceof ConfirmedSourceRadio) {
+            try { return ((ConfirmedSourceRadio) current).readHealth(); }
             catch (RuntimeException error) {
                 return new RadioPlaybackHealthReader.Snapshot(false, "", false, false);
             }
@@ -1617,18 +1673,18 @@ public final class RadioPlaybackService extends MediaBrowserService {
         IRadioServiceAPI current = radio;
         if (current == null) return false;
         if (current instanceof ReglinkRadioApi) return false;
-        if (current instanceof SpdRadioApi) {
+        if (current instanceof ConfirmedSourceRadio) {
             if (!muted || playbackRequested) return false;
             if (Looper.myLooper() == Looper.getMainLooper()) {
-                executeRadioCommand("pause SPD source", (connected, epoch) -> {
+                executeRadioCommand("pause radio source", (connected, epoch) -> {
                     if (!playbackRequested && connected == current && playbackEpoch == epoch) {
-                        ((SpdRadioApi) connected).pauseRadioSource(
+                        ((ConfirmedSourceRadio) connected).pauseRadioSource(
                                 () -> !playbackRequested && connected == radio && playbackEpoch == epoch);
                     }
                 });
                 return false;
             }
-            try { return ((SpdRadioApi) current).pauseRadioSource(() -> !playbackRequested && current == radio); }
+            try { return ((ConfirmedSourceRadio) current).pauseRadioSource(() -> !playbackRequested && current == radio); }
             catch (RemoteException | RuntimeException error) { return false; }
         }
         if (current instanceof NwdRadioApi) {
@@ -1774,10 +1830,10 @@ public final class RadioPlaybackService extends MediaBrowserService {
             SteeringDiagnosticTrace.get().event("navigation", (next ? "next" : "previous")
                     + " list=" + (fromFavorites ? "favorites" : "stations") + " count=" + stations.size());
             if (stations.isEmpty()) return;
-            SpdRadioProbe.Frequency spd = current instanceof SpdRadioApi
-                    ? ((SpdRadioApi) current).frequency() : null;
-            int band = spd == null ? normalizeBand(current.getCurrentBand()) : spd.grid.band;
-            int frequency = spd == null ? current.getCurrentFreq() : spd.grid.frequency;
+            ConfirmedSourceRadio.Station stationSnapshot = current instanceof ConfirmedSourceRadio
+                    ? ((ConfirmedSourceRadio) current).station() : null;
+            int band = stationSnapshot == null ? normalizeBand(current.getCurrentBand()) : stationSnapshot.band;
+            int frequency = stationSnapshot == null ? current.getCurrentFreq() : stationSnapshot.frequency;
             int liveBand = band, liveFrequency = frequency;
             HcnWheelHistory.Point origin = null;
             HcnWheelHistory wheel = atReceipt != null && atReceipt == wheelHistoryFor(current) ? atReceipt : null;
@@ -1836,7 +1892,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     mainHandler.post(this::refreshMediaMetadataFromRadio);
                     return;
                 }
-                if (launcherRadio == null && !reuseV7Route) activateForStationNavigation(current, epoch);
+                if (launcherRadio == null && !reuseV7Route && !(current instanceof SyuRadioApi))
+                    activateForStationNavigation(current, epoch);
                 boolean tuned = wheelFavorites != null
                         ? launcherRadio.tuneToBand(normalizeBand(target.band), target.frequency,
                                 () -> isCurrentPlayback(epoch, current) && stillVisible.getAsBoolean())
@@ -1930,7 +1987,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
             // Resuming from pause gives the factory app the keys again. Restore
             // them once on resume, without issuing a new claim on warm tile taps.
             boolean v7Tile = fromFavorites != null && isVerifiedV7(current);
-            boolean resumed = !reuseV7Route && activateOemPlayback(current, takeOver, epoch,
+            boolean resumed = !reuseV7Route && !(current instanceof SyuRadioApi)
+                    && activateOemPlayback(current, takeOver, epoch,
                     false, 0L, v7Tile);
             boolean stillOnStation = resumed && isCurrentPlayback(epoch, current)
                     && RadioTuneConfirmation.matches(normalizeBand(target.band), target.frequency,
@@ -1980,10 +2038,28 @@ public final class RadioPlaybackService extends MediaBrowserService {
         }
     }
 
+    private void publishSyuPlayback(SyuRadioApi syu, long epoch) throws RemoteException {
+        if (!isCurrentPlayback(epoch, syu)) return;
+        if (!syu.playbackReady()) throw new ConfirmedSourceRadio.CommandRejectedException(
+                "SYU tuner readiness not confirmed");
+        activatedPlaybackEpoch = epoch;
+        oemRouteActive = true;
+        uiTakeoverRequired = false;
+        mainHandler.post(() -> {
+            if (!isCurrentPlayback(epoch, syu)) return;
+            updatePlaybackState();
+            if (foregroundStarted) refreshNotification();
+        });
+    }
+
     private boolean finishConfirmedTuneRoute(IRadioServiceAPI current, long epoch) throws RemoteException {
+        if (current instanceof SyuRadioApi) {
+            publishSyuPlayback((SyuRadioApi) current, epoch);
+            return isCurrentPlayback(epoch, current);
+        }
         if (isVerifiedV7(current) && hasLiveHcnSource(current, epoch, readPlaybackHealth())) return true;
-        if (current instanceof SpdRadioApi) {
-            RadioPlaybackHealthReader.Snapshot health = ((SpdRadioApi) current).readHealth();
+        if (current instanceof ConfirmedSourceRadio) {
+            RadioPlaybackHealthReader.Snapshot health = ((ConfirmedSourceRadio) current).readHealth();
             return health.radioOwnsSource() && health.muteKnown && !health.muted;
         }
         if (current instanceof NwdRadioApi) {
@@ -2008,8 +2084,13 @@ public final class RadioPlaybackService extends MediaBrowserService {
             return ((ReglinkRadioApi) current).tuneToBand(normalizedTarget, target.frequency,
                     () -> isCurrentPlayback(epoch, current));
         }
-        if (current instanceof SpdRadioApi) {
-            return ((SpdRadioApi) current).tuneToBand(normalizedTarget, target.frequency,
+        if (current instanceof SyuRadioApi) {
+            SyuRadioApi syu = (SyuRadioApi) current;
+            BooleanSupplier active = () -> isCurrentPlayback(epoch, current);
+            return syu.selectStation(normalizedTarget, target.frequency, active);
+        }
+        if (current instanceof ConfirmedSourceRadio) {
+            return ((ConfirmedSourceRadio) current).tuneToBand(normalizedTarget, target.frequency,
                     () -> isCurrentPlayback(epoch, current));
         }
         if (current instanceof NwdRadioApi) {
@@ -2101,13 +2182,13 @@ public final class RadioPlaybackService extends MediaBrowserService {
     private boolean validateStationTarget(IRadioServiceAPI current, FavoriteStation target,
             long epoch, long requestRevision, boolean previouslyRequested) {
         if (!isCurrentPlayback(epoch, current)) return false;
-        if (!(current instanceof NwdRadioApi) && !(current instanceof SpdRadioApi)
+        if (!(current instanceof NwdRadioApi) && !(current instanceof ConfirmedSourceRadio)
                 && !(current instanceof ReglinkRadioApi)) return true;
         try {
             if (current instanceof ReglinkRadioApi) {
                 ((ReglinkRadioApi) current).validateTuningTarget(normalizeBand(target.band), target.frequency);
-            } else if (current instanceof SpdRadioApi) {
-                ((SpdRadioApi) current).validateTuningTarget(normalizeBand(target.band), target.frequency);
+            } else if (current instanceof ConfirmedSourceRadio) {
+                ((ConfirmedSourceRadio) current).validateTuningTarget(normalizeBand(target.band), target.frequency);
             } else {
                 ((NwdRadioApi) current).validateTuningTarget(normalizeBand(target.band), target.frequency);
             }
@@ -2182,16 +2263,16 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     // audio back from the source the user selected meanwhile.
                     Log.w(TAG, "NWD command unavailable: " + command, error);
                     settleRejectedNwdCommand(current, epoch, requestRevision);
-                } catch (SpdRadioApi.CommandRejectedException error) {
-                    Log.w(TAG, "SPD command unavailable: " + command, error);
-                    settleRejectedSpdCommand((SpdRadioApi) current, epoch, requestRevision);
+                } catch (ConfirmedSourceRadio.CommandRejectedException error) {
+                    Log.w(TAG, "Source command unavailable: " + command, error);
+                    settleRejectedSourceCommand((ConfirmedSourceRadio) current, epoch, requestRevision);
                 } catch (RemoteException | RuntimeException | LinkageError error) {
                     SupportTestLog.failure(SupportTestLog.Event.ENDPOINT_ERROR, error);
                     SteeringDiagnosticTrace.get().event("oem", "command-failed: " + command);
                     Log.w(TAG, "Stock radio command failed: " + command, error);
                     mainHandler.post(() -> {
                         if (radio == current && !stopping
-                                && (!(current instanceof NwdRadioApi || current instanceof SpdRadioApi || current instanceof ReglinkRadioApi)
+                                && (!(current instanceof NwdRadioApi || current instanceof ConfirmedSourceRadio || current instanceof ReglinkRadioApi)
                                         || playbackEpoch == epoch)) {
                             handleOemConnectionLoss("command failed: " + command);
                         }
@@ -2223,7 +2304,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
         });
     }
 
-    private void settleRejectedSpdCommand(SpdRadioApi current, long epoch, long requestRevision) {
+    private void settleRejectedSourceCommand(ConfirmedSourceRadio current, long epoch, long requestRevision) {
         if (!isCurrentPlayback(epoch, current) || playbackRequestRevision != requestRevision) return;
         RadioPlaybackHealthReader.Snapshot health;
         try { health = current.readHealth(); }
@@ -2240,14 +2321,21 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 health = current.readHealth();
             } catch (RemoteException | RuntimeException error) { health = null; }
         }
-        boolean stillPlaying = health != null && health.radioOwnsSource() && health.muteKnown && !health.muted;
+        boolean stillPlaying = current instanceof SyuRadioApi
+                ? ((SyuRadioApi) current).playbackReady()
+                : health != null && health.radioOwnsSource() && health.muteKnown && !health.muted;
         mainHandler.post(() -> {
             if (stopping || radio != current || playbackEpoch != epoch || playbackRequestRevision != requestRevision) return;
             pendingWidgetStation = null;
             pendingRadioCommand = null;
             pendingRadioCommandName = "";
             oemRouteActive = stillPlaying;
+            if (current instanceof SyuRadioApi && radioUiResumed && playbackRequested
+                    && ((SyuRadioApi) current).type != 1 && current.readHealth().radioOwnsSource()) {
+                Toast.makeText(this, R.string.reglink_start_stock, Toast.LENGTH_LONG).show();
+            }
             if (!stillPlaying) setPlaybackRequested(false);
+            else if (current instanceof SyuRadioApi) updatePlaybackState();
         });
     }
 
@@ -2273,25 +2361,25 @@ public final class RadioPlaybackService extends MediaBrowserService {
         }
         executeRadioCommand("media metadata", (current, epoch) -> {
             HcnWheelHistory history = wheelHistoryFor(current);
-            SpdRadioProbe.Frequency spd = current instanceof SpdRadioApi
-                    ? ((SpdRadioApi) current).frequency() : null;
+            ConfirmedSourceRadio.Station stationSnapshot = current instanceof ConfirmedSourceRadio
+                    ? ((ConfirmedSourceRadio) current).station() : null;
             ReglinkRadioApi.Snapshot reglink = current instanceof ReglinkRadioApi
                     ? ((ReglinkRadioApi) current).snapshotForPoll() : null;
-            int band = reglink != null ? reglink.band : spd == null ? normalizeBand(current.getCurrentBand()) : spd.grid.band;
-            int frequency = reglink != null ? reglink.khz : spd == null ? current.getCurrentFreq() : spd.grid.frequency;
-            if (!FrequencyRules.isValid(band, frequency)) {
+            int band = reglink != null ? reglink.band : stationSnapshot == null ? normalizeBand(current.getCurrentBand()) : stationSnapshot.band;
+            int frequency = reglink != null ? reglink.khz : stationSnapshot == null ? current.getCurrentFreq() : stationSnapshot.frequency;
+            if (!FrequencyRules.isValidReadback(band, frequency, current instanceof SyuRadioApi)) {
                 return;
             }
             if (history != null) observeHcn(history, band, frequency);
             String rdsName = RadioMetadataReader.clean(
                     reglink != null ? ((ReglinkRadioApi) current).cachedStationName(band, frequency)
-                            : spd == null ? current.getCurrentFreqRdsPs() : spd.ps
+                            : stationSnapshot == null ? current.getCurrentFreqRdsPs() : stationSnapshot.ps
             );
             mainHandler.post(() -> {
                 if (!stopping && radio == current && playbackEpoch == epoch) {
-                    // This refresh only reads PS. An actual empty UI RT update
-                    // must still clear stale track text from Android's session.
-                    updateMediaMetadata(band, frequency, rdsName, null);
+                    // SYU supplies PS and RT together. Other profiles only read PS here.
+                    updateMediaMetadata(band, frequency, rdsName, current instanceof SyuRadioApi
+                            ? stationSnapshot.radioText : null);
                 }
             });
         });
@@ -2304,7 +2392,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             String radioText
     ) {
         if (mediaSession == null
-                || !FrequencyRules.isValid(band, frequency)) {
+                || !FrequencyRules.isValidReadback(band, frequency, radio instanceof SyuRadioApi)) {
             return;
         }
         FavoriteStation stored = findStoredStation(band, frequency);
@@ -2741,10 +2829,10 @@ public final class RadioPlaybackService extends MediaBrowserService {
 
     static boolean shouldIgnoreRawMediaKeys() {
         RadioPlaybackService current = runningInstance;
-        return RadioApiFactory.selectedUsesNwd() || RadioApiFactory.selectedUsesSpd() || RadioApiFactory.selectedUsesReglink()
-                || (current != null && (current.radio instanceof NwdRadioApi || current.radio instanceof SpdRadioApi || current.radio instanceof ReglinkRadioApi
+        return RadioApiFactory.selectedUsesNwd() || RadioApiFactory.selectedUsesConfirmedSource() || RadioApiFactory.selectedUsesReglink()
+                || (current != null && (current.radio instanceof NwdRadioApi || current.radio instanceof ConfirmedSourceRadio || current.radio instanceof ReglinkRadioApi
                 || (current.boundDetection != null && (current.boundDetection.profile.isNwd()
-                        || current.boundDetection.profile.isSpd() || current.boundDetection.profile.isReglink()))));
+                        || current.boundDetection.profile.usesConfirmedSource() || current.boundDetection.profile.isReglink()))));
     }
 
     private void resetRawMediaKeyDecisions() {
@@ -2966,18 +3054,20 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 | PlaybackState.ACTION_SKIP_TO_QUEUE_ITEM
                 | PlaybackState.ACTION_FAST_FORWARD
                 | PlaybackState.ACTION_REWIND;
+        int advertised = advertisedPlaybackState();
         mediaSession.setPlaybackState(new PlaybackState.Builder()
                 .setActions(actions)
                 .setState(
-                        advertisedPlaybackState(),
+                        advertised,
                         PlaybackState.PLAYBACK_POSITION_UNKNOWN,
-                        playbackRequested ? 1f : 0f,
+                        advertised == PlaybackState.STATE_PLAYING ? 1f : 0f,
                         SystemClock.elapsedRealtime()
                 )
                 .build());
     }
 
     private int advertisedPlaybackState() {
+        if (playbackRequested && !hasConfirmedSyuPlayback()) return PlaybackState.STATE_BUFFERING;
         return playbackRequested ? PlaybackState.STATE_PLAYING
                 : pendingNwdPause != null ? PlaybackState.STATE_BUFFERING
                 : PlaybackState.STATE_PAUSED;
@@ -3068,7 +3158,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
         if (!publishedRadioText.isEmpty()) {
             return publishedRadioText;
         }
-        if (FrequencyRules.isValid(publishedMediaBand, publishedMediaFrequency)) {
+        boolean syu = radio instanceof SyuRadioApi;
+        if (FrequencyRules.isValidReadback(publishedMediaBand, publishedMediaFrequency, syu)) {
             if (!FrequencyRules.isFm(publishedMediaBand)) {
                 return String.format(
                         Locale.US,
@@ -3076,6 +3167,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                         publishedMediaFrequency
                 );
             }
+            if (syu) return "FM - " + FavoriteStation.formatFmFrequency(publishedMediaFrequency) + " MHz";
             return String.format(
                     Locale.US,
                     "FM - %.1f MHz",

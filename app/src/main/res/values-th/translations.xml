@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"ใช้ปุ่มควบคุมของวิทยุเดิมเพื่อหยุดเล่นชั่วคราว"</string>
     <string name="reglink_pause_unavailable">"ไม่มีตัวเลือกหยุดชั่วคราวในการทดสอบ Reglink นี้ ใช้การควบคุมวิทยุดั้งเดิม"</string>
     <string name="reglink_start_stock">"เปิดแอปวิทยุเดิมก่อนแล้วปล่อยให้แอปทำงานในเบื้องหลัง"</string>
+    <string name="settings_syu_radio">เปิดวิทยุเดิมของรถ</string>
+    <string name="settings_syu_radio_hint">เลือกสถานี FM กดปุ่มโฮม แล้วเปิด Radio+ อีกครั้ง</string>
     <string name="language_automatic">"อัตโนมัติ"</string>
+    <string name="af_session">"ตั้งค่า AF สำหรับการฟังครั้งนี้ วิทยุไม่สามารถรายงานการตั้งค่าปัจจุบันได้"</string>
+    <string name="af_sent">"ส่งคำขอตั้งค่า AF แล้ว"</string>
 </resources>

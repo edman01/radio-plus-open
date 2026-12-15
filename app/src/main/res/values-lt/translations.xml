@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"Norėdami pristabdyti atkūrimą, naudokite gamyklinio radijo valdiklius."</string>
     <string name="reglink_pause_unavailable">"Šiame „Reglink“ bandyme pristabdyti negalima. Naudokite gamyklinio radijo valdiklius."</string>
     <string name="reglink_start_stock">"Pirmiausia paleiskite gamyklinę radijo programėlę ir palikite ją veikti fone."</string>
+    <string name="settings_syu_radio">Atidaryti gamyklinį radiją</string>
+    <string name="settings_syu_radio_hint">Pasirinkite FM stotį, paspauskite pradžios mygtuką ir vėl atidarykite „Radio+“.</string>
     <string name="language_automatic">"Automatiškai"</string>
+    <string name="af_session">Nustatykite AF šiam seansui. Radijas negali pranešti dabartinės nuostatos.</string>
+    <string name="af_sent">AF užklausa išsiųsta.</string>
 </resources>

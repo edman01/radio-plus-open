@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"प्लेबैक रोकने के लिए मूल रेडियो के पॉज़ बटन का इस्तेमाल करें।"</string>
     <string name="reglink_pause_unavailable">"इस Reglink परीक्षण में पॉज़ की सुविधा उपलब्ध नहीं है। मूल रेडियो के कंट्रोल इस्तेमाल करें।"</string>
     <string name="reglink_start_stock">"पहले मूल रेडियो ऐप खोलें और उसे बैकग्राउंड में चलने दें।"</string>
+    <string name="settings_syu_radio">मूल रेडियो खोलें</string>
+    <string name="settings_syu_radio_hint">कोई FM स्टेशन चुनें, होम बटन दबाएँ और Radio+ फिर से खोलें।</string>
     <string name="language_automatic">"स्वचालित"</string>
+    <string name="af_session">"इस सत्र के लिए AF सेट करें। रेडियो मौजूदा सेटिंग नहीं बता सकता।"</string>
+    <string name="af_sent">"AF सेट करने का अनुरोध भेज दिया गया है।"</string>
 </resources>

@@ -193,5 +193,7 @@
     <string name="reglink_pause_stock">Använd originalradions reglage för att pausa.</string>
     <string name="reglink_pause_unavailable">Det går inte att pausa i det här Reglink-testet. Använd originalradions reglage.</string>
     <string name="reglink_start_stock">Starta först den förinstallerade radioappen och låt den köras i bakgrunden.</string>
+    <string name="settings_syu_radio">Öppna den inbyggda radion</string>
+    <string name="settings_syu_radio_hint">Välj en FM-station, tryck på hemknappen och öppna Radio+ igen.</string>
     <string name="language_automatic">Automatiskt</string>
 </resources>

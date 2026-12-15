@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"Gunakan kontrol radio bawaan untuk menjeda pemutaran."</string>
     <string name="reglink_pause_unavailable">"Jeda tidak tersedia dalam tes Reglink ini. Gunakan kontrol radio asli."</string>
     <string name="reglink_start_stock">"Mulai aplikasi radio asli terlebih dahulu dan biarkan berjalan di latar belakang."</string>
+    <string name="settings_syu_radio">Buka radio bawaan</string>
+    <string name="settings_syu_radio_hint">Pilih stasiun FM, tekan tombol Beranda, lalu buka kembali Radio+.</string>
     <string name="language_automatic">"Otomatis"</string>
+    <string name="af_session">Atur AF untuk sesi ini. Radio tidak dapat melaporkan setelan saat ini.</string>
+    <string name="af_sent">Permintaan AF terkirim.</string>
 </resources>

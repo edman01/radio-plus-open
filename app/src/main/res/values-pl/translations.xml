@@ -193,5 +193,7 @@
     <string name="reglink_pause_stock">Aby wstrzymać odtwarzanie, użyj przycisków fabrycznego radia.</string>
     <string name="reglink_pause_unavailable">W tej wersji testowej dla Reglink nie można wstrzymać odtwarzania. Użyj przycisków fabrycznego radia.</string>
     <string name="reglink_start_stock">Najpierw uruchom fabryczną aplikację radia i pozostaw ją w tle.</string>
+    <string name="settings_syu_radio">Otwórz fabryczne radio</string>
+    <string name="settings_syu_radio_hint">Wybierz stację FM, naciśnij przycisk ekranu głównego i ponownie otwórz Radio+.</string>
     <string name="language_automatic">Automatycznie</string>
 </resources>

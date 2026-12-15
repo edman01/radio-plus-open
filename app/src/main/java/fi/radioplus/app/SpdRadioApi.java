@@ -7,14 +7,13 @@ import android.os.RemoteException;
 import android.os.SystemClock;
 
 import com.hcn.autoradio.IRadioCallBack;
-import com.hcn.autoradio.IRadioServiceAPI;
 
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.BooleanSupplier;
 
 /** Commands for the separately authenticated SPD contract; no source spoofing or key forwarding. */
-final class SpdRadioApi implements IRadioServiceAPI {
+final class SpdRadioApi extends ConfirmedSourceRadio {
     static final String RADIO_SOURCE = "com.spd.radio";
     private static final int SET_BAND = 0x2000;
     private static final int PLAY_STATE = 0x2007;
@@ -26,8 +25,9 @@ final class SpdRadioApi implements IRadioServiceAPI {
     private final AtomicLong cancellationRevision = new AtomicLong();
     private volatile Pending pending;
 
-    static final class CommandRejectedException extends RemoteException {
-        CommandRejectedException(String message) { super(message); }
+    @Override Station station() throws RemoteException {
+        SpdRadioProbe.Frequency tuned = frequency();
+        return new Station(tuned.grid.band, tuned.grid.frequency, tuned.ps);
     }
 
     private static final class Pending {

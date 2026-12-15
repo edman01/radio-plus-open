@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"Taasesituse peatamiseks kasutage algse raadio nuppe."</string>
     <string name="reglink_pause_unavailable">"Selles Reglinki testis ei saa taasesitust peatada. Kasutage algse raadio nuppe."</string>
     <string name="reglink_start_stock">"Käivitage esmalt algne raadiorakendus ja jätke see taustal tööle."</string>
+    <string name="settings_syu_radio">Ava tehase raadio</string>
+    <string name="settings_syu_radio_hint">Vali FM-jaam, vajuta avakuvanuppu ja ava Radio+ uuesti.</string>
     <string name="language_automatic">"Automaatne"</string>
+    <string name="af_session">"Määra AF selleks kuulamiskorraks. Raadio ei saa praegust seadet edastada."</string>
+    <string name="af_sent">"AF-i seadistamise taotlus saadetud."</string>
 </resources>

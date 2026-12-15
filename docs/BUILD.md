@@ -29,6 +29,19 @@ Preview station names and radio text are fixtures, not live reception. Release
 builds do not enable preview mode. The public build has no bundled station logos.
 See [testing](TESTING.md) for instrumentation commands and hardware limitations.
 
+## Community Beta 15 preview
+
+Use the following command on the development branch to build the unreleased
+configuration with experimental SYU support.
+
+```sh
+gradle -I tools/community-beta15.gradle -PafTest=true -PsyuTest=true :app:assemblePlayRelease
+```
+
+This selects `0.16.1-community-beta15` (version code `142`). Both flags are required.
+The SYU profile checks the [two factory APKs](COMPATIBILITY.md#junson-106-inch)
+before enabling control.
+
 ## Community Beta 14
 
 To reproduce the Community Beta 14 configuration, check out the

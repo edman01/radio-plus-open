@@ -34,6 +34,7 @@ final class RadioApiFactory {
     private static volatile NwdRadioApi resolvedNwd;
     private static volatile ReglinkRadioApi resolvedReglink;
     private static final ReglinkRadioConnectionCache reglinkConnections = new ReglinkRadioConnectionCache();
+    private static final SyuRadioApi.Connections syuConnections = new SyuRadioApi.Connections();
     private static SpdAudioSourceReader spdSource;
     private static final SpdRadioConnectionCache spdConnections = new SpdRadioConnectionCache();
     private static final Map<String, String> cachedFileHashes = new HashMap<>();
@@ -126,6 +127,8 @@ final class RadioApiFactory {
                                 assisted.observeRdsNames(application);
                             }
                         }
+                    } else if (detection.profile.isSyu()) {
+                        api = syuConnections.acquire(binder, SyuRadioApi::readTunerType, application);
                     } else if (detection.profile.isSpd()) {
                         if (spdSource == null) spdSource = new SpdAudioSourceReader(application);
                         api = spdConnections.resolve(binder, spdSource);
@@ -177,7 +180,12 @@ final class RadioApiFactory {
                 ? new LegacyHcnRadioApi(binder) : IRadioServiceAPI.Stub.asInterface(binder);
     }
 
+    static void release(IRadioServiceAPI api) {
+        if (api instanceof SyuRadioApi) INSPECTOR.execute(() -> syuConnections.release(api));
+    }
+
     static String endpointProblem(Exception error) {
+        if (error instanceof SyuRadioApi.UnsupportedType) return error.getMessage();
         if (error instanceof NwdRadioApi.UnsupportedTunerException) {
             int type = ((NwdRadioApi.UnsupportedTunerException) error).tunerType;
             return "NWD runtime tuner type " + type
@@ -190,9 +198,17 @@ final class RadioApiFactory {
         Detection recognized = null;
         Detection lastUnknown = null;
         for (String stockPackage : new String[]{RadioBackendContract.PACKAGE_NAME, "com.ts.MainUI",
-                "com.nwd.radio.service", "com.spd.radio", "com.reglink.services"}) {
+                "com.nwd.radio.service", "com.spd.radio", "com.reglink.services", "com.syu.ms"}) {
+            if ("com.syu.ms".equals(stockPackage) && !BuildConfig.SYU_TEST) continue;
             Detection candidate = inspectPackage(context, stockPackage);
             if (candidate == null) continue;
+            if (candidate.profile.isSyu()) {
+                Detection radio = inspectPackage(context, "com.syu.radio");
+                if (radio == null || !RadioBackendProfile.verifiedSyuPair(candidate.sha256, radio.sha256)) {
+                    candidate = unknown(stockPackage, candidate.stockVersion,
+                            "The SYU radio and MainServer packages do not match the inspected firmware");
+                }
+            }
             if (candidate.profile.isNwd()) {
                 // Both packages contain commands used by this adapter. A UI APK
                 // or a service descriptor alone cannot establish this contract.
@@ -364,7 +380,7 @@ final class RadioApiFactory {
 
     static boolean usesHcnFramework(IRadioServiceAPI api) {
         return api != null && !(api instanceof TsRadioApi) && !(api instanceof NwdRadioApi)
-                && !(api instanceof ReglinkRadioApi) && !(api instanceof SpdRadioApi);
+                && !(api instanceof ReglinkRadioApi) && !(api instanceof ConfirmedSourceRadio);
     }
 
     static boolean supportsScanning(IRadioServiceAPI api) {
@@ -373,7 +389,7 @@ final class RadioApiFactory {
     }
     static boolean supportsLocalMode(IRadioServiceAPI api) {
         return api != null && !(api instanceof TsRadioApi) && !(api instanceof ReglinkRadioApi)
-                && !(api instanceof SpdRadioApi);
+                && !(api instanceof ConfirmedSourceRadio);
     }
 
     static boolean selectedSupportsScanning() {
@@ -400,6 +416,10 @@ final class RadioApiFactory {
         Detection detection = latest;
         return detection != null && "com.nwd.radio.service".equals(detection.stockPackage);
     }
+    static boolean selectedUsesConfirmedSource() {
+        Detection detection = latest;
+        return selectedUsesSpd() || (detection != null && "com.syu.ms".equals(detection.stockPackage));
+    }
     static boolean selectedUsesSpd() {
         Detection detection = latest;
         return detection != null && "com.spd.radio".equals(detection.stockPackage);
@@ -425,7 +445,7 @@ final class RadioApiFactory {
         Detection detection = latest;
         return detection != null && detection.profile != RadioBackendProfile.UNKNOWN
                 && !detection.profile.isReglink()
-                && !detection.profile.isSpd()
+                && !detection.profile.usesConfirmedSource()
                 && !detection.profile.isNwdMcu();
     }
 

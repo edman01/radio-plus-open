@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"Za premor uporabite gumbe tovarniškega radia."</string>
     <string name="reglink_pause_unavailable">"V tem preizkusu Reglink premor ni na voljo. Uporabite gumbe tovarniškega radia."</string>
     <string name="reglink_start_stock">"Najprej zaženite tovarniško aplikacijo za radio in jo pustite delovati v ozadju."</string>
+    <string name="settings_syu_radio">Odpri tovarniški radio</string>
+    <string name="settings_syu_radio_hint">Izberi postajo FM, pritisni gumb za začetni zaslon in znova odpri Radio+.</string>
     <string name="language_automatic">"Samodejno"</string>
+    <string name="af_session">"Nastavite AF za to sejo. Radio ne sporoča trenutne nastavitve."</string>
+    <string name="af_sent">"Zahteva za nastavitev AF je poslana."</string>
 </resources>

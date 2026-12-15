@@ -130,6 +130,21 @@ Playback still needs [testing on the head unit](TESTING.md#testing-another-head-
 Please check whether you can hear an FM station through the speakers, switch
 stations, pause and resume playback.
 
+### Junson 10.6-inch
+
+**Planned for Community Beta 15.** The [reported unit](https://github.com/edman01/radio-plus-open/issues/14)
+runs `2025.06.13 14:00:17 NOR_825_F25_GB23K64P32_Ver:1.0`.
+Radio+ checks both factory APKs against the files supplied for this unit.
+Keep SYU MainServer (`com.syu.ms`, 25.0613) and Radio (`com.syu.radio`,
+1.0, build 25031409) installed and enabled. Other versions with the same
+display name may differ.
+
+Try manual FM tuning and saved stations in the current FM bank. On tuner
+types 3 and 4, Radio+ can offer to open the factory radio at the requested
+frequency if the tuner does not confirm the change. The factory app may
+need to stay open in the background. Automatic scanning is unavailable.
+[Check playback, tuning and RDS in the car](TESTING.md#junson-fm-checks).
+
 ### G5 development profile
 
 The G5 profile requires the inspected

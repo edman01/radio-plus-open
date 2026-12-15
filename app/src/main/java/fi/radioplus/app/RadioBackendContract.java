@@ -30,6 +30,10 @@ final class RadioBackendContract {
             return new Intent("com.reglink.action.DroidCarService").setComponent(
                     new ComponentName("com.reglink.services", "com.reglink.services.DroidCarService"));
         }
+        if (profile.isSyu() && profile.isEnabledForDeviceControl()) {
+            return new Intent("com.syu.ms.toolkit").setComponent(
+                    new ComponentName("com.syu.ms", "app.ToolkitService"));
+        }
         if (profile.isSpd()) {
             return new Intent("com.spd.radio.service").setComponent(
                     new ComponentName("com.spd.radio", "com.spd.radio.service.RadioService"));

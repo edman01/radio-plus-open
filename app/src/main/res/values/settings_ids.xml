@@ -2,6 +2,7 @@
 <resources>
     <item name="settings_af" type="id" />
     <item name="settings_radio_text" type="id" />
+    <item name="settings_syu_radio" type="id" />
     <item name="settings_steering" type="id" />
     <item name="help_test" type="id" />
     <item name="help_device" type="id" />

@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"استخدم أزرار الراديو الأصلي لإيقاف التشغيل مؤقتًا."</string>
     <string name="reglink_pause_unavailable">"الإيقاف المؤقت غير متاح في اختبار Reglink هذا. استخدم أزرار الراديو الأصلي."</string>
     <string name="reglink_start_stock">"شغّل تطبيق الراديو الأصلي أولًا واتركه يعمل في الخلفية."</string>
+    <string name="settings_syu_radio">فتح راديو المصنع</string>
+    <string name="settings_syu_radio_hint">اضبط محطة FM واضغط على زر الشاشة الرئيسية ثم افتح Radio+ مجددًا.</string>
     <string name="language_automatic">"تلقائي"</string>
+    <string name="af_session">"اضبط AF لهذه الجلسة. لا يمكن للراديو عرض الإعداد الحالي."</string>
+    <string name="af_sent">"تم إرسال طلب ضبط AF."</string>
 </resources>

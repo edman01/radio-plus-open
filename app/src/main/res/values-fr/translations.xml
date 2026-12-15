@@ -193,5 +193,7 @@
     <string name="reglink_pause_stock">Utilisez les commandes de la radio d’origine pour mettre en pause.</string>
     <string name="reglink_pause_unavailable">La pause n’est pas disponible dans ce test Reglink. Utilisez les commandes de la radio d’origine.</string>
     <string name="reglink_start_stock">Ouvrez d’abord l’appli radio d’origine et laissez-la tourner en arrière-plan.</string>
+    <string name="settings_syu_radio">Ouvrir la radio d’origine</string>
+    <string name="settings_syu_radio_hint">Sélectionnez une station FM, appuyez sur Accueil et rouvrez Radio+.</string>
     <string name="language_automatic">Automatique</string>
 </resources>

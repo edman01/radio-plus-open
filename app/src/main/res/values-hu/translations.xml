@@ -131,5 +131,7 @@
     <string name="reglink_pause_stock">"A szüneteltetéshez használd a gyári rádió kezelőszerveit."</string>
     <string name="reglink_pause_unavailable">"Ebben a Reglink-tesztben nem érhető el a szüneteltetés. Használd a gyári rádió kezelőszerveit."</string>
     <string name="reglink_start_stock">"Először indítsd el a gyári rádiót, majd hagyd futni a háttérben."</string>
+    <string name="settings_syu_radio">Gyári rádió megnyitása</string>
+    <string name="settings_syu_radio_hint">Hangolj be egy FM-adót, nyomd meg a Kezdőlap gombot, majd nyisd meg újra a Radio+ alkalmazást.</string>
     <string name="language_automatic">Automatikus</string>
 </resources>

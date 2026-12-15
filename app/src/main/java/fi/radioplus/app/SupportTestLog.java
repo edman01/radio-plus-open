@@ -17,7 +17,7 @@ final class SupportTestLog {
         SCAN_REQUEST, SCAN_RESULTS, COMMAND_REJECTED, ENDPOINT_ERROR, OWNER_STABLE, ROUTE, MIX_FLAGS, ROUTE_ACTION,
         BAND_RECALL, TUNE_READBACK, LAUNCHER_PRESET, SESSION_ARROW, WHEEL_LISTENER, WHEEL_OBSERVED, WHEEL_ARROW,
         HCN_RF_CHANGE, HCN_LIST_STEP, HCN_WHEEL_RESULT, RDS_SCAN_CACHE, HCN_ROUTE_REPAIR, HCN_REPAIR_CHECK, HCN_REPAIR_CANCEL, HCN_REPAIR_TAIL, HCN_BUSY_TILE_CLAIM, HCN_FM_KEY_TRACK,
-        HCN_UI_TILE, HCN_LIST_SLOTS, HCN_FEATURES, HCN_SCAN_STOP, LOGO_IMPORT, STATION_RENAME, STATION_SELECT }
+        HCN_UI_TILE, HCN_LIST_SLOTS, HCN_FEATURES, HCN_SCAN_STOP, LOGO_IMPORT, STATION_RENAME, STATION_SELECT, SYU_TYPE, SYU_READY, SYU_UNCONFIRMED, SYU_HOST, SYU_TEXT, SYU_ROUTE, SYU_FOCUS, SYU_TUNER, SYU_FACTORY_OPEN }
     enum Problem {
         STOCK_APK_UNKNOWN("The installed stock APK is not recognized. Send the stock radio/services APKs from this same firmware; do not replace them."),
         STOCK_COMBINATION("The three Reglink APKs do not match an inspected set. Send all three installed APKs from the same unit."),
@@ -106,6 +106,7 @@ final class SupportTestLog {
 
     static boolean acceptsFingerprint(String packageName, String sha256) {
         return (RadioBackendContract.PACKAGE_NAME.equals(packageName)
+                || "com.syu.ms".equals(packageName) || "com.syu.radio".equals(packageName)
                 || "com.reglink.services".equals(packageName) || "com.reglink.apps.radio".equals(packageName)
                 || "com.reglink.apps.mtkradio".equals(packageName) || ReglinkRdsNames.PACKAGE.equals(packageName))
                 && sha256 != null && sha256.matches("[a-fA-F0-9]{64}");
@@ -183,6 +184,12 @@ final class SupportTestLog {
                 + "No device identifiers, names, location, user text, logos, URIs or Android logcat.\n"
                 + "TUNE_REQUEST/CONFIRMED: a=band, b=kHz. SOURCE: a=accepted stock route, b=global mute.\n"
                 + "HCN_FEATURES: a bit mask 1=presets, 2=frequency, 4=station name, 8=RadioText, 16=listener. "
+                + "SYU_FACTORY_OPEN a=FM bank, b=kHz requested in the factory app. Not a tuning confirmation.\n"
+                + "SYU_TUNER a=type, b=live frequency (1), power on (27) or off (0). Not speaker output.\n"
+                + "SYU_FOCUS b=MCU Android focus result (1 granted, 0 refused, -1 unavailable). "
+                + "SYU_HOST a=tuner, b=stock binding ready (1/0). SYU_ROUTE a=previous source, b=confirmed source. "
+                + "SYU_TEXT a=26 PS or 13 RT, b=present (1/0), -1 unavailable. No text recorded.\n"
+                + "SYU_TYPE a=tuner (-1 unavailable). SYU_READY a=tuner, b=source. SYU_UNCONFIRMED b=update ID.\n"
                 + "SCAN_RESULTS: a=band, b=count. STATION_SELECT: a=band, b=kHz.\n"
                 + "AUDIO: observed source, mute and service changes while playback was requested. "
                 + "Sample gaps measure time between observations, not audible dropout duration.\n"

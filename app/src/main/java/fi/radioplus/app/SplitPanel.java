@@ -257,7 +257,7 @@ final class SplitPanel extends StationPanel {
     }
 
     @Override void bind(RadioServiceClient.RadioState state, String name, FavoriteStation known) {
-        boolean valid = FrequencyRules.isValid(state.band, state.frequency);
+        boolean valid = host.isValidReadback(state);
         FavoriteStation station = known != null ? known : new FavoriteStation(state.band, state.frequency, state.rdsName);
         boolean unnamed = name.equalsIgnoreCase(station.frequencyLabel());
         String dial = CarouselPanel.dial(station, decimal);

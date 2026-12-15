@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"Dùng các nút điều khiển của radio gốc để tạm dừng phát."</string>
     <string name="reglink_pause_unavailable">"Bản thử nghiệm Reglink này không hỗ trợ tạm dừng. Hãy dùng các nút điều khiển của radio gốc."</string>
     <string name="reglink_start_stock">"Hãy mở ứng dụng radio gốc trước rồi để ứng dụng chạy nền."</string>
+    <string name="settings_syu_radio">Mở radio gốc</string>
+    <string name="settings_syu_radio_hint">Chọn một đài FM, nhấn nút Trang chủ rồi mở lại Radio+.</string>
     <string name="language_automatic">"Tự động"</string>
+    <string name="af_session">"Đặt AF cho phiên này. Radio không thể cho biết cài đặt hiện tại."</string>
+    <string name="af_sent">"Đã gửi yêu cầu đặt AF."</string>
 </resources>

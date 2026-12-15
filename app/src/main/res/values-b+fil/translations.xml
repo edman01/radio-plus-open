@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"Gumamit ng orihinal na radio controls upang i-pause ang playback."</string>
     <string name="reglink_pause_unavailable">"Walang pause sa pagsubok na ito ng Reglink. Gamitin ang mga kontrol ng orihinal na radyo."</string>
     <string name="reglink_start_stock">"Buksan muna ang orihinal na app ng radyo at hayaan itong gumana sa background."</string>
+    <string name="settings_syu_radio">Buksan ang orihinal na radyo</string>
+    <string name="settings_syu_radio_hint">Pumili ng istasyon ng FM, pindutin ang Home, at buksan muli ang Radio+.</string>
     <string name="language_automatic">"Awtomatiko"</string>
+    <string name="af_session">"Itakda ang AF para sa session na ito. Hindi maipakita ng radyo ang kasalukuyang setting."</string>
+    <string name="af_sent">"Naipadala na ang kahilingan para sa AF."</string>
 </resources>

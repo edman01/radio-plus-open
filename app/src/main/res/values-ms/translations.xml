@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"Guna kawalan radio asal untuk jeda main balik."</string>
     <string name="reglink_pause_unavailable">"Jeda tidak tersedia dalam ujian Reglink ini. Guna kawalan radio asal."</string>
     <string name="reglink_start_stock">"Mulakan aplikasi radio asal terlebih dahulu dan biarkannya berjalan di latar belakang."</string>
+    <string name="settings_syu_radio">Buka radio asal</string>
+    <string name="settings_syu_radio_hint">Pilih stesen FM, tekan butang Utama dan buka semula Radio+.</string>
     <string name="language_automatic">"Automatik"</string>
+    <string name="af_session">Tetapkan AF untuk sesi ini. Radio tidak dapat melaporkan tetapan semasa.</string>
+    <string name="af_sent">Permintaan AF dihantar.</string>
 </resources>

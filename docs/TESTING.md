@@ -59,6 +59,20 @@ While parked, check that the factory radio plays first. In Radio+, tune to a kno
 
 [Report compatibility](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with the model, firmware, stock radio version, Radio+ version, and what you actually tried. If the same unit and firmware already have an issue, reply there.
 
+## Junson FM checks
+
+With the car parked, open Radio+ first. Tune to another local FM station
+and listen for a change in the programme. If **Open factory radio** appears,
+tap it, check the frequency in the factory app, then press **Home** and reopen
+Radio+ without closing the factory app. Select a saved station in the same FM
+bank and check the sound again.
+
+Compare station names and RadioText with the factory app. In the Split theme,
+turn on **Settings → Radio → Show RDS RadioText**. If tuning fails, export the
+support log before closing Radio+. Review it for personal information and
+[share the results in issue #14](https://github.com/edman01/radio-plus-open/issues/14).
+Include the build number and whether the factory radio was already running.
+
 ## Community Beta 12 checks
 
 The signed Beta 12 APK installed over Beta 11 on an Android 13 emulator

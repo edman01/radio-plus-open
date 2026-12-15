@@ -34,7 +34,11 @@ enum RadioBackendProfile {
     TS_8259P_V94("TS / 8259P UI02 V94 (experimental)",
             "1e7442fa628b2d30e822620bf1e49c9dd26a7b905f1761dd3076ad9bce045b95"),
     // Shares the V7 service prefix, but not its verified steering-wheel behavior.
-    HCN_AJ_31("HCN / MT8163 AJ 20260715 (experimental)", true);
+    HCN_AJ_31("HCN / MT8163 AJ 20260715 (experimental)", true),
+    SYU_250613("FYT / SYU MainServer 25.0613 (experimental)", true);
+
+    static final String SYU_SERVER_SHA256 = "369f9cbad17464534e576f767107e17a589f2beff5f6cef016ebfefcf28d4e1e";
+    static final String SYU_RADIO_SHA256 = "053e170a1fef02afc939161baa1ff016a21643d7fdb2d9aceaec6da2528baa89";
 
     // Inspected APK fingerprints only; no vendor binaries or implementations are bundled.
     static final String NWD_QS8_RADIO_SHA256 =
@@ -118,6 +122,7 @@ enum RadioBackendProfile {
     }
 
     static RadioBackendProfile forApkSha256(String hash) {
+        if (SYU_SERVER_SHA256.equalsIgnoreCase(hash)) return SYU_250613;
         if (V7_APK_SHA256.equalsIgnoreCase(hash)
                 || V7_20260918_APK_SHA256.equalsIgnoreCase(hash)) return HCN_CURRENT_31;
         if (MT8163_APK_SHA256.equalsIgnoreCase(hash)
@@ -141,10 +146,15 @@ enum RadioBackendProfile {
     }
 
     String stockPackage() {
+        if (isSyu()) return "com.syu.ms";
         if (isSpd()) return "com.spd.radio";
         if (isReglink()) return "com.reglink.services";
         if (isNwd()) return "com.nwd.radio.service";
         return isTs() ? "com.ts.MainUI" : RadioBackendContract.PACKAGE_NAME;
+    }
+
+    static boolean verifiedSyuPair(String server, String radio) {
+        return SYU_SERVER_SHA256.equalsIgnoreCase(server) && SYU_RADIO_SHA256.equalsIgnoreCase(radio);
     }
 
     static boolean verifiedNwdPair(String radioHash, String kernelHash) {
@@ -173,6 +183,8 @@ enum RadioBackendProfile {
         return (this == REGLINK_S602_ASSISTED || this == REGLINK_S618_ASSISTED) && "4754".equals(module);
     }
     boolean isReglink() { return this == REGLINK_S540 || isAssistedReglink(); }
+    boolean isSyu() { return this == SYU_250613; }
+    boolean usesConfirmedSource() { return isSpd() || isSyu(); }
     boolean isSpd() { return this == SPD_V9_34; }
 
     static boolean verifiedSpdDependencies(String framework, String services) {
@@ -199,6 +211,7 @@ enum RadioBackendProfile {
         // An inspected ABI is not proof of safe audio/key ownership. Reglink's
         // stock teardown can mute another client; its native FM path also
         // requires the stock "radio" client name. Do not claim that singleton.
+        if (isSyu()) return BuildConfig.SYU_TEST;
         if (isAssistedReglink()) return BuildConfig.REGLINK_STOCK_ASSISTED;
         return this != UNKNOWN && this != NWD_222 && !isReglink();
     }

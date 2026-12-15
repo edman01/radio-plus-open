@@ -131,5 +131,7 @@
     <string name="reglink_pause_stock">"Pentru pauză, folosește comenzile radioului din fabrică."</string>
     <string name="reglink_pause_unavailable">"Pauza nu este disponibilă în acest test Reglink. Folosește comenzile radioului din fabrică."</string>
     <string name="reglink_start_stock">"Pornește mai întâi radioul din fabrică și lasă-l să ruleze în fundal."</string>
+    <string name="settings_syu_radio">Deschide radioul din fabrică</string>
+    <string name="settings_syu_radio_hint">Selectează un post FM, apasă butonul Acasă și redeschide Radio+.</string>
     <string name="language_automatic">Automat</string>
 </resources>

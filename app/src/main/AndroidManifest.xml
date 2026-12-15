@@ -12,6 +12,8 @@
         <package android:name="com.nwd.radio.service" />
         <package android:name="com.nwd.kernel" />
         <package android:name="com.spd.radio" />
+        <package android:name="com.syu.ms" />
+        <package android:name="com.syu.radio" />
         <package android:name="com.reglink.services" />
         <package android:name="com.reglink.apps.radio" />
         <package android:name="com.reglink.apps.mtkradio" />

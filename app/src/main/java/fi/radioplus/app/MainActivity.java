@@ -4,8 +4,10 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.graphics.Color;
@@ -104,6 +106,9 @@ public final class MainActivity extends Activity implements
     private View connectionDot;
     private EditText manualFrequency;
     private AlertDialog manualTuningDialog;
+    private AlertDialog syuRecovery;
+    private String syuRecoveryKey = "";
+    private String syuSelection = "";
     private RadioSettingsDialog settingsDialog;
     private TroubleshootingDialog helpDialog;
     private long afRequest;
@@ -353,6 +358,8 @@ public final class MainActivity extends Activity implements
     @Override
     protected void onStop() {
         activityStarted = false;
+        syuSelection = "";
+        if (syuRecovery != null) syuRecovery.dismiss();
         mainHandler.removeCallbacks(stationNameCaptureTask);
         // An interruption must not commit a draft order in Simple or Split.
         if (favoriteReordering && panel == null) finishFavoriteReorder(false);
@@ -365,6 +372,7 @@ public final class MainActivity extends Activity implements
             refreshSettingsSensitivity();
             setRadioControlsEnabled(false);
             radioClient.unbind();
+            if (settingsDialog != null && settingsDialog.isShowing()) settingsDialog.updateSyuRadio(false);
         }
         super.onStop();
     }
@@ -648,6 +656,8 @@ public final class MainActivity extends Activity implements
                 showManualTuningDialog());
         findViewById(R.id.more_button).setOnClickListener(view -> showMoreControlsDialog());
         manualFrequency.setOnEditorActionListener((view, actionId, event) -> {
+            // Hardware Enter delivers both key down and key up. IME actions have no event.
+            if (event != null && (event.getAction() != KeyEvent.ACTION_DOWN || event.getRepeatCount() != 0)) return true;
             tuneManualFrequency();
             return true;
         });
@@ -844,6 +854,7 @@ public final class MainActivity extends Activity implements
                                     else requestSessionAf(index == 0);
                                 }));
                     }
+                    @Override public void onSyuRadio() { openSyuRadio(); }
                     @Override public void onFactoryRadio() {
                         Intent intent = afFactoryIntent(radioClient.afKind());
                         if (intent != null) {
@@ -854,9 +865,95 @@ public final class MainActivity extends Activity implements
                                 android.widget.Toast.LENGTH_SHORT).show();
                     }
                 });
+        settingsDialog.updateSyuRadio(radioClient.isSyuRadio());
         settingsDialog.show();
         refreshSettingsSensitivity();
         refreshAf(null);
+    }
+
+    // The verified factory launcher sets up the FM page and its tuning listener.
+    // Opening it is a separate foreground action, never an automatic audio retry.
+    private static final ComponentName SYU_LAUNCHER =
+            new ComponentName("com.syu.radio", "com.syu.radio.Launch");
+
+    static boolean isSyuLauncher(Intent intent, ActivityInfo info) {
+        return intent != null && SYU_LAUNCHER.equals(intent.getComponent())
+                && Intent.ACTION_MAIN.equals(intent.getAction()) && intent.hasCategory(Intent.CATEGORY_LAUNCHER)
+                && info != null && SYU_LAUNCHER.getPackageName().equals(info.packageName)
+                && SYU_LAUNCHER.getClassName().equals(info.name) && info.exported && info.enabled
+                && info.applicationInfo != null && info.applicationInfo.enabled && info.permission == null;
+    }
+
+    @Override public void onSyuFactoryTune(SyuFactoryTune offer) {
+        String key = offer.band + ":" + offer.khz;
+        if (!key.equals(syuSelection) || !radioClient.isSyuRadio() || debugPreview
+                || !activityStarted || !wheelResumed || isFinishing() || destroyed) return;
+        syuSelection = "";
+        clearPendingStationSelection();
+        pendingManualCatalogBand = pendingManualCatalogFrequency = -1;
+        manualTunePerformed = false;
+        manualTuneKey = "";
+        if (manualTuningDialog != null) manualTuningDialog.dismiss();
+        if (syuRecovery != null || !offer.recent()) return;
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(getString(R.string.settings_syu_radio) + " · " + formatFrequency(offer.band, offer.khz))
+                .setMessage(getString(R.string.settings_syu_radio_hint))
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.settings_syu_radio, (d, w) -> openSyuTarget(offer))
+                .create();
+        syuRecovery = dialog;
+        syuRecoveryKey = key;
+        dialog.setOnDismissListener(d -> {
+            if (syuRecovery == dialog) {
+                syuRecovery = null;
+                syuRecoveryKey = "";
+            }
+        });
+        dialog.show();
+        styleCarDialog(dialog);
+    }
+
+    private void openSyuTarget(SyuFactoryTune offer) {
+        // Resolve the audited pair again after the user chooses the foreground handoff.
+        RadioApiFactory.detect(this, detection -> {
+            if (destroyed || isFinishing() || !activityStarted || !wheelResumed
+                    || !BuildConfig.SYU_TEST || !detection.profile.isSyu()
+                    || !RadioBackendProfile.SYU_SERVER_SHA256.equals(detection.sha256)) return;
+            radioClient.confirmSyuOffer(offer, confirmed -> {
+                if (destroyed || isFinishing() || !activityStarted || !wheelResumed
+                        || !syuSelection.isEmpty()) return;
+                if (confirmed) {
+                    try {
+                        Intent handoff = offer.intent(getPackageManager().getActivityInfo(SyuFactoryTune.ACTIVITY, 0));
+                        if (handoff != null) {
+                            startActivity(handoff);
+                            SupportTestLog.event(SupportTestLog.Event.SYU_FACTORY_OPEN, offer.band, offer.khz);
+                            return;
+                        }
+                    } catch (PackageManager.NameNotFoundException | ActivityNotFoundException | SecurityException unavailable) {
+                        // Never send an implicit intent or repeat the tuner command.
+                    }
+                }
+                toast(getString(R.string.settings_syu_radio_hint));
+            });
+        });
+    }
+
+    private void openSyuRadio() {
+        if (!activityStarted || isFinishing() || destroyed || !radioClient.isSyuRadio()
+                || settingsDialog == null || !settingsDialog.isShowing()) return;
+        PackageManager manager = getPackageManager();
+        try {
+            Intent launch = manager.getLaunchIntentForPackage(SYU_LAUNCHER.getPackageName());
+            if (isSyuLauncher(launch, manager.getActivityInfo(SYU_LAUNCHER, 0))) {
+                startActivity(launch);
+                settingsDialog.dismiss();
+                return;
+            }
+        } catch (PackageManager.NameNotFoundException | ActivityNotFoundException | SecurityException unavailable) {
+            // Some head units restrict access to the launcher from third-party apps.
+        }
+        toast(getString(R.string.reglink_start_stock));
     }
 
     private Intent afFactoryIntent(AlternativeFrequencies.Kind kind) {
@@ -1369,10 +1466,11 @@ public final class MainActivity extends Activity implements
             updateManualTuningDialog(currentState);
             return;
         }
-        int band = currentState == null ? 0 : currentState.band;
+        int assistedBank = radioClient.assistedFmBank();
+        int band = assistedBank >= 0 ? assistedBank : currentState == null ? 0 : currentState.band;
         boolean fm = FrequencyRules.isFm(band);
         manualFmBand = fm ? band : 0;
-        if (currentState != null) {
+        if (currentState != null && currentState.band == band) {
             if (fm) {
                 manualFmFrequency = currentState.frequency;
             } else {
@@ -1399,6 +1497,7 @@ public final class MainActivity extends Activity implements
         bandChoices.setPadding(padding, dp(2), padding, 0);
         manualFmChoice = createManualChoice("FM");
         manualAmChoice = createManualChoice("AM");
+        manualAmChoice.setEnabled(radioClient == null || radioClient.canSwitchBand());
         bandChoices.addView(manualFmChoice, manualChoiceLayoutParams());
         bandChoices.addView(manualAmChoice, manualChoiceLayoutParams());
         manualChoiceUiUpdating = true;
@@ -1447,8 +1546,8 @@ public final class MainActivity extends Activity implements
         input.setTextSize(24f);
         input.setMinHeight(dp(52));
         input.setSelectAllOnFocus(true);
-        String currentValue = currentState == null
-                ? (fm ? "101.7" : "999")
+        String currentValue = currentState == null || currentState.band != band
+                ? (assistedBank >= 0 ? "" : fm ? "101.7" : "999")
                 : (fm
                 ? FavoriteStation.formatFmFrequency(currentState.frequency)
                 : String.valueOf(currentState.frequency));
@@ -1556,6 +1655,8 @@ public final class MainActivity extends Activity implements
             seekTunerFrequency(true);
         });
         input.setOnEditorActionListener((view, actionId, event) -> {
+            // Hardware Enter delivers both key down and key up. IME actions have no event.
+            if (event != null && (event.getAction() != KeyEvent.ACTION_DOWN || event.getRepeatCount() != 0)) return true;
             Integer frequency = parseManualFrequency(input, manualTuningBand);
             if (frequency != null) {
                 requestManualCatalogTune(input, manualTuningBand, frequency);
@@ -1595,7 +1696,8 @@ public final class MainActivity extends Activity implements
                 }
                 requestManualCatalogTune(input, selectedBand, frequency);
             });
-            RadioPlaybackService.ensureRunning(this);
+            // SYU already selects the source for an explicit Tune.
+            if (!radioClient.isSyuRadio()) RadioPlaybackService.ensureRunning(this);
             updateManualTuningDialog(currentState);
         });
         dialog.show();
@@ -1711,6 +1813,7 @@ public final class MainActivity extends Activity implements
     }
 
     private boolean requestManualLiveTune(EditText input, int band, int frequency) {
+        if (!FrequencyRules.isValid(band, frequency)) return false;
         manualTunePerformed = true;
         manualTuningRequestedFrequency = frequency;
         input.setText(FrequencyRules.isFm(band)
@@ -1862,6 +1965,7 @@ public final class MainActivity extends Activity implements
     }
 
     private void persistManualStation(RadioServiceClient.RadioState state) {
+        if (!FrequencyRules.isValid(state.band, state.frequency)) return;
         FavoriteStation existing = findKnownStation(state.band, state.frequency);
         String name = existing == null
                 ? RadioMetadataReader.clean(state.rdsName)
@@ -1891,6 +1995,11 @@ public final class MainActivity extends Activity implements
                 currentFrequency = Integer.parseInt(input.getText().toString());
             }
         } catch (NumberFormatException ignored) {
+            if (radioClient.isSyuRadio() && (currentState == null || currentState.band != band
+                    || !isValidReadback(currentState))) {
+                parseManualFrequency(input, band);
+                return -1;
+            }
             currentFrequency = currentState != null && currentState.band == band
                     ? currentState.frequency
                     : (fm ? 101_700 : 999);
@@ -1960,6 +2069,7 @@ public final class MainActivity extends Activity implements
             ));
             return false;
         }
+        if (radioClient.isSyuRadio()) syuSelection = band + ":" + frequency;
         radioClient.tuneTo(band, frequency);
         return true;
     }
@@ -2454,6 +2564,7 @@ public final class MainActivity extends Activity implements
             manualTuneKey = currentState.band + ":" + frequency;
             pendingManualCatalogBand = currentState.band;
             pendingManualCatalogFrequency = frequency;
+            if (radioClient.isSyuRadio()) syuSelection = manualTuneKey;
             radioClient.tuneTo(currentState.band, frequency);
             manualFrequency.setText("");
             hideKeyboard();
@@ -2576,7 +2687,8 @@ public final class MainActivity extends Activity implements
         }
         // Classic highlights the request. Simple and Split follow the same tuner
         // confirmation as the station name and frequency, including a delayed tune.
-        if (panel == null) showActiveFavorite(station.key(), true);
+        if (radioClient.isSyuRadio()) syuSelection = station.key();
+        else if (panel == null) showActiveFavorite(station.key(), true);
         pendingTuneKey = station.key();
         pendingTuneAt = SystemClock.elapsedRealtime();
         RadioPlaybackService.tuneStation(this, station, fromFavorites);
@@ -2799,8 +2911,10 @@ public final class MainActivity extends Activity implements
         }
         radioConnected = connected;
         if (connected && firmwareNotice != null) firmwareNotice.dismiss();
-        if (settingsDialog != null && settingsDialog.isShowing())
+        if (settingsDialog != null && settingsDialog.isShowing()) {
+            settingsDialog.updateSyuRadio(connected && radioClient.isSyuRadio());
             getWindow().getDecorView().post(() -> refreshAf(null));
+        }
         if (!connected) {
             settingsReportedLocalMode = null;
             clearPendingLocalMode();
@@ -2878,6 +2992,8 @@ public final class MainActivity extends Activity implements
         }
         boolean afBandChanged = currentState == null || currentState.band != state.band;
         currentState = state;
+        if (syuRecovery != null
+                && (state.band + ":" + state.frequency).equals(syuRecoveryKey)) syuRecovery.dismiss();
         if (afBandChanged) refreshAf(null);
         if (radioConnected) {
             settingsReportedLocalMode = state.localMode;
@@ -2898,7 +3014,7 @@ public final class MainActivity extends Activity implements
                 pendingTuneKey = "";
             } else if (SystemClock.elapsedRealtime() - pendingTuneAt
                     < TUNE_SELECTION_GRACE_MS) {
-                if (panel == null) stateKey = pendingTuneKey;
+                if (panel == null && !radioClient.isSyuRadio()) stateKey = pendingTuneKey;
             } else {
                 pendingTuneKey = "";
             }
@@ -2956,6 +3072,11 @@ public final class MainActivity extends Activity implements
                 ? View.VISIBLE : View.GONE);
     }
 
+    boolean isValidReadback(RadioServiceClient.RadioState state) {
+        return FrequencyRules.isValidReadback(state.band, state.frequency,
+                radioClient != null && radioClient.isSyuRadio());
+    }
+
     private void renderState(RadioServiceClient.RadioState state) {
         boolean fm = state.band < 3;
         bandText.setText(fm ? "FM" + (state.band + 1) : "AM");
@@ -2989,7 +3110,7 @@ public final class MainActivity extends Activity implements
                 FavoriteStation item = new FavoriteStation(state.band, state.frequency, "");
                 char point = java.text.DecimalFormatSymbols.getInstance(
                         getResources().getConfiguration().getLocales().get(0)).getDecimalSeparator();
-                boolean visible = FrequencyRules.isValid(state.band, state.frequency)
+                boolean visible = isValidReadback(state)
                         && !displayName.equalsIgnoreCase(item.frequencyLabel());
                 classicDial.setText(visible ? BandUi.labelForBand(state.band) + "  " + CarouselPanel.dial(item, point) : "");
                 classicDial.setVisibility(visible ? View.VISIBLE : View.GONE);
@@ -3075,7 +3196,8 @@ public final class MainActivity extends Activity implements
                     || id == R.id.saved_button
                     || id == R.id.more_button;
             boolean controlEnabled = enabled || locallyAvailable;
-            if ((id == R.id.scan_button && !RadioApiFactory.selectedSupportsScanning())
+            if ((id == R.id.band_button && radioClient != null && !radioClient.canSwitchBand())
+                    || (id == R.id.scan_button && !RadioApiFactory.selectedSupportsScanning())
                     || (id == R.id.auto_scan_button && !RadioApiFactory.selectedSupportsTuning())
                     || (id == R.id.local_button && !RadioApiFactory.selectedSupportsLocalMode())) {
                 controlEnabled = false;

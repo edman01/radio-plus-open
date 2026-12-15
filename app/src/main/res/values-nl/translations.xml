@@ -193,5 +193,7 @@
     <string name="reglink_pause_stock">Gebruik de bediening van de originele radio om te pauzeren.</string>
     <string name="reglink_pause_unavailable">Pauzeren is in deze Reglink-test niet beschikbaar. Gebruik de bediening van de originele radio.</string>
     <string name="reglink_start_stock">Start eerst de originele radio-app en laat die op de achtergrond draaien.</string>
+    <string name="settings_syu_radio">Fabrieksradio openen</string>
+    <string name="settings_syu_radio_hint">Stem af op een FM-zender, druk op de thuisknop en open Radio+ opnieuw.</string>
     <string name="language_automatic">Automatisch</string>
 </resources>

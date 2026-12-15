@@ -193,5 +193,7 @@
     <string name="reglink_pause_stock">Pro pozastavení použijte ovládání původního rádia.</string>
     <string name="reglink_pause_unavailable">V této testovací verzi pro Reglink nelze přehrávání pozastavit. Použijte ovládání původního rádia.</string>
     <string name="reglink_start_stock">Nejprve spusťte původní aplikaci rádia a nechte ji běžet na pozadí.</string>
+    <string name="settings_syu_radio">Otevřít původní rádio</string>
+    <string name="settings_syu_radio_hint">Nalaďte stanici FM, stiskněte tlačítko Domů a znovu otevřete Radio+.</string>
     <string name="language_automatic">Automaticky</string>
 </resources>

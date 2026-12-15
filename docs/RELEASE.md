@@ -1,5 +1,6 @@
 # Radio+ Community Beta 15 (unreleased)
 
+- Added experimental FM support for the [Junson 10.6″](COMPATIBILITY.md#junson-106-inch) with SYU MainServer `25.0613`. Tuning, sound and RDS still need testing in a car.
 - Added **experimental support for the [ATOTO A5L](COMPATIBILITY.md#atoto-a5l)** with AutoRadio `V.1.0.2504251037`. FM playback still needs testing on the head unit.
 - Fixed an issue on HCN radios where the previous station could start playing after a failed switch between FM and AM.
 

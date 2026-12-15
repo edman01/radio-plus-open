@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"Koristite originalne radio kontrole za pauzu reprodukcije."</string>
     <string name="reglink_pause_unavailable">"Pauza nije dostupna u ovom Reglink testu. Koristi originalne radio kontrole."</string>
     <string name="reglink_start_stock">"Prvo pokreni originalnu radio aplikaciju i ostavi je da radi u pozadini."</string>
+    <string name="settings_syu_radio">Otvori fabrički radio</string>
+    <string name="settings_syu_radio_hint">Odaberi FM stanicu, pritisni dugme za početni ekran i ponovo otvori Radio+.</string>
     <string name="language_automatic">"Automatski"</string>
+    <string name="af_session">"Podesite AF za ovo slušanje. Radio ne može prikazati trenutnu postavku."</string>
+    <string name="af_sent">"Poslan je zahtjev za podešavanje AF-a."</string>
 </resources>

@@ -92,6 +92,13 @@ public final class SpdAudioFailureTest {
                     read(RadioPlaybackService.class, "runningInstance", null));
             INSTRUMENTATION.runOnMainSync(() -> {
                 service = new RadioPlaybackService();
+                // Use the same Android context as a service launched by the framework.
+                try {
+                    Method attach = android.content.ContextWrapper.class.getDeclaredMethod(
+                            "attachBaseContext", android.content.Context.class);
+                    attach.setAccessible(true);
+                    attach.invoke(service, INSTRUMENTATION.getTargetContext());
+                } catch (ReflectiveOperationException error) { throw new AssertionError(error); }
                 write("radio", service, api);
                 write("playbackRequested", service, true);
             });
@@ -144,8 +151,8 @@ public final class SpdAudioFailureTest {
             endpoint.drainOemQueue();
             assertEquals("Late PLAY is followed by the one queued source-specific PAUSE", 0, endpoint.playState);
             assertEquals(MUSIC, endpoint.source);
-            invoke(fixture.service, "settleRejectedSpdCommand",
-                    new Class<?>[]{SpdRadioApi.class, long.class, long.class}, api, 0L, 0L);
+            invoke(fixture.service, "settleRejectedSourceCommand",
+                    new Class<?>[]{ConfirmedSourceRadio.class, long.class, long.class}, api, 0L, 0L);
             fixture.drain();
             assertEquals("Stale settlement must not issue another command", 2, endpoint.commands.size());
         }
@@ -159,8 +166,8 @@ public final class SpdAudioFailureTest {
             try (Fixture fixture = new Fixture(api)) {
                 INSTRUMENTATION.runOnMainSync(() ->
                         write(changedEpoch ? "playbackEpoch" : "playbackRequestRevision", fixture.service, 1L));
-                invoke(fixture.service, "settleRejectedSpdCommand",
-                        new Class<?>[]{SpdRadioApi.class, long.class, long.class}, api, 0L, 0L);
+                invoke(fixture.service, "settleRejectedSourceCommand",
+                        new Class<?>[]{ConfirmedSourceRadio.class, long.class, long.class}, api, 0L, 0L);
                 fixture.drain();
                 assertEquals(java.util.Collections.singletonList(1), endpoint.commands);
                 assertTrue(api.hasPendingAudioStart());
@@ -177,8 +184,8 @@ public final class SpdAudioFailureTest {
             assertFalse(api.requestPlayAudio(() -> true, true));
             endpoint.source = changedSource;
             try (Fixture fixture = new Fixture(api)) {
-                invoke(fixture.service, "settleRejectedSpdCommand",
-                        new Class<?>[]{SpdRadioApi.class, long.class, long.class}, api, 0L, 0L);
+                invoke(fixture.service, "settleRejectedSourceCommand",
+                        new Class<?>[]{ConfirmedSourceRadio.class, long.class, long.class}, api, 0L, 0L);
                 fixture.drain();
                 assertEquals(java.util.Collections.singletonList(1), endpoint.commands);
                 assertTrue("A rejected cleanup is not a completed cancellation", api.hasPendingAudioStart());
@@ -201,7 +208,7 @@ public final class SpdAudioFailureTest {
                     // Reconnection is not a fresh user Play/Take-over action.
                     activate.invoke(fixture.service, api, false, 0L);
                 } catch (InvocationTargetException rejected) {
-                    assertTrue("Passive recovery may reject, but not acquire or resume audio",
+                    assertTrue("Unexpected failure during passive recovery: " + rejected.getCause(),
                             rejected.getCause() instanceof SpdRadioApi.CommandRejectedException);
                 }
                 assertTrue(endpoint.commands.isEmpty());

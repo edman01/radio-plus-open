@@ -193,5 +193,7 @@
     <string name="reglink_pause_stock">Verwende zum Pausieren die Bedienelemente der vorinstallierten Radio-App.</string>
     <string name="reglink_pause_unavailable">In diesem Reglink-Test ist keine Pause möglich. Verwende die Bedienelemente der vorinstallierten Radio-App.</string>
     <string name="reglink_start_stock">Starte zuerst die vorinstallierte Radio-App und lass sie im Hintergrund laufen.</string>
+    <string name="settings_syu_radio">Vorinstalliertes Radio öffnen</string>
+    <string name="settings_syu_radio_hint">Stelle einen FM-Sender ein, drücke die Home-Taste und öffne Radio+ erneut.</string>
     <string name="language_automatic">Automatisch</string>
 </resources>

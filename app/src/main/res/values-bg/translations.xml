@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"За пауза използвайте бутоните на фабричното радио."</string>
     <string name="reglink_pause_unavailable">"В този тест на Reglink няма пауза. Използвайте бутоните на фабричното радио."</string>
     <string name="reglink_start_stock">"Стартирайте първо оригиналното приложение за радио и го оставете да работи във фонов режим."</string>
+    <string name="settings_syu_radio">Отваряне на фабричното радио</string>
+    <string name="settings_syu_radio_hint">Изберете FM станция, натиснете бутона за начало и отворете отново Radio+.</string>
     <string name="language_automatic">"Автоматично"</string>
+    <string name="af_session">"Настройте AF за тази сесия. Радиото не може да покаже текущата настройка."</string>
+    <string name="af_sent">"Заявката за настройка на AF е изпратена."</string>
 </resources>

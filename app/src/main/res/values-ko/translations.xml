@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"원래 라디오 제어기를 사용하여 재생을 일시 중지합니다."</string>
     <string name="reglink_pause_unavailable">"일시 정지는 이 Reglink 테스트에서 사용할 수 없습니다. 원래의 라디오 제어기를 사용하십시오."</string>
     <string name="reglink_start_stock">"먼저 원래 라디오 앱을 시작하고 백그라운드에서 실행하도록 두십시오."</string>
+    <string name="settings_syu_radio">기본 라디오 열기</string>
+    <string name="settings_syu_radio_hint">FM 방송을 선택하고 홈 버튼을 누른 다음 Radio+를 다시 여세요.</string>
     <string name="language_automatic">"자동"</string>
+    <string name="af_session">이번 세션의 AF를 설정하세요. 라디오에서 현재 설정을 알려 줄 수 없습니다.</string>
+    <string name="af_sent">AF 설정 요청을 보냈습니다.</string>
 </resources>

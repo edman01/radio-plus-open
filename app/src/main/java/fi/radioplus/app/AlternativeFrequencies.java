@@ -7,7 +7,7 @@ import com.hcn.autoradio.IRadioServiceAPI;
 
 /** Optional FM setting, independent of station selection and audio ownership. */
 final class AlternativeFrequencies {
-    enum Kind { NONE, FACTORY_HCN, FACTORY_REGLINK, HCN, TS, NWD, SPD, HCN_SESSION }
+    enum Kind { NONE, FACTORY_HCN, FACTORY_REGLINK, HCN, TS, NWD, SPD, HCN_SESSION, SYU }
 
     static Kind kind(RadioApiFactory.Detection d) {
         if (d == null || d.profile == RadioBackendProfile.UNKNOWN
@@ -18,6 +18,7 @@ final class AlternativeFrequencies {
         // calls the framework setter and saves its own preference privately.
         if (RadioBackendProfile.MT8163_20240912_APK_SHA256.equalsIgnoreCase(d.sha256)) return Kind.HCN_SESSION;
         if (d.profile.isHcn()) return Kind.FACTORY_HCN;
+        if (d.profile.isSyu()) return Kind.SYU;
         if (d.profile.isTs()) return Kind.TS;
         if (d.profile.isNwd()) return Kind.NWD;
         if (d.profile.isSpd()) return Kind.SPD;

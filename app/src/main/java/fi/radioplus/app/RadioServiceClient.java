@@ -36,6 +36,7 @@ final class RadioServiceClient {
         void onStateChanged(RadioState state);
 
         void onRadioError(String message);
+        default void onSyuFactoryTune(SyuFactoryTune offer) { }
 
         default void onUnsupportedRadio(String message) { onRadioError(message); }
     }
@@ -155,13 +156,16 @@ final class RadioServiceClient {
             }
             mainHandler.removeCallbacks(rebindRunnable);
             mainHandler.removeCallbacks(connectionWatchdog);
+            RadioApiFactory.release(service);
             service = null;
             stopPolling();
             int generation = ++connectionGeneration;
             RadioApiFactory.resolve(context, boundDetection, binder, (api, detection) -> {
-                if (closed || !shouldBeBound || !bound || generation != connectionGeneration) return;
+                if (closed || !shouldBeBound || !bound || generation != connectionGeneration) {
+                    RadioApiFactory.release(api);
+                    return;
+                }
                 if (api == null) {
-                    service = null;
                     notifyUnsupported(generation);
                     return;
                 }
@@ -175,6 +179,7 @@ final class RadioServiceClient {
         @Override
         public void onServiceDisconnected(ComponentName name) {
             connectionGeneration++;
+            RadioApiFactory.release(service);
             service = null;
             stopPolling();
             notifyConnection(false, tr(
@@ -188,6 +193,7 @@ final class RadioServiceClient {
         @Override
         public void onBindingDied(ComponentName name) {
             connectionGeneration++;
+            RadioApiFactory.release(service);
             service = null;
             stopPolling();
             notifyConnection(false, tr(
@@ -200,6 +206,7 @@ final class RadioServiceClient {
         @Override
         public void onNullBinding(ComponentName name) {
             connectionGeneration++;
+            RadioApiFactory.release(service);
             service = null;
             stopPolling();
             notifyConnection(false, tr(
@@ -292,6 +299,7 @@ final class RadioServiceClient {
             }
         }
         bound = false;
+        RadioApiFactory.release(service);
         service = null;
     }
 
@@ -311,6 +319,7 @@ final class RadioServiceClient {
         connectionGeneration++;
         inspecting = false;
         stopPolling();
+        RadioApiFactory.release(service);
         service = null;
         if (bound) {
             try {
@@ -331,6 +340,33 @@ final class RadioServiceClient {
 
     boolean isConnected() {
         return service != null;
+    }
+
+    int assistedFmBank() {
+        IRadioServiceAPI current = service;
+        return current instanceof SyuRadioApi ? ((SyuRadioApi) current).assistedFmBank() : -1;
+    }
+
+    void confirmSyuOffer(SyuFactoryTune offer, java.util.function.Consumer<Boolean> done) {
+        IRadioServiceAPI current = service;
+        long generation = pollingGeneration;
+        if (!(current instanceof SyuRadioApi) || closed) return;
+        SyuRadioApi syu = (SyuRadioApi) current;
+        try {
+            actionExecutor.execute(() -> {
+                if (!isCurrentPoll(current, generation)) return;
+                boolean verified = syu.confirmHandoff(offer);
+                mainHandler.post(() -> {
+                    if (isCurrentPoll(current, generation)) done.accept(verified && syu.consumeOffer(offer));
+                });
+            });
+        } catch (java.util.concurrent.RejectedExecutionException stopped) {
+            // The UI disconnected.
+        }
+    }
+
+    boolean isSyuRadio() {
+        return service instanceof SyuRadioApi;
     }
 
     boolean canUseObservedScanFallback() {
@@ -376,7 +412,11 @@ final class RadioServiceClient {
                 Boolean value = null;
                 try {
                     if (isCurrentPoll(current, generation) && FrequencyRules.isFm(current.getCurrentBand())) {
-                        AlternativeFrequencies.Wire remote = AlternativeFrequencies.wire(current, kind);
+                        if (current instanceof SyuRadioApi && kind == AlternativeFrequencies.Kind.SYU) {
+                            value = ((SyuRadioApi) current).af(desired, () -> isCurrentPoll(current, generation));
+                        }
+                        AlternativeFrequencies.Wire remote = kind == AlternativeFrequencies.Kind.SYU
+                                ? null : AlternativeFrequencies.wire(current, kind);
                         if (remote != null) {
                             AlternativeFrequencies.Wire guarded = (code, args) -> {
                                 if (!isCurrentPoll(current, generation)) throw new RemoteException("Disconnected");
@@ -407,6 +447,11 @@ final class RadioServiceClient {
     void perform(RemoteAction action) {
         long generation = pollingGeneration;
         perform(service, generation, action);
+    }
+
+    boolean canSwitchBand() {
+        IRadioServiceAPI current = service;
+        return !(current instanceof SyuRadioApi) || ((SyuRadioApi) current).canSwitchBand();
     }
 
     boolean requestBandChange(int displayedBand) {
@@ -468,12 +513,15 @@ final class RadioServiceClient {
                 try {
                     action.run(current);
                     if (isCurrentPoll(current, generation)) pollNow(generation, forceStateDispatch);
-                } catch (NwdRadioApi.CommandRejectedException | SpdRadioApi.CommandRejectedException
+                } catch (NwdRadioApi.CommandRejectedException | ConfirmedSourceRadio.CommandRejectedException
                         | ReglinkRadioApi.CommandRejectedException | ReglinkRadioApi.BandTransitionReadback rejected) {
                     if (!isCurrentPoll(current, generation)) return;
                     Log.w(TAG, "Radio command unavailable; connection and source left unchanged", rejected);
                     notifyError(current, generation,
-                            tr("Radio-ohjaus epäonnistui", "Radio control failed"));
+                            current instanceof SyuRadioApi && ((SyuRadioApi) current).type != 1
+                                    && ((SyuRadioApi) current).readHealth().radioOwnsSource()
+                                    ? context.getString(R.string.reglink_start_stock)
+                                    : tr("Radio-ohjaus epäonnistui", "Radio control failed"));
                     pollNow(generation, forceStateDispatch);
                 } catch (RemoteException | RuntimeException | LinkageError error) {
                     SupportTestLog.failure(SupportTestLog.Event.ENDPOINT_ERROR, error);
@@ -522,17 +570,24 @@ final class RadioServiceClient {
                 }
                 return;
             }
-            if (remote instanceof SpdRadioApi) {
-                SpdRadioApi spd = (SpdRadioApi) remote;
-                spd.validateTuningTarget(targetBand, frequency);
-                if (!mayTune.getAsBoolean()) return;
-                if (!spd.requestPlayAudioForTuning(mayTune)) {
-                    if (!mayTune.getAsBoolean()) return;
-                    throw new SpdRadioApi.CommandRejectedException("SPD playback was not confirmed");
+            if (remote instanceof SyuRadioApi) {
+                SyuRadioApi syu = (SyuRadioApi) remote;
+                if (syu.selectStation(targetBand, frequency, mayTune)) {
+                    RadioPlaybackService.adoptSyuTune(syu, mayTune);
                 }
-                if (!spd.tuneToBand(targetBand, frequency, mayTune)) {
+                return;
+            }
+            if (remote instanceof ConfirmedSourceRadio) {
+                ConfirmedSourceRadio sourceRadio = (ConfirmedSourceRadio) remote;
+                sourceRadio.validateTuningTarget(targetBand, frequency);
+                if (!mayTune.getAsBoolean()) return;
+                if (!sourceRadio.requestPlayAudioForTuning(mayTune)) {
                     if (!mayTune.getAsBoolean()) return;
-                    throw new SpdRadioApi.CommandRejectedException("SPD tuning was not confirmed");
+                    throw new ConfirmedSourceRadio.CommandRejectedException("Radio playback was not confirmed");
+                }
+                if (!sourceRadio.tuneToBand(targetBand, frequency, mayTune)) {
+                    if (!mayTune.getAsBoolean()) return;
+                    throw new ConfirmedSourceRadio.CommandRejectedException("Radio tuning was not confirmed");
                 }
                 return;
             }
@@ -727,22 +782,28 @@ final class RadioServiceClient {
 
     private void pollCurrent(IRadioServiceAPI current, long generation, boolean forceStateDispatch) {
         try {
+            if (current instanceof SyuRadioApi && isCurrentPoll(current, generation)) {
+                SyuFactoryTune offer = ((SyuRadioApi) current).takeOffer();
+                if (offer != null) mainHandler.post(() -> {
+                    if (isCurrentPoll(current, generation)) listener.onSyuFactoryTune(offer);
+                });
+            }
             ReglinkRadioApi.Snapshot reglink = current instanceof ReglinkRadioApi
                     ? ((ReglinkRadioApi) current).snapshotForPoll() : null;
             NwdRadioApi.Frequency nwdFrequency = current instanceof NwdRadioApi
                     ? ((NwdRadioApi) current).frequency() : null;
-            SpdRadioProbe.Frequency spdFrequency = current instanceof SpdRadioApi
-                    ? ((SpdRadioApi) current).frequency() : null;
-            int band = reglink != null ? reglink.band : spdFrequency != null ? spdFrequency.grid.band
+            ConfirmedSourceRadio.Station stationSnapshot = current instanceof ConfirmedSourceRadio
+                    ? ((ConfirmedSourceRadio) current).station() : null;
+            int band = reglink != null ? reglink.band : stationSnapshot != null ? stationSnapshot.band
                     : nwdFrequency == null ? current.getCurrentBand() : nwdFrequency.band();
-            int frequency = reglink != null ? reglink.khz : spdFrequency != null ? spdFrequency.grid.frequency
+            int frequency = reglink != null ? reglink.khz : stationSnapshot != null ? stationSnapshot.frequency
                     : nwdFrequency == null ? current.getCurrentFreq() : nwdFrequency.khz;
-            if (!FrequencyRules.isValid(band, frequency)) {
+            if (!FrequencyRules.isValidReadback(band, frequency, current instanceof SyuRadioApi)) {
                 return;
             }
             if (isCurrentPoll(current, generation)) RadioPlaybackService.observeVisibleFrequency(current, band, frequency);
             String serviceRdsName = RadioMetadataReader.clean(reglink != null ? ((ReglinkRadioApi) current).cachedStationName(band, frequency)
-                    : spdFrequency != null ? spdFrequency.ps
+                    : stationSnapshot != null ? stationSnapshot.ps
                     : nwdFrequency == null ? current.getCurrentFreqRdsPs() : nwdFrequency.name);
             boolean hcn = RadioApiFactory.usesHcnFramework(current);
             RadioMetadataReader.Metadata metadata = hcn ? metadataReader.read() : null;
@@ -762,7 +823,18 @@ final class RadioServiceClient {
                 cachedRadioTextAt = 0L;
                 radioTextStabilizer.reset();
             }
-            if (!serviceRdsName.isEmpty()) {
+            if (current instanceof SyuRadioApi) {
+                // Both strings belong to the same atomic tuner snapshot. Respect explicit
+                // clear events immediately, including when another source takes over.
+                cachedRdsName = serviceRdsName;
+                metadata = new RadioMetadataReader.Metadata(frequency, serviceRdsName,
+                        stationSnapshot.radioText, "", false);
+                if (metadata.radioText.isEmpty() || metadata.radioText.equalsIgnoreCase(serviceRdsName)) {
+                    cachedRadioText = "";
+                    cachedRadioTextAt = 0L;
+                    radioTextStabilizer.reset();
+                }
+            } else if (!serviceRdsName.isEmpty()) {
                 cachedRdsName = serviceRdsName;
             }
             boolean metadataMatches = metadata != null
@@ -841,6 +913,7 @@ final class RadioServiceClient {
         if (service != failedService) {
             return;
         }
+        RadioApiFactory.release(service);
         service = null;
         stopPolling();
         notifyConnection(false, message);

@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"Ойнатуды кідірту үшін зауыттық радионың түймелерін пайдаланыңыз."</string>
     <string name="reglink_pause_unavailable">"Бұл Reglink сынағында ойнатуды кідірту мүмкін емес. Зауыттық радионың түймелерін пайдаланыңыз."</string>
     <string name="reglink_start_stock">"Алдымен зауыттық радио қолданбасын іске қосып, оны фондық режимде қалдырыңыз."</string>
+    <string name="settings_syu_radio">Зауыттық радионы ашу</string>
+    <string name="settings_syu_radio_hint">FM станциясын таңдаңыз, басты экран түймесін басып, Radio+ қолданбасын қайта ашыңыз.</string>
     <string name="language_automatic">"Автоматты"</string>
+    <string name="af_session">Осы сеанс үшін AF параметрін орнатыңыз. Радио ағымдағы параметрді хабарлай алмайды.</string>
+    <string name="af_sent">AF сұрауы жіберілді.</string>
 </resources>

@@ -544,4 +544,30 @@ public final class RadioServiceClientPollingTest {
             assertEquals(0, delivered.get());
         } finally { endpoint.releasePresetStop.countDown(); f.close(); }
     }
+
+    @Test public void syuStationAndTrackAreDeliveredAndClearedOnTheSameFrequency() throws Exception {
+        Fixture f = new Fixture();
+        SyuRadioInteropTest.Toolkit t = new SyuRadioInteropTest.Toolkit();
+        SyuRadioApi api = t.api();
+        try {
+            setService(f.client, api);
+            t.radio.publishText(26, "PS: Radio Suomi");
+            t.radio.publishText(13, "RT: Artist - Song");
+            for (int i = 0; i < 4; i++) { invoke(f.client, "pollNow"); f.idle(); }
+            assertTrue(f.errors.toString(), f.errors.isEmpty());
+            RadioServiceClient.RadioState latest = f.states.get(f.states.size() - 1);
+            assertEquals("Radio Suomi", latest.rdsName);
+            assertEquals("Artist - Song", latest.radioText);
+            t.radio.publishText(26, "");
+            t.radio.publishText(13, (String) null);
+            invoke(f.client, "pollNow");
+            f.idle();
+            latest = f.states.get(f.states.size() - 1);
+            assertEquals("", latest.rdsName);
+            assertEquals("", latest.radioText);
+        } finally {
+            f.close();
+            api.close();
+        }
+    }
 }

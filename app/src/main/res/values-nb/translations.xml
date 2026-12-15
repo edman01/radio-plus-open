@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"Bruk de opprinnelige radiokontrollene til å pause avspillingen."</string>
     <string name="reglink_pause_unavailable">"Pause er ikke tilgjengelig i denne Reglink-testen. Bruk knappene på den opprinnelige radioen."</string>
     <string name="reglink_start_stock">"Start den opprinnelige radioappen først og la den kjøre i bakgrunnen."</string>
+    <string name="settings_syu_radio">Åpne den innebygde radioen</string>
+    <string name="settings_syu_radio_hint">Velg en FM-stasjon, trykk på Hjem og åpne Radio+ igjen.</string>
     <string name="language_automatic">"Automatisk"</string>
+    <string name="af_session">Still inn AF for denne økten. Radioen kan ikke oppgi gjeldende innstilling.</string>
+    <string name="af_sent">AF-forespørselen er sendt.</string>
 </resources>

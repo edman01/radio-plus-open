@@ -41,6 +41,7 @@ android {
         versionCode (afTest ? 128 : experimentalTestBuild6 ? 106 : reglinkTestEnabled ? 104 : 103)
         versionName (afTest ? "0.16.1-af-test12" : experimentalTestBuild6 ? "0.16.1-experimental-testbuild6" : reglinkTestEnabled ? "0.16.1-dev42-reglink-test" : "0.16.1-dev41")
         buildConfigField "boolean", "AF_TEST", afTest.toString()
+        buildConfigField "boolean", "SYU_TEST", (project.findProperty("syuTest") == "true").toString()
         buildConfigField "boolean", "REGLINK_STOCK_ASSISTED",
                 reglinkTestEnabled.toString()
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"

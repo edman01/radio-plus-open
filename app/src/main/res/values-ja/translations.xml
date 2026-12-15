@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"一時停止するには純正ラジオのボタンを使ってください。"</string>
     <string name="reglink_pause_unavailable">"この Reglink テスト版では一時停止できません。純正ラジオのボタンを使ってください。"</string>
     <string name="reglink_start_stock">"先に純正ラジオアプリを起動し、バックグラウンドで実行したままにしてください。"</string>
+    <string name="settings_syu_radio">純正ラジオを開く</string>
+    <string name="settings_syu_radio_hint">FM局を選び、ホームボタンを押してから、Radio+ をもう一度開きます。</string>
     <string name="language_automatic">"自動"</string>
+    <string name="af_session">今回のセッションのAFを設定します。ラジオから現在の設定を取得できません。</string>
+    <string name="af_sent">AFの設定リクエストを送信しました。</string>
 </resources>

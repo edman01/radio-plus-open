@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"Përdor kontrollin origjinal të radios për të pezulluar riprodhimin."</string>
     <string name="reglink_pause_unavailable">"Pauza nuk është në dispozicion në këtë test Reglink. Përdor kontrollet origjinale të radios."</string>
     <string name="reglink_start_stock">"Hap fillimisht aplikacionin origjinal të radios dhe lëre të punojë në sfond."</string>
+    <string name="settings_syu_radio">Hap radion e fabrikës</string>
+    <string name="settings_syu_radio_hint">Zgjidh një stacion FM, shtyp butonin e ekranit kryesor dhe rihap Radio+.</string>
     <string name="language_automatic">"Automatikisht"</string>
+    <string name="af_session">"Vendos AF për këtë sesion. Radioja nuk e tregon cilësimin aktual."</string>
+    <string name="af_sent">"Kërkesa për AF u dërgua."</string>
 </resources>

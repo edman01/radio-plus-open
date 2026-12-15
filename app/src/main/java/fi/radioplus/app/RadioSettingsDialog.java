@@ -51,6 +51,7 @@ final class RadioSettingsDialog extends Dialog {
         default void onAfChanged(boolean enabled) { }
         default void onSessionAf() { }
         default void onFactoryRadio() { }
+        default void onSyuRadio() { }
     }
 
     private static final int WHITE = Color.rgb(240, 243, 247);
@@ -62,6 +63,7 @@ final class RadioSettingsDialog extends Dialog {
     private boolean localModePending;
     private Boolean af;
     private boolean afPending, factoryAf, sessionAf;
+    private boolean syuRadio;
     private int selectedCategory;
     private final LinearLayout content;
     private final TextView[] categories = new TextView[3];
@@ -213,6 +215,10 @@ final class RadioSettingsDialog extends Dialog {
             addToggle(R.id.settings_radio_text, R.string.settings_radio_text,
                     R.string.settings_radio_text_hint, RadioTextPreferences.isEnabled(activity),
                     listener::onRadioTextChanged);
+            if (syuRadio) {
+                addAction(R.id.settings_syu_radio, R.string.settings_syu_radio,
+                        R.string.settings_syu_radio_hint, listener::onSyuRadio);
+            }
         } else if (index == 1) {
             showStyleControls();
         } else {
@@ -225,6 +231,12 @@ final class RadioSettingsDialog extends Dialog {
                     listener::onAbout);
             addAction(R.id.settings_help, R.string.help_title, R.string.help_hint, listener::onHelp);
         }
+    }
+
+    void updateSyuRadio(boolean connected) {
+        if (syuRadio == connected) return;
+        syuRadio = connected;
+        if (selectedCategory == 0) showCategory(0);
     }
 
     void updateLocalMode(Boolean mode, boolean pending) {

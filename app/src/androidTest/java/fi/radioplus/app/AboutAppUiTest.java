@@ -9,6 +9,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;
 import android.content.SharedPreferences;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ApplicationInfo;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -307,6 +309,79 @@ public final class AboutAppUiTest {
         checkTuningMenu(false, RadioBackendProfile.UNKNOWN);
     }
 
+    @Test public void issue14SyuShowsManualTuningWithoutStockScan() throws Exception {
+        assumeTrue(BuildConfig.SYU_TEST);
+        checkTuningMenu(false, RadioBackendProfile.SYU_250613);
+    }
+
+    @Test public void issue14StockRadioActionTracksLiveSyuOnly() throws Exception {
+        assumeTrue(BuildConfig.SYU_TEST);
+        RadioServiceClient client = (RadioServiceClient) field(MainActivity.class, "radioClient", activity);
+        Field service = RadioServiceClient.class.getDeclaredField("service");
+        service.setAccessible(true);
+        SyuRadioInteropTest.Toolkit toolkit = new SyuRadioInteropTest.Toolkit();
+        toolkit.type = 3;
+        SyuRadioApi api = toolkit.api();
+        browserMonitor = new BrowserMonitor();
+        instrumentation.addMonitor(browserMonitor);
+        try {
+            instrumentation.runOnMainSync(() -> activity.findViewById(R.id.more_button).performClick());
+            instrumentation.waitForIdleSync();
+            RadioSettingsDialog settings = (RadioSettingsDialog) field(MainActivity.class, "settingsDialog", activity);
+            assertNull(settings.findViewById(R.id.settings_syu_radio));
+            service.set(client, api);
+            instrumentation.runOnMainSync(() -> activity.onConnectionChanged(true, "SYU"));
+            instrumentation.waitForIdleSync();
+            instrumentation.runOnMainSync(() -> {
+                View row = settings.findViewById(R.id.settings_syu_radio);
+                assertNotNull(row);
+                assertTextFits(findText(row, activity.getString(R.string.settings_syu_radio)));
+                assertTextFits(findText(row, activity.getString(R.string.settings_syu_radio_hint)));
+                assertNull(settings.findViewById(R.id.settings_af));
+                settings.updateAf(true, false, false);
+                assertTrue(settings.findViewById(R.id.settings_af) instanceof Switch);
+                assertNotNull(settings.findViewById(R.id.settings_syu_radio));
+            });
+            assertEquals(0, browserMonitor.launches);
+            service.set(client, null);
+            instrumentation.runOnMainSync(() -> {
+                // A stale row cannot launch a factory activity after a disconnect.
+                settings.findViewById(R.id.settings_syu_radio).performClick();
+                activity.onConnectionChanged(false, "");
+                assertNull(settings.findViewById(R.id.settings_syu_radio));
+            });
+            assertEquals(0, browserMonitor.launches);
+            assertTrue(toolkit.main.commands.isEmpty() && toolkit.radio.commands.isEmpty());
+        } finally {
+            service.set(client, null);
+            api.close();
+        }
+    }
+
+    @Test public void issue14StockRadioRejectsWrongLauncher() {
+        ActivityInfo info = new ActivityInfo();
+        info.packageName = "com.syu.radio";
+        info.name = "com.syu.radio.Launch";
+        info.applicationInfo = new ApplicationInfo();
+        info.enabled = info.applicationInfo.enabled = info.exported = true;
+        Intent launch = Intent.makeMainActivity(new ComponentName(info.packageName, info.name));
+        assertTrue(MainActivity.isSyuLauncher(launch, info));
+        assertFalse(MainActivity.isSyuLauncher(null, info));
+        assertFalse(MainActivity.isSyuLauncher(new Intent(Intent.ACTION_MAIN), info));
+        assertFalse(MainActivity.isSyuLauncher(new Intent(launch).setAction(Intent.ACTION_VIEW), info));
+        assertFalse(MainActivity.isSyuLauncher(new Intent(launch).setClassName("other.app", info.name), info));
+        assertFalse(MainActivity.isSyuLauncher(new Intent(launch).setClassName(
+                info.packageName, "com.syu.radio.act.ActRadio"), info));
+        info.permission = "restricted";
+        assertFalse(MainActivity.isSyuLauncher(launch, info));
+        info.permission = null;
+        info.exported = false;
+        assertFalse(MainActivity.isSyuLauncher(launch, info));
+        info.exported = true;
+        info.applicationInfo.enabled = false;
+        assertFalse(MainActivity.isSyuLauncher(launch, info));
+    }
+
     @Test public void issue6Mt8163OpensAutomaticAndManualTuning() throws Exception {
         checkTuningMenu(true, RadioBackendProfile.forApkSha256(RadioBackendProfile.MT8163_20240912_APK_SHA256),
                 RadioBackendProfile.HCN_AJ_31);
@@ -317,7 +392,7 @@ public final class AboutAppUiTest {
         Object before = latest.get(null);
         try {
             for (RadioBackendProfile profile : profiles) {
-                boolean hasMenu = profile.isTs() || scanAvailable;
+                boolean hasMenu = profile.isTs() || profile.isSyu() || scanAvailable;
                 latest.set(null, new RadioApiFactory.Detection(profile, "", "", ""));
                 instrumentation.runOnMainSync(() -> {
                     try {

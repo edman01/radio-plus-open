@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"להשהיית ההשמעה יש להשתמש בפקדים של הרדיו המקורי."</string>
     <string name="reglink_pause_unavailable">"אין אפשרות להשהות את ההשמעה בגרסת הניסיון הזו של Reglink. יש להשתמש בפקדים של הרדיו המקורי."</string>
     <string name="reglink_start_stock">"תחילה יש להפעיל את אפליקציית הרדיו המקורית ולהשאיר אותה פועלת ברקע."</string>
+    <string name="settings_syu_radio">פתיחת הרדיו המקורי</string>
+    <string name="settings_syu_radio_hint">יש לכוון לתחנת FM, ללחוץ על לחצן הבית ולפתוח שוב את Radio+.</string>
     <string name="language_automatic">"אוטומטי"</string>
+    <string name="af_session">הגדירו את AF להפעלה זו. הרדיו לא יכול לדווח על ההגדרה הנוכחית.</string>
+    <string name="af_sent">בקשת AF נשלחה.</string>
 </resources>

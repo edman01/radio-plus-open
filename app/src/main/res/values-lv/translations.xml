@@ -245,5 +245,9 @@
     <string name="reglink_pause_stock">"Lai pauzētu atskaņošanu, izmantojiet oriģinālā radio pogas."</string>
     <string name="reglink_pause_unavailable">"Šajā Reglink testā pauze nav pieejama. Izmantojiet oriģinālā radio pogas."</string>
     <string name="reglink_start_stock">"Vispirms palaidiet oriģinālo radio lietotni un atstājiet to darboties fonā."</string>
+    <string name="settings_syu_radio">Atvērt rūpnīcas radio</string>
+    <string name="settings_syu_radio_hint">Izvēlieties FM staciju, nospiediet sākuma pogu un vēlreiz atveriet Radio+.</string>
     <string name="language_automatic">"Automātiski"</string>
+    <string name="af_session">Iestatiet AF šai sesijai. Radio nevar ziņot par pašreizējo iestatījumu.</string>
+    <string name="af_sent">AF pieprasījums nosūtīts.</string>
 </resources>

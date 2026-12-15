@@ -26,6 +26,7 @@ import java.util.List;
 /** Alternative landscape layout. MainActivity remains the sole owner of tuning and stored stations. */
 @android.annotation.SuppressLint("ViewConstructor") // Composed by the activity with its live controls.
 final class CarouselPanel extends StationPanel {
+    private final MainActivity host;
     private final RadioPalette palette;
     private static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
     private final Paint ink = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -50,6 +51,7 @@ final class CarouselPanel extends StationPanel {
 
     CarouselPanel(MainActivity activity, FavoriteAdapter adapter) {
         super(activity);
+        host = activity;
         setWillNotDraw(false);
         fontScale = DisplayPreferences.scale(activity);
         palette = new RadioPalette(activity);
@@ -171,13 +173,14 @@ final class CarouselPanel extends StationPanel {
     }
 
     @Override void bind(RadioServiceClient.RadioState state, String name, FavoriteStation known) {
-        boolean haveState = FrequencyRules.isValid(state.band, state.frequency) && !state.autoScanning && !state.scanning;
+        boolean valid = host.isValidReadback(state);
+        boolean haveState = valid && !state.autoScanning && !state.scanning;
         String key = state.band + ":" + state.frequency;
         FavoriteStation station = new FavoriteStation(state.band, state.frequency, "");
         boolean unnamed = name.equalsIgnoreCase(station.frequencyLabel());
         title.setText(unnamed ? dial(station, decimal) : name);
         String band = BandUi.labelForBand(state.band);
-        frequency.setText(FrequencyRules.isValid(state.band, state.frequency)
+        frequency.setText(valid
                 ? (unnamed ? band : band + "  " + dial(station, decimal)) : "");
         if (key.equals(tuned)) return;
         if (!tuned.isEmpty() && isShown() && haveState && ValueAnimator.areAnimatorsEnabled()) {

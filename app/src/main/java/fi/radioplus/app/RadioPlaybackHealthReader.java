@@ -45,6 +45,7 @@ final class RadioPlaybackHealthReader {
         boolean radioOwnsSource() {
             return hcnOwnsSource() || "com.ts.MainUI".equals(sourcePackage)
                     || "com.nwd.radio.service".equals(sourcePackage)
+                    || "com.syu.ms".equals(sourcePackage)
                     || "com.spd.radio".equals(sourcePackage)
                     || "com.reglink.apps.radio".equals(sourcePackage);
         }
