@@ -41,7 +41,7 @@ with factory radio `com.hcn.autoradio` version `V.1.0.202609181544-mt8768-beta`.
 | Unbranded MT8163, 2 GB / 32 GB, AJ `2026.07.15.20_3_2224` | [Automatic scanning worked after a firmware update](https://github.com/edman01/radio-plus-open/issues/1#issuecomment-6001729683). |
 
 The September 2024 V1 PRO.C uses `com.hcn.autoradio` version `V.1.0.2409121625`
-with the older 25-method HCN interface.
+with the older 25-method HCN interface. Beta 14 adds [experimental AF commands](HOW_IT_WORKS.md#alternative-frequencies-af) for this version. The unit cannot report its current AF setting to Radio+.
 
 The CMZX65-U1 reports apply to units with a supported external tuner.
 Reglink requires matching versions of `com.reglink.services`,
@@ -60,10 +60,10 @@ check for the HCN package. Leave the factory app installed and enabled.
 
 ## Experimental support
 
-[Community Beta 13](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta13)
-includes the following configurations. We still need playback tests on these
-specific versions. See [setup instructions and feature limits](EXPERIMENTAL.md)
-before testing.
+[Community Beta 14](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta14)
+adds [nine firmware versions](#new-in-community-beta-14) to the list of earlier
+configurations below. We still need playback tests on these specific versions.
+See [setup instructions and feature limits](EXPERIMENTAL.md) before testing.
 
 | Head unit / platform | Firmware version | Stock radio package |
 | --- | --- | --- |
@@ -82,14 +82,14 @@ For the September 2024 V1 PRO.C and Reglink S6.02 or S6.18, see the
 
 The [AJ002-OB / XTDA72C report](https://github.com/edman01/radio-plus-open/issues/5#issuecomment-7422124414)
 mentions MT8163 and AJ `2023.12.18.16_3_2224`. Its radio APK and operation
-remain unconfirmed. On recognized HCN profiles, Beta 13 can read
+remain unconfirmed. On recognized HCN profiles, Beta 14 can read
 presets independently of optional RDS fields and event callbacks.
 An [exported support log](TESTING.md#radio-closes-on-startup-or-audio-cuts-out)
 can help identify the installed HCN APK without sharing the APK itself.
 
-Automatic scanning and LOCAL/DX controls are not yet available on the AC8259,
-825X and 8667Q versions. Manual tuning and Radio+'s own favorites are implemented;
-audio playback, pause/resume and physical steering buttons still need device testing.
+The AC8259, 825X, 8259P and 8667Q versions support manual tuning and Radio+
+favorites. Automatic scanning and LOCAL/DX controls are unavailable. Audio
+playback, pause/resume and steering wheel buttons still need device testing.
 See the [TS profile limitations](EXPERIMENTAL.md#other-experimental-profiles).
 
 The K4811 profile is a touch-control test, **not full V7-equivalent
@@ -98,6 +98,26 @@ operate the stock tuner. K4811 MCU automatic scan, station seek and preset previ
 are unavailable. AM needs a valid device grid. K4811 starts from Android audio or
 the current radio source, not Bluetooth/other dedicated hardware sources.
 Read the [complete limitations](EXPERIMENTAL.md#k4811-limitations) before installing.
+
+### New in Community Beta 14
+
+Recognition requires a matching factory APK or service pair.
+Radio reception, audible playback and steering controls still need tests on
+each physical head unit.
+
+| Platform | Firmware inspected | Radio interface and limits |
+| --- | --- | --- |
+| K4811 | `K4811_NWD_S212851-20261117_192459` | RadioService 2.3.0 + KernelService 2.6.3, [MCU type 0 only](EXPERIMENTAL.md#k4811-limitations) |
+| Junsun 8667Q UI02 | V22 `20221029`, V28 `20230302`, V48 `20231201` | MainUI, manual tuning only |
+| Junsun 8667Q UI05 | V36 `20220825`, V45 `20230103` | MainUI, manual tuning only |
+| Junsun 8259P UI02 | V94 `20230729` | MainUI, manual tuning only |
+| Junsun MT8163 AJ | `20251011` with AutoRadio `V.1.0.2509191511` | Older 25-method HCN interface |
+| Junsun MT8163 AJ | `20260715` with AutoRadio `V.1.0.202606171039-mt8163-beta` | Updated HCN interface, AF controls when the service reports RDS support |
+
+The MainUI profiles share the [TS limits](EXPERIMENTAL.md#other-experimental-profiles).
+The two AJ radio apps use different command numbers. Unlisted AJ versions,
+including [the October 2026 report](https://github.com/edman01/radio-plus-open/issues/12),
+need a separate APK check.
 
 ### G5 development profile
 
@@ -142,7 +162,7 @@ on the reporter's QS8 has not yet been confirmed.
 - ATOTO A7 / HN7
 - Junsun V3 Pro / MT8768
 - NWD / K2401 Allwinner: RadioService 2.2.2 + KernelService 2.2.6
-- Other NWD service versions, K4811/G5 tuner types 1/2/3, and Hizpo / `com.nwd.radio` variants outside the exact pairs above
+- Other NWD service combinations, K4811/G5 tuner types 1/2/3, and Hizpo / `com.nwd.radio` variants outside the exact pairs above
 
 Support has not been enabled for these models or variants. Original radio APKs,
 matching firmware or further device evidence may be needed to continue.

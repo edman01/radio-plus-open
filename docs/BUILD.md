@@ -29,17 +29,17 @@ Preview station names and radio text are fixtures, not live reception. Release
 builds do not enable preview mode. The public build has no bundled station logos.
 See [testing](TESTING.md) for instrumentation commands and hardware limitations.
 
-## Community Beta 13
+## Community Beta 14
 
-To reproduce the Community Beta 13 configuration, check out the
-[Beta 13 tag](https://github.com/edman01/radio-plus-open/tree/v0.16.1-community-beta13)
+To reproduce the Community Beta 14 configuration, check out the
+[Beta 14 tag](https://github.com/edman01/radio-plus-open/tree/v0.16.1-community-beta14)
 before running the following command.
 
 ```sh
-gradle -I tools/community-beta13.gradle -PafTest=true :app:assemblePlayRelease
+gradle -I tools/community-beta14.gradle -PafTest=true :app:assemblePlayRelease
 ```
 
-This selects `0.16.1-community-beta13` (version code `135`) with experimental AF and supported Reglink profiles enabled. The APK contains no station logos. See [release signing](#release-signing) for signing options.
+This selects `0.16.1-community-beta14` (version code `136`) with experimental AF and supported Reglink profiles enabled. The APK contains no station logos. See [release signing](#release-signing) for signing options.
 
 ## Reglink device-test build
 

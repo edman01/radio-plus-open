@@ -46,7 +46,12 @@ no other warning. It does not apply to a harmful app warning.
 
 ### Experimental FM alternative frequencies (AF)
 
-AF lets the factory tuner follow the same FM programme to another frequency; it does not select the next favorite. Beta 12 offers direct AF control only on matching V7 HCN, TS, NWD MCU or SPD profiles when the required factory state is available. On older recognized HCN and stock-assisted Reglink profiles, Radio+ can instead offer a shortcut to the factory app. A shortcut is not an AF switch, and a switch changing state is not proof of an on-air handover. See the [firmware-specific limits](COMPATIBILITY.md#experimental-support).
+AF lets the tuner follow the same FM programme to another frequency.
+On a supported HCN, TS, NWD or SPD radio, try the [AF setting](HOW_IT_WORKS.md#alternative-frequencies-af) on FM.
+Report whether you see a switch, separate On and Off commands, or a shortcut to the factory app.
+On the September 2024 V1 PRO.C, the command message only confirms that Radio+ sent a request.
+Report an actual handover separately if the frequency changed and you heard the same programme continue.
+See the [firmware-specific limits](COMPATIBILITY.md#experimental-support).
 
 ## Testing another head unit
 

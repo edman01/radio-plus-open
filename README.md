@@ -6,7 +6,7 @@ I originally built Radio+ because I wasn’t happy with the stock radio app on m
 
 ![Radio+ has three built-in themes. Classic shows stations in a row, Simple uses a carousel, and Split shows the station list beside the current station.](docs/images/radio-plus-three-themes-en.png)
 
-[Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 13](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta13)
+[Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 14](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta14)
 
 ## Features
 
@@ -58,9 +58,9 @@ Radio+ requires **Android 8.1 or later**. Compatibility and available features d
 
 **Experimental support**
 
-These configurations still need [test results from owners](docs/COMPATIBILITY.md#report-your-results).
+See [firmware versions added in Beta 14](docs/COMPATIBILITY.md#new-in-community-beta-14). These configurations still need [test results from owners](docs/COMPATIBILITY.md#report-your-results).
 
-- Junsun V1 PRO.C (MT8163, December 2023 firmware), V1 Pro (AC8259), 825X Pro (8257p), 8667Q and V9 Plus (SPD)
+- Junsun MT8163 AJ, V1 Pro (AC8259), 8259P, 825X Pro (8257p), 8667Q and V9 Plus (SPD)
 - Reglink S5.74 with a supported external tuner
 - K4811, G5 and HIZPO/ASSURET QS8 with an MCU type 0 tuner
 
@@ -73,9 +73,9 @@ Set up Radio+ while parked.
 - **First install** — Open the APK in the head unit’s file manager. In Radio+, open **Tuning** to find stations. Press and hold a station to add it to **Favorites**.
 - **Update** — Install over your existing Community version to keep your stations, favorites, logos and settings.
 
-[![Download Community Beta 13 APK](docs/images/download-apk-beta13.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta13/RadioPlus-0.16.1-community-beta13.apk)
+[![Download Community Beta 14 APK](docs/images/download-apk-beta14.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta14/RadioPlus-0.16.1-community-beta14.apk)
 
-[Installation guide](docs/INSTALL.md) · [SHA-256 checksums](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta13/SHA256SUMS.txt) · [Known issues](docs/TESTING.md#known-issues)
+[Installation guide](docs/INSTALL.md) · [SHA-256 checksums](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta14/SHA256SUMS.txt) · [Known issues](docs/TESTING.md#known-issues)
 
 If Android shows **“App not installed”**, check for a separate Google Play Protect message. [Troubleshoot installation and verify the APK](docs/TESTING.md#google-play-protect-blocks-the-apk-during-installation).
 

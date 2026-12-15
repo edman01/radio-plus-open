@@ -1,21 +1,21 @@
 # Experimental APK builds
 
-Test profiles for additional radio implementations, included in Community Beta 13.
+Test profiles for additional radio implementations, included in Community Beta 14.
 Hardware reports and remaining limitations are specific to each firmware.
 Keep the original radio app and its services installed and enabled.
 
-## Current download — Community Beta 13
+## Current download — Community Beta 14
 
-[Download Community Beta 13](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta13).
-Beta 13 includes the [HIZPO/ASSURET QS8 type 0 profile](COMPATIBILITY.md#hizpoassuret-qs8-issue-3)
-and retains the HCN, TS, Reglink, K4811, G5 and SPD profiles.
+[Download Community Beta 14](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta14).
+Beta 14 adds [nine experimental firmware versions](COMPATIBILITY.md#new-in-community-beta-14)
+and retains the earlier HCN, TS, Reglink, K4811, QS8, G5 and SPD profiles.
 See [physical test results](COMPATIBILITY.md#tested-and-working) for the V7,
 Reglink S6.02/S6.18 and September 2024 V1 PRO.C. These reports predate Beta 8.
 
-- APK: `RadioPlus-0.16.1-community-beta13.apk`, without bundled station logos.
-- Installed version `0.16.1-community-beta13` (version code `135`).
+- APK: `RadioPlus-0.16.1-community-beta14.apk`, without bundled station logos.
+- Installed version `0.16.1-community-beta14` (version code `136`).
 - Package: `fi.radioplus.app.play`; Android 8.1+ and a recognized stock backend required.
-- Install directly over Community Betas 2–12 without uninstalling.
+- Install directly over Community Betas 2–13 without uninstalling.
 
 See [compatibility](COMPATIBILITY.md) for details on individual profiles.
 The older Experimental 3 download is retained [below](#download) for reference;
@@ -34,7 +34,7 @@ confirmed radio playback and station switching; recovery after a call was not co
 
 To reproduce the tester: `gradle -I tools/reglink-s618.gradle -PreglinkStockAssisted=true :app:assemblePlayRelease`.
 
-**Included in Community Beta 13. Disabled in default source builds.** See the opt-in build command in
+**Included in Community Beta 14. Disabled in default source builds.** See the opt-in build command in
 [BUILD.md](BUILD.md#reglink-device-test-build).
 
 For **Experimental Test Build 6** use `-PexperimentalTestBuild6=true`. Its
@@ -92,7 +92,7 @@ reported head unit still need a device test. If a pop occurs, stop band tests
 in Radio+ and use the stock radio for band changes.
 
 **Dev42: optional steering-wheel list navigation (S6.02 / external 4754 only).**
-Stock seek remains the default. In Beta 13, open **Settings → General →
+Stock seek remains the default. In Beta 14, open **Settings → General →
 Troubleshooting → Steering-wheel buttons** and choose **Follow selected Radio+
 list (experimental)** to try it. With Radio+ on
 screen, short Previous/Next presses follow the highlighted **Favorites** or
@@ -205,7 +205,7 @@ requires RadioService **2.4.2** and KernelService **2.6.2**, inspected in
 - ARM/SI47925 type 1 and Allwinner type 2 remain blocked. Their inspected services
   can complete delayed initialization/unmute work after an audio-source change;
   a safe cancellation mechanism has not been established. Other types are blocked too.
-- In Beta 13, check **Settings → General → Troubleshooting → Radio information**
+- In Beta 14, check **Settings → General → Troubleshooting → Radio information**
   for the detected tuner type. Keep the original firmware and stock services installed.
 
 This is limited experimental touch-control support, **not full Junsun V7-equivalent
@@ -237,8 +237,10 @@ physical steering controls or reliable wake-from-sleep on a head unit.
 
 ## K4811 limitations
 
-The inspected firmware is `K4811_NWD_S212851.20260507.044024`. Its radio service
-contains several implementations. Only **MCU / type 0** is enabled; ARM type 1,
+The May firmware (`K4811_NWD_S212851.20260507.044024`, KernelService 2.5.0)
+and the November firmware (`K4811_NWD_S212851-20261117_192459`, KernelService
+2.6.3) share the same RadioService 2.3.0 APK. Community Beta 14 recognizes
+both pairs. Radio+ enables only **MCU / type 0**. ARM type 1,
 Allwinner type 2 and SPRD/MTK type 3 remain unsupported in this service version.
 A K4811 model name, processor, package name or version string alone is insufficient.
 
@@ -263,6 +265,12 @@ No firmware replacement, root access, manufacturer APK installation or system
 service removal is requested. Do not install another device's stock apps to force a match.
 
 ## Other experimental profiles
+
+See [new firmware versions in Beta 14](COMPATIBILITY.md#new-in-community-beta-14)
+for the other 8667Q, 8259P and MT8163 AJ versions. The additional MainUI
+profiles also lack automatic scan and LOCAL/DX. On the July 2026 AJ firmware,
+the factory service can request audio when a client connects. Check source
+switching and pause on the head unit. V7-specific wheel handling stays disabled.
 
 | Head unit / platform | Inspected firmware / service | Limits |
 | --- | --- | --- |
@@ -296,7 +304,7 @@ Other G5 tuner types, FYT, Xtrons and ATOTO are not enabled by this work.
 [Download older Experimental 3](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-experimental3)
 
 This is an older build. For current V7 support and all enabled experimental
-profiles, use [Community Beta 13](#current-download--community-beta-13).
+profiles, use [Community Beta 14](#current-download--community-beta-14).
 Experimental 3 includes older HCN, TS and K4811 MCU profiles, but not G5 or SPD.
 
 - `RadioPlus-0.16.1-experimental3.apk`: signed APK without bundled station logos.
@@ -305,7 +313,7 @@ Experimental 3 includes older HCN, TS and K4811 MCU profiles, but not G5 or SPD.
 Installed version: `0.16.1-dev31-play` · version code: `93`.
 Package: `fi.radioplus.app.play`. Requires Android 8.1+ and a recognized stock backend.
 
-These builds update the same community app. Beta 13 has version code 135.
+These builds update the same community app. Beta 14 has version code 136.
 Android normally blocks installation of
 the older Experimental 3 APK over it. Do not uninstall merely to downgrade: uninstalling removes
 saved stations, logos and settings.
@@ -322,7 +330,7 @@ messages. **Do not use Experimental 1 for TS testing:** it used the wrong tuning
 Test while parked, at low volume. Start with manual FM tuning and sound, then
 on-screen favorites, pause/resume, FM/AM selection and switching audio sources.
 Stop if controls behave unexpectedly. **Settings → General → About app** shows
-the app version. In Beta 13, find the detected radio under
+the app version. In Beta 14, find the detected radio under
 **Settings → General → Troubleshooting → Radio information**.
 
 [Report your results](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml)

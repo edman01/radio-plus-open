@@ -108,9 +108,13 @@ On FM, open **Settings → Radio → Alternative frequencies (AF)** where
 available. AF lets the tuner switch to a stronger frequency carrying the
 same station. Reception and station support affect how well this works.
 
-In Beta 12, some radios offer an AF switch in Radio+. On older HCN and
-supported Reglink units, the same menu may open the factory radio app
-instead. [AF is experimental](TESTING.md#experimental-fm-alternative-frequencies-af).
+When the tuner reports its AF setting, Radio+ shows a switch. On the
+[Junsun V1 PRO.C with the September 2024 radio app](COMPATIBILITY.md#owner-reports-on-other-units),
+Beta 14 offers **On** and **Off** for the current FM session if the device
+allows these commands. The radio cannot report the current setting. Opening
+the factory app may restore its saved preference. Use the factory app to
+save changes. Other older HCN and supported Reglink radios may offer a
+shortcut to the factory app. [AF is experimental](TESTING.md#experimental-fm-alternative-frequencies-af).
 
 ## Display settings
 

@@ -1,3 +1,19 @@
-# Radio+ v0.16.1 – Community Beta 13
+# Radio+ v0.16.1 – Community Beta 14
 
-- Minor UI improvements.
+## Experimental radio support
+
+**These nine firmware versions still need testing on physical head units installed in cars.** Software tests cannot confirm reception, sound through the speakers, or automatic AF switching.
+
+- **K4811 NWD** — `K4811_NWD_S212851-20261117_192459`, RadioService 2.3.0 with KernelService 2.6.3. MCU tuner type 0 only.
+- **Junsun 8667Q UI02** — V22 (`20221029`), V28 (`20230302`) and V48 (`20231201`).
+- **Junsun 8667Q UI05** — V36 (`20220825`) and V45 (`20230103`).
+- **Junsun 8259P UI02** — V94 (`20230729`).
+- **Junsun MT8163 AJ** — `20251011` with AutoRadio `V.1.0.2509191511` and `20260715` with AutoRadio `V.1.0.202606171039-mt8163-beta`.
+
+K4811, 8667Q and 8259P support manual tuning. Automatic station scanning is unavailable on these versions.
+
+## Alternative frequencies (AF)
+
+- **Junsun V1 PRO.C / MT8163** — [AJ `2024.09.28.12_3_2424`](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612) with AutoRadio `V.1.0.2409121625` gains experimental AF On and Off commands for the current FM session when the device allows them. Open **Settings → Radio → Alternative frequencies (AF)** on FM. The radio cannot report the current AF setting to Radio+. Use the factory radio to save your preference.
+
+Install the APK over your existing Community version while parked. Keep the factory radio installed and enabled. Please [report your results](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with the exact firmware version and whether you heard audio through the speakers.

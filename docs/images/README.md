@@ -14,7 +14,7 @@ The app view in `radio-plus-emulator.png` and the logo import menu in
 Station logos shown here are not included in the app. You can
 [import your own permitted images](../LOGOS.md).
 
-`download-apk-beta13.svg` is the README’s download button. Use a new filename for
+`download-apk-beta14.svg` is the README’s download button. Use a new filename for
 each release so mobile clients refresh the version shown on the button.
 
 See [third-party notices](../../THIRD_PARTY_NOTICES.md) for artwork licensing.
