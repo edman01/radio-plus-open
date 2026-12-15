@@ -960,6 +960,26 @@ public class CarouselInteractionTest extends CarouselTestBase {
         }
     }
 
+    @Test public void splitLastRowKeepsItsEntireFrameAboveTheScreenEdge() throws Exception {
+        SplitRows rows = launchSplit();
+        SplitPanel panel = (SplitPanel) rows.getParent();
+        state(stations.size() - 1, "");
+        waitFrame(900);
+        View last = rows.getChildAt(rows.getChildCount() - 1);
+        assertTrue(last.isActivated());
+        assertEquals(rows.getHeight(), last.getBottom());
+        assertTrue(panel.getHeight() - rows.getBottom() >= panel.getHeight() * .015f);
+        Bitmap image = render(panel, false);
+        try {
+            int x = rows.getLeft() + rows.getWidth() / 2;
+            int frame = image.getPixel(x, rows.getTop() + last.getTop());
+            assertEquals(frame, image.getPixel(x, rows.getBottom() - 1));
+            assertNotEquals(frame, image.getPixel(x, rows.getBottom() - 5));
+        } finally {
+            image.recycle();
+        }
+    }
+
     @Test public void splitPageButtonsScrollOnlyTheListAndHideWhenItFits() throws Exception {
         SplitRows rows = launchSplit();
         View up = activity.findViewById(R.id.split_page_up);

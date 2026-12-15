@@ -29,6 +29,8 @@ import java.util.List;
 @android.annotation.SuppressLint("ViewConstructor")
 final class SplitPanel extends StationPanel {
     private static final float RAIL = .086f, DIVIDER = .54f, HEADER = .145f, FOOTER = .822f;
+    // Leave room for bezels that obscure the bottom edge of the display.
+    private static final float LIST_HEIGHT = 1 - HEADER - .02f;
     private static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
     private final MainActivity host;
     private final FavoriteAdapter artwork;
@@ -336,8 +338,8 @@ final class SplitPanel extends StationPanel {
     private void arrange(boolean m) {
         if (width <= 0 || height <= 0) return;
         float unit = Math.min(width / 704f, height / 396f);
-        slot(m, rows, RAIL, HEADER, DIVIDER - RAIL, 1 - HEADER);
-        slot(m, empty, RAIL + .022f, HEADER, DIVIDER - RAIL - .044f, 1 - HEADER);
+        slot(m, rows, RAIL, HEADER, DIVIDER - RAIL, LIST_HEIGHT);
+        slot(m, empty, RAIL + .022f, HEADER, DIVIDER - RAIL - .044f, LIST_HEIGHT);
         for (int i = 0; i < tabs.length; i++) slot(m, tabs[i], 0, i * .2f, RAIL, .2f);
         slot(m, progress, .006f, .62f, RAIL - .012f, .16f);
         float margin = rows.columnInset() / (float) width;
