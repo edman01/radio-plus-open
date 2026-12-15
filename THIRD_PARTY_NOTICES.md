@@ -29,7 +29,7 @@ OpenRadioFM's supported devices. See [experimental profiles](docs/EXPERIMENTAL.m
 The public app has no bundled station-logo collection or automatic logo download.
 Use images you have permission to use when importing custom logos.
 
-The README cover and the Classic and Simple screenshots show station names
+The README cover and screenshots of all three themes show station names
 and logos as examples of custom favorites. Their appearance does not imply
 broadcaster endorsement. The other app illustrations use fictional station data. See [project images](docs/images/README.md).
 

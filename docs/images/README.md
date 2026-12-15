@@ -5,8 +5,8 @@ Split side by side. All three screenshots use the same sample favorites,
 station logos and RDS text in preview mode on an Android 13 emulator
 (1280 × 720, English).
 
-Separate screenshots are available for [Classic](radio-plus-classic-en.png)
-and [Simple](radio-plus-simple-en.png).
+View the full screenshots for [Classic](radio-plus-classic-en.png),
+[Simple](radio-plus-simple-en.png) and [Split](radio-plus-split-en.png).
 
 The app view in `radio-plus-emulator.png` and the logo import menu in
 `logo-import-menu.png` are AI-assisted illustrations with fictional station data.

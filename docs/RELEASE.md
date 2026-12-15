@@ -11,6 +11,8 @@
 
 To try Split, go to **Settings → Appearance → Theme → Split**.
 
+![Split theme on an Android emulator with Favorites on the left and HitMix, its logo and RDS text on the right.](images/radio-plus-split-en.png)
+
 [Full changelog](https://github.com/edman01/radio-plus-open/compare/v0.16.1-community-beta11...v0.16.1-community-beta12)
 
 ## Install or update
