@@ -224,6 +224,9 @@ final class SyuToolkit implements AutoCloseable {
     void switchSource(boolean play) throws RemoteException { command(main, 0, play ? 1 : 0); }
     void selectBand(int band) throws RemoteException { command(radio, 11, band); }
     void tune(int value) throws RemoteException { command(radio, 13, type == 1 ? 3 : 1, value); }
+    // Radio_Ipc_New.SeekUp sends command 5 with three null arrays. Command 9
+    // is a different operation and does not provide our list of confirmed hits.
+    void seekUp() throws RemoteException { command(radio, 5, (int[]) null); }
     void toggleAf() throws RemoteException { command(radio, 20, 2); }
 
     private void command(IBinder target, int code, int... args) throws RemoteException {

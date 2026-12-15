@@ -58,6 +58,8 @@ final class SyuRadioApi extends ConfirmedSourceRadio implements SyuToolkit.Updat
     private boolean invalid;
     private SyuFactoryTune failedTune;
     private long dialRevision;
+    private long seekEpoch;
+    private long lastDialChange;
     private static final class UpdateTimeout extends CommandRejectedException {
         UpdateTimeout() { super("SYU update timed out"); }
     }
@@ -226,6 +228,10 @@ final class SyuRadioApi extends ConfirmedSourceRadio implements SyuToolkit.Updat
             int key = main ? SOURCE : id;
             if (values[key] != value) {
                 if (key == SOURCE) handoffs++;
+                if (key == SOURCE || key == BAND || (key == POWER && value == 0)) seekEpoch++;
+                if (key == FREQUENCY || key == SEARCH || key == SCAN) {
+                    lastDialChange = SystemClock.elapsedRealtime();
+                }
                 boolean retireText = key == SOURCE || (key == RDS && value == 0)
                         || (key == POWER && value == 0 && values[POWER] == 1);
                 if (retireText) textGeneration++;
@@ -405,6 +411,53 @@ final class SyuRadioApi extends ConfirmedSourceRadio implements SyuToolkit.Updat
     }
 
     private boolean idleTuner() { return values[SCAN] == 0 && values[SEARCH] == 0; }
+
+    // A scan is a sequence of individual seeks on the already selected FM bank.
+    // Keep callbacks free to run while the worker waits for the dial to settle.
+    synchronized int seekNext(FmSeekScan scan, BooleanSupplier current) throws RemoteException {
+        BooleanSupplier active = guard(() -> scan.getAsBoolean() && current.getAsBoolean());
+        int rawBand = FM_BASE + scan.band;
+        int from = scan.from();
+        require(FmSeekScan.valid(scan.band, from) && active.getAsBoolean()
+                && typeReader.getAsInt() == type && confirmedOwner() == RADIO);
+        long epoch;
+        synchronized (state) {
+            require(live() && active.getAsBoolean() && values[SOURCE] == RADIO
+                    && values[BAND] == rawBand && values[FREQUENCY] == from / 10
+                    && pending == UNKNOWN && idleTuner());
+            epoch = seekEpoch;
+            failedTune = null;
+        }
+        wire.seekUp();
+        long deadline = SystemClock.elapsedRealtime() + FmSeekScan.SEEK_TIMEOUT_MS;
+        int hit;
+        synchronized (state) {
+            for (;;) {
+                require(live() && active.getAsBoolean() && seekEpoch == epoch
+                        && values[SOURCE] == RADIO && values[BAND] == rawBand);
+                long now = SystemClock.elapsedRealtime();
+                require(now < deadline);
+                if (idleTuner() && values[FREQUENCY] != from / 10
+                        && now - lastDialChange >= FmSeekScan.SETTLE_MS) {
+                    require(validStation());
+                    hit = values[FREQUENCY] * 10;
+                    require(FmSeekScan.valid(scan.band, hit));
+                    break;
+                }
+                try { state.wait(Math.min(50L, deadline - now)); }
+                catch (InterruptedException stopped) {
+                    Thread.currentThread().interrupt();
+                    throw new CommandRejectedException("SYU seek interrupted");
+                }
+            }
+        }
+        require(active.getAsBoolean() && confirmedOwner() == RADIO);
+        synchronized (state) {
+            require(active.getAsBoolean() && seekEpoch == epoch && idleTuner()
+                    && values[FREQUENCY] == hit / 10);
+        }
+        return hit;
+    }
 
     private interface Command { void send() throws RemoteException; }
 

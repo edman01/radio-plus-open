@@ -9,6 +9,9 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 
+import java.util.function.Consumer;
+import java.util.function.IntConsumer;
+
 /**
  * FM remote for the inspected QF factory activity. It owns audio and the tuner.
  * The receiver stays registered across Home because the factory app broadcasts
@@ -27,6 +30,7 @@ final class QfRadio extends BroadcastReceiver {
 
     private final Context app;
     private final Listener listener;
+    private final Consumer<RadioApiFactory.DetectionCallback> inspect;
     private final Handler main = new Handler(Looper.getMainLooper());
     // A sender permission, not a permission requested by Radio+. The inspected
     // system radio declares it. Ordinary third-party broadcasts must not update the dial.
@@ -38,12 +42,28 @@ final class QfRadio extends BroadcastReceiver {
     private long observedAt;
     private String savedName = "";
     private int pending = -1;
+    private int bank = -1;
+    private FmSeekScan scan;
+    private IntConsumer seekResult;
+    private int candidate = -1;
+    private Intent candidateStatus;
+    private final Runnable settled = () -> {
+        if (scan != null && scan.getAsBoolean() && candidateStatus != null) {
+            accept(candidate, candidateStatus);
+        }
+    };
     private int generation;
     private final Runnable timeout = () -> reset(true);
 
     QfRadio(Context context, Listener listener) {
-        this.app = context.getApplicationContext();
+        this(context.getApplicationContext(), listener,
+                callback -> RadioApiFactory.detect(context.getApplicationContext(), callback));
+    }
+
+    QfRadio(Context application, Listener listener, Consumer<RadioApiFactory.DetectionCallback> inspect) {
+        this.app = application;
         this.listener = listener;
+        this.inspect = inspect;
     }
 
     static boolean verified(RadioApiFactory.Detection d) {
@@ -91,7 +111,8 @@ final class QfRadio extends BroadcastReceiver {
         ++generation;
         main.removeCallbacks(timeout);
         sent = false;
-        frequency = pending = -1;
+        clearSeek();
+        bank = frequency = pending = -1;
         savedName = "";
         if (timedOut) SupportTestLog.problem(SupportTestLog.Problem.TUNE_UNCONFIRMED);
         if (foreground) listener.onUnavailable(timedOut);
@@ -124,17 +145,48 @@ final class QfRadio extends BroadcastReceiver {
         int khz = readStatus(intent);
         if (khz < 0) {
             // A transient FM scan cannot confirm a request or extend its deadline.
-            if (sent && isFmSearchUpdate(intent)) return;
+            if (sent && isFmSearchUpdate(intent)) {
+                if (scan != null && bank != intent.getIntExtra(STATUS + "_band_key", -1)) {
+                    reset(false);
+                    return;
+                }
+                clearCandidate();
+                return;
+            }
             reset(false);
+            return;
+        }
+        if (scan != null) {
+            if (bank != intent.getIntExtra(STATUS + "_band_key", -1)) {
+                reset(false);
+                return;
+            }
+            if (!sent || !scan.getAsBoolean() || khz == pending) {
+                clearCandidate();
+                return;
+            }
+            if (candidate != khz) {
+                clearCandidate();
+                candidate = khz;
+                candidateStatus = intent;
+                main.postDelayed(settled, FmSeekScan.SETTLE_MS);
+            }
             return;
         }
         if (pending >= 0) {
             if (!sent || khz != pending) return;
             SupportTestLog.event(SupportTestLog.Event.TUNE_CONFIRMED, 0, khz);
         }
+        accept(khz, intent);
+    }
+
+    private void accept(int khz, Intent intent) {
+        IntConsumer done = seekResult;
+        clearSeek();
         sent = false;
         main.removeCallbacks(timeout);
         pending = -1;
+        bank = intent.getIntExtra(STATUS + "_band_key", -1);
         frequency = khz;
         try {
             // This is the factory app's user-editable label, not live RDS.
@@ -145,6 +197,41 @@ final class QfRadio extends BroadcastReceiver {
         }
         observedAt = SystemClock.elapsedRealtime();
         if (foreground) listener.onFrequency(frequency);
+        if (foreground && done != null) done.accept(khz);
+    }
+
+    private void clearCandidate() {
+        main.removeCallbacks(settled);
+        candidate = -1;
+        candidateStatus = null;
+    }
+
+    private void clearSeek() {
+        clearCandidate();
+        scan = null;
+        seekResult = null;
+    }
+
+    void cancelSeek() {
+        if (scan == null) return;
+        ++generation;
+        main.removeCallbacks(timeout);
+        clearSeek();
+        pending = -1;
+        sent = false;
+    }
+
+    static Intent seekIntent() {
+        return new Intent("/customize/radio/seek_up").setPackage(RadioBackendProfile.QF_PACKAGE)
+                .addFlags(Intent.FLAG_RECEIVER_REGISTERED_ONLY);
+    }
+
+    boolean seekNext(FmSeekScan sweep, IntConsumer done) {
+        if (!foreground || !registered || isTuning() || !sweep.getAsBoolean()
+                || frequency != sweep.from() || !FrequencyRules.isFm(bank)) return false;
+        scan = sweep;
+        seekResult = done;
+        return issue(seekIntent(), frequency);
     }
 
     String nameAt(int khz) {
@@ -170,7 +257,7 @@ final class QfRadio extends BroadcastReceiver {
 
     boolean tune(int band, int khz) {
         Intent request = stationIntent(band, khz);
-        if (request == null || !foreground) return false;
+        if (request == null || !foreground || scan != null) return false;
         if (!registered || frequency < 0) {
             reset(true);
             return false;
@@ -180,19 +267,27 @@ final class QfRadio extends BroadcastReceiver {
             listener.onFrequency(khz);
             return true;
         }
+        return issue(request, khz);
+    }
+
+    private boolean issue(Intent request, int khz) {
         int id = ++generation;
         sent = false;
         pending = khz;
         main.removeCallbacks(timeout);
-        main.postDelayed(timeout, TIMEOUT_MS);
-        RadioApiFactory.detect(app, d -> {
+        main.postDelayed(timeout, scan == null ? TIMEOUT_MS : FmSeekScan.SEEK_TIMEOUT_MS);
+        inspect.accept(d -> {
             if (!foreground || generation != id || pending != khz) return;
+            if (scan != null && !scan.getAsBoolean()) {
+                reset(false);
+                return;
+            }
             if (!verified(d) || !registered || frequency < 0) {
                 reset(true);
                 return;
             }
             try {
-                SupportTestLog.event(SupportTestLog.Event.TUNE_REQUEST, 0, khz);
+                if (scan == null) SupportTestLog.event(SupportTestLog.Event.TUNE_REQUEST, 0, khz);
                 sent = true;
                 app.sendBroadcast(request);
             } catch (RuntimeException unavailable) {

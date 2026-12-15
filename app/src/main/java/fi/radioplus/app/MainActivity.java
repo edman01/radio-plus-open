@@ -165,6 +165,7 @@ public final class MainActivity extends Activity implements
     };
 
     private boolean autoScanRequested;
+    private FmSeekScan fmSweep;
     private boolean autoScanObserved;
     private boolean autoScanStopRequested;
     private boolean autoScanFinalizing;
@@ -421,6 +422,10 @@ public final class MainActivity extends Activity implements
     @Override
     protected void onStop() {
         activityStarted = false;
+        if (fmSweep != null) {
+            clearFmSweep();
+            updateScanUi(false, "");
+        }
         syuSelection = "";
         if (syuRecovery != null) syuRecovery.dismiss();
         ++startGeneration;
@@ -1513,7 +1518,8 @@ public final class MainActivity extends Activity implements
             return;
         }
         if (!stationNameResolutionActive && (autoScanRequested
-                || (currentState != null && currentState.autoScanning))) {
+                || (currentState != null && currentState.autoScanning
+                && !RadioApiFactory.selectedUsesFmSeekScan()))) {
             showCarDialog(new AlertDialog.Builder(this)
                     .setTitle(R.string.action_auto_store)
                     .setItems(
@@ -1533,7 +1539,9 @@ public final class MainActivity extends Activity implements
                     .setNegativeButton(tr("Sulje", "Close"), null));
             return;
         }
-        boolean supportsScan = RadioApiFactory.selectedSupportsScanning();
+        boolean supportsScan = RadioApiFactory.selectedSupportsScanning()
+                || (RadioApiFactory.selectedUsesFmSeekScan() && currentState != null
+                && FrequencyRules.isFm(currentState.band));
         showCarDialog(new AlertDialog.Builder(this)
                 .setTitle(R.string.action_auto_store)
                 .setItems(
@@ -2195,6 +2203,10 @@ public final class MainActivity extends Activity implements
     }
 
     private void startAutoScan() {
+        if (RadioApiFactory.selectedUsesFmSeekScan()) {
+            startFmSweep();
+            return;
+        }
         if (!RadioApiFactory.selectedSupportsScanning()) {
             showUnverifiedBackendFeature();
             return;
@@ -2230,6 +2242,74 @@ public final class MainActivity extends Activity implements
                     "Automatic scan could not be started"
             ));
         }
+    }
+
+    private void startFmSweep() {
+        RadioServiceClient.RadioState start = currentState;
+        if (autoScanRequested || autoScanFinalizing || stationNameResolutionActive) return;
+        if (!activityStarted || !radioConnected || start == null || start.autoScanning
+                || start.scanning || start.seeking || !FmSeekScan.valid(start.band, start.frequency)
+                || (qf == null ? !radioClient.isSyuRadio() : qf.isTuning())) {
+            toast(getString(R.string.message_042));
+            return;
+        }
+        manualTuneKey = syuSelection = pendingManualSeekOriginKey = "";
+        pendingManualCatalogBand = pendingManualCatalogFrequency = -1;
+        clearPendingStationSelection();
+        scanMayTune = StationNameResolutionPolicy.beginScan();
+        fmSweep = new FmSeekScan(start.band, start.frequency, scanMayTune);
+        autoScanRequested = true;
+        SupportTestLog.event(SupportTestLog.Event.SCAN_REQUEST);
+        updateScanUi(true, tr("Etsitään koko taajuusalueelta…", "Scanning the full frequency range…"));
+        mainHandler.postDelayed(autoScanHardTimeoutTask, FmSeekScan.MAX_MS);
+        seekNextFm(fmSweep);
+    }
+
+    private void seekNextFm(FmSeekScan scan) {
+        if (scan != fmSweep) return;
+        java.util.function.IntConsumer done = khz -> {
+            if (scan != fmSweep || destroyed || !activityStarted) return;
+            switch (scan.accept(khz)) {
+                case MORE:
+                    mainHandler.post(() -> seekNextFm(scan));
+                    break;
+                case COMPLETE:
+                    int[] additions = scan.additions(stationStore.load(), qf != null);
+                    clearFmSweep();
+                    completedScanFound = scan.count();
+                    completedScanAdded = additions.length == 0 ? 0
+                            : stationStore.mergeDiscovered(scan.band, additions, java.util.Collections.emptyMap());
+                    completedScanVendorAvailable = true;
+                    favoritePage = 0;
+                    favoritePageManuallySelected = false;
+                    showStationCatalog(false);
+                    completeScan();
+                    break;
+                case ABORT:
+                    failFmSweep();
+                    break;
+            }
+        };
+        boolean started = scan.getAsBoolean() && radioConnected && (qf != null
+                ? qf.seekNext(scan, done) : radioClient.seekNextSyu(scan, done));
+        if (!started && scan == fmSweep) failFmSweep();
+    }
+
+    private void clearFmSweep() {
+        if (fmSweep == null) return;
+        fmSweep.cancel();
+        fmSweep = null;
+        if (qf != null) qf.cancelSeek();
+        autoScanRequested = false;
+        mainHandler.removeCallbacks(autoScanHardTimeoutTask);
+        // QF may not send another status until the next change of station.
+        if (activityStarted && !destroyed && radioConnected && currentState != null) {
+            renderState(currentState);
+        }
+    }
+
+    private void failFmSweep() {
+        cancelAutoScan(getString(R.string.message_040));
     }
 
     private void beginAutoScanTracking() {
@@ -2276,6 +2356,10 @@ public final class MainActivity extends Activity implements
     }
 
     private void handleAutoScanHardTimeout() {
+        if (fmSweep != null) {
+            failFmSweep();
+            return;
+        }
         if (!autoScanRequested) {
             return;
         }
@@ -2292,6 +2376,12 @@ public final class MainActivity extends Activity implements
     }
 
     private void stopAutoScanByUser() {
+        if (fmSweep != null) {
+            clearFmSweep();
+            completeStoppedScan(0, 0);
+            return;
+        }
+        if (qf != null || radioClient.isSyuRadio()) return;
         if (!autoScanRequested
                 && (currentState == null || !currentState.autoScanning)) {
             return;
@@ -2319,6 +2409,7 @@ public final class MainActivity extends Activity implements
     }
 
     private void cancelAutoScan(String message) {
+        clearFmSweep();
         autoScanRequested = false;
         autoScanObserved = false;
         autoScanStopRequested = false;
@@ -2727,6 +2818,10 @@ public final class MainActivity extends Activity implements
     }
 
     private void onTuneFromList(FavoriteStation station, boolean fromFavorites) {
+        if (fmSweep != null) {
+            clearFmSweep();
+            updateScanUi(false, "");
+        }
         if (!FrequencyRules.isValid(station.band, station.frequency)) {
             toast(tr(
                     "Tallennetun aseman taajuus ei ole kelvollinen",
@@ -3125,6 +3220,31 @@ public final class MainActivity extends Activity implements
                 pendingTuneKey = "";
             }
         }
+        // The OEM sweep path reads hardware presets. A seek sweep owns its
+        // result callbacks and must never feed intermediate dials into that path.
+        if (fmSweep == null && qf == null && !radioClient.isSyuRadio()) observePresetScan(state);
+
+        FavoriteStation cachedStation = findKnownStation(state.band, state.frequency);
+        if (fmSweep == null && cachedStation != null
+                && cachedStation.name.isEmpty()
+                && updateKnownStationRdsName(
+                state.band,
+                state.frequency,
+                state.rdsName
+        )) {
+            refreshFavorites();
+        }
+        renderState(state);
+        boolean playbackActive = debugPreview
+                ? !playbackPausedByStationTap
+                : RadioPlaybackService.isPlaybackRequested();
+        showActiveFavorite(
+                (qf != null || playbackActive) ? stateKey : "",
+                !state.autoScanning && !state.scanning && !autoScanRequested
+        );
+    }
+
+    private void observePresetScan(RadioServiceClient.RadioState state) {
         if (!autoScanRequested
                 && !autoScanFinalizing
                 && !stationNameResolutionActive
@@ -3149,25 +3269,6 @@ public final class MainActivity extends Activity implements
                 && SystemClock.elapsedRealtime() - autoScanRequestedAt > AUTO_SCAN_START_GRACE_MS) {
             finishAutoScan(state.band);
         }
-
-        FavoriteStation cachedStation = findKnownStation(state.band, state.frequency);
-        if (cachedStation != null
-                && cachedStation.name.isEmpty()
-                && updateKnownStationRdsName(
-                state.band,
-                state.frequency,
-                state.rdsName
-        )) {
-            refreshFavorites();
-        }
-        renderState(state);
-        boolean playbackActive = debugPreview
-                ? !playbackPausedByStationTap
-                : RadioPlaybackService.isPlaybackRequested();
-        showActiveFavorite(
-                (qf != null || playbackActive) ? stateKey : "",
-                !state.autoScanning && !state.scanning && !autoScanRequested
-        );
     }
 
     private void renderRadioText(RadioServiceClient.RadioState state) {

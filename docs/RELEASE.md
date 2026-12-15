@@ -1,7 +1,8 @@
 # Radio+ Community Beta 15 (unreleased)
 
 - Added experimental FM tuning for the [QF 7862S with TDA7708](COMPATIBILITY.md#qf-7862s). Keep the matching factory radio app running in the background. Tuning and sound still need testing in a car.
-- Added experimental FM support for the [Junson 10.6″](COMPATIBILITY.md#junson-106-inch) with SYU MainServer `25.0613`. Tuning, sound and RDS still need testing in a car.
+- Added experimental FM support for the [Junsun 10.6″](COMPATIBILITY.md#junsun-106-inch) with SYU MainServer `25.0613`. Tuning, sound and RDS still need testing in a car.
+- Added experimental automatic FM scanning for Junsun SYU and QF 7862S. Start with FM playing in the factory app. [Check the results in a car](TESTING.md#automatic-fm-scan).
 - Added **experimental support for the [ATOTO A5L](COMPATIBILITY.md#atoto-a5l)** with AutoRadio `V.1.0.2504251037`. FM playback still needs testing on the head unit.
 - Fixed an issue on HCN radios where the previous station could start playing after a failed switch between FM and AM.
 

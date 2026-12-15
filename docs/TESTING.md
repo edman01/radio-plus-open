@@ -59,7 +59,7 @@ While parked, check that the factory radio plays first. In Radio+, tune to a kno
 
 [Report compatibility](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with the model, firmware, stock radio version, Radio+ version, and what you actually tried. If the same unit and firmware already have an issue, reply there.
 
-## Junson FM checks
+## Junsun FM checks
 
 With the car parked, open Radio+ first. Tune to another local FM station
 and listen for a change in the programme. If **Open factory radio** appears,
@@ -86,6 +86,24 @@ first check that the [factory app matches](COMPATIBILITY.md#qf-7862s).
 4. If Radio+ reports no confirmation, note whether the sound changed anyway.
    Reopen the stock radio and check its actual frequency. Include the firmware
    version and whether the stock app was still running when reporting results.
+
+## Automatic FM scan
+
+On the Junsun SYU and QF profiles planned for Beta 15, test while parked.
+Start FM in the factory app, press **Home**, then open Radio+.
+
+1. Choose **Tuning → Automatic scan**. The tuner should seek upwards, pass the
+   end of the band and return to the starting area. Check that the stations
+   added to Radio+ play and that existing favorites and factory presets remain.
+2. Repeat the scan. Check for duplicates. Radio+ only adds frequencies it can
+   tune in 0.1 MHz steps. A frequency such as 98.15 MHz can appear on the dial
+   but should never be saved as 98.1 or 98.2 MHz.
+3. Start another scan and tap the progress indicator to stop it. The current
+   seek may finish. No further seeks should start and partial results should
+   not be added. Check the same behavior when leaving Radio+ during a scan.
+
+Report the model, firmware, starting frequency and any station the scan missed.
+Both profiles still need confirmation in a car.
 
 ## Community Beta 12 checks
 

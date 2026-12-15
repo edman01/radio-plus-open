@@ -468,6 +468,28 @@ final class RadioServiceClient {
         return true;
     }
 
+    boolean seekNextSyu(FmSeekScan scan, java.util.function.IntConsumer done) {
+        IRadioServiceAPI current = service;
+        long generation = pollingGeneration;
+        if (!(current instanceof SyuRadioApi) || !isCurrentPoll(current, generation)) return false;
+        try {
+            actionExecutor.execute(() -> {
+                int result;
+                try {
+                    result = ((SyuRadioApi) current).seekNext(scan,
+                            () -> isCurrentPoll(current, generation));
+                } catch (RemoteException | RuntimeException unavailable) {
+                    result = -1;
+                }
+                int hit = result;
+                mainHandler.post(() -> done.accept(isCurrentPoll(current, generation) ? hit : -1));
+            });
+            return true;
+        } catch (RejectedExecutionException stopped) {
+            return false;
+        }
+    }
+
     boolean requestScan(boolean start) {
         long generation = pollingGeneration;
         IRadioServiceAPI current = service;

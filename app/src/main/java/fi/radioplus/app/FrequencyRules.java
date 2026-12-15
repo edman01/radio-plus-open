@@ -29,9 +29,9 @@ final class FrequencyRules {
         return false;
     }
 
-    // SYU may report a 50 kHz FM channel. Tuning and saving still use isValid().
-    static boolean isValidReadback(int band, int frequency, boolean syu) {
-        if (!syu || !isFm(band)) return isValid(band, frequency);
+    // SYU and QF may report a 50 kHz FM channel. Tuning and saving still use isValid().
+    static boolean isValidReadback(int band, int frequency, boolean halfSteps) {
+        if (!halfSteps || !isFm(band)) return isValid(band, frequency);
         return frequency >= FM_MIN && frequency <= FM_MAX && (frequency - FM_MIN) % 50 == 0;
     }
 

@@ -39,7 +39,7 @@ gradle -I tools/community-beta15.gradle -PafTest=true -PsyuTest=true -PqfTest=tr
 ```
 
 This selects `0.16.1-community-beta15` (version code `142`). All three flags are required.
-The SYU profile checks the [two factory APKs](COMPATIBILITY.md#junson-106-inch)
+The SYU profile checks the [two factory APKs](COMPATIBILITY.md#junsun-106-inch)
 before enabling control. The QF profile requires the exact
 [factory radio APK](COMPATIBILITY.md#qf-7862s) and a live FM update.
 

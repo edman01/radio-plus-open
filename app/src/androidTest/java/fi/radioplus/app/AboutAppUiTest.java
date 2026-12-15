@@ -309,7 +309,12 @@ public final class AboutAppUiTest {
         checkTuningMenu(false, RadioBackendProfile.UNKNOWN);
     }
 
-    @Test public void issue14SyuShowsManualTuningWithoutStockScan() throws Exception {
+    @Test public void qfOffersFmSweepWithoutStockPresetScan() throws Exception {
+        assumeTrue(BuildConfig.QF_TEST);
+        checkTuningMenu(false, RadioBackendProfile.QF_EXT);
+    }
+
+    @Test public void issue14SyuOffersFmSweepWithoutStockPresetScan() throws Exception {
         assumeTrue(BuildConfig.SYU_TEST);
         checkTuningMenu(false, RadioBackendProfile.SYU_250613);
     }
@@ -392,7 +397,8 @@ public final class AboutAppUiTest {
         Object before = latest.get(null);
         try {
             for (RadioBackendProfile profile : profiles) {
-                boolean hasMenu = profile.isTs() || profile.isSyu() || scanAvailable;
+                boolean automatic = scanAvailable || profile.isSyu() || profile == RadioBackendProfile.QF_EXT;
+                boolean hasMenu = profile.isTs() || automatic;
                 latest.set(null, new RadioApiFactory.Detection(profile, "", "", ""));
                 instrumentation.runOnMainSync(() -> {
                     try {
@@ -420,11 +426,11 @@ public final class AboutAppUiTest {
                             }
                         }
                         assertNotNull("Tuning menu should open", choices);
-                        assertEquals(scanAvailable ? 2 : 1, choices.getAdapter().getCount());
-                        if (scanAvailable) assertEquals(activity.getString(R.string.tuning_automatic),
+                        assertEquals(automatic ? 2 : 1, choices.getAdapter().getCount());
+                        if (automatic) assertEquals(activity.getString(R.string.tuning_automatic),
                                 choices.getAdapter().getItem(0));
                         assertEquals(activity.getString(R.string.tuning_manual),
-                                choices.getAdapter().getItem(scanAvailable ? 1 : 0));
+                                choices.getAdapter().getItem(automatic ? 1 : 0));
                         assertNotNull(close); assertTrue(close.performClick());
                     });
                     instrumentation.waitForIdleSync();

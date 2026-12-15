@@ -1,7 +1,7 @@
 # Experimental APK builds
 
 Community Beta 15 will add experimental support for the [ATOTO A5L](COMPATIBILITY.md#atoto-a5l),
-[Junson 10.6″ with SYU MainServer 25.0613](COMPATIBILITY.md#junson-106-inch)
+[Junsun 10.6″ with SYU MainServer 25.0613](COMPATIBILITY.md#junsun-106-inch)
 and [QF 7862S with the matching factory FM app](COMPATIBILITY.md#qf-7862s).
 Hardware reports and remaining limitations are specific to each firmware.
 Keep the original radio app and its services installed and enabled.
@@ -298,7 +298,7 @@ not supported. The same UI on two devices does not prove the same tuner contract
 for NWD/QS6 and other tuner implementations. Its device list is not Radio+'s
 compatibility list: each stock-service contract needs separate verification.
 The G5 profile above remains limited to the inspected MCU service pair.
-The [Junson SYU profile](COMPATIBILITY.md#junson-106-inch) is limited to one verified APK pair. Other G5 tuner types, FYT variants and Xtrons units remain unverified.
+The [Junsun SYU profile](COMPATIBILITY.md#junsun-106-inch) is limited to one verified APK pair. Other G5 tuner types, FYT variants and Xtrons units remain unverified.
 
 ## Download
 

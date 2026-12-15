@@ -9,8 +9,7 @@ final class QfTuning {
     private QfTuning() {}
 
     static boolean isDisplayable(int band, int khz) {
-        return FrequencyRules.isFm(band) && khz >= FrequencyRules.FM_MIN
-                && khz <= FrequencyRules.FM_MAX && khz % 50 == 0;
+        return FmSeekScan.valid(band, khz);
     }
 
     static int decode(int band, int dial, boolean searching) {

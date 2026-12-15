@@ -395,6 +395,13 @@ final class RadioApiFactory {
                 && !(api instanceof ConfirmedSourceRadio);
     }
 
+    // Seek-based sweeps do not use the stock preset scan, LOCAL/DX or preview command.
+    static boolean selectedUsesFmSeekScan() {
+        Detection detection = latest;
+        return detection != null && detection.profile.isEnabledForDeviceControl()
+                && (detection.profile.isSyu() || detection.profile == RadioBackendProfile.QF_EXT);
+    }
+
     static boolean selectedSupportsScanning() {
         Detection detection = latest;
         NwdRadioApi api = resolvedNwd;

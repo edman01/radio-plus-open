@@ -130,7 +130,7 @@ Playback still needs [testing on the head unit](TESTING.md#testing-another-head-
 Please check whether you can hear an FM station through the speakers, switch
 stations, pause and resume playback.
 
-### Junson 10.6-inch
+### Junsun 10.6-inch
 
 **Planned for Community Beta 15.** The [reported unit](https://github.com/edman01/radio-plus-open/issues/14)
 runs `2025.06.13 14:00:17 NOR_825_F25_GB23K64P32_Ver:1.0`.
@@ -142,8 +142,9 @@ display name may differ.
 Try manual FM tuning and saved stations in the current FM bank. On tuner
 types 3 and 4, Radio+ can offer to open the factory radio at the requested
 frequency if the tuner does not confirm the change. The factory app may
-need to stay open in the background. Automatic scanning is unavailable.
-[Check playback, tuning and RDS in the car](TESTING.md#junson-fm-checks).
+need to stay open in the background. With FM playing, tuner types 1, 3 and 4
+can also try [experimental automatic FM scanning](TESTING.md#automatic-fm-scan).
+[Check playback, tuning and RDS in the car](TESTING.md#junsun-fm-checks).
 
 ### QF 7862S
 
@@ -157,7 +158,9 @@ Radio+ checks its full SHA-256 fingerprint before enabling control.
 Keep the factory radio running in the background. It controls the tuner and audio.
 Radio+ can request FM stations from 87.5 to 108.0 MHz in 0.1 MHz steps and
 display 0.05 MHz steps reported by the radio. A saved name can appear in place
-of the frequency. Live RDS, AF, AM, automatic scanning and steering wheel
+of the frequency. With FM playing, try the
+[experimental automatic FM scan](TESTING.md#automatic-fm-scan).
+Live RDS, AF, AM and steering wheel
 controls are unavailable in this profile. Use the factory app to pause playback.
 
 [Check tuning and speaker audio in the car](TESTING.md#qf-fm-checks).
