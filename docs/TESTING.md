@@ -46,13 +46,25 @@ no other warning. It does not apply to a harmful app warning.
 
 ### Experimental FM alternative frequencies (AF)
 
-AF lets the factory tuner follow the same FM programme to another frequency; it does not select the next favorite. Beta 11 offers direct AF control only on matching V7 HCN, TS, NWD MCU or SPD profiles when the required factory state is available. On older recognized HCN and stock-assisted Reglink profiles, Radio+ can instead offer a shortcut to the factory app. A shortcut is not an AF switch, and a switch changing state is not proof of an on-air handover. See the [firmware-specific limits](COMPATIBILITY.md#experimental-support).
+AF lets the factory tuner follow the same FM programme to another frequency; it does not select the next favorite. Beta 12 offers direct AF control only on matching V7 HCN, TS, NWD MCU or SPD profiles when the required factory state is available. On older recognized HCN and stock-assisted Reglink profiles, Radio+ can instead offer a shortcut to the factory app. A shortcut is not an AF switch, and a switch changing state is not proof of an on-air handover. See the [firmware-specific limits](COMPATIBILITY.md#experimental-support).
 
 ## Testing another head unit
 
 While parked, check that the factory radio plays first. In Radio+, tune to a known FM station and listen. Try a favorite, pause/resume, then leave and reopen the app. Note separately if the frequency or highlight changed but the speakers stayed silent. Test AM, scanning, physical controls and sleep/wake separately, only where supported.
 
 [Report compatibility](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with the model, firmware, stock radio version, Radio+ version, and what you actually tried. If the same unit and firmware already have an issue, reply there.
+
+## Community Beta 12 checks
+
+The signed Beta 12 APK installed over Beta 11 on an Android 13 emulator
+(1280 × 720, 160 dpi, font scale 1.0). Android kept the original installation
+time and app user ID. Radio+ reopened in Simple, the theme selected before
+the update. After switching to Split, the app kept Split on restart.
+
+All 255 unit tests and 12 interface tests passed. The debug interface tests
+covered Split logo and name placement, browsing in Simple, touch targets for
+small logos and resizing the station arrows. These checks used simulated
+stations. Tuner audio and live RDS reception require a head unit.
 
 ## Community Beta 11 checks
 

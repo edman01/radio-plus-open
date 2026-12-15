@@ -60,7 +60,7 @@ check for the HCN package. Leave the factory app installed and enabled.
 
 ## Experimental support
 
-[Community Beta 11](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta11)
+[Community Beta 12](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta12)
 includes the following configurations. We still need playback tests on these
 specific versions. See [setup instructions and feature limits](EXPERIMENTAL.md)
 before testing.
@@ -82,7 +82,7 @@ For the September 2024 V1 PRO.C and Reglink S6.02 or S6.18, see the
 
 The [AJ002-OB / XTDA72C report](https://github.com/edman01/radio-plus-open/issues/5#issuecomment-7422124414)
 mentions MT8163 and AJ `2023.12.18.16_3_2224`. Its radio APK and operation
-remain unconfirmed. On recognized HCN profiles, Beta 11 can read
+remain unconfirmed. On recognized HCN profiles, Beta 12 can read
 presets independently of optional RDS fields and event callbacks.
 An [exported support log](TESTING.md#radio-closes-on-startup-or-audio-cuts-out)
 can help identify the installed HCN APK without sharing the APK itself.

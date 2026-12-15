@@ -16,7 +16,7 @@ the background.
 defines the service connections. The V7 uses the
 [HCN service interface](../app/src/main/aidl/com/hcn/autoradio/IRadioServiceAPI.aidl).
 
-Community Beta 11 also includes profiles for older HCN radios, TS, Reglink,
+Community Beta 12 also includes profiles for older HCN radios, TS, Reglink,
 NWD and SPD. Each profile depends on the factory software and tuner.
 For example, on supported NWD units, `com.nwd.radio.service` controls tuning
 and `com.nwd.kernel` selects the audio source. Check the
@@ -108,14 +108,14 @@ On FM, open **Settings → Radio → Alternative frequencies (AF)** where
 available. AF lets the tuner switch to a stronger frequency carrying the
 same station. Reception and station support affect how well this works.
 
-In Beta 11, some radios offer an AF switch in Radio+. On older HCN and
+In Beta 12, some radios offer an AF switch in Radio+. On older HCN and
 supported Reglink units, the same menu may open the factory radio app
 instead. [AF is experimental](TESTING.md#experimental-fm-alternative-frequencies-af).
 
 ## Display settings
 
-Open **Settings → Appearance → Theme** to pick **Classic** (the default)
-or **Simple**. Builds from the current source also include [Split](#split).
+Open **Settings → Appearance → Theme** to pick **Classic** (the default),
+**Simple** or [Split](#split).
 In Simple, swipe across the cards or the
 station name to browse without changing stations. Tap a card to tune in.
 The border marks the station playing as you browse. In **Stations** and
@@ -139,7 +139,7 @@ finish. **Default** keeps the original colors. Adjust **Edge highlight** from
 time. The preview updates as you adjust it. Tap **Save** to apply your choices
 to the current theme or **Cancel** to keep your previous settings.
 
-In builds from source, use the **Arrow size** slider to resize the entire
+Use the **Arrow size** slider to resize the entire
 icon, including its frame, from 70% to 130%. The preview updates as you
 drag. Tap **−** or **+** for finer adjustments, then tap **Save**. The touch
 area stays the same at every size.
@@ -153,8 +153,8 @@ It keeps shared settings, stations, favorites and imported logos.
 
 ### Split
 
-Split is available in [builds from source](BUILD.md). The public Beta 11 APK
-still has Classic and Simple.
+Choose **Settings → Appearance → Theme → Split** to see your station list
+and the current station side by side.
 
 Swipe through **Stations** or **Favorites** on the left. If the list extends
 beyond one screen, use the arrows above it to scroll one screen at a time.

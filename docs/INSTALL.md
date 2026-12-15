@@ -11,7 +11,7 @@ Install and configure only while parked.
 
 ## Install
 
-1. Download `RadioPlus-0.16.1-community-beta11.apk` from [Community Beta 11](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta11).
+1. Download `RadioPlus-0.16.1-community-beta12.apk` from [Community Beta 12](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta12).
    Its SHA-256 checksum is in `SHA256SUMS.txt` in the same release.
 2. Copy the APK to the head unit, for example using a USB drive. Open it in
    Android's file manager and allow installation from that source.
@@ -25,7 +25,7 @@ In **Settings → General → Language**, choose **Automatic** to follow Android
 or select one of [40 offline languages](LOCALIZATION.md).
 
 Open [Settings → Appearance](HOW_IT_WORKS.md#display-settings) to choose
-**Classic** or **Simple**, adjust text and logo sizes, or change the colors
+**Classic**, **Simple** or **Split**, adjust text and logo sizes, or change the colors
 and station arrows. Turn on **Full screen** to hide the status and navigation bars.
 
 Station names and RDS text depend on reception and the stock radio service.
@@ -49,13 +49,13 @@ Updates must use the same package and signing key.
 The community package is `fi.radioplus.app.play`. It is separate from the stock
 radio app; the `play` suffix is an existing package identifier.
 
-Community Beta 11 includes the [experimental profiles](EXPERIMENTAL.md) for
+Community Beta 12 includes the [experimental profiles](EXPERIMENTAL.md) for
 additional radio implementations; a separate experimental APK is not needed.
 Hardware results and feature limits vary by profile.
 Check the exact supported service/firmware before installing.
 
-Beta 11 is version `0.16.1-community-beta11` (version code `133`). You can install
-it directly over Community Betas 2–10. There is no need to install intermediate versions.
+Beta 12 is version `0.16.1-community-beta12` (version code `134`). You can install
+it directly over Community Betas 2–11. There is no need to install intermediate versions.
 
 ## Problems?
 

@@ -6,7 +6,7 @@ I originally built Radio+ because I wasn’t happy with the stock radio app on m
 
 ![Classic shows favorites in a row. Simple shows them in a carousel.](docs/images/radio-plus-theme-options-en.png)
 
-[Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 11](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta11)
+[Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 12](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta12)
 
 ## Features
 
@@ -27,9 +27,9 @@ I originally built Radio+ because I wasn’t happy with the stock radio app on m
 
 ### Appearance and language
 
-- In **Settings → Appearance → Theme**, choose [Classic](docs/images/radio-plus-classic-en.png) (the default) or [Simple](docs/images/radio-plus-simple-en.png).
+- In **Settings → Appearance → Theme**, choose [Classic](docs/images/radio-plus-classic-en.png) (the default), [Simple](docs/images/radio-plus-simple-en.png) or [Split](docs/HOW_IT_WORKS.md#split).
 - In Simple, swipe to browse while listening. The station name appears above the centered logo. Tap a card to tune in.
-- **[Split](docs/HOW_IT_WORKS.md#split) (source builds only)** shows the current station on the right while you browse stations or favorites on the left.
+- Split shows the current station on the right while you browse stations or favorites on the left.
 - [Customize each theme](docs/HOW_IT_WORKS.md#display-settings) with its own colors, text and logo sizes, station arrows and center glow. Choose whether to show the frequency.
 - Use custom station logos from your head unit or a USB drive.<br>
   *For copyright reasons, the APK doesn’t include station logos, but you can [import your own](docs/LOGOS.md).*
@@ -73,9 +73,9 @@ Set up Radio+ while parked.
 - **First install** — Open the APK in the head unit’s file manager. In Radio+, open **Tuning** to find stations. Press and hold a station to add it to **Favorites**.
 - **Update** — Install over your existing Community version to keep your stations, favorites, logos and settings.
 
-[![Download Community Beta 11 APK](docs/images/download-apk-beta11.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta11/RadioPlus-0.16.1-community-beta11.apk)
+[![Download Community Beta 12 APK](docs/images/download-apk-beta12.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta12/RadioPlus-0.16.1-community-beta12.apk)
 
-[Installation guide](docs/INSTALL.md) · [SHA-256 checksums](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta11/SHA256SUMS.txt) · [Known issues](docs/TESTING.md#known-issues)
+[Installation guide](docs/INSTALL.md) · [SHA-256 checksums](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta12/SHA256SUMS.txt) · [Known issues](docs/TESTING.md#known-issues)
 
 If Android shows **“App not installed”**, check for a separate Google Play Protect message. [Troubleshoot installation and verify the APK](docs/TESTING.md#google-play-protect-blocks-the-apk-during-installation).
 
