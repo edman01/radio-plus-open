@@ -320,7 +320,9 @@ final class CarouselPanel extends StationPanel {
     private void arrange(boolean m) {
         if (width <= 0 || height <= 0) return;
         float d = Math.min(width * .091f, height * .152f);
-        float dx = d / width, dy = d / height;
+        // Reserve room for the largest circle without shrinking the touch target at lower sizes.
+        float target = framedArrows ? d * StationArrows.MAX_SCALE : d;
+        float dx = target / width, dy = target / height;
         slot(m, tabs[0], .011f, 0, .116f, .14f);
         float u = Math.min(width / 704f, height / 396f);
         slot(m, settingsIcon, .954f - 11 * u / width, .07f - 11 * u / height,

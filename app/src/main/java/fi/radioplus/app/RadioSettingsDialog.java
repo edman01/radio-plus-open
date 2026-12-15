@@ -388,7 +388,8 @@ final class RadioSettingsDialog extends Dialog {
     private View levelRow(Level level) {
         String value = level.labels(activity)[level.selected(activity)];
         return action(level.id, level.title, value, null, () -> {
-            if (level == Level.ARROWS || level == Level.GLOW) showVisualLevels(level);
+            if (level == Level.ARROWS) showArrowSize();
+            else if (level == Level.GLOW) showGlow();
             else listener.onLevel(level);
         });
     }
@@ -461,29 +462,22 @@ final class RadioSettingsDialog extends Dialog {
         return activity.getString(R.string.settings_arrows) + ", " + StationArrows.label(activity,i);
     }
 
-    private void showVisualLevels(Level level) {
+    private void showGlow() {
         if (choiceDialog != null && choiceDialog.isShowing()) return;
         Dialog dialog = new Dialog(activity, R.style.RadioDialogTheme);
         GridLayout options = new GridLayout(activity);
-        boolean arrows = level == Level.ARROWS;
         int available = activity.findViewById(android.R.id.content).getWidth();
-        int columns = arrows && available >= dp(620) ? 2 : 1;
-        options.setColumnCount(columns);
+        options.setColumnCount(1);
+        Level level = Level.GLOW;
         int current = level.selected(activity);
         String[] labels = level.labels(activity);
         RadioPalette palette = new RadioPalette(activity);
         for (int i = 0; i < labels.length; i++) {
             int index = i;
-            View sample;
-            if (arrows) {
-                sample = StationArrows.pair(activity, DisplayPreferences.arrows(activity),
-                        WHITE, compact ? 44 : 54, level.scaleAt(i));
-            } else {
-                sample = new View(activity);
-                sample.setBackground(new RadioBackdrop(activity, palette, level.scaleAt(i)));
-                sample.setLayoutParams(new LinearLayout.LayoutParams(
-                        Math.min(dp(220), available / 3), dp(compact ? 40 : 50)));
-            }
+            View sample = new View(activity);
+            sample.setBackground(new RadioBackdrop(activity, palette, level.scaleAt(i)));
+            sample.setLayoutParams(new LinearLayout.LayoutParams(
+                    Math.min(dp(220), available / 3), dp(compact ? 40 : 50)));
             addOption(options, labels[i], sample, current == index, () -> {
                 dialog.dismiss();
                 if (current == index) return;
@@ -491,8 +485,88 @@ final class RadioSettingsDialog extends Dialog {
                 listener.onAppearanceChanged();
             });
         }
-        int rows = (labels.length + columns - 1) / columns;
-        showPicker(dialog, level.title, options, 138 + rows * (compact ? 58 : 70));
+        showPicker(dialog, level.title, options, 138 + labels.length * (compact ? 58 : 70));
+    }
+
+    private void showArrowSize() {
+        if (choiceDialog != null && choiceDialog.isShowing()) return;
+        Dialog dialog = new Dialog(activity, R.style.RadioDialogTheme);
+        int style = DisplayPreferences.arrows(activity);
+        Shade shade = DisplayPreferences.arrowShade(activity);
+        int edge = DisplayPreferences.arrowEdge(activity);
+        int selected = Level.ARROWS.selected(activity);
+        LinearLayout content = column();
+        LinearLayout sample = StationArrows.pair(activity, style, WHITE, compact ? 88 : 108);
+        sample.setId(R.id.arrow_size_preview);
+        content.addView(sample, new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout slider = percentSlider(true, DisplayPreferences.ARROW_MIN + selected,
+                value -> StationArrows.updatePair(sample, style, WHITE, value / 100f, shade, edge));
+        slider.setPadding(0, dp(12), 0, 0);
+        content.addView(slider, new LinearLayout.LayoutParams(-1, -2));
+        SeekBar seek = slider.findViewById(R.id.arrow_size);
+        showPicker(dialog, Level.ARROWS.title, content, compact ? 292 : 324, null, () -> {
+            int index = seek.getProgress() - DisplayPreferences.ARROW_MIN;
+            dialog.dismiss();
+            if (index == selected) return;
+            Level.ARROWS.set(activity, index);
+            listener.onAppearanceChanged();
+        });
+    }
+
+    private LinearLayout percentSlider(boolean size, int initial, java.util.function.IntConsumer changed) {
+        LinearLayout slider = row();
+        int label = size ? R.string.settings_arrow_size : R.string.arrow_edge;
+        SeekBar seek = new SeekBar(activity);
+        seek.setId(size ? R.id.arrow_size : R.id.arrow_edge);
+        seek.setContentDescription(activity.getString(label));
+        seek.setMax(size ? DisplayPreferences.ARROW_MAX : 100);
+        seek.setMin(size ? DisplayPreferences.ARROW_MIN : 0);
+        seek.setKeyProgressIncrement(1);
+        seek.setProgress(initial);
+        seek.setProgressTintList(ColorStateList.valueOf(accent));
+        seek.setThumbTintList(ColorStateList.valueOf(accent));
+        java.text.NumberFormat percent = java.text.NumberFormat.getPercentInstance(
+                activity.getResources().getConfiguration().getLocales().get(0));
+        View minus = stepButton(seek, -1, size ? R.id.arrow_size_decrease : R.id.arrow_edge_decrease, percent);
+        View plus = stepButton(seek, 1, size ? R.id.arrow_size_increase : R.id.arrow_edge_increase, percent);
+        slider.addView(minus, dp(48), dp(48));
+        slider.addView(seek, new LinearLayout.LayoutParams(0, dp(48), 1));
+        slider.addView(plus, dp(48), dp(48));
+        TextView value = text(0, 17, WHITE);
+        value.setId(size ? R.id.arrow_size_value : R.id.arrow_edge_value);
+        value.setText(percent.format(initial / 100d));
+        value.setMinWidth(dp(16) + (int) Math.ceil(value.getPaint().measureText(percent.format(1d))));
+        value.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        value.setPaddingRelative(dp(8), 0, dp(8), 0);
+        slider.addView(value);
+        seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                value.setText(percent.format(progress / 100d));
+                minus.setEnabled(progress > bar.getMin());
+                plus.setEnabled(progress < bar.getMax());
+                changed.accept(progress);
+            }
+            @Override public void onStartTrackingTouch(SeekBar bar) {}
+            @Override public void onStopTrackingTouch(SeekBar bar) {}
+        });
+        return slider;
+    }
+
+    private View stepButton(SeekBar seek, int step, int id, java.text.NumberFormat percent) {
+        android.widget.Button button = new android.widget.Button(activity);
+        button.setId(id);
+        String sign = step < 0 ? "−" : "+";
+        button.setText(sign);
+        button.setContentDescription(seek.getContentDescription() + " " + sign + percent.format(.01d));
+        button.setTextSize(24);
+        button.setGravity(Gravity.CENTER);
+        button.setPadding(0, 0, 0, 0);
+        button.setBackground(interactive());
+        button.setTextColor(new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}},
+                new int[]{0xff627183, accent}));
+        button.setEnabled(step < 0 ? seek.getProgress() > seek.getMin() : seek.getProgress() < seek.getMax());
+        button.setOnClickListener(v -> seek.setProgress(seek.getProgress() + step));
+        return button;
     }
 
     private void showArrows() {
@@ -573,62 +647,14 @@ final class RadioSettingsDialog extends Dialog {
             LinearLayout bar = row();
             TextView title = text(R.string.arrow_edge, compact ? 16 : 18, WHITE);
             title.setPaddingRelative(dp(8), dp(2), dp(8), dp(2));
-            bar.addView(title, new LinearLayout.LayoutParams(0,-2,1));
-            LinearLayout slider = row();
-            bar.addView(slider, new LinearLayout.LayoutParams(0,-2,2.4f));
-            SeekBar seek = new SeekBar(activity);
-            seek.setId(R.id.arrow_edge);
-            title.setLabelFor(seek.getId());
-            seek.setMax(100);
-            seek.setKeyProgressIncrement(1);
-            seek.setProgress(edge);
-            seek.setProgressTintList(ColorStateList.valueOf(accent));
-            seek.setThumbTintList(ColorStateList.valueOf(accent));
-            java.text.NumberFormat percent = java.text.NumberFormat.getPercentInstance(
-                    activity.getResources().getConfiguration().getLocales().get(0));
-            View minus = stepButton(seek, -1, percent);
-            View plus = stepButton(seek, 1, percent);
-            slider.addView(minus, dp(48), dp(48));
-            slider.addView(seek, new LinearLayout.LayoutParams(0, dp(48), 1));
-            slider.addView(plus, dp(48), dp(48));
-            TextView value = text(0, 17, WHITE);
-            value.setId(R.id.arrow_edge_value);
-            value.setText(percent.format(edge / 100d));
-            value.setMinWidth(dp(16) + (int) Math.ceil(value.getPaint().measureText(percent.format(1d))));
-            value.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-            value.setPaddingRelative(dp(8), 0, dp(8), 0);
-            slider.addView(value);
-            seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-                @Override public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
-                    if (edge == progress) return;
-                    edge = progress;
-                    value.setText(percent.format(edge / 100d));
-                    minus.setEnabled(edge > 0);
-                    plus.setEnabled(edge < bar.getMax());
-                    updateSamples();
-                }
-                @Override public void onStartTrackingTouch(SeekBar bar) {}
-                @Override public void onStopTrackingTouch(SeekBar bar) {}
+            title.setLabelFor(R.id.arrow_edge);
+            bar.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+            LinearLayout slider = percentSlider(false, edge, progress -> {
+                edge = progress;
+                updateSamples();
             });
+            bar.addView(slider, new LinearLayout.LayoutParams(0, -2, 2.4f));
             return bar;
-        }
-
-        View stepButton(SeekBar seek, int step, java.text.NumberFormat percent) {
-            android.widget.Button button = new android.widget.Button(activity);
-            button.setId(step < 0 ? R.id.arrow_edge_decrease : R.id.arrow_edge_increase);
-            String sign = step < 0 ? "−" : "+";
-            button.setText(sign);
-            button.setContentDescription(activity.getString(R.string.arrow_edge) + " "
-                    + sign + percent.format(.01d));
-            button.setTextSize(24);
-            button.setGravity(Gravity.CENTER);
-            button.setPadding(0, 0, 0, 0);
-            button.setBackground(interactive());
-            button.setTextColor(new ColorStateList(new int[][]{{-android.R.attr.state_enabled}, {}},
-                    new int[]{0xff627183, accent}));
-            button.setEnabled(step < 0 ? edge > 0 : edge < seek.getMax());
-            button.setOnClickListener(v -> seek.setProgress(seek.getProgress() + step));
-            return button;
         }
 
         StateListDrawable shadeBackground() {

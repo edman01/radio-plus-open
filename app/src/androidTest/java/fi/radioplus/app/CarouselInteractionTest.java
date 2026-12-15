@@ -1191,7 +1191,12 @@ public class CarouselInteractionTest extends CarouselTestBase {
 
     private void selectLevel(RadioSettingsDialog menu, Level level, int index) {
         menuClick(menu, level.id);
-        pressText(level.labels(activity)[index]);
+        if (level == Level.ARROWS) {
+            android.app.Dialog picker = menu.currentChoice();
+            android.widget.SeekBar seek = picker.findViewById(R.id.arrow_size);
+            inst.runOnMainSync(() -> seek.setProgress(seek.getMin() + index));
+            menuClick(picker, R.id.arrow_save);
+        } else pressText(level.labels(activity)[index]);
         waitFrame(380);
         assertEquals(index, level.selected(activity));
     }
@@ -1241,7 +1246,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
             int area = normal.getWidth() * normal.getHeight();
             int lit = centerBlue();
             int pixels = brightPixels(normal);
-            selectLevel(menu, Level.ARROWS, simple ? 0 : 6);
+            selectLevel(menu, Level.ARROWS, simple ? 0 : 60);
             View resized = activity.findViewById(R.id.seek_up_button);
             assertEquals(area, resized.getWidth() * resized.getHeight());
             int changed = brightPixels(resized);
@@ -1838,7 +1843,7 @@ public class CarouselInteractionTest extends CarouselTestBase {
 
     @Test public void arrowRowsFitAfterOpeningAndScrollingAtMaxSize() throws Exception {
         launch(8, "fi");
-        Level.ARROWS.set(ctx, 6);
+        Level.ARROWS.set(ctx, 60);
         DisplayPreferences.setArrows(ctx, 4, Shade.DARK, 100);
         RadioSettingsDialog menu = appearanceMenu();
         menuClick(menu, R.id.settings_arrows);
@@ -1944,6 +1949,71 @@ public class CarouselInteractionTest extends CarouselTestBase {
         View row = list.getChildAt(2);
         tapAt(list, row.getWidth() - 8, row.getTop() + row.getHeight() / 2f);
         assertEquals(names[2], label(R.id.station_text));
+    }
+
+    private int paintedWidth(View view) {
+        Bitmap bitmap = render(view, false);
+        int min = bitmap.getWidth(), max = -1;
+        try {
+            for (int y = 0; y < bitmap.getHeight(); y++) {
+                for (int x = 0; x < bitmap.getWidth(); x++) {
+                    if (Color.alpha(bitmap.getPixel(x, y)) < 100) continue;
+                    min = Math.min(min, x);
+                    max = Math.max(max, x);
+                }
+            }
+            assertTrue(max > min);
+            return max - min + 1;
+        } finally {
+            bitmap.recycle();
+        }
+    }
+
+    @Test public void arrowSliderResizesTheWholeFrameAndPreservesTouchArea() throws Exception {
+        launch(4, "fi");
+        RadioSettingsDialog menu = appearanceMenu();
+        menuClick(menu, R.id.settings_arrow_size);
+        android.app.Dialog picker = menu.currentChoice();
+        android.widget.SeekBar seek = picker.findViewById(R.id.arrow_size);
+        View preview = ((ViewGroup) picker.findViewById(R.id.arrow_size_preview)).getChildAt(0);
+        assertEquals(70, seek.getMin());
+        assertEquals(130, seek.getMax());
+        assertEquals(100, seek.getProgress());
+        int normal = paintedWidth(preview);
+        inst.runOnMainSync(() -> seek.setProgress(70));
+        waitFrame(100);
+        assertEquals(normal * .7f, paintedWidth(preview), 2f);
+        assertFalse(picker.findViewById(R.id.arrow_size_decrease).isEnabled());
+        inst.runOnMainSync(() -> seek.setProgress(130));
+        waitFrame(100);
+        assertEquals(normal * 1.3f, paintedWidth(preview), 2f);
+        assertFalse(picker.findViewById(R.id.arrow_size_increase).isEnabled());
+        menuClick(picker, R.id.arrow_cancel);
+        assertEquals(1f, Level.ARROWS.scale(ctx), 0f);
+        menuClick(menu, R.id.settings_arrow_size);
+        picker = menu.currentChoice();
+        menuClick(picker, R.id.arrow_size_decrease);
+        menuClick(picker, R.id.arrow_save);
+        assertEquals(.99f, Level.ARROWS.scale(ctx), .001f);
+        menuClick(menu, R.id.settings_close);
+        for (int style : new int[]{0, StationArrows.CIRCLE, StationArrows.GRAPHITE}) {
+            DisplayPreferences.setArrows(ctx, style, Shade.DEFAULT, 50);
+            Level.ARROWS.set(ctx, 60);
+            call("switchPanel");
+            waitFrame(260);
+            View large = activity.findViewById(R.id.seek_up_button);
+            int width = paintedWidth(large);
+            Level.ARROWS.set(ctx, 0);
+            call("switchPanel");
+            waitFrame(260);
+            View small = activity.findViewById(R.id.seek_up_button);
+            assertEquals(large.getWidth(), small.getWidth());
+            assertEquals(large.getHeight(), small.getHeight());
+            assertEquals(width * 70f / 130f, paintedWidth(small), 2f);
+        }
+        View next = activity.findViewById(R.id.seek_up_button);
+        tapAt(next, 5, next.getHeight() / 2f);
+        assertCurrent(3);
     }
 
     @Test public void sizeExtremesKeepCardsAndTextSeparate() throws Exception {

@@ -166,16 +166,7 @@ final class StationArrows extends Drawable {
             if (lowContrast) fill = shade == Shade.DARK ? 0xff62778c : 0xff8795a3;
             int edge = RadioPalette.mix(fill, lowContrast ? foreground : RadioPalette.textOn(fill),
                     strength / 100f);
-            Drawable glyph = new StationArrows(style, back, fill, edge, strength);
-            if (scale == 1f) return glyph;
-            return new DrawableWrapper(glyph) {
-                @Override public void draw(Canvas canvas) {
-                    int save = canvas.save();
-                    canvas.scale(scale, scale, getBounds().exactCenterX(), getBounds().exactCenterY());
-                    super.draw(canvas);
-                    canvas.restoreToCount(save);
-                }
-            };
+            return scaled(new StationArrows(style, back, fill, edge, strength), scale);
         }
         boolean square = style == GRAPHITE || style == SQUARE;
         int top = 0xff1a374f, bottom = 0xff081524, edge = 0x887db7d7, ink = Color.WHITE;
@@ -204,10 +195,26 @@ final class StationArrows extends Drawable {
         }
         LayerDrawable layers = new LayerDrawable(new Drawable[]{bezel, glyph});
         layers.setPaddingMode(LayerDrawable.PADDING_MODE_STACK);
-        int size = Math.round((square ? 66 : 56) * scale);
+        int size = square ? 66 : 56;
         layers.setLayerSize(1, size, size);
         layers.setLayerGravity(1, Gravity.CENTER);
-        return live ? new RippleDrawable(ColorStateList.valueOf(0x7094ddff), layers, null) : layers;
+        Drawable button = live ? new RippleDrawable(ColorStateList.valueOf(0x7094ddff), layers, null) : layers;
+        // The largest frame fills the slot. Keep the symbol, surface and rim in proportion.
+        return scaled(button, scale / MAX_SCALE);
+    }
+
+    static final float MAX_SCALE = DisplayPreferences.ARROW_MAX / 100f;
+
+    private static Drawable scaled(Drawable artwork, float scale) {
+        if (scale == 1f) return artwork;
+        return new DrawableWrapper(artwork) {
+            @Override public void draw(Canvas canvas) {
+                int save = canvas.save();
+                canvas.scale(scale, scale, getBounds().exactCenterX(), getBounds().exactCenterY());
+                super.draw(canvas);
+                canvas.restoreToCount(save);
+            }
+        };
     }
 
     // GradientDrawable.setStroke accepts whole pixels only. Draw the outline separately

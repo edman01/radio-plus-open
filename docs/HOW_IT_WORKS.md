@@ -138,7 +138,11 @@ finish. **Default** keeps the original colors. Adjust **Edge highlight** from
 0% to 100% with the slider. Tap **−** or **+** for one percentage point at a
 time. The preview updates as you adjust it. Tap **Save** to apply your choices
 to the current theme or **Cancel** to keep your previous settings.
-**Arrow size** scales the artwork from 70% to 130% without changing the touch area.
+
+In builds from source, use the **Arrow size** slider to resize the entire
+icon, including its frame, from 70% to 130%. The preview updates as you
+drag. Tap **−** or **+** for finer adjustments, then tap **Save**. The touch
+area stays the same at every size.
 
 In the shared settings, choose the **Settings accent color** or turn
 on **Full screen** to hide the Android status and navigation bars. Swipe in from

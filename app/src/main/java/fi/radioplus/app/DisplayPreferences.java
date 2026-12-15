@@ -51,13 +51,21 @@ final class DisplayPreferences {
         return theme(context).key + "." + option;
     }
 
+    static final int ARROW_MIN = 70, ARROW_MAX = 130;
+
+    private static int[] arrowSizes() {
+        int[] values = new int[ARROW_MAX - ARROW_MIN + 1];
+        for (int i = 0; i < values.length; i++) values[i] = ARROW_MIN + i;
+        return values;
+    }
+
     enum Level {
         TEXT(TEXT_SIZE, R.string.settings_text_size, R.id.settings_text_size, 80, 85, 90, 95, 100, 105, 110, 115, 120),
         ICONS("station_size", R.string.settings_icon_size, R.id.settings_icon_size, 80, 85, 90, 95, 100, 105, 110),
         LIST_LOGOS("list_logo_size", R.string.settings_list_logo_size, R.id.settings_icon_size, ICONS.choices),
         CURRENT_LOGO("current_logo_size", R.string.settings_current_logo_size, R.id.settings_current_logo_size,
                 70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130),
-        ARROWS("arrow_size", R.string.settings_arrow_size, R.id.settings_arrow_size, 70, 80, 90, 100, 110, 120, 130),
+        ARROWS("arrow_size", R.string.settings_arrow_size, R.id.settings_arrow_size, arrowSizes()),
         GLOW("glow", R.string.settings_glow, R.id.settings_glow, 0, 25, 50, 75, 100);
 
         final String name;

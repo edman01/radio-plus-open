@@ -21,6 +21,11 @@
     <item type="id" name="palette_hex" />
     <item type="id" name="settings_arrows" />
     <item type="id" name="settings_arrow_size" />
+    <item type="id" name="arrow_size" />
+    <item type="id" name="arrow_size_preview" />
+    <item type="id" name="arrow_size_decrease" />
+    <item type="id" name="arrow_size_increase" />
+    <item type="id" name="arrow_size_value" />
     <item type="id" name="settings_glow" />
     <item type="id" name="settings_frequency" />
     <item type="id" name="settings_playing_frame" />
