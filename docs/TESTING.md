@@ -89,7 +89,7 @@ first check that the [factory app matches](COMPATIBILITY.md#qf-7862s).
 
 ## Automatic FM scan
 
-On the Junsun SYU and QF profiles planned for Beta 15, test while parked.
+Test the Junsun SYU and QF profiles in Beta 15 while parked.
 Start FM in the factory app, press **Home**, then open Radio+.
 
 1. Choose **Tuning → Automatic scan**. The tuner should seek upwards, pass the
@@ -104,6 +104,17 @@ Start FM in the factory app, press **Home**, then open Radio+.
 
 Report the model, firmware, starting frequency and any station the scan missed.
 Both profiles still need confirmation in a car.
+
+## Community Beta 15 checks
+
+The signed Beta 15 APK installed over the published Beta 14 APK on an Android 13
+emulator. Android kept the original installation time and app user ID.
+Both versions launched. This check used a fresh installation with no saved stations.
+
+All 273 unit tests and 112 selected Android tests passed. The Android tests used
+a debug build with simulated radio responses. They covered the automatic scan
+menus, SYU and QF tuning, interrupted scans and a failed HCN band change.
+Reception, audio, RDS and automatic scanning still need testing on the head units.
 
 ## Community Beta 12 checks
 

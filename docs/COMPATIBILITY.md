@@ -60,9 +60,10 @@ check for the HCN package. Leave the factory app installed and enabled.
 
 ## Experimental support
 
-[Community Beta 14](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta14)
-adds [nine firmware versions](#new-in-community-beta-14) to the list of earlier
-configurations below. We still need playback tests on these specific versions.
+[Community Beta 15](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta15)
+adds experimental support for [ATOTO A5L](#atoto-a5l), [Junsun 10.6″](#junsun-106-inch)
+and [QF 7862S](#qf-7862s). It also includes the [nine firmware versions added in Beta 14](#new-in-community-beta-14).
+These configurations still need playback tests in a car.
 See [setup instructions and feature limits](EXPERIMENTAL.md) before testing.
 
 | Head unit / platform | Firmware version | Stock radio package |
@@ -121,7 +122,7 @@ need a separate APK check.
 
 ### ATOTO A5L
 
-**Experimental support is planned for Community Beta 15.** Beta 14 does not include it.
+**Experimental in Community Beta 15.**
 Radio+ recognizes the factory radio APK from the [Android 9 A5L report](https://www.reddit.com/r/Androidheadunits/comments/1ykti9c/comment/19u673wivj55u/)
 (`com.hcn.autoradio` version `V.1.0.2504251037`). It uses the 25-method HCN
 interface. Other A5L firmware versions may use a different radio service.
@@ -132,7 +133,7 @@ stations, pause and resume playback.
 
 ### Junsun 10.6-inch
 
-**Planned for Community Beta 15.** The [reported unit](https://github.com/edman01/radio-plus-open/issues/14)
+**Experimental in Community Beta 15.** The [reported unit](https://github.com/edman01/radio-plus-open/issues/14)
 runs `2025.06.13 14:00:17 NOR_825_F25_GB23K64P32_Ver:1.0`.
 Radio+ checks both factory APKs against the files supplied for this unit.
 Keep SYU MainServer (`com.syu.ms`, 25.0613) and Radio (`com.syu.radio`,
@@ -148,7 +149,7 @@ can also try [experimental automatic FM scanning](TESTING.md#automatic-fm-scan).
 
 ### QF 7862S
 
-**Planned for Community Beta 15.** The [owner](https://www.reddit.com/r/Androidheadunits/comments/1wxcagw/comment/19u62uqnte90l/)
+**Experimental in Community Beta 15.** The [owner](https://www.reddit.com/r/Androidheadunits/comments/1wxcagw/comment/19u62uqnte90l/)
 reported a 7862S head unit with a TDA7708 tuner. The firmware version is unknown.
 The supplied `Radio.apk` (`com.android.fmradio.ext`) has no version name.
 Radio+ checks its full SHA-256 fingerprint before enabling control.

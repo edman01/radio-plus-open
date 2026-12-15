@@ -6,7 +6,7 @@ I originally built Radio+ because I wasn’t happy with the stock radio app on m
 
 ![Radio+ has three built-in themes. Classic shows stations in a row, Simple uses a carousel, and Split shows the station list beside the current station.](docs/images/radio-plus-three-themes-en.png)
 
-[Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 14](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta14)
+[Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 15](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta15)
 
 ## Features
 
@@ -64,7 +64,7 @@ See [firmware versions added in Beta 14](docs/COMPATIBILITY.md#new-in-community-
 - Reglink S5.74 with a supported external tuner
 - K4811, G5 and HIZPO/ASSURET QS8 with an MCU type 0 tuner
 
-**Planned for Community Beta 15** — Experimental support for the [ATOTO A5L](docs/COMPATIBILITY.md#atoto-a5l) with AutoRadio `V.1.0.2504251037`, [Junsun 10.6″](docs/COMPATIBILITY.md#junsun-106-inch) with SYU MainServer `25.0613`, and [QF 7862S](docs/COMPATIBILITY.md#qf-7862s) with the matching factory FM app. The Junsun and QF profiles also include experimental automatic FM scanning. All three need testing in a car.
+**New in Community Beta 15** — Experimental support for the [ATOTO A5L](docs/COMPATIBILITY.md#atoto-a5l) with AutoRadio `V.1.0.2504251037`, [Junsun 10.6″](docs/COMPATIBILITY.md#junsun-106-inch) with SYU MainServer `25.0613`, and [QF 7862S](docs/COMPATIBILITY.md#qf-7862s) with the matching factory FM app. The Junsun and QF profiles also include experimental automatic FM scanning. All three need testing in a car.
 
 [Check firmware versions and feature limits](docs/COMPATIBILITY.md). Two units sold under the same name can use different radio services.
 
@@ -75,9 +75,9 @@ Set up Radio+ while parked.
 - **First install** — Open the APK in the head unit’s file manager. In Radio+, open **Tuning** to find stations. Press and hold a station to add it to **Favorites**.
 - **Update** — Install over your existing Community version to keep your stations, favorites, logos and settings.
 
-[![Download Community Beta 14 APK](docs/images/download-apk-beta14.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta14/RadioPlus-0.16.1-community-beta14.apk)
+[![Download Community Beta 15 APK](docs/images/download-apk-beta15.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta15/RadioPlus-0.16.1-community-beta15.apk)
 
-[Installation guide](docs/INSTALL.md) · [SHA-256 checksums](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta14/SHA256SUMS.txt) · [Known issues](docs/TESTING.md#known-issues)
+[Installation guide](docs/INSTALL.md) · [SHA-256 checksums](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta15/SHA256SUMS.txt) · [Known issues](docs/TESTING.md#known-issues)
 
 If Android shows **“App not installed”**, check for a separate Google Play Protect message. [Troubleshoot installation and verify the APK](docs/TESTING.md#google-play-protect-blocks-the-apk-during-installation).
 

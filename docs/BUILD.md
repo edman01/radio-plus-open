@@ -29,10 +29,11 @@ Preview station names and radio text are fixtures, not live reception. Release
 builds do not enable preview mode. The public build has no bundled station logos.
 See [testing](TESTING.md) for instrumentation commands and hardware limitations.
 
-## Community Beta 15 preview
+## Community Beta 15
 
-Use the following command on the development branch to build the unreleased
-configuration with experimental SYU and QF support.
+To build the Community Beta 15 configuration with experimental SYU and QF support,
+check out the [Beta 15 tag](https://github.com/edman01/radio-plus-open/tree/v0.16.1-community-beta15)
+and run this command.
 
 ```sh
 gradle -I tools/community-beta15.gradle -PafTest=true -PsyuTest=true -PqfTest=true :app:assemblePlayRelease

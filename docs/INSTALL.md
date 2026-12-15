@@ -11,7 +11,7 @@ Install and configure only while parked.
 
 ## Install
 
-1. Download `RadioPlus-0.16.1-community-beta14.apk` from [Community Beta 14](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta14).
+1. Download `RadioPlus-0.16.1-community-beta15.apk` from [Community Beta 15](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta15).
    Its SHA-256 checksum is in `SHA256SUMS.txt` in the same release.
 2. Copy the APK to the head unit, for example using a USB drive. Open it in
    Android's file manager and allow installation from that source.
@@ -49,13 +49,13 @@ Updates must use the same package and signing key.
 The community package is `fi.radioplus.app.play`. It is separate from the stock
 radio app; the `play` suffix is an existing package identifier.
 
-Community Beta 14 includes the [experimental profiles](EXPERIMENTAL.md) for
+Community Beta 15 includes the [experimental profiles](EXPERIMENTAL.md) for
 additional radio implementations; a separate experimental APK is not needed.
 Hardware results and feature limits vary by profile.
 Check the exact supported service/firmware before installing.
 
-Beta 14 is version `0.16.1-community-beta14` (version code `136`). You can install
-it directly over Community Betas 2–13. There is no need to install intermediate versions.
+Beta 15 is version `0.16.1-community-beta15` (version code `142`). You can install
+it directly over Community Betas 2–14. There is no need to install intermediate versions.
 
 ## Problems?
 
