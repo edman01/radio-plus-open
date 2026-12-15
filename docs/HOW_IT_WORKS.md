@@ -93,8 +93,9 @@ Station names and track information depend on the broadcast, reception and
 firmware. Missing information cannot always be supplied by the app.
 
 **Settings → Radio → Show RDS RadioText** controls the line below the station
-name. It is on by default. When the station sends no text or only dashes,
-Radio+ centers the station name. Hiding this line leaves station names,
+name. Classic and Simple share this setting and start with it on. Split
+remembers its own choice and starts with it off. When the station sends no
+text or only dashes, Radio+ centers the station name. Hiding this line leaves station names,
 alternative frequencies (AF) and Android media information unchanged.
 
 See [RadioServiceClient](../app/src/main/java/fi/radioplus/app/RadioServiceClient.java)
@@ -112,8 +113,9 @@ instead. [AF is experimental](TESTING.md#experimental-fm-alternative-frequencies
 
 ## Display settings
 
-Open **Settings → Appearance → Theme** to switch between **Classic** and
-**Simple**. Classic is the default. In Simple, swipe across the cards or the
+Open **Settings → Appearance → Theme** to pick **Classic** (the default)
+or **Simple**. Builds from the current source also include [Split](#split).
+In Simple, swipe across the cards or the
 station name to browse without changing stations. Tap a card to tune in.
 The border marks the station playing as you browse. In **Stations** and
 **Favorites**, the name appears above the centered logo. It starts to fade
@@ -124,8 +126,9 @@ Hold a card in **Stations** or **Favorites** and choose the reorder option.
 Drag as many cards as you like, then tap **Done** to save or **Cancel** to
 discard the moves. Each list has its own order.
 
-Each theme remembers its text size (80% to 120%), station logo size (80% to
-110%), radio colors, center glow and frequency visibility. At 100%, text follows
+Each theme remembers its text size (80% to 120%), logo sizes, colors, center
+glow and frequency visibility. Classic and Simple support logos from 80% to
+110%. At 100%, text follows
 the Android text size. Pick a preset or use **Custom color** to preview a shade
 and adjust its brightness.
 
@@ -136,12 +139,32 @@ time. The preview updates as you adjust it. Tap **Save** to apply your choices
 to the current theme or **Cancel** to keep your previous settings.
 **Arrow size** scales the artwork from 70% to 130% without changing the touch area.
 
-Under **Shared by both themes**, choose the **Settings accent color** or turn
+In the shared settings, choose the **Settings accent color** or turn
 on **Full screen** to hide the Android status and navigation bars. Swipe in from
 a screen edge to show them briefly. Full screen is off by default.
 
 **Restore defaults** asks for confirmation and resets only the current theme.
 It keeps shared settings, stations, favorites and imported logos.
+
+### Split
+
+Split is available in [builds from source](BUILD.md). The public Beta 11 APK
+still has Classic and Simple.
+
+Swipe through **Stations** or **Favorites** on the left. If the list extends
+beyond one screen, use the arrows above it to scroll one screen at a time.
+The current station stays on the right until you tap a row or use the station
+controls. Tap the star beside its name to add or remove a favorite.
+
+Hold a row and drag it to change the order. Hold near the top or bottom edge
+to scroll farther. Lift your finger to save the move. Each list keeps its own
+order.
+
+Under **Settings → Appearance → Sizes**, adjust **List logo size** (80% to
+110%) and **Current station logo size** (70% to 130%) separately. Without a
+logo, Split shows the station name or frequency. Turning off **Show frequency**
+hides the frequency column and the readout above the logo. Unnamed stations
+keep their frequency so you can still tell them apart.
 
 ## What Radio+ provides
 

@@ -11,16 +11,17 @@ and describe how you’d browse stations and favorites. If you already have
 a working theme, open a pull request with screenshots.
 
 Themes are part of the Android app. To add one, start with the
-[emulator preview](docs/BUILD.md#emulator-preview) and follow how Simple works.
+[emulator preview](docs/BUILD.md#emulator-preview).
 
-1. Add your theme to the picker in [RadioSettingsDialog](app/src/main/java/fi/radioplus/app/RadioSettingsDialog.java).
-   It currently uses a yes/no choice for Simple. Give the new theme its own
-   identifier in [DisplayPreferences](app/src/main/java/fi/radioplus/app/DisplayPreferences.java) and keep
-   the existing `classic` and `theme2` settings intact.
+1. Add a `Theme` entry in [DisplayPreferences](app/src/main/java/fi/radioplus/app/DisplayPreferences.java)
+   with its own preference key, label and view ID. The picker in
+   [RadioSettingsDialog](app/src/main/java/fi/radioplus/app/RadioSettingsDialog.java)
+   lists these entries. Keep the existing `classic`, `theme2` and `split` keys intact.
 2. Use [RadioPalette](app/src/main/java/fi/radioplus/app/RadioPalette.java) for colors. See how
    [MainActivity](app/src/main/java/fi/radioplus/app/MainActivity.java) switches layouts in `attachPanel()`
-   and `switchPanel()`. [CarouselPanel](app/src/main/java/fi/radioplus/app/CarouselPanel.java) draws
-   the Simple layout.
+   and `switchPanel()`. [CarouselPanel](app/src/main/java/fi/radioplus/app/CarouselPanel.java)
+   and [SplitPanel](app/src/main/java/fi/radioplus/app/SplitPanel.java) both extend
+   [StationPanel](app/src/main/java/fi/radioplus/app/StationPanel.java).
 3. Switch between themes, restart the app and check that each theme keeps
    its settings. Try long station names, missing logos and large text.
    Check that browsing leaves the playing station unchanged.
