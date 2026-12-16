@@ -75,7 +75,7 @@ Set up Radio+ while parked.
 
 [![Download Community Beta 16 APK](docs/images/download-apk-beta16.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta16/RadioPlus-0.16.1-community-beta16.apk)
 
-[Installation guide](docs/INSTALL.md) · [SHA-256 checksums](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta16/SHA256SUMS.txt) · [Known issues](docs/TESTING.md#known-issues)
+[Installation guide](docs/INSTALL.md) · [Known issues](docs/TESTING.md#known-issues)
 
 If Android shows **“App not installed”**, check for a separate Google Play Protect message. [Troubleshoot installation and verify the APK](docs/TESTING.md#google-play-protect-blocks-the-apk-during-installation).
 
