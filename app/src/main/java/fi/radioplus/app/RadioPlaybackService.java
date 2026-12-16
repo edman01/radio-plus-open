@@ -1556,7 +1556,9 @@ public final class RadioPlaybackService extends MediaBrowserService {
                         return;
                     }
                     if (!live.getAsBoolean()) return;
+                    if (junsun) SupportTestLog.event(SupportTestLog.Event.JUNSUN_PLAY_BEGIN, 0, 1);
                     oemRouteActive = current.requestPlayAudio();
+                    if (junsun) SupportTestLog.event(SupportTestLog.Event.JUNSUN_PLAY_END, oemRouteActive ? 1 : 0, 1);
                     SteeringDiagnosticTrace.get().event("routing-pulse",
                             "route-restored=" + oemRouteActive);
                 }
