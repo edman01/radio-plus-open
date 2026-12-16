@@ -8,7 +8,9 @@ The first build needs internet access to download dependencies. The app has no i
 
 ## Build and test
 
-Run these checks from the project folder. The logo check also builds the debug APK.
+Run these checks from the project folder. `verifyPlayLogoIsolation` builds the debug APK
+and app bundle and checks for bundled station logos. To verify that users can import,
+replace and remove their own logos, follow the [head unit checks](../CONTRIBUTING.md#stations-favorites-and-logos).
 
 ```sh
 gradle :app:testPlayDebugUnitTest :app:lintPlayDebug :app:verifyPlayLogoIsolation

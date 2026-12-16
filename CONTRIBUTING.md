@@ -33,25 +33,72 @@ You can [use Codex or Claude Code](docs/AI_SUPPORT.md) to work through these ste
 
 ### Test on the head unit
 
-Park before testing. Start by listening to two different FM stations in the
-factory app. Keep the factory app and its services installed and enabled.
-Use your [debug build](docs/BUILD.md#test-a-hardware-change) for the following checks.
+Park before testing. Listen to two different FM stations in the factory app.
+Keep that app and its services installed and enabled. Use the
+[debug build](docs/BUILD.md#test-a-hardware-change) for the checks below.
 
-| Check | What to verify |
-| --- | --- |
-| FM playback and manual tuning | Tune between the same two stations. Does the programme you hear change when the displayed frequency changes? |
-| Saved stations and favorites | Save a station, switch away, then select it again. Reopen Radio+ and check the saved station and favorite order. |
-| Automatic scan | Check whether the scan finds stations, saves them and lets you play one. |
-| RDS and RadioText | Compare the station name and song information with the factory app on a station that broadcasts them. |
-| Other affected features | Try pause/resume, switching audio sources, steering-wheel buttons or sleep/wake if your change affects them. |
-
-Use **Works**, **Partially works**, **Does not work** or **Not tested** for each
-feature. Report what you heard separately from what the screen showed. For example,
+Test the features relevant to your change. In the [PR template](.github/pull_request_template.md),
+use **Works**, **Partially works**, **Does not work** or **Not tested** for each row.
+Leave untried features as **Not tested** and note any limits of the device or broadcast.
+Report what you heard separately from what the screen showed. For example,
 “The frequency changed on screen, but the speakers kept playing the first station.”
 Mention whether the factory app had to be running.
 
 If you don’t have the device, say so and list the checks an owner can run.
-Keep unconfirmed features **experimental**. Then [review the PR checklist](#before-you-submit-a-pull-request).
+Keep unconfirmed features **experimental**.
+
+#### Reception and station information
+
+| Check | What to verify |
+| --- | --- |
+| FM playback | Play a known FM station. Listen for clear sound through the speakers. |
+| AM playback | If available, tune to a known AM station, listen, then switch back to FM. |
+| Manual tuning | Tune between two known FM stations. Check that the programme changes with the displayed frequency. |
+| RDS station name | Compare the name on a station you haven’t renamed with the name in the factory app. |
+| RadioText | Enable **Show RDS RadioText**. Compare the song or programme text with the factory app on a station that broadcasts it. |
+| AF controls | Check which [AF controls](docs/TESTING.md#experimental-fm-alternative-frequencies-af) are available and whether the tuner confirms the setting. |
+| AF handover | Only report success if you observed the frequency change automatically while the same programme continued. Otherwise record what you observed. |
+
+#### Stations, favorites and logos
+
+Keep the replacement logo on one favorite for the theme checks. Use your second favorite to test removal.
+
+| Check | What to verify |
+| --- | --- |
+| Save and recall a station | Save a station, tune away, then select the saved station and listen. |
+| Favorite order | Add two favorites, reorder them and reopen Radio+. Check that both the favorites and their order remain. |
+| Add a custom logo | [Import a PNG or JPEG](docs/LOGOS.md) from the device or USB. Check the same station in **Stations** and **Favorites**. |
+| Replace a logo | Choose a different image. Check that both lists update and other stations keep their logos. |
+| Rename a station | Rename the station and check that its frequency, logo and favorite status stay intact. |
+| Automatic scan | Check that the scan finds and saves stations. Play a result, repeat the scan and check for duplicates. |
+| Logo after a rescan | Check that the same frequency still has its custom logo and name. Verify the favorite order again. |
+| Logo after restart | If you imported from USB, eject it first. Restart Radio+ and check that the replacement logo still appears on the right station. |
+| Remove a logo | Add a logo to the second favorite, then [remove it](docs/LOGOS.md#change-or-remove). Check that the name or frequency appears and the favorite and original image remain. |
+
+#### Themes and widgets
+
+| Check | What to verify |
+| --- | --- |
+| Classic theme | Switch stations. Check the selected card, logo and station name. |
+| Simple theme | Swipe between logos without changing the audio. Tap a different station to tune in. |
+| Split theme | Scroll the list, then select a station. Check its logo in the list and the current station pane. |
+| Station list widget | Add the station list widget to the home screen and play a station from it. |
+| Favorites widget | Add the favorites widget, check the saved order and play a favorite. |
+
+#### Controls, startup and settings
+
+| Check | What to verify |
+| --- | --- |
+| Steering-wheel buttons | Press Next and Previous once each. Check for one station change per press in the selected list. |
+| Android media controls | Try Next, Previous and Play/Pause from Android or the launcher. Check the sound and displayed station. |
+| Audio source switching | Play audio in another app, then return to Radio+. Check that only the selected source is audible. |
+| Mute and unmute | Use the available mute control. Check for silence, then sound from the same station. |
+| Pause and resume | Pause Radio+ and resume playback. Confirm that live audio returns on the same station. |
+| Auto-start after a cold start | Enable **Settings → Radio → Auto-start**. After a full restart of the head unit, check whether Radio+ starts without a tap. |
+| Sleep and wake | Let the head unit enter standby, then wake it. Note which station and playback state return. |
+| Settings after restart | Change a theme setting and a shared setting such as **Full screen**. Reopen Radio+ and check that both choices persist. |
+
+[Review the PR checklist](#before-you-submit-a-pull-request) before submitting.
 
 ## Build a theme
 
@@ -123,7 +170,8 @@ Use the checks that apply to your change. For documentation alone, check the
 wording and links. You can skip the Android tests.
 
 - [ ] Review the changed files, including anything an AI tool generated. Keep the PR focused on one change.
-- [ ] For code changes, run the [unit tests, lint and logo checks](docs/BUILD.md#build-and-test). Add a regression test for changes in behavior. List the commands, results and any checks you skipped.
+- [ ] For code changes, run the [unit tests, lint and logo packaging check](docs/BUILD.md#build-and-test). Add a regression test for changes in behavior. List the commands, results and any checks you skipped.
+- [ ] For changes affecting stations or artwork, [test custom logos](#stations-favorites-and-logos) on the head unit. Check import, replacement, removal and whether the correct logo survives a rescan and restart.
 - [ ] For hardware support, [test the relevant build options](docs/BUILD.md#test-a-hardware-change). Check matching and mismatched factory software. Preserve existing profiles, station names, logos and favorite order.
 - [ ] For device changes, include the model, firmware build, MCU and Android versions, tuner if known, factory app and service versions, and the Radio+ build or commit tested. Use **Unknown** for missing details.
 - [ ] Record [in-car results](#test-on-the-head-unit) separately from emulator tests. An emulator cannot verify reception, speaker audio, CAN commands, physical buttons or ACC sleep/wake.

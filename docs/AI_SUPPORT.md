@@ -82,15 +82,16 @@ commands, bypass compatibility checks or modify factory software.
 Preserve existing profiles and add regression tests. Verify that
 the new profile accepts the matching software and rejects missing
 or mismatched components.
-Run unit tests, lint and logo checks with the default settings and
+Run unit tests, lint and the logo packaging check with the default settings and
 the relevant hardware flags in docs/BUILD.md. Build the Play debug
 APK with the required flags last. Verify that the profile is enabled.
 Use only a local debug key. Keep all changes local.
 
 Give me the APK path, commands, flags, results and skipped tests.
 Explain how to install the debug build alongside the Community app.
-While I am parked, guide me through the head unit checks in
-CONTRIBUTING.md one at a time.
+While I am parked, guide me through the relevant head unit checks in
+CONTRIBUTING.md one at a time. For station or logo changes, test
+import, replacement, rescanning, restart and removal separately.
 Ask what I heard and what I saw. Never infer physical test results
 from an emulator or logs. Mark untested features as Not tested.
 ```
@@ -113,10 +114,11 @@ firmware, proprietary code, private logs, device identifiers and
 signing keys so I can exclude them before sharing anything.
 
 Draft an English title and fill in the template here in the chat.
-Use only results I provided or tests you ran. Separate automated
-checks from in-car results. Ask for missing model and firmware
-details. Mark unknown details as Unknown and untested features as
-Not tested. Keep unconfirmed hardware support experimental.
+Use only results I provided or tests you ran. Use my observations
+on the actual head unit for each in-car row. List automated tests
+separately. Ask for missing model and firmware details. Use Unknown
+for missing details and Not tested for every untried feature.
+Keep unconfirmed hardware support experimental.
 
 Show me how to put just these changes on a branch in my own fork
 and open a pull request against edman01/radio-plus-open on main.

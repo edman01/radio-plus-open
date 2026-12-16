@@ -58,6 +58,11 @@ See the [firmware-specific limits](COMPATIBILITY.md#experimental-support).
 
 While parked, check that the factory radio plays first. In Radio+, tune to a known FM station and listen. Try a favorite, pause/resume, then leave and reopen the app. Note separately if the frequency or highlight changed but the speakers stayed silent. Test AM, scanning, physical controls and sleep/wake separately, only where supported.
 
+For a pull request, use the [full head unit checklist](../CONTRIBUTING.md#test-on-the-head-unit).
+It includes [custom logos and saved stations](../CONTRIBUTING.md#stations-favorites-and-logos),
+[all three themes and both widgets](../CONTRIBUTING.md#themes-and-widgets) and
+[controls, startup and settings](../CONTRIBUTING.md#controls-startup-and-settings).
+
 [Report compatibility](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with the model, firmware, stock radio version, Radio+ version, and what you actually tried. If the same unit and firmware already have an issue, reply there.
 
 ## ATOTO A5L checks

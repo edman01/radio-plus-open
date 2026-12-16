@@ -17,18 +17,43 @@
 - **How the app detects this setup and rejects mismatched software** —
 - **Does the factory radio app need to stay open?** —
 
-<!-- Replace Not tested with Works, Partially works or Does not work only for features you tried on the actual unit. Describe what you heard separately from what you saw. -->
+<!-- Use the test steps below. Keep Not tested for untried features and note any device limitations. Report emulator results separately above. -->
+
+[Head unit test steps](https://github.com/edman01/radio-plus-open/blob/main/CONTRIBUTING.md#test-on-the-head-unit) · **Works** / **Partially works** / **Does not work** / **Not tested**
+
+Describe what you heard separately from what you saw on screen.
 
 | In-car check | Result | Notes |
 | --- | --- | --- |
-| FM sound | Not tested | |
-| Manual tuning between two stations | Not tested | |
-| Saved stations and favorites | Not tested | |
-| Automatic scan and playback of results | Not tested | |
+| FM playback | Not tested | |
+| AM playback | Not tested | |
+| Manual tuning | Not tested | |
 | RDS station name | Not tested | |
 | RadioText | Not tested | |
-
-<!-- Add rows for other affected features, such as AM, steering-wheel controls or sleep/wake. -->
+| AF controls | Not tested | |
+| AF handover | Not tested | |
+| Save and recall a station | Not tested | |
+| Favorite order | Not tested | |
+| Add a custom logo | Not tested | |
+| Replace a logo | Not tested | |
+| Rename a station | Not tested | |
+| Automatic scan | Not tested | |
+| Logo after a rescan | Not tested | |
+| Logo after restart | Not tested | |
+| Remove a logo | Not tested | |
+| Classic theme | Not tested | |
+| Simple theme | Not tested | |
+| Split theme | Not tested | |
+| Station list widget | Not tested | |
+| Favorites widget | Not tested | |
+| Steering-wheel buttons | Not tested | |
+| Android media controls | Not tested | |
+| Audio source switching | Not tested | |
+| Mute and unmute | Not tested | |
+| Pause and resume | Not tested | |
+| Auto-start after a cold start | Not tested | |
+| Sleep and wake | Not tested | |
+| Settings after restart | Not tested | |
 
 ## Before submitting
 
