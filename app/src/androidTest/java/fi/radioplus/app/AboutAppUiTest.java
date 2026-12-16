@@ -1056,7 +1056,7 @@ public final class AboutAppUiTest {
                 assertTrue(toggle.isChecked());
                 assertTrue(AutoStartPreferences.isEnabled(context));
                 assertEquals(activity.getString(R.string.settings_toggle_on), state.getText().toString());
-                int onThumbX = assertSwitchIsDrawn(toggle, activity.getColor(R.color.accent), Color.rgb(27, 44, 18));
+                int onThumbX = assertSwitchIsDrawn(toggle, activity.getColor(R.color.accent), Color.rgb(9, 38, 49));
                 assertTrue("The visible thumb must move", Math.abs(onThumbX - offThumbX) > toggle.getWidth() / 4);
                 toggle.performClick();
                 assertFalse(toggle.isChecked());
