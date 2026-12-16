@@ -71,9 +71,16 @@ final class RadioApiFactory {
         }
 
         RadioMetadataReader.ListenerMode listenerMode() {
-            return isAtotoA5L() || isJunsunV1ProC2024()
-                    ? RadioMetadataReader.ListenerMode.CACHED_EVENTS
-                    : RadioMetadataReader.ListenerMode.STANDARD;
+            if (isAtotoA5L()) return RadioMetadataReader.ListenerMode.ATOTO;
+            if (isJunsunV1ProC2024()) return RadioMetadataReader.ListenerMode.JUNSUN_V1_PRO_C;
+            return RadioMetadataReader.ListenerMode.STANDARD;
+        }
+
+        RadioMetadataReader readerForBinding(RadioMetadataReader current) {
+            // A normal UI return reuses the listener and any event-only station name.
+            // Keep the two cached modes distinct so a factory app change starts fresh.
+            RadioMetadataReader.ListenerMode mode = listenerMode();
+            return current.listenerMode == mode ? current : new RadioMetadataReader(mode);
         }
 
         Detection(RadioBackendProfile profile, String version, String hash, String problem) {

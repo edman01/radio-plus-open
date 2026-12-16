@@ -247,11 +247,7 @@ final class RadioServiceClient {
 
     private void bindRecognizedRadio(RadioApiFactory.Detection detection) {
         boundDetection = detection;
-        RadioMetadataReader.ListenerMode mode = detection.listenerMode();
-        // A retired framework listener must never populate the next binding's cache.
-        if (mode != metadataReader.listenerMode || mode == RadioMetadataReader.ListenerMode.CACHED_EVENTS) {
-            metadataReader = new RadioMetadataReader(mode);
-        }
+        metadataReader = detection.readerForBinding(metadataReader);
         Intent intent = RadioBackendContract.serviceIntent(detection.profile);
         try {
             if (detection.profile.isNwd()) context.startService(intent);

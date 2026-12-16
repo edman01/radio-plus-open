@@ -72,7 +72,13 @@ final class RadioMetadataReader {
     private Class<?> eventListenerClass;
     private long lastEventListenerAttempt;
     private boolean eventListenerFailureLogged;
-    enum ListenerMode { STANDARD, CACHED_EVENTS, TUNING_ONLY }
+    enum ListenerMode {
+        STANDARD, ATOTO, TUNING_ONLY, JUNSUN_V1_PRO_C;
+
+        boolean usesCachedEvents() {
+            return this == ATOTO || this == JUNSUN_V1_PRO_C;
+        }
+    }
     final ListenerMode listenerMode;
     private RdsEventCache eventCache = new RdsEventCache();
 
@@ -83,7 +89,7 @@ final class RadioMetadataReader {
     Metadata read() { return read(-1); }
 
     synchronized Metadata read(int tunedFrequency) {
-        if (listenerMode == ListenerMode.CACHED_EVENTS && tunedFrequency > 0) {
+        if (listenerMode.usesCachedEvents() && tunedFrequency > 0) {
             // Establish the station before the ROM can deliver its first string.
             eventCache.onFrequencyObserved(tunedFrequency);
         }
@@ -301,7 +307,7 @@ final class RadioMetadataReader {
                     && method.getReturnType().isPrimitive() && method.getReturnType() != void.class)
                 return null;
         }
-        BiConsumer<Integer, Object> cached = listenerMode == ListenerMode.CACHED_EVENTS
+        BiConsumer<Integer, Object> cached = listenerMode.usesCachedEvents()
                 ? cachedListener() : null;
         return Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, (proxy, method, args) -> {
             if (method.getDeclaringClass() == Object.class) {

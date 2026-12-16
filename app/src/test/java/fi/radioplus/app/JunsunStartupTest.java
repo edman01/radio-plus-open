@@ -52,7 +52,7 @@ public final class JunsunStartupTest {
         assertTrue(device().isJunsunV1ProC2024());
         assertFalse(device().isAtotoA5L());
         assertEquals(AlternativeFrequencies.Kind.HCN_SESSION, AlternativeFrequencies.kind(device()));
-        assertEquals(RadioMetadataReader.ListenerMode.CACHED_EVENTS, device().listenerMode());
+        assertEquals(RadioMetadataReader.ListenerMode.JUNSUN_V1_PRO_C, device().listenerMode());
         for (RadioApiFactory.Detection other : new RadioApiFactory.Detection[]{
                 new RadioApiFactory.Detection(LEGACY, "other", "", APK, ""),
                 new RadioApiFactory.Detection(RadioBackendProfile.HCN_CURRENT_31, "", APK, ""),
@@ -60,6 +60,44 @@ public final class JunsunStartupTest {
                 new RadioApiFactory.Detection(LEGACY, "", RadioBackendProfile.MT8163_20250919_APK_SHA256, "")}) {
             assertFalse(other.isJunsunV1ProC2024());
             assertEquals(RadioMetadataReader.ListenerMode.STANDARD, other.listenerMode());
+        }
+    }
+
+    @Test public void onlyTheTwoKnownLegacyApksUseCachedEvents() {
+        String atoto = RadioBackendProfile.ATOTO_A5L_APK_SHA256;
+        for (RadioBackendProfile profile : RadioBackendProfile.values()) {
+            for (String hash : new String[]{APK, atoto, RadioBackendProfile.V7_APK_SHA256,
+                    RadioBackendProfile.MT8163_APK_SHA256, RadioBackendProfile.MT8163_20250919_APK_SHA256,
+                    RadioBackendProfile.MT8163_20260617_APK_SHA256, "", APK.substring(1)}) {
+                RadioApiFactory.Detection device = new RadioApiFactory.Detection(profile, "", hash, "");
+                RadioMetadataReader.ListenerMode expected = RadioMetadataReader.ListenerMode.STANDARD;
+                if (profile == LEGACY && APK.equals(hash)) expected = RadioMetadataReader.ListenerMode.JUNSUN_V1_PRO_C;
+                if (profile == LEGACY && atoto.equals(hash)) expected = RadioMetadataReader.ListenerMode.ATOTO;
+                assertEquals(profile.name(), expected, device.listenerMode());
+                assertEquals(expected != RadioMetadataReader.ListenerMode.STANDARD, device.listenerMode().usesCachedEvents());
+            }
+        }
+        assertFalse(RadioMetadataReader.ListenerMode.TUNING_ONLY.usesCachedEvents());
+    }
+
+    @Test public void reopeningPreservesEventOnlyNamesAndSwitchingFactoryApksIsolatesThem() {
+        RadioApiFactory.Detection atoto = new RadioApiFactory.Detection(LEGACY, "",
+                RadioBackendProfile.ATOTO_A5L_APK_SHA256, "");
+        RadioMetadataReader current = new RadioMetadataReader();
+        for (RadioApiFactory.Detection detection : new RadioApiFactory.Detection[]{atoto, device(), atoto}) {
+            RadioMetadataReader next = detection.readerForBinding(current);
+            assertNotSame(current, next);
+            current = next;
+            current.configurePlayer(player, Player.class, Info.class, null, null);
+            Events events = (Events) current.eventListener(Events.class);
+            player.info.mFreq = 95500;
+            assertEquals("", current.read(95500).stationName);
+            events.onEvent(38, "First FM");
+            RadioMetadataReader resumed = detection.readerForBinding(current);
+            assertSame(current, resumed);
+            assertEquals("First FM", resumed.read(95500).stationName);
+            player.info.mFreq = 101700;
+            assertEquals("", resumed.read(101700).stationName);
         }
     }
 
