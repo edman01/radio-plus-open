@@ -1,8 +1,6 @@
 # How to save an ADB log for Radio+
 
-**You can report a problem without ADB.** For the easiest option, try **Settings → General → Troubleshooting → Export support log** in Radio+. If the app closes on startup, try **Radio+ report** in the app list.
-
-An ADB log is a separate Android system log. It can help explain a crash, silence or a station that won’t change. You’ll need a computer and a head unit that supports debugging. **Park before testing.**
+Android Debug Bridge (ADB) lets you save Android’s system log to your computer. It can help explain why Radio+ crashes, goes silent or won’t change stations. You’ll need a head unit that supports debugging. **Park before testing.**
 
 ## 1. Connect your head unit
 
