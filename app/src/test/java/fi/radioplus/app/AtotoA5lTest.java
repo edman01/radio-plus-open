@@ -46,7 +46,9 @@ public final class AtotoA5lTest {
     }
 
     private final Player player = new Player();
-    private final RadioMetadataReader reader = new RadioMetadataReader(RadioMetadataReader.ListenerMode.ATOTO);
+    private final RadioMetadataReader reader = new RadioMetadataReader(
+            new RadioApiFactory.Detection(RadioBackendProfile.HCN_LEGACY_25, "",
+                    RadioBackendProfile.ATOTO_A5L_APK_SHA256, "").listenerMode());
 
     private Events listen() {
         reader.configurePlayer(player, Player.class, Info.class, null, null);

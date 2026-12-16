@@ -64,6 +64,18 @@ final class RadioApiFactory {
                     && RadioBackendProfile.ATOTO_A5L_APK_SHA256.equalsIgnoreCase(sha256);
         }
 
+        boolean isJunsunV1ProC2024() {
+            return profile == RadioBackendProfile.HCN_LEGACY_25
+                    && RadioBackendContract.PACKAGE_NAME.equals(stockPackage)
+                    && RadioBackendProfile.MT8163_20240912_APK_SHA256.equalsIgnoreCase(sha256);
+        }
+
+        RadioMetadataReader.ListenerMode listenerMode() {
+            return isAtotoA5L() || isJunsunV1ProC2024()
+                    ? RadioMetadataReader.ListenerMode.CACHED_EVENTS
+                    : RadioMetadataReader.ListenerMode.STANDARD;
+        }
+
         Detection(RadioBackendProfile profile, String version, String hash, String problem) {
             this(profile, profile.stockPackage(), version, hash, problem);
         }

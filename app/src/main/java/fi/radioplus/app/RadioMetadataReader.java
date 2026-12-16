@@ -72,7 +72,7 @@ final class RadioMetadataReader {
     private Class<?> eventListenerClass;
     private long lastEventListenerAttempt;
     private boolean eventListenerFailureLogged;
-    enum ListenerMode { STANDARD, ATOTO, TUNING_ONLY }
+    enum ListenerMode { STANDARD, CACHED_EVENTS, TUNING_ONLY }
     final ListenerMode listenerMode;
     private RdsEventCache eventCache = new RdsEventCache();
 
@@ -83,7 +83,7 @@ final class RadioMetadataReader {
     Metadata read() { return read(-1); }
 
     synchronized Metadata read(int tunedFrequency) {
-        if (listenerMode == ListenerMode.ATOTO && tunedFrequency > 0) {
+        if (listenerMode == ListenerMode.CACHED_EVENTS && tunedFrequency > 0) {
             // Establish the station before the ROM can deliver its first string.
             eventCache.onFrequencyObserved(tunedFrequency);
         }
@@ -301,7 +301,8 @@ final class RadioMetadataReader {
                     && method.getReturnType().isPrimitive() && method.getReturnType() != void.class)
                 return null;
         }
-        BiConsumer<Integer, Object> atoto = listenerMode == ListenerMode.ATOTO ? atotoListener() : null;
+        BiConsumer<Integer, Object> cached = listenerMode == ListenerMode.CACHED_EVENTS
+                ? cachedListener() : null;
         return Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, (proxy, method, args) -> {
             if (method.getDeclaringClass() == Object.class) {
                 switch (method.getName()) {
@@ -312,7 +313,7 @@ final class RadioMetadataReader {
             }
             if ("onEvent".equals(method.getName()) && args != null && args.length == 2
                     && args[0] instanceof Integer) {
-                if (atoto != null) atoto.accept((Integer) args[0], args[1]);
+                if (cached != null) cached.accept((Integer) args[0], args[1]);
                 else if (args[1] instanceof String) recordStringEvent((Integer) args[0], (String) args[1]);
                 else if (args[1] != null) recordRadioInfoEvent(args[1]);
             }
@@ -320,11 +321,11 @@ final class RadioMetadataReader {
         });
     }
 
-    // A5L delivers both RadioInfo and string events. A tuner read can hold
+    // On A5L and V1 PRO.C a tuner read can hold
     // this reader's monitor while the ROM waits for its listener to return.
     // Capture only the current binding's fields and cache, never call back
     // into RadioPlayer or acquire the reader monitor on the delivery thread.
-    private BiConsumer<Integer, Object> atotoListener() {
+    private BiConsumer<Integer, Object> cachedListener() {
         RdsEventCache cache = eventCache;
         Field frequency = frequencyField, ps = stationNameField, rt = radioTextField, state = rdsStateField;
         return (event, value) -> {
