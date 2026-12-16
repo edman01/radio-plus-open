@@ -96,7 +96,7 @@ If available, link to your exact firmware. You can also attach the factory radio
 
 Want to [build a theme](CONTRIBUTING.md#build-a-theme) for Radio+? You can start with a sketch or share a working design.
 
-[Leave an optional tip on Ko-fi](https://ko-fi.com/edman01) · [Build from source](docs/BUILD.md)
+[Build from source](docs/BUILD.md)
 
 ## Report a bug
 
