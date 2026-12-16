@@ -1,23 +1,57 @@
 name: Device compatibility report
 description: Tell us which head unit you tested and what works or does not work.
-title: "[Compatibility] Brand and model"
+title: "[Compatibility] Brand and exact model"
 labels: ["compatibility"]
 body:
   - type: markdown
     attributes:
       value: |
         Share results from your own head unit, including partial or unsuccessful results.
-        Search existing compatibility reports first; add a comment if the same model and firmware are already covered.
-        Reports are public community observations, not a guarantee for every unit with the same model name.
-        Test only while parked. Do not upload firmware files, full logs or device dumps.
-        Do not include VINs, serial numbers, account details, locations or other personal information.
+        [Check existing reports](https://github.com/edman01/radio-plus-open/issues?q=is%3Aissue%20label%3Acompatibility) first. If the model and firmware match, comment on that issue.
+        Test only while parked. Look for version details in your head unit’s **Settings → About device** or **System information**.
+        Reports are public. Remove VINs, serial numbers, device IDs, account details, locations and other personal information.
+        Do not upload firmware files, full system logs or device dumps.
   - type: input
     id: model
     attributes:
-      label: Head-unit brand and model
-      placeholder: "For example: Junsun V7 (include the variant if known)"
+      label: Head unit brand and exact model
+      description: Include the model number and variant if shown. If the unit is unbranded, enter the model or board name.
+      placeholder: "For example, Junsun V1 PRO.C"
     validations:
       required: true
+  - type: input
+    id: chipset
+    attributes:
+      label: Processor or chipset (optional)
+      placeholder: "For example, MT8163, 7862S or 8667Q"
+  - type: input
+    id: firmware
+    attributes:
+      label: Full firmware or system build version
+      description: Copy the entire system version, including any date, time and suffix. If you cannot find it, enter Unknown.
+      placeholder: "For example, 2025.06.13 14:00:17 NOR_825_F25_GB23K64P32_Ver:1.0"
+    validations:
+      required: true
+  - type: input
+    id: mcu-version
+    attributes:
+      label: MCU version
+      description: Copy the full line marked MCU version, including any date. If it is missing, enter Unknown.
+    validations:
+      required: true
+  - type: input
+    id: android-version
+    attributes:
+      label: Android version
+      description: Enter the version shown by the head unit, or Unknown.
+      placeholder: "For example, Android 10"
+    validations:
+      required: true
+  - type: textarea
+    id: system-screenshot
+    attributes:
+      label: System information screenshot (optional)
+      description: Attach a screenshot or photo showing the model, firmware and MCU version. Hide serial numbers, VINs, IMEI, MAC addresses, QR codes and personal details first.
   - type: dropdown
     id: build-type
     attributes:
@@ -37,20 +71,14 @@ body:
       placeholder: "For example: 0.16.1-community-beta15"
     validations:
       required: true
-  - type: input
-    id: android-version
+  - type: textarea
+    id: stock-radio-version
     attributes:
-      label: Android version
-      description: Enter the version shown by your unit, or Unknown. Manufacturer labels can be inaccurate.
-    validations:
-      required: true
-  - type: input
-    id: firmware
-    attributes:
-      label: Firmware and MCU version
-      description: Enter non-unique version strings if known, or Unknown. Do not include serial numbers or device IDs.
-    validations:
-      required: true
+      label: Factory radio app and version (optional)
+      description: >-
+        In Radio+, open **Settings → General → Troubleshooting → Radio information**.
+        Copy the radio control name, package and version if shown. Include the APK SHA-256 or any detection error if available.
+      placeholder: "For example, com.hcn.autoradio V.1.0.2504251037"
   - type: textarea
     id: firmware-link-or-apk
     attributes:
@@ -75,7 +103,7 @@ body:
     id: result
     attributes:
       label: Overall Radio+ result
-      description: Judge actual sound and controls, not just station information appearing in the UI.
+      description: Check what you hear through the speakers. Does the sound switch to the new station when the displayed frequency changes?
       options:
         - "Works for the features I tested"
         - "Partially works"
@@ -86,12 +114,15 @@ body:
     id: features
     attributes:
       label: Feature results
-      description: Replace each Not tested with Works, Partially works or Does not work, and add details where needed.
+      description: For each feature you tried, replace Not tested with Works, Partially works or Does not work. Leave the others as Not tested.
       value: |
         - FM audio and playback duration: Not tested
         - AM audio: Not tested
-        - Automatic scan / manual tuning: Not tested
-        - Station names / RDS: Not tested
+        - Automatic scan (finds and saves stations): Not tested
+        - Manual tuning (changes the station you hear): Not tested
+        - Playing a saved station: Not tested
+        - Station names (RDS): Not tested
+        - Song or artist information (RadioText): Not tested
         - Favorites / custom logos: Not tested
         - Pause / resume / mute: Not tested
         - Switching from another audio app: Not tested
@@ -103,7 +134,10 @@ body:
     id: notes
     attributes:
       label: Setup details and limitations
-      description: Mention any necessary settings, optional steering-button service, stock radio app name/version if known, and steps that trigger problems. Redact screenshots before attaching them.
+      description: >-
+        Does Radio+ work on its own, or do you need to open the factory radio first or keep it running?
+        Describe any required settings or steering-wheel service, what you tried and what you saw and heard.
+        If something stopped working after an update, include the last working version.
   - type: textarea
     id: radio-support-log
     attributes:
