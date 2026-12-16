@@ -1,6 +1,22 @@
 # AI-assisted hardware integration
 
-If Radio+ doesn’t recognize your head unit or a feature isn’t working, [Codex](https://developers.openai.com/codex/cli/) or [Claude Code](https://code.claude.com/docs/en/overview) can help you investigate and build a test APK. You can also [request support](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) without building the app yourself.
+I want to keep Radio+ open source and give as many people as possible the opportunity to use, modify and improve the code for their own head units.
+
+One of the biggest challenges is the wide variety of Android head units, radio hardware and firmware versions. Even a firmware update on the same device can change how the radio operates and affect compatibility. Testing every possible combination myself simply isn’t feasible.
+
+AI coding tools such as [OpenAI Codex](https://developers.openai.com/codex/cli/) and [Claude Code](https://code.claude.com/docs/en/overview) can make it easier to develop new hardware support and resolve compatibility issues, even with limited programming experience.
+
+You can connect your computer directly to your head unit via **USB or Wi-Fi using Android Debug Bridge (ADB)**. This generally requires access to **Android Developer options** on your head unit to enable USB debugging or Wireless debugging, depending on your device’s capabilities.
+
+Once connected, you can ask the AI to analyze your factory radio application, inspect diagnostic logs, identify compatibility issues, modify the Radio+ source code and build a new APK for you to test.
+
+If Developer options are unavailable, you can alternatively provide the factory radio APK, related service APKs or the original firmware manually.
+
+If you successfully add support for your device or improve existing compatibility, I would greatly appreciate a [Pull Request](../CONTRIBUTING.md#before-a-pull-request) so that other users can benefit from your work as well.
+
+Every contribution helps make Radio+ accessible to more people.
+
+You can also [request support](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) without building the app yourself.
 
 ## 1. Check your radio
 

@@ -71,23 +71,9 @@ See [firmware versions added in Beta 14](docs/COMPATIBILITY.md#new-in-community-
 
 ## An easy way to bring Radio+ to more head units
 
-I want to keep Radio+ open source and give as many people as possible the opportunity to use, modify and improve the code for their own head units.
+Is your head unit currently unsupported? Use AI tools such as **OpenAI Codex** or **Claude Code** to develop and test support for your own device. Share your improvements with the community so others can benefit too.
 
-One of the biggest challenges is the wide variety of Android head units, radio hardware and firmware versions. Even a firmware update on the same device can change how the radio operates and affect compatibility. Testing every possible combination myself simply isn’t feasible.
-
-AI coding tools such as **OpenAI Codex** and **Claude Code** can make it easier to develop new hardware support and resolve compatibility issues, even with limited programming experience.
-
-You can connect your computer directly to your head unit via **USB or Wi-Fi using Android Debug Bridge (ADB)**. This generally requires access to **Android Developer options** on your head unit to enable USB debugging or Wireless debugging, depending on your device’s capabilities.
-
-Once connected, you can ask the AI to analyze your factory radio application, inspect diagnostic logs, identify compatibility issues, modify the Radio+ source code and build a new APK for you to test.
-
-If Developer options are unavailable, you can alternatively provide the factory radio APK, related service APKs or the original firmware manually.
-
-If you successfully add support for your device or improve existing compatibility, I would greatly appreciate a [Pull Request](CONTRIBUTING.md#before-a-pull-request) so that other users can benefit from your work as well.
-
-Every contribution helps make Radio+ accessible to more people.
-
-**[Learn how to add hardware support using AI →](docs/AI_SUPPORT.md)**
+[![Add hardware support with AI](docs/images/add-hardware-support-with-ai.svg)](docs/AI_SUPPORT.md)
 
 ## Install or update
 
