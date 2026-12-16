@@ -18,7 +18,7 @@ Once connected, you can ask the AI to analyze your factory radio application, in
 
 If Developer options are unavailable, you can alternatively provide the factory radio APK, related service APKs or the original firmware manually.
 
-If you successfully add support for your device or improve existing compatibility, I would greatly appreciate a [Pull Request](../CONTRIBUTING.md#before-a-pull-request) so that other users can benefit from your work as well.
+If you add support for your device or improve compatibility, please [open a pull request](../CONTRIBUTING.md#open-your-first-pull-request) so other users can benefit from your work.
 
 Every contribution helps make Radio+ accessible to more people.
 
@@ -36,7 +36,7 @@ We recommend trying the [latest Community release](https://github.com/edman01/ra
 
 ## 2. Connect your head unit
 
-Download or clone [Radio+](https://github.com/edman01/radio-plus-open). Open the project folder in Codex or Claude Code on your computer with access to the local terminal.
+If you plan to contribute code, [start with a fork and a new branch](../CONTRIBUTING.md#add-head-unit-support). For local testing, you can also download or clone [Radio+](https://github.com/edman01/radio-plus-open). Open the project folder in Codex or Claude Code on your computer with access to the local terminal.
 
 **With ADB (recommended)**
 
@@ -50,10 +50,13 @@ Provide the exact model and firmware build, plus the manufacturer’s firmware l
 
 ## 3. Paste this prompt
 
+Use this first prompt for local development. The assistant should explain each step and leave publishing to you.
+
 ```text
 Check whether Radio+ supports my head unit. Help me add experimental
 support if needed. Read AGENTS.md, CONTRIBUTING.md and the project’s
-compatibility, build and testing guides. Walk me through setup.
+compatibility, build and testing guides. Explain each step in plain
+language. Check my tools and existing local changes before editing.
 
 Use ADB for read-only inspection. Check adb devices and ask which
 unit to inspect if several are connected. Identify the model,
@@ -76,11 +79,20 @@ Start with FM playback and manual tuning. Add scanning, RDS and
 other features only where the service supports them. Never guess
 commands, bypass compatibility checks or modify factory software.
 
-Preserve existing profiles and add regression tests. Run relevant
-tests, lint and logo isolation checks. Build the Play debug APK
-with the required flags and verify that the profile is enabled.
-Give me the APK path, the test results and a short list of checks
-that still require real hardware. Keep all changes local.
+Preserve existing profiles and add regression tests. Verify that
+the new profile accepts the matching software and rejects missing
+or mismatched components.
+Run unit tests, lint and logo checks with the default settings and
+the relevant hardware flags in docs/BUILD.md. Build the Play debug
+APK with the required flags last. Verify that the profile is enabled.
+Use only a local debug key. Keep all changes local.
+
+Give me the APK path, commands, flags, results and skipped tests.
+Explain how to install the debug build alongside the Community app.
+While I am parked, guide me through the head unit checks in
+CONTRIBUTING.md one at a time.
+Ask what I heard and what I saw. Never infer physical test results
+from an emulator or logs. Mark untested features as Not tested.
 ```
 
 ## 4. Test and share your results
@@ -89,4 +101,26 @@ The debug APK installs alongside the Community app. While parked, tune to the sa
 
 If your model and firmware already have an [issue](https://github.com/edman01/radio-plus-open/issues), reply there. Otherwise, [open a compatibility report](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml). If something goes wrong, you can [save an ADB log](ADB_LOG.md) and share a short excerpt after removing personal details and device identifiers.
 
-To contribute code, follow the [pull request guidelines](https://github.com/edman01/radio-plus-open/blob/main/CONTRIBUTING.md#before-a-pull-request). Keep APKs, firmware, proprietary code and signing keys out of Git.
+## 5. Prepare a pull request
+
+If you changed the code, review the [checklist](../CONTRIBUTING.md#before-you-submit-a-pull-request). After testing, paste this second prompt in the same project.
+
+```text
+Help me prepare my first Radio+ pull request. Read CONTRIBUTING.md
+and .github/pull_request_template.md. Review the changed files with
+me and identify any missing tests. Flag unrelated edits, APKs,
+firmware, proprietary code, private logs, device identifiers and
+signing keys so I can exclude them before sharing anything.
+
+Draft an English title and fill in the template here in the chat.
+Use only results I provided or tests you ran. Separate automated
+checks from in-car results. Ask for missing model and firmware
+details. Mark unknown details as Unknown and untested features as
+Not tested. Keep unconfirmed hardware support experimental.
+
+Show me how to put just these changes on a branch in my own fork
+and open a pull request against edman01/radio-plus-open on main.
+Preserve my local work. Do not commit, push or submit anything for me.
+```
+
+Read the draft and correct any mistakes. Follow [Open your first pull request](../CONTRIBUTING.md#open-your-first-pull-request) to submit it. If you still need an owner to test, open a draft and describe exactly what they should try.

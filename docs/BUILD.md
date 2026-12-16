@@ -1,11 +1,14 @@
 # Build Radio+ from source
 
-Required: **JDK 17**, **Gradle 8.11.1**, Android SDK **Platform 33** and Build Tools
-**33.0.2**. This source release has no Gradle wrapper. Install Gradle or configure
+Use **JDK 17**, **Gradle 8.11.1**, Android SDK **Platform 33** and [Build Tools
+**34.0.0**](https://developer.android.com/build/releases/agp-8-7-0-release-notes#compatibility).
+This source release has no Gradle wrapper. Install Gradle or configure
 that version in Android Studio. Set `ANDROID_HOME` to your SDK directory.
-Dependency downloads need internet on the first build; the app has no internet permission.
+The first build needs internet access to download dependencies. The app has no internet permission.
 
 ## Build and test
+
+Run these checks from the project folder. The logo check also builds the debug APK.
 
 ```sh
 gradle :app:testPlayDebugUnitTest :app:lintPlayDebug :app:verifyPlayLogoIsolation
@@ -15,6 +18,29 @@ gradle :app:assemblePlayDebugAndroidTest
 Debug APK: `app/build/outputs/apk/play/debug/app-play-debug.apk`.
 Its package is `fi.radioplus.app.play.debug`, separate from the release app.
 The historical `play` flavor name does not imply Google Play availability.
+
+### Test a hardware change
+
+Run the default checks above first. Then repeat them with the options for your hardware.
+For example, this command uses the hardware options from Community Beta 16 on your current branch.
+
+```sh
+gradle -PafTest=true -PsyuTest=true -PqfTest=true :app:testPlayDebugUnitTest :app:lintPlayDebug :app:verifyPlayLogoIsolation :app:assemblePlayDebugAndroidTest
+```
+
+- `-PafTest=true` enables experimental AF and stock-assisted Reglink support.
+- `-PsyuTest=true` enables the Junsun SYU and DUDUOS profiles.
+- `-PqfTest=true` enables the QF profile.
+
+Include any new flags your change needs. Record the command and results in your pull request.
+Both builds write to the same debug APK path, so test the one you built last.
+The debug APK uses your local debug key and installs alongside the Community app.
+You don’t need a release key or a release build to contribute.
+
+`assemblePlayDebugAndroidTest` builds the test package. To run it, follow the
+[emulator test steps](TESTING.md#automated-tests) starting with the two
+`adb install` commands. Report any skipped tests. Check actual reception and
+speaker audio [on the head unit](../CONTRIBUTING.md#test-on-the-head-unit).
 
 ## Emulator preview
 
@@ -86,8 +112,9 @@ gradle :app:testPlayDebugUnitTest :app:assemblePlayDebug :app:assemblePlayDebugA
 
 For a signed release test APK, use the same property with `:app:assemblePlayRelease`
 and the signing variables below. Use `-PexperimentalTestBuild6=true` instead
-to build Experimental Test Build 6 with the same profile checks. Without either
-opt-in, Reglink control stays disabled. This does not change the Junsun backend
+to build Experimental Test Build 6 with the same profile checks. The `afTest` flag
+also enables stock-assisted Reglink. The default build leaves it disabled.
+Enabling Reglink does not change the Junsun backend
 or enable arbitrary Reglink firmware.
 Read the [requirements and limitations](EXPERIMENTAL.md#reglink-device-test-preview--s574-s602-and-s618)
 before testing. Never run manufacturer firmware or APKs in the emulator to claim

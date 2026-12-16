@@ -4,6 +4,55 @@ Please open a focused issue or pull request against this community repository.
 Changes to original project code are contributed under the MIT license. Do not
 submit third-party code or assets without the necessary rights and attribution.
 
+[Add head unit support](#add-head-unit-support) · [Check your changes](#before-you-submit-a-pull-request) · [Open your first pull request](#open-your-first-pull-request)
+
+## Add head unit support
+
+A pull request (PR) lets you propose a change to Radio+. If you only have test
+results, [report device compatibility](#report-device-compatibility) instead.
+You can [use Codex or Claude Code](docs/AI_SUPPORT.md) to work through these steps.
+
+1. **Start with your own copy.** [Fork Radio+](https://github.com/edman01/radio-plus-open/fork)
+   to your GitHub account. [Clone your fork](https://docs.github.com/en/desktop/adding-and-cloning-repositories/cloning-a-repository-from-github-to-github-desktop)
+   to your computer and create a branch from the latest `main`. In GitHub Desktop,
+   choose **Current Branch → New Branch**. If you already have local changes,
+   keep that folder and move only the relevant changes to your branch.
+2. **Check for existing support.** Look up the [model and firmware](docs/COMPATIBILITY.md)
+   and try the matching profile first. A profile identifies the factory software
+   that Radio+ can control. Two units with the same model name may need different profiles.
+3. **Limit the change to verified software.** Check the factory app, its services,
+   their interfaces and the relevant APK fingerprints from the same firmware.
+   See [RadioBackendProfile](app/src/main/java/fi/radioplus/app/RadioBackendProfile.java)
+   and [RadioApiFactory](app/src/main/java/fi/radioplus/app/RadioApiFactory.java).
+   Keep existing checks in place. If required components are missing or don’t
+   match, leave the new controls disabled. Never modify the factory software.
+4. **Test both outcomes.** Add a test that accepts the matching configuration
+   and one that rejects an unknown or mismatched one. Check that existing
+   profiles still work. [This example](app/src/test/java/fi/radioplus/app/ReglinkS618ProfileTest.java)
+   tests a set of three factory apps without including any APKs.
+
+### Test on the head unit
+
+Park before testing. Start by listening to two different FM stations in the
+factory app. Keep the factory app and its services installed and enabled.
+Use your [debug build](docs/BUILD.md#test-a-hardware-change) for the following checks.
+
+| Check | What to verify |
+| --- | --- |
+| FM playback and manual tuning | Tune between the same two stations. Does the programme you hear change when the displayed frequency changes? |
+| Saved stations and favorites | Save a station, switch away, then select it again. Reopen Radio+ and check the saved station and favorite order. |
+| Automatic scan | Check whether the scan finds stations, saves them and lets you play one. |
+| RDS and RadioText | Compare the station name and song information with the factory app on a station that broadcasts them. |
+| Other affected features | Try pause/resume, switching audio sources, steering-wheel buttons or sleep/wake if your change affects them. |
+
+Use **Works**, **Partially works**, **Does not work** or **Not tested** for each
+feature. Report what you heard separately from what the screen showed. For example,
+“The frequency changed on screen, but the speakers kept playing the first station.”
+Mention whether the factory app had to be running.
+
+If you don’t have the device, say so and list the checks an owner can run.
+Keep unconfirmed features **experimental**. Then [review the PR checklist](#before-you-submit-a-pull-request).
+
 ## Build a theme
 
 Have a layout in mind? [Share a sketch or screenshot](https://github.com/edman01/radio-plus-open/issues/new?title=Theme%20idea%3A%20)
@@ -66,16 +115,39 @@ Do not post serial numbers, VINs, device/account identifiers, email addresses,
 home/work locations, passwords or complete device dumps. Redact screenshots and
 log snippets. Do not upload firmware files to this repository.
 
-## Before a pull request
+<a name="before-a-pull-request"></a>
 
-Run unit tests, lint and logo-isolation checks in the [build guide](docs/BUILD.md). Add a
-regression test for logic changes. For UI changes describe the screen size and
-font scale tested. Do not claim that emulator-only tests verify analog FM audio,
-CAN commands, physical steering buttons or ACC wake-up.
+## Before you submit a pull request
 
-Keep signing material, local SDK paths, generated APKs and real user data out of
-Git. Use neutral fixtures. Contributions should preserve user-selected names,
-logos and favorite ordering and must not modify the manufacturer's firmware.
+Use the checks that apply to your change. For documentation alone, check the
+wording and links. You can skip the Android tests.
+
+- [ ] Review the changed files, including anything an AI tool generated. Keep the PR focused on one change.
+- [ ] For code changes, run the [unit tests, lint and logo checks](docs/BUILD.md#build-and-test). Add a regression test for changes in behavior. List the commands, results and any checks you skipped.
+- [ ] For hardware support, [test the relevant build options](docs/BUILD.md#test-a-hardware-change). Check matching and mismatched factory software. Preserve existing profiles, station names, logos and favorite order.
+- [ ] For device changes, include the model, firmware build, MCU and Android versions, tuner if known, factory app and service versions, and the Radio+ build or commit tested. Use **Unknown** for missing details.
+- [ ] Record [in-car results](#test-on-the-head-unit) separately from emulator tests. An emulator cannot verify reception, speaker audio, CAN commands, physical buttons or ACC sleep/wake.
+- [ ] Update [compatibility](docs/COMPATIBILITY.md) and [testing notes](docs/TESTING.md) for new support or limitations.
+- [ ] For UI changes, include the screen size and font scale tested.
+- [ ] Use synthetic test data. Keep APKs, firmware, proprietary code, signing keys, local SDK paths, full logs and personal information out of Git. [Redact any excerpts](#report-a-bug) before sharing.
+
+## Open your first pull request
+
+1. Review the files on your branch. In GitHub Desktop, select only the files
+   you want to share, write a short summary and commit to your branch.
+   Choose **Publish branch** or **Push origin** to send it to **your fork**.
+2. Open [New pull request](https://github.com/edman01/radio-plus-open/compare)
+   and choose **compare across forks**. Set the base to `edman01/radio-plus-open`
+   on `main`. Select your fork and branch as the source.
+3. Check the changes, choose **Create pull request** and fill in the
+   [template](.github/pull_request_template.md). Link the relevant issue if one
+   exists. Explain what worked, what failed and what still needs testing.
+4. Submit when ready, or choose **Create draft pull request** if you want
+   early feedback or need a device owner to test. Push follow-up fixes to
+   the same branch so the discussion stays together.
+
+The maintainer builds and signs official Community releases after review.
+You only need to share your source changes and test results.
 
 ## What goes where
 

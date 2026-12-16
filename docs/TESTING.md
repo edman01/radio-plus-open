@@ -231,7 +231,9 @@ These checks cover text fit and resource completeness. Native speakers can
 
 Unit and emulator tests cover list order, tuning commands and readback, audio-source handling, language/layout and custom logos. Simulated tuners cannot verify speaker audio, real reception, AF handovers, physical wheel events or ACC sleep/wake. See the [build guide](BUILD.md#build-and-test) and [translation checks](LOCALIZATION.md).
 
-To run the instrumentation suite on an emulator or test device:
+Run the instrumentation suite on an emulator or test device. If you already
+[built both APKs with hardware flags](BUILD.md#test-a-hardware-change), start
+with the first `adb install` line to keep those flags enabled.
 
 ```sh
 gradle :app:assemblePlayDebug :app:assemblePlayDebugAndroidTest
