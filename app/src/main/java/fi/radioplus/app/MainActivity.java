@@ -411,6 +411,9 @@ public final class MainActivity extends Activity implements
 
     @Override
     protected void onPause() {
+        if (radioClient != null && radioClient.isAtotoA5L()) {
+            SupportTestLog.event(SupportTestLog.Event.ATOTO_UI_PAUSED);
+        }
         wheelResumed = false;
         updateWheelSession();
         SteeringKeyService.setRadioVisible(false);
@@ -3194,6 +3197,7 @@ public final class MainActivity extends Activity implements
         if (destroyed) {
             return;
         }
+        boolean firstAtotoState = currentState == null && radioClient != null && radioClient.isAtotoA5L();
         boolean afBandChanged = currentState == null || currentState.band != state.band;
         currentState = state;
         if (syuRecovery != null
@@ -3242,6 +3246,14 @@ public final class MainActivity extends Activity implements
                 (qf != null || playbackActive) ? stateKey : "",
                 !state.autoScanning && !state.scanning && !autoScanRequested
         );
+        if (firstAtotoState) {
+            SupportTestLog.event(SupportTestLog.Event.ATOTO_UI_READY);
+            mainHandler.postDelayed(() -> {
+                if (activityStarted && !destroyed && wheelResumed) {
+                    SupportTestLog.event(SupportTestLog.Event.ATOTO_UI_5S);
+                }
+            }, 5000L);
+        }
     }
 
     private void observePresetScan(RadioServiceClient.RadioState state) {

@@ -28,6 +28,14 @@ final class RdsEventCache {
         rdsAvailable = false;
     }
 
+    // Called by firmware that supplies PS and RT without a frequency. Never
+    // query the tuner here. A frequency change invalidates both strings.
+    synchronized void recordCurrent(int event, String value) {
+        if (event == EVENT_RDS_STATE || event == EVENT_PS_MESSAGE || event == EVENT_RT_MESSAGE) {
+            record(event, value, frequency);
+        }
+    }
+
     synchronized void record(int event, String value, int eventFrequency) {
         if (eventFrequency <= 0) {
             return;

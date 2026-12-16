@@ -190,8 +190,10 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 // used only to make FMPlugService execute its stock
                 // AUDIOFOCUS_LOSS -> setMute(true) path.
             };
+    // The tuner helper only switches bands. Registering a second listener on
+    // the same RadioPlayer singleton would displace the UI's RDS listener.
     private final RadioMetadataReader tunerMetadataReader =
-            new RadioMetadataReader();
+            new RadioMetadataReader(RadioMetadataReader.ListenerMode.TUNING_ONLY);
     private RadioVolumeGuard radioVolumeGuard;
     private BroadcastReceiver accWakeReceiver;
     private long screenOffAtElapsed = -1L;
@@ -1499,10 +1501,17 @@ public final class RadioPlaybackService extends MediaBrowserService {
                         holdForegroundFmKeys(current, epoch, live, reason);
                         return;
                     }
+                    RadioApiFactory.Detection detected = boundDetection;
+                    boolean atoto = current instanceof LegacyHcnRadioApi
+                            && detected != null && detected.isAtotoA5L();
+                    if (atoto) SupportTestLog.event(SupportTestLog.Event.ATOTO_KEYS_START);
                     routingPulseStatus = "running";
                     MediaKeyRoutingPulse.Result result = MediaKeyRoutingPulse.run(
                             () -> !live.getAsBoolean(), isVerifiedV7(current));
                     routingPulseStatus = result.status.name().toLowerCase(Locale.ROOT);
+                    if (atoto) SupportTestLog.event(SupportTestLog.Event.ATOTO_KEYS_END,
+                            result.status == MediaKeyRoutingPulse.Status.COMPLETED ? 1 : 0,
+                            result.trackReleased ? 1 : 0);
                     if (WheelFieldTrace.INSTANCE.active()) WheelFieldTrace.INSTANCE.line("route=" + reason
                             + " localMarker=" + result.status + " systemKeyTarget=unknown");
                     SteeringDiagnosticTrace.get().event("routing-pulse", result.diagnostic());
@@ -1531,6 +1540,13 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     } else if ((after.sourceKnown && !isRadioOrOwnSource(after))
                             || (isVerifiedV7(current) && after.audibleHcnRoute())
                             || hasLiveHcnSource(current, epoch, after)) return;
+                    // A5L queues transaction 25 on the factory service's handler. Do not
+                    // enqueue it twice when FM still owns the source after the marker.
+                    if (atoto && oemRouteActive && after.sourceKnown && after.hcnOwnsSource()
+                            && !(after.muteKnown && after.muted)) {
+                        SupportTestLog.event(SupportTestLog.Event.ATOTO_FM_RETAINED);
+                        return;
+                    }
                     if (!live.getAsBoolean()) return;
                     oemRouteActive = current.requestPlayAudio();
                     SteeringDiagnosticTrace.get().event("routing-pulse",

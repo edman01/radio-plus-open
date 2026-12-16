@@ -58,6 +58,12 @@ final class RadioApiFactory {
         final String problem;
         final String stockPackage;
 
+        boolean isAtotoA5L() {
+            return profile == RadioBackendProfile.HCN_LEGACY_25
+                    && RadioBackendContract.PACKAGE_NAME.equals(stockPackage)
+                    && RadioBackendProfile.ATOTO_A5L_APK_SHA256.equalsIgnoreCase(sha256);
+        }
+
         Detection(RadioBackendProfile profile, String version, String hash, String problem) {
             this(profile, profile.stockPackage(), version, hash, problem);
         }

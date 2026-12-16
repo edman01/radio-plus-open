@@ -17,6 +17,7 @@ final class SupportTestLog {
         SCAN_REQUEST, SCAN_RESULTS, COMMAND_REJECTED, ENDPOINT_ERROR, OWNER_STABLE, ROUTE, MIX_FLAGS, ROUTE_ACTION,
         BAND_RECALL, TUNE_READBACK, LAUNCHER_PRESET, SESSION_ARROW, WHEEL_LISTENER, WHEEL_OBSERVED, WHEEL_ARROW,
         HCN_RF_CHANGE, HCN_LIST_STEP, HCN_WHEEL_RESULT, RDS_SCAN_CACHE, HCN_ROUTE_REPAIR, HCN_REPAIR_CHECK, HCN_REPAIR_CANCEL, HCN_REPAIR_TAIL, HCN_BUSY_TILE_CLAIM, HCN_FM_KEY_TRACK,
+        ATOTO_KEYS_START, ATOTO_KEYS_END, ATOTO_FM_RETAINED, ATOTO_UI_READY, ATOTO_UI_5S, ATOTO_UI_PAUSED,
         HCN_UI_TILE, HCN_LIST_SLOTS, HCN_FEATURES, HCN_SCAN_STOP, LOGO_IMPORT, STATION_RENAME, STATION_SELECT, SYU_TYPE, SYU_READY, SYU_UNCONFIRMED, SYU_HOST, SYU_TEXT, SYU_ROUTE, SYU_FOCUS, SYU_TUNER, SYU_FACTORY_OPEN }
     enum Problem {
         STOCK_APK_UNKNOWN("The installed stock APK is not recognized. Send the stock radio/services APKs from this same firmware; do not replace them."),
@@ -186,6 +187,8 @@ final class SupportTestLog {
                 + "TUNE_REQUEST/CONFIRMED: a=band, b=kHz. SOURCE: a=accepted stock route, b=global mute.\n"
                 + "HCN_FEATURES: a bit mask 1=presets, 2=frequency, 4=station name, 8=RadioText, 16=listener. "
                 + "SYU_FACTORY_OPEN a=FM bank, b=kHz requested in the factory app. Not a tuning confirmation.\n"
+                + "ATOTO_KEYS_END a=marker completed, b=track released. ATOTO_FM_RETAINED means no repeat Play. "
+                + "ATOTO_UI_5S confirms a main thread check five seconds after the first tuner state.\n"
                 + "SYU_TUNER a=type, b=live frequency (1), power on (27) or off (0). Not speaker output.\n"
                 + "SYU_FOCUS b=MCU Android focus result (1 granted, 0 refused, -1 unavailable). "
                 + "SYU_HOST a=tuner, b=stock binding ready (1/0). SYU_ROUTE a=previous source, b=confirmed source. "

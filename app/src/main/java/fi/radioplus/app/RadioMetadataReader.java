@@ -6,6 +6,7 @@ import android.util.Log;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
+import java.util.function.BiConsumer;
 import java.util.regex.Pattern;
 
 /**
@@ -71,9 +72,21 @@ final class RadioMetadataReader {
     private Class<?> eventListenerClass;
     private long lastEventListenerAttempt;
     private boolean eventListenerFailureLogged;
-    private final RdsEventCache eventCache = new RdsEventCache();
+    enum ListenerMode { STANDARD, ATOTO, TUNING_ONLY }
+    final ListenerMode listenerMode;
+    private RdsEventCache eventCache = new RdsEventCache();
 
-    synchronized Metadata read() {
+    RadioMetadataReader() { this(ListenerMode.STANDARD); }
+
+    RadioMetadataReader(ListenerMode mode) { listenerMode = mode; }
+
+    Metadata read() { return read(-1); }
+
+    synchronized Metadata read(int tunedFrequency) {
+        if (listenerMode == ListenerMode.ATOTO && tunedFrequency > 0) {
+            // Establish the station before the ROM can deliver its first string.
+            eventCache.onFrequencyObserved(tunedFrequency);
+        }
         if (!ensureInitialized() || getRadioInfo == null || frequencyField == null) {
             return null;
         }
@@ -213,7 +226,8 @@ final class RadioMetadataReader {
         radioTextField = field(info, "mRTtype");
         programTypeField = field(info, "mPTYtype");
         rdsStateField = field(info, "mRDSstate");
-        setOnEventListener = events == null || !events.isInterface() || frequencyField == null
+        setOnEventListener = listenerMode == ListenerMode.TUNING_ONLY
+                || events == null || !events.isInterface() || frequencyField == null
                 ? null : method(type, "setOnEventListener", events);
         eventListenerClass = setOnEventListener == null ? null : events;
         available = true;
@@ -251,7 +265,8 @@ final class RadioMetadataReader {
         radioPlayer = null;
         radioEventListener = null;
         eventListenerClass = null;
-        eventCache.clear();
+        // Retired listeners may still have queued events from the previous player.
+        eventCache = new RdsEventCache();
     }
 
     private void registerEventListener(Class<?> listenerClass) {
@@ -286,6 +301,7 @@ final class RadioMetadataReader {
                     && method.getReturnType().isPrimitive() && method.getReturnType() != void.class)
                 return null;
         }
+        BiConsumer<Integer, Object> atoto = listenerMode == ListenerMode.ATOTO ? atotoListener() : null;
         return Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, (proxy, method, args) -> {
             if (method.getDeclaringClass() == Object.class) {
                 switch (method.getName()) {
@@ -296,11 +312,33 @@ final class RadioMetadataReader {
             }
             if ("onEvent".equals(method.getName()) && args != null && args.length == 2
                     && args[0] instanceof Integer) {
-                if (args[1] instanceof String) recordStringEvent((Integer) args[0], (String) args[1]);
+                if (atoto != null) atoto.accept((Integer) args[0], args[1]);
+                else if (args[1] instanceof String) recordStringEvent((Integer) args[0], (String) args[1]);
                 else if (args[1] != null) recordRadioInfoEvent(args[1]);
             }
             return null;
         });
+    }
+
+    // A5L delivers both RadioInfo and string events. A tuner read can hold
+    // this reader's monitor while the ROM waits for its listener to return.
+    // Capture only the current binding's fields and cache, never call back
+    // into RadioPlayer or acquire the reader monitor on the delivery thread.
+    private BiConsumer<Integer, Object> atotoListener() {
+        RdsEventCache cache = eventCache;
+        Field frequency = frequencyField, ps = stationNameField, rt = radioTextField, state = rdsStateField;
+        return (event, value) -> {
+            if (value instanceof String) {
+                cache.recordCurrent(event, (String) value);
+            } else if (value != null && frequency != null) {
+                try {
+                    cache.recordSnapshot(frequency.getInt(value), fieldText(ps, value),
+                            fieldText(rt, value), fieldText(state, value));
+                } catch (IllegalAccessException | RuntimeException ignored) {
+                    // Unknown payload. The next poll can still read RadioInfo.
+                }
+            }
+        };
     }
 
     private synchronized void recordStringEvent(int event, String value) {

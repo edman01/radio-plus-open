@@ -112,7 +112,7 @@ final class RadioServiceClient {
     private final Listener listener;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final ExecutorService actionExecutor = Executors.newSingleThreadExecutor();
-    private final RadioMetadataReader metadataReader = new RadioMetadataReader();
+    private volatile RadioMetadataReader metadataReader = new RadioMetadataReader();
     private final RdsTextStabilizer radioTextStabilizer = new RdsTextStabilizer();
     // Only poll workers take this lock. Lifecycle methods must remain responsive
     // while a remote read waits behind a scan, tune, or slow Binder transaction.
@@ -246,6 +246,9 @@ final class RadioServiceClient {
 
     private void bindRecognizedRadio(RadioApiFactory.Detection detection) {
         boundDetection = detection;
+        RadioMetadataReader.ListenerMode mode = detection.isAtotoA5L()
+                ? RadioMetadataReader.ListenerMode.ATOTO : RadioMetadataReader.ListenerMode.STANDARD;
+        if (mode != metadataReader.listenerMode) metadataReader = new RadioMetadataReader(mode);
         Intent intent = RadioBackendContract.serviceIntent(detection.profile);
         try {
             if (detection.profile.isNwd()) context.startService(intent);
@@ -337,6 +340,10 @@ final class RadioServiceClient {
         closed = true;
         unbind();
         actionExecutor.shutdownNow();
+    }
+
+    boolean isAtotoA5L() {
+        return boundDetection != null && boundDetection.isAtotoA5L();
     }
 
     boolean isConnected() {
@@ -834,7 +841,7 @@ final class RadioServiceClient {
                     : stationSnapshot != null ? stationSnapshot.ps
                     : nwdFrequency == null ? current.getCurrentFreqRdsPs() : nwdFrequency.name);
             boolean hcn = RadioApiFactory.usesHcnFramework(current);
-            RadioMetadataReader.Metadata metadata = hcn ? metadataReader.read() : null;
+            RadioMetadataReader.Metadata metadata = hcn ? metadataReader.read(frequency) : null;
             if (nwdFrequency != null) {
                 String text = ((NwdRadioApi) current).radioText();
                 NwdRadioApi.Frequency after = ((NwdRadioApi) current).frequency();
