@@ -22,6 +22,10 @@ You can also [request support](https://github.com/edman01/radio-plus-open/issues
 
 While parked, confirm you can hear two different FM stations in the factory app. Keep it and its services installed and enabled.
 
+On many head units, the factory radio app mainly provides the on-screen controls. Separate system services may handle tuning, audio routing and communication with the head unit’s microcontroller (MCU). Examples include `RadioService`, `KernelService` and `MainServer`.
+
+The factory radio APK alone may not be enough to add support. Use the radio app and any related service APKs from the **same firmware build**.
+
 We recommend trying the [latest Community release](https://github.com/edman01/radio-plus-open/releases) first. Check **Settings → General → Troubleshooting → Radio information** to see what Radio+ detects. Installing Radio+ is optional for device inspection.
 
 ## 2. Connect your head unit
@@ -49,6 +53,14 @@ Use ADB for read-only inspection. Check adb devices and ask which
 unit to inspect if several are connected. Identify the model,
 firmware, MCU and tuner where possible. Copy only relevant APKs
 outside the repository. Without ADB, use the files I provide.
+
+Identify the factory radio app and any services it uses for tuning,
+audio routing or MCU communication. Look for vendor-specific names
+such as MainServer or KernelService. Inspect their dependencies and
+interfaces. Do not assume the radio APK alone is enough.
+Check that the APKs come from the same firmware build. If a required
+component is missing, give its package name if known and explain
+how to obtain it.
 
 Check existing profiles against package names, SHA-256 fingerprints
 and service interfaces. Test a matching profile before changing
