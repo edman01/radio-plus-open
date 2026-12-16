@@ -12,7 +12,7 @@ public class AlternativeFrequenciesTest {
     @Test public void gatesByExactFirmwareNotTheSharedHcnDescriptor() {
         assertEquals(Kind.HCN, classify(RadioBackendProfile.V7_20260918_APK_SHA256));
         assertEquals(Kind.FACTORY_HCN, classify(RadioBackendProfile.V7_APK_SHA256));
-        assertEquals(Kind.HCN_SESSION, classify(RadioBackendProfile.MT8163_20240912_APK_SHA256));
+        assertEquals(Kind.NONE, classify(RadioBackendProfile.MT8163_20240912_APK_SHA256));
         assertEquals(Kind.FACTORY_HCN, classify(RadioBackendProfile.MT8163_APK_SHA256));
         assertEquals(Kind.FACTORY_HCN, classify(RadioBackendProfile.MT8163_20250919_APK_SHA256));
         assertEquals(Kind.FACTORY_HCN, classify(RadioBackendProfile.ATOTO_A5L_APK_SHA256));
@@ -25,6 +25,17 @@ public class AlternativeFrequenciesTest {
                 "similar", "different", "")));
         assertEquals(Kind.NONE, kind(null));
     }
+    @Test public void septemberV1ProCHasNoAfCommandsOrFactoryShortcut() throws Exception {
+        String hash = RadioBackendProfile.MT8163_20240912_APK_SHA256;
+        assertEquals(RadioBackendProfile.HCN_LEGACY_25, RadioBackendProfile.forApkSha256(hash));
+        Kind disabled = classify(hash.toUpperCase(java.util.Locale.ROOT));
+        assertEquals(Kind.NONE, disabled);
+        Wire unexpected = (code, args) -> { throw new AssertionError("Unexpected AF call " + code); };
+        assertNull(access(disabled, unexpected, null));
+        assertNull(access(disabled, unexpected, true));
+        assertNull(access(disabled, unexpected, false));
+    }
+
     private static Kind classify(String hash) {
         return kind(new RadioApiFactory.Detection(RadioBackendProfile.forApkSha256(hash), "", hash, ""));
     }

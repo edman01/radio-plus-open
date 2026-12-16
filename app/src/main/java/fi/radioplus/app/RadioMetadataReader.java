@@ -60,7 +60,6 @@ final class RadioMetadataReader {
     private Method getRadioInfo;
     private Method getPreset;
     private Method setUibandIndexFreq;
-    private Method setAf;
     private Method setOnEventListener;
     private Class<?> bandClass;
     private Field frequencyField;
@@ -165,10 +164,13 @@ final class RadioMetadataReader {
         return ensureInitialized() && getPreset != null;
     }
 
-    // On V.1.0.2409121625 the framework has a setter but no AF status field.
-    // A successful call means only that the explicit request was delivered.
+    // Look up this optional setter only for a session AF request authorized by
+    // the client. Ordinary RDS reads and band changes never probe AF support.
     synchronized boolean sessionAf(Boolean desired, java.util.function.BooleanSupplier current) {
-        if (!ensureInitialized() || setAf == null || !current.getAsBoolean()) return false;
+        if (!current.getAsBoolean() || !ensureInitialized()) return false;
+        Method setAf = method(radioPlayer.getClass(), "setAF", boolean.class);
+        if (setAf == null || setAf.getReturnType() != void.class
+                || java.lang.reflect.Modifier.isStatic(setAf.getModifiers()) || !current.getAsBoolean()) return false;
         if (desired == null) return true;
         try {
             setAf.invoke(radioPlayer, desired);
@@ -217,9 +219,6 @@ final class RadioMetadataReader {
     // part of RadioInfo or has no asynchronous RDS listener.
     void configurePlayer(Object player, Class<?> type, Class<?> info, Class<?> band, Class<?> events) {
         radioPlayer = player;
-        setAf = method(type, "setAF", boolean.class);
-        if (setAf != null && (setAf.getReturnType() != void.class
-                || java.lang.reflect.Modifier.isStatic(setAf.getModifiers()))) setAf = null;
         bandClass = band;
         getPreset = band == null || !band.isEnum() ? null : method(type, "getPreset", band);
         if (getPreset != null && getPreset.getReturnType() != int[].class) getPreset = null;

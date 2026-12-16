@@ -14,9 +14,9 @@ final class AlternativeFrequencies {
                 || RadioBackendProfile.forApkSha256(d.sha256) != d.profile) return Kind.NONE;
         if (RadioBackendProfile.V7_20260918_APK_SHA256.equalsIgnoreCase(d.sha256)
                 || RadioBackendProfile.MT8163_20260617_APK_SHA256.equalsIgnoreCase(d.sha256)) return Kind.HCN;
-        // Issue 6: the 25-call service has no AF transactions. The factory UI
-        // calls the framework setter and saves its own preference privately.
-        if (RadioBackendProfile.MT8163_20240912_APK_SHA256.equalsIgnoreCase(d.sha256)) return Kind.HCN_SESSION;
+        // Issue #6. Keep AF out of Radio+ on this exact factory build, including
+        // the generic HCN shortcut. The factory app retains its own preference.
+        if (RadioBackendProfile.MT8163_20240912_APK_SHA256.equalsIgnoreCase(d.sha256)) return Kind.NONE;
         if (d.profile.isHcn()) return Kind.FACTORY_HCN;
         if (d.profile.isSyu()) return Kind.SYU;
         if (d.profile.isTs()) return Kind.TS;

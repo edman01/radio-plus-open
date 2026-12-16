@@ -51,7 +51,7 @@ public final class JunsunStartupTest {
     @Test public void restrictToVerifiedFactoryPackageAndInterface() {
         assertTrue(device().isJunsunV1ProC2024());
         assertFalse(device().isAtotoA5L());
-        assertEquals(AlternativeFrequencies.Kind.HCN_SESSION, AlternativeFrequencies.kind(device()));
+        assertEquals(AlternativeFrequencies.Kind.NONE, AlternativeFrequencies.kind(device()));
         assertEquals(RadioMetadataReader.ListenerMode.JUNSUN_V1_PRO_C, device().listenerMode());
         for (RadioApiFactory.Detection other : new RadioApiFactory.Detection[]{
                 new RadioApiFactory.Detection(LEGACY, "other", "", APK, ""),
