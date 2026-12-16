@@ -143,11 +143,25 @@ body:
     attributes:
       label: Radio+ support log (optional)
       description: Attach the app’s own diagnostic log. In Community Beta 10 or later, use Settings → General → Troubleshooting → Export support log. If Radio+ closes on startup, open Radio+ report from the app list to export the same log.
+  - type: dropdown
+    id: adb-log-available
+    attributes:
+      label: Do you have an Android system log (adb logcat) for this problem?
+      description: >-
+        Optional. [How to save an ADB log](https://github.com/edman01/radio-plus-open/blob/main/docs/ADB_LOG.md).
+        You can submit this report without a log.
+      options:
+        - "Yes, I have a log"
+        - "I can collect one if needed"
+        - "No or not sure"
   - type: textarea
     id: android-logcat
     attributes:
-      label: Android system log (adb logcat, optional)
-      description: If Radio+ crashes and you use ADB, paste only the Android log lines related to Radio+ around the time of the crash. Remove personal information and device identifiers first.
+      label: ADB log excerpt (optional)
+      description: >-
+        Paste only the Radio+ lines around the time of the problem.
+        Remove personal details and device identifiers. Do not upload the full log.
+      render: text
   - type: checkboxes
     id: confirmation
     attributes:

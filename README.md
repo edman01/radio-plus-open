@@ -93,9 +93,9 @@ Want to [build a theme](CONTRIBUTING.md#build-a-theme) for Radio+? You can start
 
 ## Report a bug
 
-[Open a bug report](https://github.com/edman01/radio-plus-open/issues/new?labels=bug) and include your Radio+ version, your head unit model, and the steps to reproduce the problem.
+[Open a bug report](https://github.com/edman01/radio-plus-open/issues/new?template=bug_report.yml) and include your Radio+ version, your head unit model, and the steps to reproduce the problem.
 
-If Radio+ closes on startup, open **Radio+ report** in the app list to [save the app’s own support log](docs/TESTING.md#radio-closes-on-startup-or-audio-cuts-out). If you use ADB, you can also share a short crash excerpt from the Android system log (`adb logcat`). Review both before sharing.
+If Radio+ closes on startup, open **Radio+ report** in the app list to [save the app’s own support log](docs/TESTING.md#radio-closes-on-startup-or-audio-cuts-out). You can also [save an Android system log with ADB](docs/ADB_LOG.md) and share a short excerpt. Both logs are optional.
 
 Spotted a translation mistake? [Suggest a correction](CONTRIBUTING.md#report-a-translation-error).
 

@@ -19,9 +19,10 @@ main app closes before you can open Settings.
    file before sharing it. If the device has no document picker, select and
    copy the relevant lines from the preview. No ADB connection is required.
 3. For an audio interruption, say what you heard, roughly when it happened
-   and whether you changed stations or opened another app. If available, ADB
-   can also show the buffered audio events with
-   `adb logcat -d -v time -s RadioPlusAudio:I`.
+   and whether you changed stations or opened another app.
+
+**Optional Android system log** — [How to save an ADB log on Windows, Mac or Linux](ADB_LOG.md).
+The Radio+ support log above works without a computer.
 
 The audio events describe changes in source, reported mute state and tuner
 connection during playback. The regular check runs about every 1.5 seconds.

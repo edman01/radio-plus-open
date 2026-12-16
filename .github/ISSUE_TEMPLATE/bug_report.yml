@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a crash or a feature that does not work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a new head unit or firmware, use the [device compatibility form](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml).
+        Test only while parked. This report is public. Leave out personal details, device identifiers, firmware files and full system logs.
+  - type: input
+    id: app-version
+    attributes:
+      label: Radio+ version
+      description: Include the beta number if known. Enter Unknown if the app will not open.
+    validations:
+      required: true
+  - type: input
+    id: head-unit
+    attributes:
+      label: Head unit model and firmware version
+      description: Include the Android version if available. Enter Unknown for anything you cannot find.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: >-
+        Tell us how to reproduce the problem, what you expected and what happened instead.
+        For radio issues, mention whether the factory app works and what you heard through the speakers.
+    validations:
+      required: true
+  - type: textarea
+    id: radio-support-log
+    attributes:
+      label: Radio+ support log (optional)
+      description: >-
+        [Save the app’s own log](https://github.com/edman01/radio-plus-open/blob/main/docs/TESTING.md#radio-closes-on-startup-or-audio-cuts-out)
+        without a computer. Review it for personal details before attaching it.
+  - type: dropdown
+    id: adb-log-available
+    attributes:
+      label: Do you have an Android system log (adb logcat) for this problem?
+      description: >-
+        Optional. [How to save an ADB log](https://github.com/edman01/radio-plus-open/blob/main/docs/ADB_LOG.md).
+        You can submit this report without a log.
+      options:
+        - "Yes, I have a log"
+        - "I can collect one if needed"
+        - "No or not sure"
+  - type: textarea
+    id: android-logcat
+    attributes:
+      label: ADB log excerpt (optional)
+      description: >-
+        Paste only the Radio+ lines around the time of the problem.
+        Remove personal details and device identifiers. Do not upload the full log.
+      render: text

@@ -42,7 +42,7 @@ Download or clone [Radio+](https://github.com/edman01/radio-plus-open). Open the
 
 1. Install [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) on your computer.
 2. Enable **Developer options → USB debugging** on the head unit. Connect through an ADB-capable USB port and authorize your computer. [Wireless debugging](https://developer.android.com/tools/adb) is another option on supported units.
-3. Open the factory radio app. The assistant can now look for the relevant APKs and copy them if accessible.
+3. [Check the ADB connection](ADB_LOG.md#2-check-the-connection), then open the factory radio app. The assistant can now look for the relevant APKs and copy them if accessible.
 
 **Without ADB**
 
@@ -87,6 +87,6 @@ that still require real hardware. Keep all changes local.
 
 The debug APK installs alongside the Community app. While parked, tune to the same two stations in the debug version. Report what you heard separately from what the screen displayed. Mark untested features as **Not tested**.
 
-If your model and firmware already have an [issue](https://github.com/edman01/radio-plus-open/issues), reply there. Otherwise, [open a compatibility report](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml). Remove personal details and device identifiers from logs before sharing.
+If your model and firmware already have an [issue](https://github.com/edman01/radio-plus-open/issues), reply there. Otherwise, [open a compatibility report](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml). If something goes wrong, you can [save an ADB log](ADB_LOG.md) and share a short excerpt after removing personal details and device identifiers.
 
 To contribute code, follow the [pull request guidelines](https://github.com/edman01/radio-plus-open/blob/main/CONTRIBUTING.md#before-a-pull-request). Keep APKs, firmware, proprietary code and signing keys out of Git.
