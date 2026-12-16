@@ -24,7 +24,7 @@ The historical `play` flavor name does not imply Google Play availability.
 ### Test a hardware change
 
 Run the default checks above first. Then repeat them with the options for your hardware.
-For example, this command uses the hardware options from Community Beta 16 on your current branch.
+For example, this command uses the hardware options from Community Beta 17 on your current branch.
 
 ```sh
 gradle -PafTest=true -PsyuTest=true -PqfTest=true :app:testPlayDebugUnitTest :app:lintPlayDebug :app:verifyPlayLogoIsolation :app:assemblePlayDebugAndroidTest
@@ -56,6 +56,19 @@ adb shell am start -n fi.radioplus.app.play.debug/fi.radioplus.app.MainActivity 
 Preview station names and radio text are fixtures, not live reception. Release
 builds do not enable preview mode. The public build has no bundled station logos.
 See [testing](TESTING.md) for instrumentation commands and hardware limitations.
+
+## Community Beta 17
+
+Check out the [Beta 17 tag](https://github.com/edman01/radio-plus-open/tree/v0.16.1-community-beta17)
+and run the following command with all three flags. The SYU flag enables
+[DUDUOS 7862](COMPATIBILITY.md#duduos-7862) and [Junsun 10.6″](COMPATIBILITY.md#junsun-106-inch).
+
+```sh
+gradle -I tools/community-beta17.gradle -PafTest=true -PsyuTest=true -PqfTest=true :app:testPlayDebugUnitTest :app:testPlayReleaseUnitTest :app:assemblePlayRelease
+```
+
+This builds `0.16.1-community-beta17` (version code `145`) without bundled
+station logos. See [release signing](#release-signing) for signing options.
 
 ## Community Beta 16
 

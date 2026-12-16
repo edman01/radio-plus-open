@@ -8,7 +8,7 @@ Everyone is welcome to contribute, whether by testing Radio+ on their own head u
 
 ![Radio+ has three built-in themes. Classic shows stations in a row, Simple uses a carousel, and Split shows the station list beside the current station.](docs/images/radio-plus-three-themes-en.png)
 
-[Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 16](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta16)
+[Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 17](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta17)
 
 ## Features
 
@@ -75,7 +75,7 @@ Set up Radio+ while parked.
 - **First install** — Open the APK in the head unit’s file manager. In Radio+, open **Tuning** to find stations. Press and hold a station to add it to **Favorites**.
 - **Update** — Install over your existing Community version to keep your stations, favorites, logos and settings.
 
-[![Download Community Beta 16 APK](docs/images/download-apk-beta16.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta16/RadioPlus-0.16.1-community-beta16.apk)
+[![Download Community Beta 17 APK](docs/images/download-apk-beta17.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta17/RadioPlus-0.16.1-community-beta17.apk)
 
 [Installation guide](docs/INSTALL.md) · [Known issues](docs/TESTING.md#known-issues)
 

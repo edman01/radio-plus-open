@@ -110,7 +110,7 @@ same station. Reception and station support affect how well this works.
 
 When the tuner reports its AF setting, Radio+ shows a switch. On the
 [Junsun V1 PRO.C with the September 2024 radio app](COMPATIBILITY.md#owner-reports-on-other-units),
-the startup test build leaves AF entirely to the factory radio. Radio+
+Beta 17 leaves AF entirely to the factory radio. Radio+
 hides the AF entry and leaves the saved factory preference unchanged.
 Other older HCN and supported Reglink radios may offer a shortcut to the
 factory app. [AF is experimental](TESTING.md#experimental-fm-alternative-frequencies-af).

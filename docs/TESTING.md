@@ -31,14 +31,15 @@ what came through the speakers. The log records no sound.
 
 ### Junsun V1 PRO.C startup
 
-For [issue #6](https://github.com/edman01/radio-plus-open/issues/6), use the
-build with startup checks and AutoRadio `V.1.0.2409121625`. Park first. Open
+For [issue #6](https://github.com/edman01/radio-plus-open/issues/6), test
+Community Beta 17 on a physical Junsun V1 PRO.C with AutoRadio
+`V.1.0.2409121625`. Park first. Open
 Radio+ once and wait ten seconds. Note whether the screen freezes, returns
 to the launcher or stays responsive, and whether FM keeps playing. If Radio+
 closes, open **Radio+ report** before reopening the main app. Export the log
 without clearing app data. If it stays open, change stations twice and check
-that each RDS name belongs to the current station. In the build with AF
-disabled for this APK, open **Settings → Radio**. Check that RadioText is
+that each RDS name belongs to the current station. Open
+**Settings → Radio**. Check that RadioText is
 available and that there is no AF switch, command or shortcut. Record the
 theme in use if you report a problem.
 
@@ -89,7 +90,7 @@ It includes [custom logos and saved stations](../CONTRIBUTING.md#stations-favori
 ## ATOTO A5L checks
 
 Check the [factory AutoRadio version](COMPATIBILITY.md#atoto-a5l) first.
-While parked, start Community Beta 16, wait at least ten seconds and check
+While parked, start Community Beta 17, wait at least ten seconds and check
 whether the screen stays open. Listen for FM audio and watch for RDS updates
 on a known station. Switch stations, pause, resume and reopen Radio+.
 For the A5LTYB7T, share the results in [issue #16](https://github.com/edman01/radio-plus-open/issues/16).
@@ -137,7 +138,7 @@ first check that the [factory app matches](COMPATIBILITY.md#qf-7862s).
 
 ## Automatic FM scan
 
-Test Junsun SYU, QF or DUDUOS 7862 in Community Beta 16 while parked.
+Test Junsun SYU, QF or DUDUOS 7862 in Community Beta 17 while parked.
 Start FM in the factory app, press **Home**, then open Radio+.
 
 1. Choose **Tuning → Automatic scan**. The tuner should seek upwards, pass the
@@ -152,6 +153,17 @@ Start FM in the factory app, press **Home**, then open Radio+.
 
 Report the model, firmware, starting frequency and any station the scan missed.
 All three profiles still need confirmation in a car.
+
+## Community Beta 17 checks
+
+All 288 unit tests passed with the Beta 17 release settings. Android 9
+simulations covered seven HCN radio profiles. With the September 2024
+Junsun V1 PRO.C profile, startup and station changes worked in Classic,
+Simple and Split. RadioText remained available and Radio+ sent no AF commands.
+The other six profiles retained their AF controls or factory shortcuts.
+
+[Startup, RDS and FM audio](#junsun-v1-proc-startup) still need testing on a
+physical Junsun V1 PRO.C with AutoRadio `V.1.0.2409121625`.
 
 ## Community Beta 16 checks
 

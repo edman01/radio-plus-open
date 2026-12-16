@@ -41,9 +41,10 @@ with factory radio `com.hcn.autoradio` version `V.1.0.202609181544-mt8768-beta`.
 | Unbranded MT8163, 2 GB / 32 GB, AJ `2026.07.15.20_3_2224` | [Automatic scanning worked after a firmware update](https://github.com/edman01/radio-plus-open/issues/1#issuecomment-6001729683). |
 
 The September 2024 V1 PRO.C uses `com.hcn.autoradio` version `V.1.0.2409121625`
-with the older 25-method HCN interface. The [startup test build](TESTING.md#junsun-v1-proc-startup)
+with the older 25-method HCN interface. [Community Beta 17](TESTING.md#junsun-v1-proc-startup)
 disables Radio+ AF controls for this exact factory APK. The factory radio
-keeps its own AF setting. The cause of the reported closure remains unconfirmed.
+keeps its own AF setting. Startup and RDS still need testing on this head unit.
+The cause of the reported closure remains unconfirmed.
 
 The CMZX65-U1 reports apply to units with a supported external tuner.
 Reglink requires matching versions of `com.reglink.services`,
@@ -62,9 +63,9 @@ check for the HCN package. Leave the factory app installed and enabled.
 
 ## Experimental support
 
-[Community Beta 16](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta16)
-adds [DUDUOS 7862](#duduos-7862) and improves startup and RDS handling for
-[ATOTO A5L](#atoto-a5l). It also includes [Junsun 10.6″](#junsun-106-inch),
+[Community Beta 17](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta17)
+updates the [Junsun V1 PRO.C](#owner-reports-on-other-units) profile. It retains
+[DUDUOS 7862](#duduos-7862), [ATOTO A5L](#atoto-a5l), [Junsun 10.6″](#junsun-106-inch),
 [QF 7862S](#qf-7862s) and the [nine firmware versions added in Beta 14](#new-in-community-beta-14).
 These configurations still need playback tests in a car.
 See [setup instructions and feature limits](EXPERIMENTAL.md) before testing.

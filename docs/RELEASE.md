@@ -1,3 +1,12 @@
+# Radio+ v0.16.1 – Community Beta 17
+
+- Improved startup and RDS handling for the experimental [Junsun V1 PRO.C](https://github.com/edman01/radio-plus-open/issues/6) profile with AutoRadio `V.1.0.2409121625`.
+- Disabled experimental Alternative Frequencies (AF) controls in Radio+ for this specific Junsun firmware while we investigate reported startup crashes. AF support on other head units remains unchanged.
+
+These changes still need to be tested on a physical Junsun V1 PRO.C.
+
+---
+
 # Radio+ v0.16.1 – Community Beta 16
 
 - Added experimental FM tuning and automatic scanning for [DUDUOS 7862](COMPATIBILITY.md#duduos-7862) on firmware `261118` with MainServer `26.1113D`.
