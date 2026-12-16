@@ -35,13 +35,15 @@ with factory radio `com.hcn.autoradio` version `V.1.0.202609181544-mt8768-beta`.
 | Head unit and firmware | What the owner confirmed |
 | --- | --- |
 | Junsun V1 Pro, 2 GB RAM | [Stations worked](https://www.reddit.com/r/Androidheadunits/comments/1wxcagw/comment/19tr7ja0pe90g/). The owner didn’t specify the firmware or chipset. |
-| Junsun V1 PRO.C / MT8163, AJ `2024.09.28.12_3_2424` | [Stations worked](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612). Automatic scanning and AF still need confirmation. |
+| Junsun V1 PRO.C / MT8163, AJ `2024.09.28.12_3_2424` | [Stations worked](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612). Automatic scanning still needs confirmation. The owner [reported a startup problem in Beta 16](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7782354671). |
 | CMZX65-U1, Reglink S6.02 | [FM, tuning and favorites worked](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7066907001). On that build, presets stopped responding after switching to AM and back. |
 | CMZX65-U1, Reglink S6.18 | [Playback and station switching worked, including the AGAMA launcher arrows](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7370474360). |
 | Unbranded MT8163, 2 GB / 32 GB, AJ `2026.07.15.20_3_2224` | [Automatic scanning worked after a firmware update](https://github.com/edman01/radio-plus-open/issues/1#issuecomment-6001729683). |
 
 The September 2024 V1 PRO.C uses `com.hcn.autoradio` version `V.1.0.2409121625`
-with the older 25-method HCN interface. Beta 14 adds [experimental AF commands](HOW_IT_WORKS.md#alternative-frequencies-af) for this version. The unit cannot report its current AF setting to Radio+.
+with the older 25-method HCN interface. The [startup test build](TESTING.md#junsun-v1-proc-startup)
+disables Radio+ AF controls for this exact factory APK. The factory radio
+keeps its own AF setting. The cause of the reported closure remains unconfirmed.
 
 The CMZX65-U1 reports apply to units with a supported external tuner.
 Reglink requires matching versions of `com.reglink.services`,

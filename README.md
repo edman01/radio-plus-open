@@ -54,7 +54,7 @@ Radio+ requires **Android 8.1 or later**. Compatibility and available features d
 
 - [Junsun V7](docs/COMPATIBILITY.md#tested-and-working) — FM playback and station switching with the steering-wheel buttons
 - [Junsun V1 Pro (2 GB RAM)](https://www.reddit.com/r/Androidheadunits/comments/1wxcagw/comment/19tr7ja0pe90g/) — stations work (firmware unspecified)
-- [Junsun V1 PRO.C (MT8163)](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612) — stations work on the September 2024 firmware
+- [Junsun V1 PRO.C (MT8163)](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612) — [tuning worked on an earlier build](docs/COMPATIBILITY.md#owner-reports-on-other-units). The owner later [reported a startup problem in Beta 16](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7782354671).
 - CMZX65-U1 — FM, tuning and favorites on [Reglink S6.02](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7066907001), playback and station switching on [S6.18](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7370474360)
 - [Unbranded MT8163 (2 GB / 32 GB)](https://github.com/edman01/radio-plus-open/issues/1#issuecomment-6001729683) — automatic scanning
 

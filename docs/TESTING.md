@@ -37,7 +37,10 @@ Radio+ once and wait ten seconds. Note whether the screen freezes, returns
 to the launcher or stays responsive, and whether FM keeps playing. If Radio+
 closes, open **Radio+ report** before reopening the main app. Export the log
 without clearing app data. If it stays open, change stations twice and check
-that each RDS name belongs to the current station.
+that each RDS name belongs to the current station. In the build with AF
+disabled for this APK, open **Settings → Radio**. Check that RadioText is
+available and that there is no AF switch, command or shortcut. Record the
+theme in use if you report a problem.
 
 Read the events after the last `START` or `UI_CREATE`. `HCN_INFO_BEGIN` and
 `HCN_INFO_END` bracket the first metadata read. `HCN_UI_DONE` means the first
@@ -67,8 +70,8 @@ no other warning. It does not apply to a harmful app warning.
 
 AF lets the tuner follow the same FM programme to another frequency.
 On a supported HCN, TS, NWD or SPD radio, try the [AF setting](HOW_IT_WORKS.md#alternative-frequencies-af) on FM.
-Report whether you see a switch, separate On and Off commands, or a shortcut to the factory app.
-On the September 2024 V1 PRO.C, the command message only confirms that Radio+ sent a request.
+Report whether you see a switch or a shortcut to the factory app.
+For the September 2024 V1 PRO.C, use the [startup checks](#junsun-v1-proc-startup) above.
 Report an actual handover separately if the frequency changed and you heard the same programme continue.
 See the [firmware-specific limits](COMPATIBILITY.md#experimental-support).
 
