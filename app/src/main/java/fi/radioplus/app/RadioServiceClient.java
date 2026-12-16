@@ -121,6 +121,7 @@ final class RadioServiceClient {
     private ScheduledExecutorService pollExecutor;
     private volatile long pollingGeneration;
     private long cachedPollingGeneration = -1L;
+    private boolean tracedMetadataRead;
     private volatile IRadioServiceAPI service;
     private volatile boolean closed;
     private boolean bound;
@@ -800,6 +801,10 @@ final class RadioServiceClient {
             if (!isCurrentPoll(current, generation)) return;
             if (cachedPollingGeneration != generation) {
                 cachedPollingGeneration = generation;
+                tracedMetadataRead = false;
+                if (BuildConfig.REGLINK_STOCK_ASSISTED && RadioApiFactory.usesHcnFramework(current)) {
+                    SupportTestLog.event(SupportTestLog.Event.HCN_POLL_BEGIN);
+                }
                 cachedMetadataBand = -1;
                 cachedMetadataFrequency = -1;
                 cachedRdsName = "";
@@ -843,7 +848,16 @@ final class RadioServiceClient {
                     : stationSnapshot != null ? stationSnapshot.ps
                     : nwdFrequency == null ? current.getCurrentFreqRdsPs() : nwdFrequency.name);
             boolean hcn = RadioApiFactory.usesHcnFramework(current);
+            boolean traceInfo = BuildConfig.REGLINK_STOCK_ASSISTED && hcn && !tracedMetadataRead;
+            if (traceInfo) {
+                tracedMetadataRead = true;
+                SupportTestLog.event(SupportTestLog.Event.HCN_INFO_BEGIN);
+            }
             RadioMetadataReader.Metadata metadata = hcn ? metadataReader.read(frequency) : null;
+            if (traceInfo) {
+                SupportTestLog.event(SupportTestLog.Event.HCN_INFO_END, metadata == null ? 0 : 1,
+                        metadata != null && metadata.frequency == frequency ? 1 : 0);
+            }
             if (nwdFrequency != null) {
                 String text = ((NwdRadioApi) current).radioText();
                 NwdRadioApi.Frequency after = ((NwdRadioApi) current).frequency();
@@ -922,9 +936,14 @@ final class RadioServiceClient {
             if (!forceStateDispatch && state.hasSameContent(lastDispatchedState)) {
                 return;
             }
+            boolean traceState = BuildConfig.REGLINK_STOCK_ASSISTED && hcn && lastDispatchedState == null;
+            if (traceState) SupportTestLog.event(SupportTestLog.Event.HCN_STATE_READY);
             lastDispatchedState = state;
             mainHandler.post(() -> {
-                if (isCurrentPoll(current, generation)) listener.onStateChanged(state);
+                if (!isCurrentPoll(current, generation)) return;
+                if (traceState) SupportTestLog.event(SupportTestLog.Event.HCN_UI_BEGIN);
+                listener.onStateChanged(state);
+                if (traceState) SupportTestLog.event(SupportTestLog.Event.HCN_UI_DONE);
             });
         } catch (RemoteException | RuntimeException | LinkageError error) {
             if (error instanceof ReglinkRadioApi.BandTransitionReadback) return; // Next poll; no reconnect or replay.

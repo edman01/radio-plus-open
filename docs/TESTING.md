@@ -29,6 +29,24 @@ connection during playback. The regular check runs about every 1.5 seconds.
 Short gaps can go undetected. A change in the reported state cannot establish
 what came through the speakers. The log records no sound.
 
+### Junsun V1 PRO.C startup
+
+For [issue #6](https://github.com/edman01/radio-plus-open/issues/6), use the
+build with startup checks and AutoRadio `V.1.0.2409121625`. Park first. Open
+Radio+ once and wait ten seconds. Note whether the screen freezes, returns
+to the launcher or stays responsive, and whether FM keeps playing. If Radio+
+closes, open **Radio+ report** before reopening the main app. Export the log
+without clearing app data. If it stays open, change stations twice and check
+that each RDS name belongs to the current station.
+
+Read the events after the last `START` or `UI_CREATE`. `HCN_INFO_BEGIN` and
+`HCN_INFO_END` bracket the first metadata read. `HCN_UI_DONE` means the first
+screen update returned. `UI_1S` and `UI_5S` show that the main thread ran
+scheduled checks. A `_LATE` event means a check was still pending 1.5 seconds
+after its scheduled time. Sleep can delay a check. `UI_PAUSE` and `UI_STOP`
+can occur when another app comes forward. Missing events alone cannot
+establish a crash or identify what stopped the process.
+
 ### Google Play Protect blocks the APK during installation
 
 If Play Protect offers to scan Radio+, let the scan finish. [Google recommends

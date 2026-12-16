@@ -17,6 +17,9 @@ final class SupportTestLog {
         SCAN_REQUEST, SCAN_RESULTS, COMMAND_REJECTED, ENDPOINT_ERROR, OWNER_STABLE, ROUTE, MIX_FLAGS, ROUTE_ACTION,
         BAND_RECALL, TUNE_READBACK, LAUNCHER_PRESET, SESSION_ARROW, WHEEL_LISTENER, WHEEL_OBSERVED, WHEEL_ARROW,
         HCN_RF_CHANGE, HCN_LIST_STEP, HCN_WHEEL_RESULT, RDS_SCAN_CACHE, HCN_ROUTE_REPAIR, HCN_REPAIR_CHECK, HCN_REPAIR_CANCEL, HCN_REPAIR_TAIL, HCN_BUSY_TILE_CLAIM, HCN_FM_KEY_TRACK,
+        UI_CREATE, UI_RESUME, UI_PAUSE, UI_STOP, UI_DESTROY, UI_1S, UI_5S, UI_1S_LATE, UI_5S_LATE,
+        HCN_POLL_BEGIN, HCN_INFO_BEGIN, HCN_INFO_END, HCN_STATE_READY, HCN_UI_BEGIN, HCN_UI_DONE,
+        JUNSUN_PLAY_BEGIN, JUNSUN_PLAY_END, JUNSUN_KEYS_BEGIN, JUNSUN_KEYS_END,
         ATOTO_KEYS_START, ATOTO_KEYS_END, ATOTO_FM_RETAINED, ATOTO_UI_READY, ATOTO_UI_5S, ATOTO_UI_PAUSED,
         HCN_UI_TILE, HCN_LIST_SLOTS, HCN_FEATURES, HCN_SCAN_STOP, LOGO_IMPORT, STATION_RENAME, STATION_SELECT, SYU_TYPE, SYU_READY, SYU_UNCONFIRMED, SYU_HOST, SYU_TEXT, SYU_ROUTE, SYU_FOCUS, SYU_TUNER, SYU_FACTORY_OPEN }
     enum Problem {
@@ -150,6 +153,18 @@ final class SupportTestLog {
         StringBuilder result = new StringBuilder("Suggested next checks (not an automatic diagnosis):\n");
         boolean found = body.contains("APP_CRASH cause=");
         if (found) result.append("- A Java exception was recorded. See the latest APP_CRASH and its preceding events.\n");
+        // Old sessions are retained across process restarts. Only interpret the
+        // latest UI launch, including a new process that never reached onCreate.
+        int lastLaunch = Math.max(body.lastIndexOf(" START "), body.lastIndexOf(" UI_CREATE "));
+        String launch = body.substring(Math.max(0, lastLaunch));
+        if (launch.contains(" UI_1S_LATE ") || launch.contains(" UI_5S_LATE ")) {
+            found = true;
+            result.append("- A main-thread check ran late. Report any freeze, sleep or later recovery. This alone does not establish an ANR.\n");
+        }
+        if (launch.lastIndexOf(" HCN_INFO_BEGIN ") > launch.lastIndexOf(" HCN_INFO_END ")) {
+            found = true;
+            result.append("- The first HCN metadata read has no recorded return. Include what stayed visible and whether FM continued.\n");
+        }
         for (Problem problem : Problem.values()) {
             if (body.contains("PROBLEM " + problem.name() + "\n")) {
                 found = true; result.append("- ").append(problem.name()).append(": ").append(problem.nextCheck).append('\n');
@@ -187,6 +202,12 @@ final class SupportTestLog {
                 + "TUNE_REQUEST/CONFIRMED: a=band, b=kHz. SOURCE: a=accepted stock route, b=global mute.\n"
                 + "HCN_FEATURES: a bit mask 1=presets, 2=frequency, 4=station name, 8=RadioText, 16=listener. "
                 + "SYU_FACTORY_OPEN a=FM bank, b=kHz requested in the factory app. Not a tuning confirmation.\n"
+                + "UI_1S/5S: main thread ran a scheduled check. LATE: still pending 1.5 s later. "
+                + "UI_PAUSE/STOP/DESTROY: a=finishing, b=configuration change (destroy only).\n"
+                + "HCN_POLL_BEGIN: first tuner poll. HCN_INFO_BEGIN/END: first metadata read, END a=returned data, b=frequency matched. "
+                + "HCN_STATE_READY and HCN_UI_BEGIN/DONE track the first state sent to the screen.\n"
+                + "JUNSUN_PLAY_END a=radio route accepted. JUNSUN_KEYS_END a=marker completed, b=track released. "
+                + "Missing events alone cannot confirm a crash.\n"
                 + "ATOTO_KEYS_END a=marker completed, b=track released. ATOTO_FM_RETAINED means no repeat Play. "
                 + "ATOTO_UI_5S confirms a main thread check five seconds after the first tuner state.\n"
                 + "SYU_TUNER a=type, b=live frequency (1), power on (27) or off (0). Not speaker output.\n"

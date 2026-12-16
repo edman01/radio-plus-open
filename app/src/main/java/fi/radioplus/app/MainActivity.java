@@ -175,6 +175,7 @@ public final class MainActivity extends Activity implements
     private boolean debugPreview;
     private boolean destroyed;
     private boolean activityStarted;
+    private StartupCheck startupCheck;
     private boolean radioConnected;
     private boolean showingFavorites = true;
     private boolean stationNameResolutionActive;
@@ -246,6 +247,10 @@ public final class MainActivity extends Activity implements
             } catch (ActivityNotFoundException | SecurityException ignored) {
                 // A restricted launcher must not lock the user out of the radio.
             }
+        }
+        if (BuildConfig.REGLINK_STOCK_ASSISTED) {
+            SupportTestLog.event(SupportTestLog.Event.UI_CREATE);
+            startupCheck = StartupCheck.start(mainHandler);
         }
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         configureSystemBars();
@@ -403,6 +408,7 @@ public final class MainActivity extends Activity implements
     @Override
     protected void onResume() {
         super.onResume();
+        SupportTestLog.event(SupportTestLog.Event.UI_RESUME);
         wheelResumed = true;
         updateWheelSession();
         SteeringKeyService.setRadioVisible(!debugPreview);
@@ -411,6 +417,7 @@ public final class MainActivity extends Activity implements
 
     @Override
     protected void onPause() {
+        SupportTestLog.event(SupportTestLog.Event.UI_PAUSE, isFinishing() ? 1 : 0, 0);
         if (radioClient != null && radioClient.isAtotoA5L()) {
             SupportTestLog.event(SupportTestLog.Event.ATOTO_UI_PAUSED);
         }
@@ -424,6 +431,7 @@ public final class MainActivity extends Activity implements
 
     @Override
     protected void onStop() {
+        SupportTestLog.event(SupportTestLog.Event.UI_STOP, isFinishing() ? 1 : 0, 0);
         activityStarted = false;
         if (fmSweep != null) {
             clearFmSweep();
@@ -457,6 +465,9 @@ public final class MainActivity extends Activity implements
 
     @Override
     protected void onDestroy() {
+        if (startupCheck != null) startupCheck.close();
+        SupportTestLog.event(SupportTestLog.Event.UI_DESTROY,
+                isFinishing() ? 1 : 0, isChangingConfigurations() ? 1 : 0);
         destroyed = true;
         if (qf != null) qf.close();
         if (qfNotice != null) qfNotice.dismiss();

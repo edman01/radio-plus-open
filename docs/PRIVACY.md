@@ -31,6 +31,12 @@ radio service connection also appear under `RadioPlusAudio` in Android Logcat.
 These events include no source app names or recorded audio. Nothing is sent
 automatically. See [how to share a report](TESTING.md#radio-closes-on-startup-or-audio-cuts-out).
 
+Builds with startup checks log when the radio screen opens, pauses, stops
+or closes and whether two main-thread checks ran on time. On HCN radios the
+log also marks the first tuner read and screen update. On the supported
+Junsun V1 PRO.C radio it records audio and media-key registration attempts.
+These checks record no RDS text, audio samples or names of other apps.
+
 ## Local data
 
 Radio+ stores stations, favorites, imported logo copies, language and settings
