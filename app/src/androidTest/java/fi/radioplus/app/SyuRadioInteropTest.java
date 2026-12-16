@@ -125,7 +125,10 @@ public class SyuRadioInteropTest {
         int type = 1;
         int requests;
         Toolkit() { attachInterface(null, TOOLS); }
-        SyuRadioApi api() throws RemoteException { return new SyuRadioApi(this, () -> type, type, 45); }
+        SyuRadioApi api() throws RemoteException { return api(RadioBackendProfile.SYU_250613); }
+        SyuRadioApi api(RadioBackendProfile profile) throws RemoteException {
+            return new SyuRadioApi(this, () -> type, type, 45, null, profile);
+        }
         @Override protected boolean onTransact(int code, Parcel p, Parcel out, int flags) {
             p.enforceInterface(TOOLS);
             assertEquals(0, flags);
@@ -177,10 +180,15 @@ public class SyuRadioInteropTest {
     }
 
     @Test public void allThreeTunersRoundTripEveryFmChannel() throws Exception {
+        checkFmChannels(RadioBackendProfile.SYU_250613);
+        checkFmChannels(RadioBackendProfile.DUDU_7862_261118);
+    }
+
+    private void checkFmChannels(RadioBackendProfile profile) throws Exception {
         for (int type : new int[]{1, 3, 4}) {
             Toolkit t = new Toolkit();
             t.type = type;
-            SyuRadioApi api = t.api();
+            SyuRadioApi api = t.api(profile);
             assertFalse(RadioApiFactory.usesHcnFramework(api));
             assertFalse(RadioApiFactory.supportsScanning(api));
             assertFalse(RadioApiFactory.supportsLocalMode(api));

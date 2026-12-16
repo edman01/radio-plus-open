@@ -1,3 +1,9 @@
+# Radio+ Community Beta 16 (unreleased)
+
+- Added experimental FM tuning and automatic scanning for [DUDUOS 7862](COMPATIBILITY.md#duduos-7862) on firmware `261118` with MainServer `26.1113D`. [Testing in a car](TESTING.md#duduos-fm-checks) is still needed.
+
+---
+
 # Radio+ v0.16.1 – Community Beta 15
 
 - Added experimental FM tuning for the [QF 7862S with TDA7708](COMPATIBILITY.md#qf-7862s). Keep the matching factory radio app (`com.android.fmradio.ext`) running in the background.

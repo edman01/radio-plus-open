@@ -6,6 +6,9 @@ and [QF 7862S with the matching factory FM app](COMPATIBILITY.md#qf-7862s).
 Hardware reports and remaining limitations are specific to each firmware.
 Keep the original radio app and its services installed and enabled.
 
+The [DUDUOS 7862 profile](COMPATIBILITY.md#duduos-7862) is planned for Community Beta 16.
+It requires the matching MainServer, Radio and CarFM apps from firmware `261118`.
+
 ## Current download — Community Beta 15
 
 [Download Community Beta 15](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta15).
@@ -298,7 +301,9 @@ not supported. The same UI on two devices does not prove the same tuner contract
 for NWD/QS6 and other tuner implementations. Its device list is not Radio+'s
 compatibility list: each stock-service contract needs separate verification.
 The G5 profile above remains limited to the inspected MCU service pair.
-The [Junsun SYU profile](COMPATIBILITY.md#junsun-106-inch) is limited to one verified APK pair. Other G5 tuner types, FYT variants and Xtrons units remain unverified.
+The [Junsun SYU profile](COMPATIBILITY.md#junsun-106-inch) is limited to one verified APK pair.
+The [DUDUOS preview](COMPATIBILITY.md#duduos-7862) checks a separate set of three apps.
+Other G5 tuner types, FYT variants and Xtrons units remain unverified.
 
 ## Download
 

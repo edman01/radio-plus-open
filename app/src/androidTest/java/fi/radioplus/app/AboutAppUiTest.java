@@ -364,27 +364,28 @@ public final class AboutAppUiTest {
     }
 
     @Test public void issue14StockRadioRejectsWrongLauncher() {
+        RadioBackendProfile profile = RadioBackendProfile.SYU_250613;
         ActivityInfo info = new ActivityInfo();
         info.packageName = "com.syu.radio";
         info.name = "com.syu.radio.Launch";
         info.applicationInfo = new ApplicationInfo();
         info.enabled = info.applicationInfo.enabled = info.exported = true;
         Intent launch = Intent.makeMainActivity(new ComponentName(info.packageName, info.name));
-        assertTrue(MainActivity.isSyuLauncher(launch, info));
-        assertFalse(MainActivity.isSyuLauncher(null, info));
-        assertFalse(MainActivity.isSyuLauncher(new Intent(Intent.ACTION_MAIN), info));
-        assertFalse(MainActivity.isSyuLauncher(new Intent(launch).setAction(Intent.ACTION_VIEW), info));
-        assertFalse(MainActivity.isSyuLauncher(new Intent(launch).setClassName("other.app", info.name), info));
-        assertFalse(MainActivity.isSyuLauncher(new Intent(launch).setClassName(
+        assertTrue(MainActivity.isSyuLauncher(profile, launch, info));
+        assertFalse(MainActivity.isSyuLauncher(profile, null, info));
+        assertFalse(MainActivity.isSyuLauncher(profile, new Intent(Intent.ACTION_MAIN), info));
+        assertFalse(MainActivity.isSyuLauncher(profile, new Intent(launch).setAction(Intent.ACTION_VIEW), info));
+        assertFalse(MainActivity.isSyuLauncher(profile, new Intent(launch).setClassName("other.app", info.name), info));
+        assertFalse(MainActivity.isSyuLauncher(profile, new Intent(launch).setClassName(
                 info.packageName, "com.syu.radio.act.ActRadio"), info));
         info.permission = "restricted";
-        assertFalse(MainActivity.isSyuLauncher(launch, info));
+        assertFalse(MainActivity.isSyuLauncher(profile, launch, info));
         info.permission = null;
         info.exported = false;
-        assertFalse(MainActivity.isSyuLauncher(launch, info));
+        assertFalse(MainActivity.isSyuLauncher(profile, launch, info));
         info.exported = true;
         info.applicationInfo.enabled = false;
-        assertFalse(MainActivity.isSyuLauncher(launch, info));
+        assertFalse(MainActivity.isSyuLauncher(profile, launch, info));
     }
 
     @Test public void issue6Mt8163OpensAutomaticAndManualTuning() throws Exception {

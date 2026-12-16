@@ -18,13 +18,12 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BooleanSupplier;
 
 /**
- * Keep the verified factory radio's application alive during SYU playback. Its
- * application initializes FM and listens for MainServer's radio-source event.
- * MyService supplies only a lifetime binding. No private binder calls or UI.
+ * Bind the verified FM host only during requested playback. DUDUOS puts FM
+ * in CarFM, not in its launcher. No calls on the host binder or automatic UI.
  */
 final class SyuRadioHost implements SyuRadioApi.Host {
-    private static final ComponentName SERVICE = new ComponentName(
-            "com.syu.radio", "com.syu.radio.broadcast.MyService");
+    private final Intent keepAlive;
+    private final ComponentName service;
     private final Context app;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final AtomicReference<Focus> focus = new AtomicReference<>();
@@ -32,14 +31,30 @@ final class SyuRadioHost implements SyuRadioApi.Host {
     private Lease lease;
     private boolean closed;
 
-    SyuRadioHost(Context app) { this.app = app; }
+    SyuRadioHost(Context app, RadioBackendProfile profile) {
+        this.app = app;
+        keepAlive = serviceIntent(profile);
+        service = keepAlive.getComponent();
+    }
 
-    private static final class Lease implements ServiceConnection {
+    static Intent serviceIntent(RadioBackendProfile profile) {
+        if (profile == RadioBackendProfile.DUDU_7862_261118) {
+            return new Intent("com.syu.music.keepAlive").setClassName("com.syu.music",
+                    "com.wow.fyt7862.duduos_media.service.MainService");
+        }
+        if (profile == RadioBackendProfile.SYU_250613) {
+            return new Intent("com.syu.radio.keepAlive").setClassName("com.syu.radio",
+                    "com.syu.radio.broadcast.MyService");
+        }
+        throw new IllegalArgumentException("Expected SYU firmware");
+    }
+
+    private final class Lease implements ServiceConnection {
         final CountDownLatch started = new CountDownLatch(1);
         volatile IBinder token;
 
-        @Override public void onServiceConnected(ComponentName name, IBinder service) {
-            if (SERVICE.equals(name)) token = service;
+        @Override public void onServiceConnected(ComponentName name, IBinder binder) {
+            if (service.equals(name)) token = binder;
             started.countDown();
         }
         @Override public void onServiceDisconnected(ComponentName name) {
@@ -60,13 +75,12 @@ final class SyuRadioHost implements SyuRadioApi.Host {
         if (lease != null && lease.alive()) return lease;
         release();
         try {
-            ServiceInfo info = app.getPackageManager().getServiceInfo(SERVICE, 0);
+            ServiceInfo info = app.getPackageManager().getServiceInfo(service, 0);
             if (!info.enabled || !info.exported || info.permission != null
-                    || !SERVICE.getPackageName().equals(info.packageName)
-                    || !SERVICE.getClassName().equals(info.name) || !current.getAsBoolean()) return null;
+                    || !service.getPackageName().equals(info.packageName)
+                    || !service.getClassName().equals(info.name) || !current.getAsBoolean()) return null;
             lease = new Lease();
-            Intent intent = new Intent("com.syu.radio.keepAlive").setComponent(SERVICE);
-            if (app.bindService(intent, lease, Context.BIND_AUTO_CREATE)) return lease;
+            if (app.bindService(keepAlive, lease, Context.BIND_AUTO_CREATE)) return lease;
         } catch (android.content.pm.PackageManager.NameNotFoundException | RuntimeException unavailable) {
             // The firmware may deny a third-party app access to this service.
         }

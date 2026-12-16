@@ -1,0 +1,17 @@
+// Use with -PafTest=true -PsyuTest=true -PqfTest=true for Community Beta 16.
+beforeProject { project ->
+    if (project.path == ':app') {
+        project.plugins.withId('com.android.application') {
+            if (project.findProperty('afTest') != 'true'
+                    || project.findProperty('syuTest') != 'true'
+                    || project.findProperty('qfTest') != 'true') {
+                throw new GradleException('Community Beta 16 requires -PafTest=true -PsyuTest=true -PqfTest=true')
+            }
+            project.extensions.getByName('androidComponents').finalizeDsl { dsl ->
+                dsl.defaultConfig.versionCode = 144
+                dsl.defaultConfig.versionName = '0.16.1-community-beta16'
+                dsl.productFlavors.getByName('play').versionNameSuffix = ''
+            }
+        }
+    }
+}

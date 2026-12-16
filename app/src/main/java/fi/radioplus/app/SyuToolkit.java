@@ -5,7 +5,7 @@ import android.os.IBinder;
 import android.os.Parcel;
 import android.os.RemoteException;
 
-/** Wire format from the June 2025 MainServer and its two factory clients. */
+/** Shared MainServer wire format verified on SYU 25.0613 and DUDUOS 26.1113D. */
 final class SyuToolkit implements AutoCloseable {
     static final String TOOLKIT = "com.syu.ipc.IRemoteToolkit";
     static final String MODULE = "com.syu.ipc.IRemoteModule";

@@ -53,6 +53,22 @@ public class SyuFactoryTuneTest {
         assertNull(fm.intent(info));
     }
 
+    @Test public void duduCannotHandOffAnUnconfirmedTuneToTheLauncher() throws Exception {
+        for (int type : new int[]{3, 4}) {
+            Toolkit t = new Toolkit();
+            t.radio.drop = true;
+            SyuRadioApi api = new SyuRadioApi(t, () -> type, type, 75, new Host(),
+                    RadioBackendProfile.DUDU_7862_261118);
+            try {
+                assertThrows(RemoteException.class, () -> api.selectStation(0, 95700, () -> true));
+                assertNull(api.takeOffer());
+                assertEquals(98100, api.getCurrentFreq());
+                assertEquals(1, t.radio.commands.size());
+                assertEquals("13[1, 9570]", t.radio.commands.get(0));
+            } finally { api.close(); }
+        }
+    }
+
     @Test public void unansweredTuneOfferedOnlyOnceAndNeverReportsSuccess() throws Exception {
         for (int type : new int[]{3,4}) {
             Toolkit t = new Toolkit();

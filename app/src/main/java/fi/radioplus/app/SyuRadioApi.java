@@ -17,7 +17,7 @@ import java.util.function.IntSupplier;
 
 import static fi.radioplus.app.SyuToolkit.*;
 
-/** Issue 14. MainServer owns the audio route. UI and playback share a single pending operation. */
+/** MainServer owns the audio route. UI and playback share a single pending operation. */
 final class SyuRadioApi extends ConfirmedSourceRadio implements SyuToolkit.Updates {
     static final int FM_BASE = 65536;
     private static final int UNKNOWN = -1, SOURCE = 30;
@@ -38,6 +38,7 @@ final class SyuRadioApi extends ConfirmedSourceRadio implements SyuToolkit.Updat
     private int previousTextFrequency = UNKNOWN, previousTextBand = UNKNOWN;
     private final SyuToolkit wire;
     private final IntSupplier typeReader;
+    final RadioBackendProfile profile;
     final int type;
     private final long timeout;
     private final AtomicLong cancellation = new AtomicLong();
@@ -97,18 +98,20 @@ final class SyuRadioApi extends ConfirmedSourceRadio implements SyuToolkit.Updat
         private int users;
 
         SyuRadioApi acquire(IBinder binder, IntSupplier reader) throws RemoteException {
-            return acquire(binder, reader, null);
+            return acquire(binder, reader, null, RadioBackendProfile.SYU_250613);
         }
 
-        SyuRadioApi acquire(IBinder binder, IntSupplier reader, Context application) throws RemoteException {
+        SyuRadioApi acquire(IBinder binder, IntSupplier reader, Context application,
+                RadioBackendProfile profile) throws RemoteException {
             int type = reader.getAsInt();
             SupportTestLog.event(SupportTestLog.Event.SYU_TYPE, type, 0);
-            if (active == null || active.asBinder() != binder || active.type != type || !active.live()) {
+            if (active == null || active.profile != profile || active.asBinder() != binder
+                    || active.type != type || !active.live()) {
                 if (active != null) active.close();
                 active = null;
                 users = 0;
                 active = new SyuRadioApi(binder, reader, type, 2500,
-                        application == null ? null : new SyuRadioHost(application));
+                        application == null ? null : new SyuRadioHost(application, profile), profile);
             }
             users++;
             return active;
@@ -127,6 +130,13 @@ final class SyuRadioApi extends ConfirmedSourceRadio implements SyuToolkit.Updat
     }
 
     SyuRadioApi(IBinder binder, IntSupplier reader, int type, long timeout, Host host) throws RemoteException {
+        this(binder, reader, type, timeout, host, RadioBackendProfile.SYU_250613);
+    }
+
+    SyuRadioApi(IBinder binder, IntSupplier reader, int type, long timeout, Host host,
+            RadioBackendProfile profile) throws RemoteException {
+        if (!profile.isSyu()) throw new IllegalArgumentException("Expected SYU firmware");
+        this.profile = profile;
         this.host = host;
         if (type != 1 && type != 3 && type != 4) throw new UnsupportedType(type);
         this.type = type;
@@ -614,7 +624,9 @@ final class SyuRadioApi extends ConfirmedSourceRadio implements SyuToolkit.Updat
     }
 
     private boolean canOfferFactoryTune(int band, int khz) {
-        return (type == 3 || type == 4) && live() && idleTuner() && pending == UNKNOWN
+        // DUDUOS's radio icon is a launcher only. It cannot consume radio://tune.
+        return profile == RadioBackendProfile.SYU_250613
+                && (type == 3 || type == 4) && live() && idleTuner() && pending == UNKNOWN
                 && values[SOURCE] == RADIO && FrequencyRules.isFm(band)
                 && values[BAND] == FM_BASE + band && FrequencyRules.isValid(band, khz)
                 && values[FREQUENCY] != khz / 10

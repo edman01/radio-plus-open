@@ -370,6 +370,11 @@ final class RadioServiceClient {
         return service instanceof SyuRadioApi;
     }
 
+    RadioBackendProfile syuProfile() {
+        IRadioServiceAPI current = service;
+        return current instanceof SyuRadioApi ? ((SyuRadioApi) current).profile : RadioBackendProfile.UNKNOWN;
+    }
+
     boolean canUseObservedScanFallback() {
         IRadioServiceAPI current = service;
         return current != null && RadioApiFactory.usesHcnFramework(current);

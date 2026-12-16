@@ -966,16 +966,15 @@ public final class MainActivity extends Activity implements
         refreshAf(null);
     }
 
-    // The verified factory launcher sets up the FM page and its tuning listener.
-    // Opening it is a separate foreground action, never an automatic audio retry.
-    private static final ComponentName SYU_LAUNCHER =
-            new ComponentName("com.syu.radio", "com.syu.radio.Launch");
-
-    static boolean isSyuLauncher(Intent intent, ActivityInfo info) {
-        return intent != null && SYU_LAUNCHER.equals(intent.getComponent())
+    // Opening the factory UI is an explicit action, never an automatic audio retry.
+    static boolean isSyuLauncher(RadioBackendProfile profile, Intent intent, ActivityInfo info) {
+        if (!profile.isSyu()) return false;
+        ComponentName launcher = new ComponentName("com.syu.radio",
+                profile == RadioBackendProfile.DUDU_7862_261118 ? "com.syu.radio.MainActivity" : "com.syu.radio.Launch");
+        return intent != null && launcher.equals(intent.getComponent())
                 && Intent.ACTION_MAIN.equals(intent.getAction()) && intent.hasCategory(Intent.CATEGORY_LAUNCHER)
-                && info != null && SYU_LAUNCHER.getPackageName().equals(info.packageName)
-                && SYU_LAUNCHER.getClassName().equals(info.name) && info.exported && info.enabled
+                && info != null && launcher.getPackageName().equals(info.packageName)
+                && launcher.getClassName().equals(info.name) && info.exported && info.enabled
                 && info.applicationInfo != null && info.applicationInfo.enabled && info.permission == null;
     }
 
@@ -1012,7 +1011,7 @@ public final class MainActivity extends Activity implements
         // Resolve the audited pair again after the user chooses the foreground handoff.
         RadioApiFactory.detect(this, detection -> {
             if (destroyed || isFinishing() || !activityStarted || !wheelResumed
-                    || !BuildConfig.SYU_TEST || !detection.profile.isSyu()
+                    || !BuildConfig.SYU_TEST || detection.profile != RadioBackendProfile.SYU_250613
                     || !RadioBackendProfile.SYU_SERVER_SHA256.equals(detection.sha256)) return;
             radioClient.confirmSyuOffer(offer, confirmed -> {
                 if (destroyed || isFinishing() || !activityStarted || !wheelResumed
@@ -1039,8 +1038,9 @@ public final class MainActivity extends Activity implements
                 || settingsDialog == null || !settingsDialog.isShowing()) return;
         PackageManager manager = getPackageManager();
         try {
-            Intent launch = manager.getLaunchIntentForPackage(SYU_LAUNCHER.getPackageName());
-            if (isSyuLauncher(launch, manager.getActivityInfo(SYU_LAUNCHER, 0))) {
+            Intent launch = manager.getLaunchIntentForPackage("com.syu.radio");
+            if (launch != null && launch.getComponent() != null && isSyuLauncher(radioClient.syuProfile(),
+                    launch, manager.getActivityInfo(launch.getComponent(), 0))) {
                 startActivity(launch);
                 settingsDialog.dismiss();
                 return;

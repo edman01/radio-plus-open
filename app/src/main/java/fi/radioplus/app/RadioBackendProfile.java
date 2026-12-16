@@ -36,10 +36,15 @@ enum RadioBackendProfile {
     // Shares the V7 service prefix, but not its verified steering-wheel behavior.
     HCN_AJ_31("HCN / MT8163 AJ 20260715 (experimental)", true),
     SYU_250613("FYT / SYU MainServer 25.0613 (experimental)", true),
-    QF_EXT("QF / FM (stock-assisted test)", true);
+    QF_EXT("QF / FM (stock-assisted test)", true),
+    DUDU_7862_261118("DUDUOS / 7862 261118 · MainServer 26.1113D (experimental)", true);
 
     static final String SYU_SERVER_SHA256 = "369f9cbad17464534e576f767107e17a589f2beff5f6cef016ebfefcf28d4e1e";
     static final String SYU_RADIO_SHA256 = "053e170a1fef02afc939161baa1ff016a21643d7fdb2d9aceaec6da2528baa89";
+    // Global_DUDU7862_2611181128_2611061519. The radio icon launches CarFM in com.syu.music.
+    static final String DUDU_SERVER_SHA256 = "698cc109fe999699fbc0cf51a850de7a2ded1b7f6b945728b680f76885b41aca";
+    static final String DUDU_RADIO_SHA256 = "0dd3a55fad0b2019213056030dd0bb52ca5db72ce790b9b1f7494ffca4a0c43c";
+    static final String DUDU_MEDIA_SHA256 = "ce570cffa9b4b23829a0e343f09d5cf08bd59ab9e9ef26094f9f568367720796";
 
     static final String QF_PACKAGE = "com.android.fmradio.ext";
     static final String QF_SHA256 = "a24ee7a764f0c36df14f36b048dd97afe267d5c9ea21b5cec87366308d60bda7";
@@ -127,6 +132,7 @@ enum RadioBackendProfile {
 
     static RadioBackendProfile forApkSha256(String hash) {
         if (SYU_SERVER_SHA256.equalsIgnoreCase(hash)) return SYU_250613;
+        if (DUDU_SERVER_SHA256.equalsIgnoreCase(hash)) return DUDU_7862_261118;
         if (QF_SHA256.equalsIgnoreCase(hash)) return QF_EXT;
         if (V7_APK_SHA256.equalsIgnoreCase(hash)
                 || V7_20260918_APK_SHA256.equalsIgnoreCase(hash)) return HCN_CURRENT_31;
@@ -159,8 +165,13 @@ enum RadioBackendProfile {
         return isTs() ? "com.ts.MainUI" : RadioBackendContract.PACKAGE_NAME;
     }
 
-    static boolean verifiedSyuPair(String server, String radio) {
-        return SYU_SERVER_SHA256.equalsIgnoreCase(server) && SYU_RADIO_SHA256.equalsIgnoreCase(radio);
+    boolean verifiedSyuPackages(String server, String radio, String media) {
+        if (this == DUDU_7862_261118) {
+            return DUDU_SERVER_SHA256.equalsIgnoreCase(server) && DUDU_RADIO_SHA256.equalsIgnoreCase(radio)
+                    && DUDU_MEDIA_SHA256.equalsIgnoreCase(media);
+        }
+        return this == SYU_250613 && SYU_SERVER_SHA256.equalsIgnoreCase(server)
+                && SYU_RADIO_SHA256.equalsIgnoreCase(radio);
     }
 
     static boolean verifiedNwdPair(String radioHash, String kernelHash) {
@@ -189,7 +200,7 @@ enum RadioBackendProfile {
         return (this == REGLINK_S602_ASSISTED || this == REGLINK_S618_ASSISTED) && "4754".equals(module);
     }
     boolean isReglink() { return this == REGLINK_S540 || isAssistedReglink(); }
-    boolean isSyu() { return this == SYU_250613; }
+    boolean isSyu() { return this == SYU_250613 || this == DUDU_7862_261118; }
     boolean usesConfirmedSource() { return isSpd() || isSyu(); }
     boolean isSpd() { return this == SPD_V9_34; }
 

@@ -59,6 +59,19 @@ While parked, check that the factory radio plays first. In Radio+, tune to a kno
 
 [Report compatibility](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with the model, firmware, stock radio version, Radio+ version, and what you actually tried. If the same unit and firmware already have an issue, reply there.
 
+## DUDUOS FM checks
+
+For the [reported DUDUOS unit](https://www.reddit.com/r/Androidheadunits/comments/1ykti9c/comment/19u7lx2xexty9/),
+check the [firmware and three factory apps](COMPATIBILITY.md#duduos-7862) first.
+These checks apply to the Beta 16 preview. Beta 15 does not include this profile.
+
+1. While parked, open Radio+ first. Tune between two known FM stations. Check
+   the sound through the speakers, the displayed frequency and any RDS text.
+2. Try a saved station and an [automatic FM scan](#automatic-fm-scan). If tuning
+   fails, play FM in CarFM, press **Home** and repeat the same steps in Radio+.
+3. Switch to another audio source and back. Repeat after waking the unit.
+   Report which steps worked and whether CarFM had to be running.
+
 ## Junsun FM checks
 
 With the car parked, open Radio+ first. Tune to another local FM station
@@ -89,7 +102,7 @@ first check that the [factory app matches](COMPATIBILITY.md#qf-7862s).
 
 ## Automatic FM scan
 
-Test the Junsun SYU and QF profiles in Beta 15 while parked.
+Test Junsun SYU and QF in Beta 15 or DUDUOS 7862 in the Beta 16 preview while parked.
 Start FM in the factory app, press **Home**, then open Radio+.
 
 1. Choose **Tuning → Automatic scan**. The tuner should seek upwards, pass the
@@ -103,7 +116,7 @@ Start FM in the factory app, press **Home**, then open Radio+.
    not be added. Check the same behavior when leaving Radio+ during a scan.
 
 Report the model, firmware, starting frequency and any station the scan missed.
-Both profiles still need confirmation in a car.
+All three profiles still need confirmation in a car.
 
 ## Community Beta 15 checks
 

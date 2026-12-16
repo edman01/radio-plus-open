@@ -128,7 +128,7 @@ final class RadioApiFactory {
                             }
                         }
                     } else if (detection.profile.isSyu()) {
-                        api = syuConnections.acquire(binder, SyuRadioApi::readTunerType, application);
+                        api = syuConnections.acquire(binder, SyuRadioApi::readTunerType, application, detection.profile);
                     } else if (detection.profile.isSpd()) {
                         if (spdSource == null) spdSource = new SpdAudioSourceReader(application);
                         api = spdConnections.resolve(binder, spdSource);
@@ -206,9 +206,12 @@ final class RadioApiFactory {
             if (candidate == null) continue;
             if (candidate.profile.isSyu()) {
                 Detection radio = inspectPackage(context, "com.syu.radio");
-                if (radio == null || !RadioBackendProfile.verifiedSyuPair(candidate.sha256, radio.sha256)) {
+                Detection media = candidate.profile == RadioBackendProfile.DUDU_7862_261118
+                        ? inspectPackage(context, "com.syu.music") : null;
+                if (!candidate.profile.verifiedSyuPackages(candidate.sha256,
+                        radio == null ? null : radio.sha256, media == null ? null : media.sha256)) {
                     candidate = unknown(stockPackage, candidate.stockVersion,
-                            "The SYU radio and MainServer packages do not match the inspected firmware");
+                            "The SYU radio packages do not match the inspected firmware");
                 }
             }
             if (candidate.profile.isNwd()) {

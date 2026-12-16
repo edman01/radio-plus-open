@@ -66,6 +66,8 @@ See [firmware versions added in Beta 14](docs/COMPATIBILITY.md#new-in-community-
 
 **New in Community Beta 15** — Experimental support for the [ATOTO A5L](docs/COMPATIBILITY.md#atoto-a5l) with AutoRadio `V.1.0.2504251037`, [Junsun 10.6″](docs/COMPATIBILITY.md#junsun-106-inch) with SYU MainServer `25.0613`, and [QF 7862S](docs/COMPATIBILITY.md#qf-7862s) with the matching factory FM app. The Junsun and QF profiles also include experimental automatic FM scanning. All three need testing in a car.
 
+**Planned for Community Beta 16** — Experimental FM tuning and automatic scanning for [DUDUOS 7862 on firmware `261118`](docs/COMPATIBILITY.md#duduos-7862). This still needs testing in a car.
+
 [Check firmware versions and feature limits](docs/COMPATIBILITY.md). Two units sold under the same name can use different radio services.
 
 ## Install or update

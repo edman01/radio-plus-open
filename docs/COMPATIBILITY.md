@@ -131,6 +131,19 @@ Playback still needs [testing on the head unit](TESTING.md#testing-another-head-
 Please check whether you can hear an FM station through the speakers, switch
 stations, pause and resume playback.
 
+### DUDUOS 7862
+
+**Planned for Community Beta 16.** Experimental FM support targets DUDU5 and DUDU6
+with [DUDUOS 3.8, update `261118`](https://forum.dudu-auto.com/d/4540-duduos-38-official-release-is-now-rolling-out)
+(`DUDU7862_2611181128_2611061519`). Radio+ checks the exact files for MainServer
+(`com.syu.ms`, `26.1113D`), Radio (`com.syu.radio`, `1.001009`) and CarFM
+(`com.syu.music`, `2.004036`). Keep all three installed and enabled.
+
+The radio shortcut opens CarFM. Radio+ needs to read tuner type 1, 3 or 4.
+Types 3 and 4 may need CarFM running in the background. AF controls require
+type 1 with RDS enabled and a reported AF state. [In-car checks](TESTING.md#duduos-fm-checks)
+are still pending.
+
 ### Junsun 10.6-inch
 
 **Experimental in Community Beta 15.** The [reported unit](https://github.com/edman01/radio-plus-open/issues/14)

@@ -19,10 +19,15 @@ public class SyuSeekScanTest {
     }
 
     @Test public void allThreeTunersSeekUpWithoutPresetWrites() throws Exception {
+        checkSeek(RadioBackendProfile.SYU_250613);
+        checkSeek(RadioBackendProfile.DUDU_7862_261118);
+    }
+
+    private void checkSeek(RadioBackendProfile profile) throws Exception {
         for (int type : new int[]{1,3,4}) {
             Toolkit t = new Toolkit();
             t.type = type;
-            SyuRadioApi api = t.api();
+            SyuRadioApi api = t.api(profile);
             try {
                 t.radio.drop = true;
                 FmSeekScan scan = new FmSeekScan(0, 98_100, () -> true);
