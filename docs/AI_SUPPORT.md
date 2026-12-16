@@ -2,7 +2,13 @@
 
 I want to keep Radio+ open source and give as many people as possible the opportunity to use, modify and improve the code for their own head units.
 
-One of the biggest challenges is the wide variety of Android head units, radio hardware and firmware versions. Even a firmware update on the same device can change how the radio operates and affect compatibility. Testing every possible combination myself simply isn’t feasible.
+One of the biggest challenges in developing Radio+ is the wide variety of Android head units, tuners and firmware versions. Even a firmware update on the same device can change how the radio operates and affect compatibility.
+
+Full firmware packages are not always publicly available, which can make it difficult to investigate how a particular head unit communicates with its radio hardware.
+
+While AI tools and emulators can help with development and testing, some functionality can only be verified on physical hardware. Features such as FM reception, audio routing, station scanning, RDS and steering-wheel controls require real-world testing on the actual head unit.
+
+As I don’t have physical access to every device, community contributions are essential. Even if you have no programming experience, testing Radio+ on your own head unit and sharing your findings can make a significant difference.
 
 AI coding tools such as [OpenAI Codex](https://developers.openai.com/codex/cli/) and [Claude Code](https://code.claude.com/docs/en/overview) can make it easier to develop new hardware support and resolve compatibility issues, even with limited programming experience.
 
