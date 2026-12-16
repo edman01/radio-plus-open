@@ -46,7 +46,7 @@ You can use Radio+ for everyday listening, but **keep the original radio app ins
 
 ## Compatibility
 
-Radio+ requires **Android 8.1 or later**. Compatibility and available features depend on your head unit’s radio software, tuner, firmware and launcher.
+Radio+ requires **Android 8.1 or later**. Compatibility and available features depend on your head unit’s radio software, tuner, firmware and launcher. Two units sold under the same name can use different radio services.
 
 **Tested and reported working**
 
@@ -56,18 +56,9 @@ Radio+ requires **Android 8.1 or later**. Compatibility and available features d
 - CMZX65-U1 — FM, tuning and favorites on [Reglink S6.02](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7066907001), playback and station switching on [S6.18](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7370474360)
 - [Unbranded MT8163 (2 GB / 32 GB)](https://github.com/edman01/radio-plus-open/issues/1#issuecomment-6001729683) — automatic scanning
 
-**Experimental support**
+**Experimental support — work in progress**
 
-See [firmware versions added in Beta 14](docs/COMPATIBILITY.md#new-in-community-beta-14). These configurations still need [test results from owners](docs/COMPATIBILITY.md#report-your-results).
-
-- Junsun MT8163 AJ, V1 Pro (AC8259), 8259P, 825X Pro (8257p), 8667Q and V9 Plus (SPD)
-- Reglink S5.74 with a supported external tuner
-- K4811, G5 and HIZPO/ASSURET QS8 with an MCU type 0 tuner
-- [Junsun 10.6″](docs/COMPATIBILITY.md#junsun-106-inch) with SYU MainServer `25.0613` and [QF 7862S](docs/COMPATIBILITY.md#qf-7862s) with the matching factory FM app
-
-**New in Community Beta 16** — [DUDUOS 7862](docs/COMPATIBILITY.md#duduos-7862) gains FM tuning and automatic scanning on firmware `261118`. [ATOTO A5L](docs/COMPATIBILITY.md#atoto-a5l) gets startup and RDS improvements with AutoRadio `V.1.0.2504251037`. Both profiles are experimental and need testing in a car.
-
-[Check firmware versions and feature limits](docs/COMPATIBILITY.md). Two units sold under the same name can use different radio services.
+We still need in-car tests to confirm that Radio+ works on [these head units and firmware versions](docs/COMPATIBILITY.md#experimental-support). [Share your test results](docs/COMPATIBILITY.md#report-your-results).
 
 ## An easy way to bring Radio+ to more head units
 
