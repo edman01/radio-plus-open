@@ -29,15 +29,18 @@ Preview station names and radio text are fixtures, not live reception. Release
 builds do not enable preview mode. The public build has no bundled station logos.
 See [testing](TESTING.md) for instrumentation commands and hardware limitations.
 
-## Community Beta 16 preview
+## Community Beta 16
 
-The unreleased configuration uses `0.16.1-community-beta16` (version code `144`).
-It includes [DUDUOS 7862](COMPATIBILITY.md#duduos-7862) through the SYU flag.
-Run the unit tests on the development branch with all three required flags.
+Check out the [Beta 16 tag](https://github.com/edman01/radio-plus-open/tree/v0.16.1-community-beta16)
+and run the following command with all three flags. The SYU flag enables
+[DUDUOS 7862](COMPATIBILITY.md#duduos-7862) and [Junsun 10.6″](COMPATIBILITY.md#junsun-106-inch).
 
 ```sh
-gradle -I tools/community-beta16.gradle -PafTest=true -PsyuTest=true -PqfTest=true :app:testPlayDebugUnitTest
+gradle -I tools/community-beta16.gradle -PafTest=true -PsyuTest=true -PqfTest=true :app:testPlayDebugUnitTest :app:testPlayReleaseUnitTest :app:assemblePlayRelease
 ```
+
+This builds `0.16.1-community-beta16` (version code `144`) without bundled
+station logos. See [release signing](#release-signing) for signing options.
 
 ## Community Beta 15
 

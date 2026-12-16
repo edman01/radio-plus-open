@@ -60,9 +60,10 @@ check for the HCN package. Leave the factory app installed and enabled.
 
 ## Experimental support
 
-[Community Beta 15](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta15)
-adds experimental support for [ATOTO A5L](#atoto-a5l), [Junsun 10.6″](#junsun-106-inch)
-and [QF 7862S](#qf-7862s). It also includes the [nine firmware versions added in Beta 14](#new-in-community-beta-14).
+[Community Beta 16](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta16)
+adds [DUDUOS 7862](#duduos-7862) and improves startup and RDS handling for
+[ATOTO A5L](#atoto-a5l). It also includes [Junsun 10.6″](#junsun-106-inch),
+[QF 7862S](#qf-7862s) and the [nine firmware versions added in Beta 14](#new-in-community-beta-14).
 These configurations still need playback tests in a car.
 See [setup instructions and feature limits](EXPERIMENTAL.md) before testing.
 
@@ -122,18 +123,19 @@ need a separate APK check.
 
 ### ATOTO A5L
 
-**Experimental in Community Beta 15.**
+**Experimental since Community Beta 15.**
 Radio+ recognizes the factory radio APK from the [Android 9 A5L report](https://www.reddit.com/r/Androidheadunits/comments/1ykti9c/comment/19u673wivj55u/)
 (`com.hcn.autoradio` version `V.1.0.2504251037`). It uses the 25-method HCN
 interface. Other A5L firmware versions may use a different radio service.
 
-Playback still needs [testing on the head unit](TESTING.md#testing-another-head-unit).
-Please check whether you can hear an FM station through the speakers, switch
-stations, pause and resume playback.
+Beta 16 changes how Radio+ starts playback and receives RDS updates after the
+[A5LTYB7T startup report](https://github.com/edman01/radio-plus-open/issues/16).
+[In-car checks](TESTING.md#atoto-a5l-checks) are still needed to confirm whether
+Radio+ stays open and plays FM on this unit.
 
 ### DUDUOS 7862
 
-**Planned for Community Beta 16.** Experimental FM support targets DUDU5 and DUDU6
+**Experimental in Community Beta 16.** FM tuning and automatic scanning target DUDU5 and DUDU6
 with [DUDUOS 3.8, update `261118`](https://forum.dudu-auto.com/d/4540-duduos-38-official-release-is-now-rolling-out)
 (`DUDU7862_2611181128_2611061519`). Radio+ checks the exact files for MainServer
 (`com.syu.ms`, `26.1113D`), Radio (`com.syu.radio`, `1.001009`) and CarFM
@@ -146,7 +148,7 @@ are still pending.
 
 ### Junsun 10.6-inch
 
-**Experimental in Community Beta 15.** The [reported unit](https://github.com/edman01/radio-plus-open/issues/14)
+**Experimental since Community Beta 15.** The [reported unit](https://github.com/edman01/radio-plus-open/issues/14)
 runs `2025.06.13 14:00:17 NOR_825_F25_GB23K64P32_Ver:1.0`.
 Radio+ checks both factory APKs against the files supplied for this unit.
 Keep SYU MainServer (`com.syu.ms`, 25.0613) and Radio (`com.syu.radio`,
@@ -162,7 +164,7 @@ can also try [experimental automatic FM scanning](TESTING.md#automatic-fm-scan).
 
 ### QF 7862S
 
-**Experimental in Community Beta 15.** The [owner](https://www.reddit.com/r/Androidheadunits/comments/1wxcagw/comment/19u62uqnte90l/)
+**Experimental since Community Beta 15.** The [owner](https://www.reddit.com/r/Androidheadunits/comments/1wxcagw/comment/19u62uqnte90l/)
 reported a 7862S head unit with a TDA7708 tuner. The firmware version is unknown.
 The supplied `Radio.apk` (`com.android.fmradio.ext`) has no version name.
 Radio+ checks its full SHA-256 fingerprint before enabling control.

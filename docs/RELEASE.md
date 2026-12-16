@@ -1,6 +1,9 @@
-# Radio+ Community Beta 16 (unreleased)
+# Radio+ v0.16.1 – Community Beta 16
 
-- Added experimental FM tuning and automatic scanning for [DUDUOS 7862](COMPATIBILITY.md#duduos-7862) on firmware `261118` with MainServer `26.1113D`. [Testing in a car](TESTING.md#duduos-fm-checks) is still needed.
+- Added experimental FM tuning and automatic scanning for [DUDUOS 7862](COMPATIBILITY.md#duduos-7862) on firmware `261118` with MainServer `26.1113D`.
+- Improved startup and RDS handling for the experimental [ATOTO A5L](https://github.com/edman01/radio-plus-open/issues/16) profile with AutoRadio `V.1.0.2504251037`.
+
+Both changes still need testing in a car.
 
 ---
 

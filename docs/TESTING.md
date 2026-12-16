@@ -59,11 +59,19 @@ While parked, check that the factory radio plays first. In Radio+, tune to a kno
 
 [Report compatibility](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with the model, firmware, stock radio version, Radio+ version, and what you actually tried. If the same unit and firmware already have an issue, reply there.
 
+## ATOTO A5L checks
+
+Check the [factory AutoRadio version](COMPATIBILITY.md#atoto-a5l) first.
+While parked, start Community Beta 16, wait at least ten seconds and check
+whether the screen stays open. Listen for FM audio and watch for RDS updates
+on a known station. Switch stations, pause, resume and reopen Radio+.
+For the A5LTYB7T, share the results in [issue #16](https://github.com/edman01/radio-plus-open/issues/16).
+
 ## DUDUOS FM checks
 
 For the [reported DUDUOS unit](https://www.reddit.com/r/Androidheadunits/comments/1ykti9c/comment/19u7lx2xexty9/),
 check the [firmware and three factory apps](COMPATIBILITY.md#duduos-7862) first.
-These checks apply to the Beta 16 preview. Beta 15 does not include this profile.
+Use Community Beta 16 or later for this check.
 
 1. While parked, open Radio+ first. Tune between two known FM stations. Check
    the sound through the speakers, the displayed frequency and any RDS text.
@@ -102,7 +110,7 @@ first check that the [factory app matches](COMPATIBILITY.md#qf-7862s).
 
 ## Automatic FM scan
 
-Test Junsun SYU and QF in Beta 15 or DUDUOS 7862 in the Beta 16 preview while parked.
+Test Junsun SYU, QF or DUDUOS 7862 in Community Beta 16 while parked.
 Start FM in the factory app, press **Home**, then open Radio+.
 
 1. Choose **Tuning → Automatic scan**. The tuner should seek upwards, pass the
@@ -117,6 +125,19 @@ Start FM in the factory app, press **Home**, then open Radio+.
 
 Report the model, firmware, starting frequency and any station the scan missed.
 All three profiles still need confirmation in a car.
+
+## Community Beta 16 checks
+
+The signed Beta 16 APK installed over the published Beta 15 APK on an Android 13
+emulator. Both versions launched with the same app user ID and installation
+time. The fresh installation had no saved stations.
+
+All 277 unit tests passed in both debug and release builds. The 226 selected
+Android tests passed on the emulator with a debug build. Simulated radio
+responses covered DUDUOS FM tuning and scanning. The ATOTO unit tests checked
+that RDS updates can finish while the tuner is still answering a read request.
+The [A5LTYB7T startup issue](https://github.com/edman01/radio-plus-open/issues/16)
+and [DUDUOS reception](#duduos-fm-checks) still need in-car verification.
 
 ## Community Beta 15 checks
 
