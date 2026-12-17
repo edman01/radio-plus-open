@@ -72,10 +72,10 @@ final class RadioMetadataReader {
     private long lastEventListenerAttempt;
     private boolean eventListenerFailureLogged;
     enum ListenerMode {
-        STANDARD, ATOTO, TUNING_ONLY, JUNSUN_V1_PRO_C;
+        STANDARD, ATOTO, TUNING_ONLY, JUNSUN_V1_PRO_C, JUNSUN_ZE;
 
         boolean usesCachedEvents() {
-            return this == ATOTO || this == JUNSUN_V1_PRO_C;
+            return this == ATOTO || this == JUNSUN_V1_PRO_C || this == JUNSUN_ZE;
         }
     }
     final ListenerMode listenerMode;
@@ -326,8 +326,7 @@ final class RadioMetadataReader {
         });
     }
 
-    // On A5L and V1 PRO.C a tuner read can hold
-    // this reader's monitor while the ROM waits for its listener to return.
+    // A tuner read can hold the reader monitor while the ROM waits for its listener.
     // Capture only the current binding's fields and cache, never call back
     // into RadioPlayer or acquire the reader monitor on the delivery thread.
     private BiConsumer<Integer, Object> cachedListener() {

@@ -369,6 +369,10 @@ public final class AboutAppUiTest {
         assertFalse(MainActivity.isSyuLauncher(profile, launch, info));
     }
 
+    @Test public void junsunZeOpensAutomaticAndManualTuning() throws Exception {
+        checkTuningMenu(true, RadioBackendProfile.forApkSha256(RadioBackendProfile.ZE_20260317_APK_SHA256));
+    }
+
     @Test public void issue6Mt8163OpensAutomaticAndManualTuning() throws Exception {
         checkTuningMenu(true, RadioBackendProfile.forApkSha256(RadioBackendProfile.MT8163_20240912_APK_SHA256),
                 RadioBackendProfile.HCN_AJ_31);

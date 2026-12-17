@@ -71,6 +71,11 @@ final class RadioApiFactory {
         }
 
         RadioMetadataReader.ListenerMode listenerMode() {
+            if (profile == RadioBackendProfile.HCN_ZE_31
+                    && RadioBackendContract.PACKAGE_NAME.equals(stockPackage)
+                    && RadioBackendProfile.ZE_20260317_APK_SHA256.equalsIgnoreCase(sha256)) {
+                return RadioMetadataReader.ListenerMode.JUNSUN_ZE;
+            }
             if (isAtotoA5L()) return RadioMetadataReader.ListenerMode.ATOTO;
             if (isJunsunV1ProC2024()) return RadioMetadataReader.ListenerMode.JUNSUN_V1_PRO_C;
             return RadioMetadataReader.ListenerMode.STANDARD;
@@ -78,7 +83,7 @@ final class RadioApiFactory {
 
         RadioMetadataReader readerForBinding(RadioMetadataReader current) {
             // A normal UI return reuses the listener and any event-only station name.
-            // Keep the two cached modes distinct so a factory app change starts fresh.
+            // Keep the cached modes distinct so a factory app change starts fresh.
             RadioMetadataReader.ListenerMode mode = listenerMode();
             return current.listenerMode == mode ? current : new RadioMetadataReader(mode);
         }
@@ -201,8 +206,9 @@ final class RadioApiFactory {
         if (!profile.isHcn() || binder == null || !DESCRIPTOR.equals(binder.getInterfaceDescriptor())) {
             throw new RemoteException("Unexpected stock radio Binder descriptor");
         }
-        return profile == RadioBackendProfile.HCN_LEGACY_25
-                ? new LegacyHcnRadioApi(binder) : IRadioServiceAPI.Stub.asInterface(binder);
+        if (profile == RadioBackendProfile.HCN_LEGACY_25) return new LegacyHcnRadioApi(binder);
+        IRadioServiceAPI service = IRadioServiceAPI.Stub.asInterface(binder);
+        return profile == RadioBackendProfile.HCN_ZE_31 ? new ZeHcnRadioApi(service) : service;
     }
 
     static void release(IRadioServiceAPI api) {
@@ -316,7 +322,8 @@ final class RadioApiFactory {
                 Signature[] signers = Build.VERSION.SDK_INT >= 28
                         ? (info.signingInfo == null ? null : info.signingInfo.getApkContentsSigners())
                         : info.signatures;
-                if (signers != null && signers.length == 1) {
+                if (signers != null && signers.length == 1
+                        && !RadioBackendProfile.ZE_20260317_APK_SHA256.equalsIgnoreCase(hash)) {
                     codeIdentity = StockRadioUpdate.identity(apk, signers[0].toByteArray());
                 }
             } catch (IOException | RuntimeException ignored) {
@@ -402,11 +409,11 @@ final class RadioApiFactory {
     }
 
     static boolean supportsOemFavorites(IRadioServiceAPI api) {
-        return api != null && !(api instanceof LegacyHcnRadioApi) && usesHcnFramework(api);
+        return usesHcnFramework(api) && !(api instanceof LegacyHcnRadioApi) && !(api instanceof ZeHcnRadioApi);
     }
 
     static boolean supportsSeparateAudioFocus(IRadioServiceAPI api) {
-        return api != null && !(api instanceof LegacyHcnRadioApi) && usesHcnFramework(api);
+        return usesHcnFramework(api) && !(api instanceof LegacyHcnRadioApi) && !(api instanceof ZeHcnRadioApi);
     }
 
     static boolean usesHcnFramework(IRadioServiceAPI api) {

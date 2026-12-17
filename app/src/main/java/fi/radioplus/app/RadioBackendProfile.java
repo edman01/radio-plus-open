@@ -37,7 +37,9 @@ enum RadioBackendProfile {
     HCN_AJ_31("HCN / MT8163 AJ 20260715 (experimental)", true),
     SYU_250613("FYT / SYU MainServer 25.0613 (experimental)", true),
     QF_EXT("QF / FM (stock-assisted test)", true),
-    DUDU_7862_261118("DUDUOS / 7862 261118 · MainServer 26.1113D (experimental)", true);
+    DUDU_7862_261118("DUDUOS / 7862 261118 · MainServer 26.1113D (experimental)", true),
+    // The first 31 entries match the HCN contract. Entry 32 is unused.
+    HCN_ZE_31("HCN / UIS8581A ZE (experimental)", true);
 
     static final String SYU_SERVER_SHA256 = "369f9cbad17464534e576f767107e17a589f2beff5f6cef016ebfefcf28d4e1e";
     static final String SYU_RADIO_SHA256 = "053e170a1fef02afc939161baa1ff016a21643d7fdb2d9aceaec6da2528baa89";
@@ -54,6 +56,9 @@ enum RadioBackendProfile {
             "83a90b00ed78766888e50d75f11bcc4fe9cc9eaf557f1d42d225639fdf495dcd";
     static final String NWD_QS8_KERNEL_SHA256 =
             "f1eeda781b4d6a758e85de567363b0b4d0c412dbd06e4a4ebca47e597b77d7db";
+    // Junsun V1 Plus, UIS8581_ZE_2026.03.17.12_6, AutoRadio V.1.0.2512171412.
+    static final String ZE_20260317_APK_SHA256 =
+            "a79036a1722cda179228e56fc563682ebed9773ef883654e2d8273f3f10d3019";
     static final String V7_APK_SHA256 =
             "6498fcbc187db80043b4a4eac305bee1d0b95af7634eaf89d8e5a564006e44e9";
     // September 2026 firmware appends methods after the compatible first 31.
@@ -134,6 +139,7 @@ enum RadioBackendProfile {
         if (SYU_SERVER_SHA256.equalsIgnoreCase(hash)) return SYU_250613;
         if (DUDU_SERVER_SHA256.equalsIgnoreCase(hash)) return DUDU_7862_261118;
         if (QF_SHA256.equalsIgnoreCase(hash)) return QF_EXT;
+        if (ZE_20260317_APK_SHA256.equalsIgnoreCase(hash)) return HCN_ZE_31;
         if (V7_APK_SHA256.equalsIgnoreCase(hash)
                 || V7_20260918_APK_SHA256.equalsIgnoreCase(hash)) return HCN_CURRENT_31;
         if (MT8163_APK_SHA256.equalsIgnoreCase(hash)
@@ -235,7 +241,7 @@ enum RadioBackendProfile {
     }
 
     boolean isHcn() {
-        return this == HCN_CURRENT_31 || this == HCN_LEGACY_25 || this == HCN_AJ_31;
+        return this == HCN_CURRENT_31 || this == HCN_LEGACY_25 || this == HCN_AJ_31 || this == HCN_ZE_31;
     }
 
     boolean isTs() {

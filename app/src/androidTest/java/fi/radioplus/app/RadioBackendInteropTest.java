@@ -76,6 +76,52 @@ public final class RadioBackendInteropTest {
         }
     }
 
+    @Test public void junsunZeUsesCurrentNumbersAndSkipsFactoryStubs() throws Exception {
+        RadioBackendProfile ze = RadioBackendProfile.HCN_ZE_31;
+        assertEquals(RadioBackendContract.SERVICE_COMPONENT, RadioBackendContract.serviceIntent(ze).getComponent());
+        Binder wrong = new Binder();
+        wrong.attachInterface(null, "another.radio");
+        assertThrows(RemoteException.class, () -> RadioApiFactory.create(ze, wrong));
+        assertThrows(RemoteException.class, () -> RadioApiFactory.create(ze, null));
+        Tuner tuner = new Tuner(false);
+        IRadioServiceAPI api = RadioApiFactory.create(ze, tuner);
+        IRadioServiceAPI stock = RadioApiFactory.create(RadioBackendProfile.HCN_CURRENT_31, tuner);
+        assertTrue(api instanceof ZeHcnRadioApi);
+        assertSame(tuner, api.asBinder());
+        assertTrue(RadioApiFactory.usesHcnFramework(api));
+        assertTrue(RadioApiFactory.supportsScanning(api));
+        assertTrue(RadioApiFactory.supportsLocalMode(api));
+        assertFalse(RadioApiFactory.supportsOemFavorites(api));
+        assertFalse(RadioApiFactory.supportsSeparateAudioFocus(api));
+        assertTrue(RadioApiFactory.supportsOemFavorites(stock));
+        assertTrue(RadioApiFactory.supportsSeparateAudioFocus(stock));
+        assertEquals("", api.getCurrentFreqRdsPs());
+        assertFalse(api.getFreqIsFavorite(0, 98_100));
+        assertFalse(api.currentFreqIsFavorite());
+        assertThrows(RemoteException.class, api::favoriteCurrentFreq);
+        assertThrows(RemoteException.class, () -> api.gotoFreqIndex(1));
+        assertThrows(RemoteException.class, api::requestAudioFocus);
+        assertThrows(RemoteException.class, api::releaseAudioFocus);
+        assertTrue(tuner.calls.isEmpty());
+        api.onBandEvent();
+        api.onASEvent();
+        api.onSeekUpEvent();
+        api.onManualDownEvent();
+        api.gotoFreq(99_300);
+        assertEquals(0, api.getCurrentBand());
+        assertEquals(99_300, api.getCurrentFreq());
+        assertTrue(api.IsAS());
+        assertTrue(api.IsPS());
+        assertTrue(api.IsScan());
+        assertTrue(api.IsSeek());
+        assertTrue(api.IsStereo());
+        assertTrue(api.IsDxLocal());
+        assertTrue(api.requestPlayAudio());
+        assertEquals(Arrays.asList(5, 6, 10, 12, 14, 18, 19, 23, 24, 25, 26, 27, 28, 29), tuner.calls);
+        tuner.throwError = true;
+        assertThrows(SecurityException.class, api::requestPlayAudio);
+    }
+
     @Test public void legacyUsesVerifiedTransactionMapAndParcelTypes() throws Exception {
         for (String hash : new String[]{RadioBackendProfile.MT8163_APK_SHA256,
                 RadioBackendProfile.MT8163_20240912_APK_SHA256, RadioBackendProfile.MT8163_20250919_APK_SHA256,

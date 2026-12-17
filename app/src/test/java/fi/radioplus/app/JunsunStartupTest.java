@@ -4,7 +4,7 @@ import org.junit.Test;
 import java.util.concurrent.*;
 import static org.junit.Assert.*;
 
-/** A synthetic V1 PRO.C framework. The OEM may deliver RDS while a read is in flight. */
+/** Synthetic Junsun frameworks. The OEM may deliver RDS while a read is in flight. */
 public final class JunsunStartupTest {
     private static final String APK = RadioBackendProfile.MT8163_20240912_APK_SHA256;
     private static final RadioBackendProfile LEGACY = RadioBackendProfile.HCN_LEGACY_25;
@@ -63,16 +63,20 @@ public final class JunsunStartupTest {
         }
     }
 
-    @Test public void onlyTheTwoKnownLegacyApksUseCachedEvents() {
+    @Test public void onlyInspectedProfileAndApkPairsUseCachedEvents() {
         String atoto = RadioBackendProfile.ATOTO_A5L_APK_SHA256;
+        String ze = RadioBackendProfile.ZE_20260317_APK_SHA256;
         for (RadioBackendProfile profile : RadioBackendProfile.values()) {
-            for (String hash : new String[]{APK, atoto, RadioBackendProfile.V7_APK_SHA256,
+            for (String hash : new String[]{APK, atoto, ze, RadioBackendProfile.V7_APK_SHA256,
                     RadioBackendProfile.MT8163_APK_SHA256, RadioBackendProfile.MT8163_20250919_APK_SHA256,
                     RadioBackendProfile.MT8163_20260617_APK_SHA256, "", APK.substring(1)}) {
                 RadioApiFactory.Detection device = new RadioApiFactory.Detection(profile, "", hash, "");
                 RadioMetadataReader.ListenerMode expected = RadioMetadataReader.ListenerMode.STANDARD;
                 if (profile == LEGACY && APK.equals(hash)) expected = RadioMetadataReader.ListenerMode.JUNSUN_V1_PRO_C;
                 if (profile == LEGACY && atoto.equals(hash)) expected = RadioMetadataReader.ListenerMode.ATOTO;
+                if (profile == RadioBackendProfile.HCN_ZE_31 && ze.equals(hash)) {
+                    expected = RadioMetadataReader.ListenerMode.JUNSUN_ZE;
+                }
                 assertEquals(profile.name(), expected, device.listenerMode());
                 assertEquals(expected != RadioMetadataReader.ListenerMode.STANDARD, device.listenerMode().usesCachedEvents());
             }
@@ -83,8 +87,10 @@ public final class JunsunStartupTest {
     @Test public void reopeningPreservesEventOnlyNamesAndSwitchingFactoryApksIsolatesThem() {
         RadioApiFactory.Detection atoto = new RadioApiFactory.Detection(LEGACY, "",
                 RadioBackendProfile.ATOTO_A5L_APK_SHA256, "");
+        RadioApiFactory.Detection ze = new RadioApiFactory.Detection(RadioBackendProfile.HCN_ZE_31, "",
+                RadioBackendProfile.ZE_20260317_APK_SHA256, "");
         RadioMetadataReader current = new RadioMetadataReader();
-        for (RadioApiFactory.Detection detection : new RadioApiFactory.Detection[]{atoto, device(), atoto}) {
+        for (RadioApiFactory.Detection detection : new RadioApiFactory.Detection[]{atoto, device(), ze, atoto}) {
             RadioMetadataReader next = detection.readerForBinding(current);
             assertNotSame(current, next);
             current = next;
@@ -102,7 +108,18 @@ public final class JunsunStartupTest {
     }
 
     @Test public void inFlightReadCannotBlockTextOrSnapshotDelivery() throws Exception {
-        Events events = listen();
+        checkInFlightRead(reader);
+    }
+
+    @Test public void zeDeliversTextAndSnapshotsDuringARead() throws Exception {
+        RadioApiFactory.Detection ze = new RadioApiFactory.Detection(RadioBackendProfile.HCN_ZE_31, "",
+                RadioBackendProfile.ZE_20260317_APK_SHA256, "");
+        checkInFlightRead(new RadioMetadataReader(ze.listenerMode()));
+    }
+
+    private void checkInFlightRead(RadioMetadataReader reader) throws Exception {
+        reader.configurePlayer(player, Player.class, Info.class, null, null);
+        Events events = (Events) reader.eventListener(Events.class);
         player.wait = true;
         ExecutorService workers = Executors.newFixedThreadPool(2);
         try {

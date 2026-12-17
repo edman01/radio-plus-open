@@ -1204,7 +1204,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 snapshot.muteKnown,
                 snapshot.muted
         ) || (!separateFocus && explicitTakeover);
-        // Legacy HCN has no separate focus endpoint. An explicit Play/takeover
+        // Legacy and ZE HCN have no separate focus endpoint. An explicit Play/takeover
         // must still request its audio route and attempt optional unmute, even
         // if the delayed pause cleanup has not yet reset oemRouteActive.
         if (OemFocusInteropPolicy.shouldRequestRoute(oemRouteActive, requestFocus)) {
@@ -1241,7 +1241,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             setTunerMuted(false);
             oemFocusState.markFocusResumed();
             Log.i(TAG, !separateFocus
-                    ? "Legacy radio playback requested; optional unmute attempted"
+                    ? "Radio playback requested with optional unmute"
                     : snapshot.muteKnown && snapshot.muted
                             ? "Stock radio audio focus resumed from OEM mute"
                             : "Stock radio audio focus activated for this session");
@@ -1379,6 +1379,9 @@ public final class RadioPlaybackService extends MediaBrowserService {
     }
 
     private void scheduleRoutingClaim(IRadioServiceAPI current, long epoch, RoutingReason reason, long generation) {
+        // The ZE service queues its analog route request. An Android audio track
+        // could displace that route. Leave media-key ownership to the normal session.
+        if (current instanceof ZeHcnRadioApi) return;
         boolean repair = reason != RoutingReason.PLAY;
         boolean startup = reason == RoutingReason.STARTUP;
         boolean foreground = reason == RoutingReason.UI_REOPEN || reason == RoutingReason.UI_PLAY;
