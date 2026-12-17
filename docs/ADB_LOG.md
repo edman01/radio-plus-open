@@ -2,6 +2,18 @@
 
 Android Debug Bridge (ADB) lets you save Android’s system log to your computer. It can help explain why Radio+ crashes, goes silent or won’t change stations. You’ll need a head unit that supports debugging. **Park before testing.**
 
+## 💡 Need help? Try AI
+
+If you're unfamiliar with ADB, you can use an AI assistant such as ChatGPT, Claude or Gemini to guide you through the process step by step.
+
+Simply share the link to this guide and tell the assistant which operating system and head unit you're using.
+
+**Example prompt**
+
+> Help me capture an ADB log from my Android head unit using these instructions. I'm a beginner, so guide me one step at a time.
+
+For your privacy, avoid uploading complete system logs or sharing personal information with AI services.
+
 ## 1. Connect your head unit
 
 1. On your computer, [download Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) for your operating system and unzip the file.
