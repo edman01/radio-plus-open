@@ -32,7 +32,7 @@ what came through the speakers. The log records no sound.
 ### Junsun V1 PRO.C startup
 
 For [issue #6](https://github.com/edman01/radio-plus-open/issues/6), test
-Community Beta 17 on a physical Junsun V1 PRO.C with AutoRadio
+Community Beta 18 on a physical Junsun V1 PRO.C with AutoRadio
 `V.1.0.2409121625`. Park first. Open
 Radio+ once and wait ten seconds. Note whether the screen freezes, returns
 to the launcher or stays responsive, and whether FM keeps playing. If Radio+
@@ -87,10 +87,25 @@ It includes [custom logos and saved stations](../CONTRIBUTING.md#stations-favori
 
 [Report compatibility](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml) with the model, firmware, stock radio version, Radio+ version, and what you actually tried. If the same unit and firmware already have an issue, reply there.
 
+## Junsun V1 Plus ZE checks
+
+Test Community Beta 18 while parked on a [Junsun V1 Plus with ZE
+firmware](COMPATIBILITY.md#junsun-v1-plus-ze).
+
+1. Find a strong local FM station in the factory app. Open Radio+ and
+   tune to the same frequency. Wait ten seconds and check what you hear.
+2. Change stations, pause, then press Play. Confirm that the sound follows
+   each action. Switch to AM if available, then return to FM.
+3. Open another audio app, return to Radio+ and press Play. Check that FM
+   resumes. If possible, try a scan and check the RDS name on a known station.
+4. [Export the support log](#radio-closes-on-startup-or-audio-cuts-out).
+   Include the firmware and MCU versions and say which steps produced sound.
+   If the app says the radio is unsupported, the log can still identify the APK.
+
 ## ATOTO A5L checks
 
 Check the [factory AutoRadio version](COMPATIBILITY.md#atoto-a5l) first.
-While parked, start Community Beta 17, wait at least ten seconds and check
+While parked, start Community Beta 18, wait at least ten seconds and check
 whether the screen stays open. Listen for FM audio and watch for RDS updates
 on a known station. Switch stations, pause, resume and reopen Radio+.
 For the A5LTYB7T, share the results in [issue #16](https://github.com/edman01/radio-plus-open/issues/16).
@@ -138,7 +153,7 @@ first check that the [factory app matches](COMPATIBILITY.md#qf-7862s).
 
 ## Automatic FM scan
 
-Test Junsun SYU, QF or DUDUOS 7862 in Community Beta 17 while parked.
+Test Junsun SYU, QF or DUDUOS 7862 in Community Beta 18 while parked.
 Start FM in the factory app, press **Home**, then open Radio+.
 
 1. Choose **Tuning → Automatic scan**. The tuner should seek upwards, pass the
@@ -153,6 +168,15 @@ Start FM in the factory app, press **Home**, then open Radio+.
 
 Report the model, firmware, starting frequency and any station the scan missed.
 All three profiles still need confirmation in a car.
+
+## Community Beta 18 checks
+
+All 292 unit tests passed with the Beta 18 release settings.
+The inspected ZE APK selects profile `HCN_ZE_31` (`DETECTED a=25`).
+With a simulated tuner, Classic, Simple and Split handled startup, station
+changes, RDS updates, pause and resume, and switching from FM to AM and back.
+These checks use simulated audio routing. [Test speaker output on the head
+unit](#junsun-v1-plus-ze-checks).
 
 ## Community Beta 17 checks
 

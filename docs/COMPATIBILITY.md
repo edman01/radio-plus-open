@@ -63,8 +63,9 @@ check for the HCN package. Leave the factory app installed and enabled.
 
 ## Experimental support
 
-[Community Beta 17](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta17)
-updates the [Junsun V1 PRO.C](#owner-reports-on-other-units) profile. It retains
+[Community Beta 18](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta18)
+adds the [Junsun V1 Plus ZE](#junsun-v1-plus-ze) profile. It retains the
+[Junsun V1 PRO.C](#owner-reports-on-other-units) changes from Beta 17 and support for
 [DUDUOS 7862](#duduos-7862), [ATOTO A5L](#atoto-a5l), [Junsun 10.6″](#junsun-106-inch),
 [QF 7862S](#qf-7862s) and the [nine firmware versions added in Beta 14](#new-in-community-beta-14).
 These configurations still need playback tests in a car.
@@ -123,6 +124,21 @@ The MainUI profiles share the [TS limits](EXPERIMENTAL.md#other-experimental-pro
 The two AJ radio apps use different command numbers. Unlisted AJ versions,
 including [the October 2026 report](https://github.com/edman01/radio-plus-open/issues/12),
 need a separate APK check.
+
+### Junsun V1 Plus ZE
+
+Community Beta 18 recognizes the `com.hcn.autoradio` APK from the UIS8581A
+firmware `UIS8581_ZE_2026.03.17.12_6`.
+The installed AutoRadio APK must match the inspected file exactly. Other
+head units sold as V1 Plus can use different radio services.
+
+| AutoRadio version | APK SHA-256 |
+| --- | --- |
+| `V.1.0.2512171412` | `a79036a1722cda179228e56fc563682ebed9773ef883654e2d8273f3f10d3019` |
+
+Radio+ manages its own favorites and leaves AF to the factory app.
+[FM and AM audio, tuning, scanning and RDS](TESTING.md#junsun-v1-plus-ze-checks)
+still need testing on a physical unit.
 
 ### ATOTO A5L
 
@@ -242,7 +258,11 @@ compatible service pair, firmware or tuner implementation.
 
 ## After a firmware update
 
-Open Radio+ once while your current firmware is supported. Radio+ stores the
+The [Junsun V1 Plus ZE](#junsun-v1-plus-ze) profile requires an exact APK
+match even after a resource-only update.
+
+For profiles that support resource-only updates, open Radio+ once while
+your current firmware is supported. Radio+ stores the
 signing certificate fingerprint and a digest of the installed radio code and
 assets locally. It can reuse a known profile after a resource-only update if
 the package, signer and payload still match. The September 2026 Junsun V7

@@ -1,0 +1,17 @@
+// Use with -PafTest=true -PsyuTest=true -PqfTest=true for Community Beta 18.
+beforeProject { project ->
+    if (project.path == ':app') {
+        project.plugins.withId('com.android.application') {
+            if (project.findProperty('afTest') != 'true'
+                    || project.findProperty('syuTest') != 'true'
+                    || project.findProperty('qfTest') != 'true') {
+                throw new GradleException('Community Beta 18 requires -PafTest=true -PsyuTest=true -PqfTest=true')
+            }
+            project.extensions.getByName('androidComponents').finalizeDsl { dsl ->
+                dsl.defaultConfig.versionCode = 146
+                dsl.defaultConfig.versionName = '0.16.1-community-beta18'
+                dsl.productFlavors.getByName('play').versionNameSuffix = ''
+            }
+        }
+    }
+}

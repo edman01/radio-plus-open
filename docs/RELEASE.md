@@ -1,3 +1,11 @@
+# Radio+ v0.16.1 – Community Beta 18
+
+- Added experimental support for the **Junsun V1 Plus (UIS8581A)** running firmware `UIS8581_ZE_2026.03.17.12_6`.
+
+**Note:** FM/AM playback, station tuning, automatic scanning and RDS still need to be tested on a physical head unit.
+
+---
+
 # Radio+ v0.16.1 – Community Beta 17
 
 - Improved startup and RDS handling for the experimental [Junsun V1 PRO.C](https://github.com/edman01/radio-plus-open/issues/6) profile with AutoRadio `V.1.0.2409121625`.
