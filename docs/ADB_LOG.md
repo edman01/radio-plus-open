@@ -4,7 +4,7 @@ Android Debug Bridge (ADB) lets you save Android’s system log to your computer
 
 ## 💡 Need help? Try AI
 
-If you're unfamiliar with ADB, you can use an AI assistant such as ChatGPT, Claude or Gemini to guide you through the process step by step.
+If you're unfamiliar with ADB, you can use an AI assistant such as ChatGPT or Claude to guide you through the process step by step.
 
 Simply share the link to this guide and tell the assistant which operating system and head unit you're using.
 
