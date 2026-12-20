@@ -4,6 +4,20 @@ For results on real head units, see [tested firmware and owner reports](COMPATIB
 
 ## Known issues
 
+### Junsun V1 PRO.C steering wheel buttons may skip favorites
+
+With **Favorites** selected, pressing **Next** on the steering wheel may
+tune to the next station in **Stations** instead of the next favorite.
+An owner [reported this in issue #6](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7891140178)
+on firmware `AJ_2024.09.28.12_3_2424`. This remains under investigation.
+
+While parked, choose five favorites spaced apart in **Stations**. Start on
+the third favorite, press **Next** twice, then **Previous** twice, waiting
+about three seconds between presses. The expected order is **3 → 4 → 5 → 4 → 3**.
+Repeat with the on-screen arrows from the same starting point. Please
+[share both results](https://github.com/edman01/radio-plus-open/issues/6),
+including the frequencies shown and the stations you heard.
+
 ### Radio+ closes on startup or audio cuts out
 
 Park before testing. Keep the app installed and leave its data intact until
@@ -31,17 +45,25 @@ what came through the speakers. The log records no sound.
 
 ### Junsun V1 PRO.C startup
 
-For [issue #6](https://github.com/edman01/radio-plus-open/issues/6), test
-Community Beta 18 on a physical Junsun V1 PRO.C with AutoRadio
-`V.1.0.2409121625`. Park first. Open
-Radio+ once and wait ten seconds. Note whether the screen freezes, returns
-to the launcher or stays responsive, and whether FM keeps playing. If Radio+
-closes, open **Radio+ report** before reopening the main app. Export the log
-without clearing app data. If it stays open, change stations twice and check
-that each RDS name belongs to the current station. Open
-**Settings → Radio**. Check that RadioText is
-available and that there is no AF switch, command or shortcut. Record the
-theme in use if you report a problem.
+On firmware `AJ_2024.09.28.12_3_2424` with AutoRadio `V.1.0.2409121625`,
+the owner [confirmed that PRO.C Test 1 with AF stayed open](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7891140178).
+Community Beta 19 includes the same startup fix. On this radio, Radio+
+skips the silent audio track used for media buttons and the second playback
+request. The support log marks this with `JUNSUN_STOCK_AUDIO`.
+
+To check Beta 19 on this firmware, park first and leave the factory radio enabled.
+
+1. Open Radio+ and listen for at least ten seconds. Change stations twice
+   and check that each RDS name matches the station you hear.
+2. On FM, open **Settings → Radio → Alternative frequencies (AF)**.
+   If available, try **On** and **Off**. These experimental commands apply
+   to the current session. Radio+ cannot confirm the tuner's AF setting.
+   Automatic AF switching still needs confirmation.
+
+If Radio+ closes, open **Radio+ report** before reopening the main app.
+[Export the support log](#radio-closes-on-startup-or-audio-cuts-out) and share
+only the relevant lines in [issue #6](https://github.com/edman01/radio-plus-open/issues/6)
+after removing personal information.
 
 Read the events after the last `START` or `UI_CREATE`. `HCN_INFO_BEGIN` and
 `HCN_INFO_END` bracket the first metadata read. `HCN_UI_DONE` means the first
@@ -71,7 +93,7 @@ no other warning. It does not apply to a harmful app warning.
 
 AF lets the tuner follow the same FM programme to another frequency.
 On a supported HCN, TS, NWD or SPD radio, try the [AF setting](HOW_IT_WORKS.md#alternative-frequencies-af) on FM.
-Report whether you see a switch or a shortcut to the factory app.
+Report whether you see a switch, On and Off commands or a shortcut to the factory app.
 For the September 2024 V1 PRO.C, use the [startup checks](#junsun-v1-proc-startup) above.
 Report an actual handover separately if the frequency changed and you heard the same programme continue.
 See the [firmware-specific limits](COMPATIBILITY.md#experimental-support).
@@ -89,7 +111,7 @@ It includes [custom logos and saved stations](../CONTRIBUTING.md#stations-favori
 
 ## Junsun V1 Plus ZE checks
 
-Test Community Beta 18 while parked on a [Junsun V1 Plus with ZE
+Test Community Beta 19 while parked on a [Junsun V1 Plus with ZE
 firmware](COMPATIBILITY.md#junsun-v1-plus-ze).
 
 1. Find a strong local FM station in the factory app. Open Radio+ and
@@ -105,7 +127,7 @@ firmware](COMPATIBILITY.md#junsun-v1-plus-ze).
 ## ATOTO A5L checks
 
 Check the [factory AutoRadio version](COMPATIBILITY.md#atoto-a5l) first.
-While parked, start Community Beta 18, wait at least ten seconds and check
+While parked, start Community Beta 19, wait at least ten seconds and check
 whether the screen stays open. Listen for FM audio and watch for RDS updates
 on a known station. Switch stations, pause, resume and reopen Radio+.
 For the A5LTYB7T, share the results in [issue #16](https://github.com/edman01/radio-plus-open/issues/16).
@@ -153,7 +175,7 @@ first check that the [factory app matches](COMPATIBILITY.md#qf-7862s).
 
 ## Automatic FM scan
 
-Test Junsun SYU, QF or DUDUOS 7862 in Community Beta 18 while parked.
+Test Junsun SYU, QF or DUDUOS 7862 in Community Beta 19 while parked.
 Start FM in the factory app, press **Home**, then open Radio+.
 
 1. Choose **Tuning → Automatic scan**. The tuner should seek upwards, pass the
@@ -168,6 +190,19 @@ Start FM in the factory app, press **Home**, then open Radio+.
 
 Report the model, firmware, starting frequency and any station the scan missed.
 All three profiles still need confirmation in a car.
+
+## Community Beta 19 checks
+
+All 293 unit tests passed with the release settings. In Android 9 simulations
+of the September 2024 Junsun V1 PRO.C, Radio+ requested playback once at
+startup in Classic, Simple and Split. It sent AF commands only when the
+tester selected **On** or **Off**. Six other simulated radio profiles kept
+their previous AF controls or factory shortcuts.
+
+On an Android 13 emulator, the signed Beta 19 APK installed over Beta 18
+and opened with the same app user ID and original installation time.
+The [steering wheel issue](#junsun-v1-proc-steering-wheel-buttons-may-skip-favorites)
+still needs testing on the head unit.
 
 ## Community Beta 18 checks
 

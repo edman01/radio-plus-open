@@ -35,16 +35,17 @@ with factory radio `com.hcn.autoradio` version `V.1.0.202609181544-mt8768-beta`.
 | Head unit and firmware | What the owner confirmed |
 | --- | --- |
 | Junsun V1 Pro, 2 GB RAM | [Stations worked](https://www.reddit.com/r/Androidheadunits/comments/1wxcagw/comment/19tr7ja0pe90g/). The owner didn’t specify the firmware or chipset. |
-| Junsun V1 PRO.C / MT8163, AJ `2024.09.28.12_3_2424` | [Stations worked](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612). Automatic scanning still needs confirmation. The owner [reported a startup problem in Beta 16](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7782354671). |
+| Junsun V1 PRO.C / MT8163, AJ `2024.09.28.12_3_2424` | [Stations worked](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612). The owner [confirmed the startup fix in PRO.C Test 1 with AF](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7891140178). Automatic scanning still needs confirmation. |
 | CMZX65-U1, Reglink S6.02 | [FM, tuning and favorites worked](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7066907001). On that build, presets stopped responding after switching to AM and back. |
 | CMZX65-U1, Reglink S6.18 | [Playback and station switching worked, including the AGAMA launcher arrows](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7370474360). |
 | Unbranded MT8163, 2 GB / 32 GB, AJ `2026.07.15.20_3_2224` | [Automatic scanning worked after a firmware update](https://github.com/edman01/radio-plus-open/issues/1#issuecomment-6001729683). |
 
 The September 2024 V1 PRO.C uses `com.hcn.autoradio` version `V.1.0.2409121625`
-with the older 25-method HCN interface. [Community Beta 17](TESTING.md#junsun-v1-proc-startup)
-disables Radio+ AF controls for this exact factory APK. The factory radio
-keeps its own AF setting. Startup and RDS still need testing on this head unit.
-The cause of the reported closure remains unconfirmed.
+with the older 25-method HCN interface. Community Beta 19 includes the
+[startup fix](TESTING.md#junsun-v1-proc-startup) for this factory APK.
+[AF controls](HOW_IT_WORKS.md#alternative-frequencies-af) are experimental
+and apply to the current FM session. Automatic frequency switching still
+needs confirmation. The [steering wheel buttons may skip favorites](TESTING.md#junsun-v1-proc-steering-wheel-buttons-may-skip-favorites).
 
 The CMZX65-U1 reports apply to units with a supported external tuner.
 Reglink requires matching versions of `com.reglink.services`,
@@ -63,9 +64,8 @@ check for the HCN package. Leave the factory app installed and enabled.
 
 ## Experimental support
 
-[Community Beta 18](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta18)
-adds the [Junsun V1 Plus ZE](#junsun-v1-plus-ze) profile. It retains the
-[Junsun V1 PRO.C](#owner-reports-on-other-units) changes from Beta 17 and support for
+[Community Beta 19](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta19)
+includes the [Junsun V1 Plus ZE](#junsun-v1-plus-ze) profile and support for
 [DUDUOS 7862](#duduos-7862), [ATOTO A5L](#atoto-a5l), [Junsun 10.6″](#junsun-106-inch),
 [QF 7862S](#qf-7862s) and the [nine firmware versions added in Beta 14](#new-in-community-beta-14).
 These configurations still need playback tests in a car.

@@ -34,7 +34,8 @@ automatically. See [how to share a report](TESTING.md#radio-closes-on-startup-or
 Builds with startup checks log when the radio screen opens, pauses, stops
 or closes and whether two main-thread checks ran on time. On HCN radios the
 log also marks the first tuner read and screen update. On the supported
-Junsun V1 PRO.C radio it records audio and media-key registration attempts.
+Junsun V1 PRO.C radio it records playback requests and whether Radio+
+skipped the silent audio track used for media buttons.
 These checks record no RDS text, audio samples or names of other apps.
 
 ## Local data
