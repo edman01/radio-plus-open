@@ -8,7 +8,7 @@ Everyone is welcome to contribute, whether by testing Radio+ on their own head u
 
 ![Radio+ has three built-in themes. Classic shows stations in a row, Simple uses a carousel, and Split shows the station list beside the current station.](docs/images/radio-plus-three-themes-en.png)
 
-[Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 18](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta18)
+[Check compatibility](#compatibility) · [Install or update](#install-or-update) · [What’s new in Beta 19](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta19)
 
 ## Features
 
@@ -54,7 +54,7 @@ Radio+ requires **Android 8.1 or later**. Compatibility and available features d
 
 - [Junsun V7](docs/COMPATIBILITY.md#tested-and-working) — FM playback and station switching with the steering-wheel buttons
 - [Junsun V1 Pro (2 GB RAM)](https://www.reddit.com/r/Androidheadunits/comments/1wxcagw/comment/19tr7ja0pe90g/) — stations work (firmware unspecified)
-- [Junsun V1 PRO.C (MT8163)](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612) — [tuning worked on an earlier build](docs/COMPATIBILITY.md#owner-reports-on-other-units). The owner later [reported a startup problem in Beta 16](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7782354671).
+- [Junsun V1 PRO.C (MT8163)](docs/COMPATIBILITY.md#owner-reports-on-other-units) — the owner [confirmed the startup fix](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7891140178) in a test build on firmware `AJ_2024.09.28.12_3_2424`.
 - CMZX65-U1 — FM, tuning and favorites on [Reglink S6.02](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7066907001), playback and station switching on [S6.18](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7370474360)
 - [Unbranded MT8163 (2 GB / 32 GB)](https://github.com/edman01/radio-plus-open/issues/1#issuecomment-6001729683) — automatic scanning
 
@@ -75,7 +75,7 @@ Set up Radio+ while parked.
 - **First install** — Open the APK in the head unit’s file manager. In Radio+, open **Tuning** to find stations. Press and hold a station to add it to **Favorites**.
 - **Update** — Install over your existing Community version to keep your stations, favorites, logos and settings.
 
-[![Download Community Beta 18 APK](docs/images/download-apk-beta18.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta18/RadioPlus-0.16.1-community-beta18.apk)
+[![Download Community Beta 19 APK](docs/images/download-apk-beta19.svg)](https://github.com/edman01/radio-plus-open/releases/download/v0.16.1-community-beta19/RadioPlus-0.16.1-community-beta19.apk)
 
 [Installation guide](docs/INSTALL.md) · [Known issues](docs/TESTING.md#known-issues)
 

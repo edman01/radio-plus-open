@@ -1,3 +1,9 @@
+# Radio+ v0.16.1 – Community Beta 19
+
+- Improved Radio+ compatibility with the **Junsun V1 PRO.C** running firmware `AJ_2024.09.28.12_3_2424`.
+
+---
+
 # Radio+ v0.16.1 – Community Beta 18
 
 - Added experimental support for the **Junsun V1 Plus (UIS8581A)** running firmware `UIS8581_ZE_2026.03.17.12_6`.
