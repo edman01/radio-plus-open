@@ -51,7 +51,7 @@ public final class JunsunStartupTest {
     @Test public void restrictToVerifiedFactoryPackageAndInterface() {
         assertTrue(device().isJunsunV1ProC2024());
         assertFalse(device().isAtotoA5L());
-        assertEquals(AlternativeFrequencies.Kind.NONE, AlternativeFrequencies.kind(device()));
+        assertEquals(AlternativeFrequencies.Kind.HCN_SESSION, AlternativeFrequencies.kind(device()));
         assertEquals(RadioMetadataReader.ListenerMode.JUNSUN_V1_PRO_C, device().listenerMode());
         for (RadioApiFactory.Detection other : new RadioApiFactory.Detection[]{
                 new RadioApiFactory.Detection(LEGACY, "other", "", APK, ""),
@@ -60,6 +60,29 @@ public final class JunsunStartupTest {
                 new RadioApiFactory.Detection(LEGACY, "", RadioBackendProfile.MT8163_20250919_APK_SHA256, "")}) {
             assertFalse(other.isJunsunV1ProC2024());
             assertEquals(RadioMetadataReader.ListenerMode.STANDARD, other.listenerMode());
+        }
+    }
+
+    @Test public void onlyTheSeptemberProCWithItsLegacyEndpointSkipsTheKeyTrack() {
+        LegacyHcnRadioApi endpoint = new LegacyHcnRadioApi(null);
+        assertTrue(RadioPlaybackService.usesProCFactoryAudio(endpoint, device()));
+        assertFalse(RadioPlaybackService.usesProCFactoryAudio(endpoint, null));
+        assertFalse(RadioPlaybackService.usesProCFactoryAudio(null, device()));
+        assertFalse(RadioPlaybackService.usesProCFactoryAudio(new ZeHcnRadioApi(null), device()));
+        assertFalse(RadioPlaybackService.usesProCFactoryAudio(endpoint,
+                new RadioApiFactory.Detection(LEGACY, "other", "", APK, "")));
+        for (RadioBackendProfile profile : RadioBackendProfile.values()) {
+            for (String hash : new String[]{APK, RadioBackendProfile.ATOTO_A5L_APK_SHA256,
+                    RadioBackendProfile.MT8163_APK_SHA256, RadioBackendProfile.MT8163_20250919_APK_SHA256,
+                    RadioBackendProfile.MT8163_20260617_APK_SHA256, RadioBackendProfile.V7_APK_SHA256,
+                    RadioBackendProfile.V7_20260918_APK_SHA256, RadioBackendProfile.ZE_20260317_APK_SHA256,
+                    APK.substring(1), ""}) {
+                RadioApiFactory.Detection candidate = new RadioApiFactory.Detection(profile, "", hash, "");
+                boolean exactMatch = profile == LEGACY && APK.equals(hash);
+                assertEquals(profile.name(), exactMatch, RadioPlaybackService.usesProCFactoryAudio(endpoint, candidate));
+                assertEquals(profile.name(), exactMatch,
+                        AlternativeFrequencies.kind(candidate) == AlternativeFrequencies.Kind.HCN_SESSION);
+            }
         }
     }
 

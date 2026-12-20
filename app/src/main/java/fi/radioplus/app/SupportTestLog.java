@@ -19,7 +19,7 @@ final class SupportTestLog {
         HCN_RF_CHANGE, HCN_LIST_STEP, HCN_WHEEL_RESULT, RDS_SCAN_CACHE, HCN_ROUTE_REPAIR, HCN_REPAIR_CHECK, HCN_REPAIR_CANCEL, HCN_REPAIR_TAIL, HCN_BUSY_TILE_CLAIM, HCN_FM_KEY_TRACK,
         UI_CREATE, UI_RESUME, UI_PAUSE, UI_STOP, UI_DESTROY, UI_1S, UI_5S, UI_1S_LATE, UI_5S_LATE,
         HCN_POLL_BEGIN, HCN_INFO_BEGIN, HCN_INFO_END, HCN_STATE_READY, HCN_UI_BEGIN, HCN_UI_DONE,
-        JUNSUN_PLAY_BEGIN, JUNSUN_PLAY_END, JUNSUN_KEYS_BEGIN, JUNSUN_KEYS_END,
+        JUNSUN_PLAY_BEGIN, JUNSUN_PLAY_END, JUNSUN_KEYS_BEGIN, JUNSUN_KEYS_END, JUNSUN_STOCK_AUDIO,
         ATOTO_KEYS_START, ATOTO_KEYS_END, ATOTO_FM_RETAINED, ATOTO_UI_READY, ATOTO_UI_5S, ATOTO_UI_PAUSED,
         HCN_UI_TILE, HCN_LIST_SLOTS, HCN_FEATURES, HCN_SCAN_STOP, LOGO_IMPORT, STATION_RENAME, STATION_SELECT, SYU_TYPE, SYU_READY, SYU_UNCONFIRMED, SYU_HOST, SYU_TEXT, SYU_ROUTE, SYU_FOCUS, SYU_TUNER, SYU_FACTORY_OPEN }
     enum Problem {
@@ -207,7 +207,8 @@ final class SupportTestLog {
                 + "HCN_POLL_BEGIN: first tuner poll. HCN_INFO_BEGIN/END: first metadata read, END a=returned data, b=frequency matched. "
                 + "HCN_STATE_READY and HCN_UI_BEGIN/DONE track the first state sent to the screen.\n"
                 + "JUNSUN_PLAY_BEGIN/END b=initial request (0) or restore after marker (1). END a=radio route accepted. "
-                + "JUNSUN_KEYS_END a=marker completed, b=track released. "
+                + "JUNSUN_STOCK_AUDIO means Radio+ skipped the media-key track and repeat Play. "
+                + "Older JUNSUN_KEYS_END a=marker completed, b=track released. "
                 + "Missing events alone cannot confirm a crash.\n"
                 + "ATOTO_KEYS_END a=marker completed, b=track released. ATOTO_FM_RETAINED means no repeat Play. "
                 + "ATOTO_UI_5S confirms a main thread check five seconds after the first tuner state.\n"

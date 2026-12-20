@@ -1211,7 +1211,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             // Match the stock RadioAppManager: select the analog radio source
             // before asking FMPlugService to unmute it through audio focus.
             RadioApiFactory.Detection device = boundDetection;
-            boolean tracePlay = current instanceof LegacyHcnRadioApi && device != null && device.isJunsunV1ProC2024();
+            boolean tracePlay = usesProCFactoryAudio(current, device);
             if (tracePlay) SupportTestLog.event(SupportTestLog.Event.JUNSUN_PLAY_BEGIN);
             oemRouteActive = current instanceof ConfirmedSourceRadio
                     ? ((ConfirmedSourceRadio) current).requestPlayAudio(
@@ -1374,6 +1374,10 @@ public final class RadioPlaybackService extends MediaBrowserService {
         }, 1_000L);
     }
 
+    static boolean usesProCFactoryAudio(IRadioServiceAPI current, RadioApiFactory.Detection device) {
+        return current instanceof LegacyHcnRadioApi && device != null && device.isJunsunV1ProC2024();
+    }
+
     private void scheduleRoutingClaim(IRadioServiceAPI current, long epoch) {
         scheduleRoutingClaim(current, epoch, RoutingReason.PLAY, 0L);
     }
@@ -1382,6 +1386,14 @@ public final class RadioPlaybackService extends MediaBrowserService {
         // The ZE service queues its analog route request. An Android audio track
         // could displace that route. Leave media-key ownership to the normal session.
         if (current instanceof ZeHcnRadioApi) return;
+        // The September 2024 PRO.C renders FM through the factory app's own
+        // AudioTrack. SourceService force-stops Radio+ if we play a second
+        // track for the media keys and then ask stock to restore FM.
+        if (usesProCFactoryAudio(current, boundDetection)) {
+            routingPulseStatus = "factory-fm";
+            SupportTestLog.event(SupportTestLog.Event.JUNSUN_STOCK_AUDIO);
+            return;
+        }
         boolean repair = reason != RoutingReason.PLAY;
         boolean startup = reason == RoutingReason.STARTUP;
         boolean foreground = reason == RoutingReason.UI_REOPEN || reason == RoutingReason.UI_PLAY;
@@ -1511,16 +1523,12 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     RadioApiFactory.Detection detected = boundDetection;
                     boolean atoto = current instanceof LegacyHcnRadioApi
                             && detected != null && detected.isAtotoA5L();
-                    boolean junsun = current instanceof LegacyHcnRadioApi
-                            && detected != null && detected.isJunsunV1ProC2024();
-                    if (junsun) SupportTestLog.event(SupportTestLog.Event.JUNSUN_KEYS_BEGIN);
                     if (atoto) SupportTestLog.event(SupportTestLog.Event.ATOTO_KEYS_START);
                     routingPulseStatus = "running";
                     MediaKeyRoutingPulse.Result result = MediaKeyRoutingPulse.run(
                             () -> !live.getAsBoolean(), isVerifiedV7(current));
                     routingPulseStatus = result.status.name().toLowerCase(Locale.ROOT);
-                    if (junsun || atoto) SupportTestLog.event(junsun
-                                    ? SupportTestLog.Event.JUNSUN_KEYS_END : SupportTestLog.Event.ATOTO_KEYS_END,
+                    if (atoto) SupportTestLog.event(SupportTestLog.Event.ATOTO_KEYS_END,
                             result.status == MediaKeyRoutingPulse.Status.COMPLETED ? 1 : 0,
                             result.trackReleased ? 1 : 0);
                     if (WheelFieldTrace.INSTANCE.active()) WheelFieldTrace.INSTANCE.line("route=" + reason
@@ -1559,9 +1567,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                         return;
                     }
                     if (!live.getAsBoolean()) return;
-                    if (junsun) SupportTestLog.event(SupportTestLog.Event.JUNSUN_PLAY_BEGIN, 0, 1);
                     oemRouteActive = current.requestPlayAudio();
-                    if (junsun) SupportTestLog.event(SupportTestLog.Event.JUNSUN_PLAY_END, oemRouteActive ? 1 : 0, 1);
                     SteeringDiagnosticTrace.get().event("routing-pulse",
                             "route-restored=" + oemRouteActive);
                 }
