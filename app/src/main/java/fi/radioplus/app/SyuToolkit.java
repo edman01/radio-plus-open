@@ -13,6 +13,7 @@ final class SyuToolkit implements AutoCloseable {
     static final int BAND = 0, FREQUENCY = 1, AF = 6, RDS = 15, SCAN = 20, STEREO = 21,
             SEARCH = 22, LOCAL = 23, AM_SUPPORTED = 29;
     static final int PS = 26, RADIO_TEXT = 13, POWER = 27;
+    static final int TEXT_CHANNELS = (1 << PS) | (1 << RADIO_TEXT);
     private static final int[] CHANNELS = {BAND, FREQUENCY, SCAN, SEARCH, STEREO, LOCAL, AM_SUPPORTED};
     private static final int[] MCU_CHANNELS = {AF, RDS};
     final IBinder toolkit;
@@ -101,16 +102,22 @@ final class SyuToolkit implements AutoCloseable {
 
     // Text has its own Binder identity. A callback queued by the previous source
     // still carries that source's generation even after unregistration.
-    synchronized void subscribeText(long generation) {
-        if (closed || (textListener != null && textListener.textGeneration >= generation)) return;
-        unsubscribeText();
-        textListener = new Listener(false, tunerListener.updates, generation);
+    synchronized int subscribeText(long generation, int channels) {
+        if (closed || (textListener != null && textListener.textGeneration > generation)) return 0;
+        if (textListener == null || textListener.textGeneration != generation) {
+            unsubscribeText();
+            textListener = new Listener(false, tunerListener.updates, generation);
+        }
+        int rejected = 0;
         for (int id : new int[]{PS, RADIO_TEXT}) {
+            if ((channels & (1 << id)) == 0) continue;
             try { subscription(radio, textListener, id, true); }
             catch (RemoteException | RuntimeException unavailable) {
+                if (unavailable instanceof RemoteException) rejected |= 1 << id;
                 SupportTestLog.event(SupportTestLog.Event.SYU_TEXT, id, -1);
             }
         }
+        return rejected;
     }
 
     private synchronized void unsubscribeText() {

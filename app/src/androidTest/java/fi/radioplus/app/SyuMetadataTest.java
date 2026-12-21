@@ -3,6 +3,7 @@ package fi.radioplus.app;
 import android.os.IBinder;
 import android.os.Parcel;
 import android.os.RemoteException;
+import android.os.SystemClock;
 
 import org.junit.Test;
 
@@ -23,6 +24,83 @@ public class SyuMetadataTest {
             p.writeStringArray(new String[]{value});
             assertTrue(callback.transact(1, p, null, IBinder.FLAG_ONEWAY));
         } finally { p.recycle(); }
+    }
+
+    @Test public void rejectedPsRegistrationRecoversWithoutLosingTrackOrRetuning() throws Exception {
+        Toolkit t = new Toolkit();
+        t.type = 3;
+        t.radio.rejectRegistrations[PS] = 1;
+        SyuRadioApi api = t.api();
+        try {
+            IBinder rt = t.radio.callbacks.get(RADIO_TEXT);
+            assertNotNull(rt);
+            t.radio.publishText(RADIO_TEXT, "Current track");
+            assertEquals("Current track", api.station().radioText);
+            assertNull(t.radio.callbacks.get(PS));
+            SystemClock.sleep(600);
+            assertEquals(98100, api.station().frequency);
+            assertSame(rt, t.radio.callbacks.get(RADIO_TEXT));
+            assertEquals(1, t.radio.registrations[RADIO_TEXT]);
+            assertEquals(2, t.radio.registrations[PS]);
+            t.radio.publishText(PS, "Recovered");
+            assertEquals("Recovered", api.station().ps);
+            assertEquals("Current track", api.station().radioText);
+            assertTrue(t.radio.commands.isEmpty() && t.main.commands.isEmpty());
+        } finally { api.close(); }
+        assertTrue(t.radio.callbacks.isEmpty());
+    }
+
+    @Test public void emptyAcceptedTextDoesNotTriggerAnotherRegistration() throws Exception {
+        Toolkit t = new Toolkit();
+        SyuRadioApi api = t.api();
+        try {
+            SystemClock.sleep(600);
+            assertEquals("", api.station().ps);
+            assertEquals("", api.station().radioText);
+            assertEquals(1, t.radio.registrations[PS]);
+            assertEquals(1, t.radio.registrations[RADIO_TEXT]);
+        } finally { api.close(); }
+    }
+
+    @Test public void persistentRejectionStopsAfterOneRetryAndKeepsStationName() throws Exception {
+        Toolkit t = new Toolkit();
+        t.type = 4;
+        t.radio.rejectRegistrations[RADIO_TEXT] = Integer.MAX_VALUE;
+        SyuRadioApi api = t.api();
+        try {
+            t.radio.publishText(PS, "Station");
+            for (int i = 0; i < 2; i++) {
+                SystemClock.sleep(600);
+                assertEquals("Station", api.station().ps);
+                assertEquals("", api.station().radioText);
+            }
+            assertEquals(1, t.radio.registrations[PS]);
+            assertEquals(2, t.radio.registrations[RADIO_TEXT]);
+            assertTrue(t.radio.commands.isEmpty() && t.main.commands.isEmpty());
+        } finally { api.close(); }
+    }
+
+    @Test public void sourceChangeRetiresPendingRegistrationRetry() throws Exception {
+        Toolkit t = new Toolkit();
+        t.type = 3;
+        t.radio.rejectRegistrations[PS] = 1;
+        SyuRadioApi api = t.api();
+        try {
+            IBinder old = t.radio.callbacks.get(RADIO_TEXT);
+            t.main.publish(0, 0);
+            SystemClock.sleep(600);
+            assertEquals("", api.station().ps);
+            assertEquals(1, t.radio.registrations[PS]);
+            t.main.publish(0, 1);
+            t.radio.publish(FREQUENCY, 9730);
+            assertEquals(97300, api.station().frequency);
+            assertNotSame(old, t.radio.callbacks.get(RADIO_TEXT));
+            assertEquals(2, t.radio.registrations[PS]);
+            assertEquals(2, t.radio.registrations[RADIO_TEXT]);
+            queuedText(old, RADIO_TEXT, "Stale");
+            assertEquals("", api.station().radioText);
+            assertTrue(t.radio.commands.isEmpty() && t.main.commands.isEmpty());
+        } finally { api.close(); }
     }
 
     @Test public void rdsOffRejectsBothTextChannelsAndOldCallbacksStayRetired() throws Exception {

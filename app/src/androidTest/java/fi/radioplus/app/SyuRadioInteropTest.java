@@ -26,6 +26,7 @@ public class SyuRadioInteropTest {
         final boolean main;
         final Map<Integer, IBinder> callbacks = new HashMap<>();
         final int[] data = new int[30];
+        final int[] registrations = new int[30], rejectRegistrations = new int[30];
         final List<String> commands = new ArrayList<>();
         boolean drop, wrong, malformed, missing, shortSource, deferredFrequency;
         Runnable onWrite;
@@ -77,6 +78,7 @@ public class SyuRadioInteropTest {
                 int key = p.readInt();
                 if (code == 3) {
                     assertEquals(1, p.readInt());
+                    if (++registrations[key] <= rejectRegistrations[key]) return false;
                     assertNull(callbacks.put(key, cb));
                     if (!missing && !(deferredFrequency && key == 1)) {
                         if (!main && (key == 13 || key == 26)) publishText(key, "");

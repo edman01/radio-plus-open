@@ -33,6 +33,9 @@ final class SyuRadioApi extends ConfirmedSourceRadio implements SyuToolkit.Updat
     private final Host host;
     private String ps = "", radioText = "";
     private long textGeneration, requestedTextGeneration = -1;
+    private static final long TEXT_RETRY_MS = 500;
+    private int retryTextChannels;
+    private long textRetryAt;
     private boolean initialRadioText;
     private String previousRadioText = "";
     private int previousTextFrequency = UNKNOWN, previousTextBand = UNKNOWN;
@@ -192,13 +195,33 @@ final class SyuRadioApi extends ConfirmedSourceRadio implements SyuToolkit.Updat
 
     private void refreshTextIfNeeded(boolean beforeTune) {
         long generation;
+        boolean retry;
+        int channels;
         synchronized (state) {
-            if (requestedTextGeneration == textGeneration || !canSubscribeText()
-                    || (!beforeTune && isAwaitingFreshFm())) return;
-            generation = requestedTextGeneration = textGeneration;
-            initialRadioText = true;
+            if (!canSubscribeText() || (!beforeTune && isAwaitingFreshFm())) return;
+            generation = textGeneration;
+            retry = requestedTextGeneration == generation;
+            if (retry) {
+                // A normal FM poll may retry rejected registrations once. Silence and
+                // accepted empty snapshots are valid and never trigger a retry.
+                if (retryTextChannels == 0 || beforeTune || SystemClock.elapsedRealtime() < textRetryAt) return;
+                channels = retryTextChannels;
+            } else {
+                requestedTextGeneration = generation;
+                initialRadioText = true;
+                channels = TEXT_CHANNELS;
+            }
+            retryTextChannels = 0;
         }
-        wire.subscribeText(generation);
+        int rejected = wire.subscribeText(generation, channels);
+        if (!retry && rejected != 0) {
+            synchronized (state) {
+                if (!closed && textGeneration == generation) {
+                    retryTextChannels = rejected;
+                    textRetryAt = SystemClock.elapsedRealtime() + TEXT_RETRY_MS;
+                }
+            }
+        }
     }
 
     @Override public void text(long generation, int id, String value) {
