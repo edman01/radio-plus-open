@@ -7,6 +7,7 @@ package fi.radioplus.app;
  */
 final class HcnWheelHistory {
     private static final long MAX_AGE_MS = 4500L; // three normal service polls
+    private static final long ZE_SAMPLE_MS = 1600L; // two UI polls
     // A vendor preset callback and Android's timestamp for the same press can
     // arrive in either order. This is a look-back for a real key, not a debounce.
     private static final long PRE_DOWN_SKEW_MS = 200L;
@@ -100,7 +101,7 @@ final class HcnWheelHistory {
         if (wheel.time >= cutoff) return wheel;
         Point prior = readingBefore(cutoff);
         return prior != null && prior.time >= wheel.time && down - prior.time <= MAX_AGE_MS
-                && prior.band == wheel.band && prior.frequency == wheel.frequency ? wheel : latest;
+                && prior.band == wheel.band && prior.frequency == wheel.frequency ? prior : latest;
     }
 
     // Pin on the first DOWN, not on UP or after a queued tuner operation.
@@ -133,5 +134,27 @@ final class HcnWheelHistory {
         if (rawBefore != null && rawBefore.matches(liveBand, liveFrequency)) return origin;
         // No corroborating move: follow the real tuner as in Community Beta 5.
         return null;
+    }
+
+    // On ZE, stock may have already moved by the first read on the command
+    // thread, before either observer sees the move. Only trust an actual DOWN
+    // with a sample from the preceding two UI polls, on the same band.
+    synchronized Point originForZeTuner(long down, long now, int liveBand, int liveFrequency) {
+        Point origin = originForTuner(down, now, liveBand, liveFrequency);
+        // A preceding queued key may have just completed, even on another band.
+        if (origin != null && origin.time >= down) return now - origin.time <= ZE_SAMPLE_MS ? origin : null;
+        if (down <= 0 || down > now || now - down > ZE_SAMPLE_MS
+                || !FrequencyRules.isValid(liveBand, liveFrequency)) return null;
+        if (origin == null) {
+            for (int i = 0; i < origins.length; i++) {
+                if (pressedAt[i] == down) {
+                    origin = origins[i];
+                    break;
+                }
+            }
+        }
+        // The same limits apply when the UI observer won the race to the tuner.
+        return origin != null && origin.band == liveBand && down - origin.time <= ZE_SAMPLE_MS
+                ? origin : null;
     }
 }

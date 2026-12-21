@@ -58,6 +58,17 @@ final class RadioApiFactory {
         final String problem;
         final String stockPackage;
 
+        static boolean isUis8581(IRadioServiceAPI api, Detection device) {
+            return api instanceof ZeHcnRadioApi || (api instanceof LegacyHcnRadioApi
+                    && device != null && device.isUis8581Legacy());
+        }
+
+        boolean isUis8581Legacy() {
+            return profile == RadioBackendProfile.HCN_LEGACY_25
+                    && RadioBackendContract.PACKAGE_NAME.equals(stockPackage)
+                    && RadioBackendProfile.isUis8581Legacy(sha256);
+        }
+
         boolean isAtotoA5L() {
             return profile == RadioBackendProfile.HCN_LEGACY_25
                     && RadioBackendContract.PACKAGE_NAME.equals(stockPackage)
@@ -76,6 +87,7 @@ final class RadioApiFactory {
                     && RadioBackendProfile.ZE_20260317_APK_SHA256.equalsIgnoreCase(sha256)) {
                 return RadioMetadataReader.ListenerMode.JUNSUN_ZE;
             }
+            if (isUis8581Legacy()) return RadioMetadataReader.ListenerMode.UIS8581_LEGACY;
             if (isAtotoA5L()) return RadioMetadataReader.ListenerMode.ATOTO;
             if (isJunsunV1ProC2024()) return RadioMetadataReader.ListenerMode.JUNSUN_V1_PRO_C;
             return RadioMetadataReader.ListenerMode.STANDARD;
@@ -323,7 +335,8 @@ final class RadioApiFactory {
                         ? (info.signingInfo == null ? null : info.signingInfo.getApkContentsSigners())
                         : info.signatures;
                 if (signers != null && signers.length == 1
-                        && !RadioBackendProfile.ZE_20260317_APK_SHA256.equalsIgnoreCase(hash)) {
+                        && !RadioBackendProfile.ZE_20260317_APK_SHA256.equalsIgnoreCase(hash)
+                        && !RadioBackendProfile.isUis8581Legacy(hash)) {
                     codeIdentity = StockRadioUpdate.identity(apk, signers[0].toByteArray());
                 }
             } catch (IOException | RuntimeException ignored) {

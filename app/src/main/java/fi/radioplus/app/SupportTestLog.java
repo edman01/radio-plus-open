@@ -21,7 +21,8 @@ final class SupportTestLog {
         HCN_POLL_BEGIN, HCN_INFO_BEGIN, HCN_INFO_END, HCN_STATE_READY, HCN_UI_BEGIN, HCN_UI_DONE,
         JUNSUN_PLAY_BEGIN, JUNSUN_PLAY_END, JUNSUN_KEYS_BEGIN, JUNSUN_KEYS_END, JUNSUN_STOCK_AUDIO,
         ATOTO_KEYS_START, ATOTO_KEYS_END, ATOTO_FM_RETAINED, ATOTO_STOCK_AUDIO, ATOTO_UI_READY, ATOTO_UI_5S, ATOTO_UI_PAUSED,
-        HCN_UI_TILE, HCN_LIST_SLOTS, HCN_FEATURES, HCN_SCAN_STOP, LOGO_IMPORT, STATION_RENAME, STATION_SELECT, SYU_TYPE, SYU_READY, SYU_UNCONFIRMED, SYU_HOST, SYU_TEXT, SYU_ROUTE, SYU_FOCUS, SYU_TUNER, SYU_FACTORY_OPEN }
+        HCN_UI_TILE, HCN_LIST_SLOTS, HCN_FEATURES, HCN_SCAN_STOP, LOGO_IMPORT, STATION_RENAME, STATION_SELECT, SYU_TYPE, SYU_READY, SYU_UNCONFIRMED, SYU_HOST, SYU_TEXT, SYU_ROUTE, SYU_FOCUS, SYU_TUNER, SYU_FACTORY_OPEN,
+        ZE_SCAN, ZE_KEY, ZE_RDS }
     enum Problem {
         STOCK_APK_UNKNOWN("The installed stock APK is not recognized. Send the stock radio/services APKs from this same firmware; do not replace them."),
         STOCK_COMBINATION("The three Reglink APKs do not match an inspected set. Send all three installed APKs from the same unit."),
@@ -233,6 +234,9 @@ final class SupportTestLog {
                 + "HCN_UI_TILE: a=tapped slot; b mask 1=favorites, 2=tuner confirmed. HCN_LIST_SLOTS: a=origin, b=expected neighbour; slots start at 1, 0=not listed.\n"
                 + "HCN_LIST_STEP: a=next (1) or previous (-1); b mask: 1=favorites (else stations), 2=timed key. "
                 + "HCN_WHEEL_RESULT: a=1 already on neighbour, 2 tuned, 0 unconfirmed, -1 unknown origin.\n"
+                + "ZE_SCAN: a=stock flags (1 auto scan, 2 any scan), b=band. ZE_KEY: a=live slot, b=origin known.\n"
+                + "ZE_RDS: a=0 unavailable, 1 no snapshot, 2 frequency conflict, 3 matched snapshot, 4 events only. "
+                + "b=1 listener, 2 event PS, 4 PS, 8 RT, 16 RDS. No text recorded.\n"
                 + "HCN_ROUTE_REPAIR: requested (1), local marker completed (2), skipped/failed (0); b=0 repair button, 1 first station selection after adoption, 2 startup/wake, 3 first selection on return, 4 remembered foreground reopen, 5 foreground playback selection. Not proof of key delivery.\n"
                 + "HCN_REPAIR_CHECK: changed condition mask a: 1=known source, 2=other source, 4=reported mute, 8=active Android media, 16=mute known; b=same trigger.\n"
                 + "HCN_REPAIR_CANCEL: pending routing attempt cancelled: 1=replaced, 2=endpoint reset, 3=playback stopped, 4=service destroyed.\n"

@@ -63,6 +63,14 @@ enum RadioBackendProfile {
             "83a90b00ed78766888e50d75f11bcc4fe9cc9eaf557f1d42d225639fdf495dcd";
     static final String NWD_QS8_KERNEL_SHA256 =
             "f1eeda781b4d6a758e85de567363b0b4d0c412dbd06e4a4ebca47e597b77d7db";
+    // UIS8581A ZA 2025-07-25, ZA 2025-08-25 / 09-03 and ZE 2025-11-12.
+    // These three distinct stock APKs use the 25-call map, including the older ZE.
+    static final String ZA_20250725_APK_SHA256 =
+            "c97ca67521e9ce590eabc2dfbb9cb27a9ad5ed2d23a094bc8a3b0cc3689b170c";
+    static final String ZA_20250825_APK_SHA256 =
+            "6ba352346f6a4309a213922c8f9262b656cce38fbe72b5a22516105dc8ac34e5";
+    static final String ZE_20251112_APK_SHA256 =
+            "042fc8c376ed0fffcd7ab002f3ca7fc894a77a578184e447d0b2fe3eb7688b64";
     // Junsun V1 Plus, UIS8581_ZE_2026.03.17.12_6, AutoRadio V.1.0.2512171412.
     static final String ZE_20260317_APK_SHA256 =
             "a79036a1722cda179228e56fc563682ebed9773ef883654e2d8273f3f10d3019";
@@ -145,6 +153,12 @@ enum RadioBackendProfile {
         this.mainUiSha256 = mainUiSha256;
     }
 
+    static boolean isUis8581Legacy(String hash) {
+        return ZA_20250725_APK_SHA256.equalsIgnoreCase(hash)
+                || ZA_20250825_APK_SHA256.equalsIgnoreCase(hash)
+                || ZE_20251112_APK_SHA256.equalsIgnoreCase(hash);
+    }
+
     static RadioBackendProfile forApkSha256(String hash) {
         if (SYU_SERVER_SHA256.equalsIgnoreCase(hash)) return SYU_250613;
         if (DUDU_SERVER_SHA256.equalsIgnoreCase(hash)) return DUDU_7862_261118;
@@ -152,7 +166,7 @@ enum RadioBackendProfile {
         if (ZE_20260317_APK_SHA256.equalsIgnoreCase(hash)) return HCN_ZE_31;
         if (V7_APK_SHA256.equalsIgnoreCase(hash)
                 || V7_20260918_APK_SHA256.equalsIgnoreCase(hash)) return HCN_CURRENT_31;
-        if (MT8163_APK_SHA256.equalsIgnoreCase(hash)
+        if (isUis8581Legacy(hash) || MT8163_APK_SHA256.equalsIgnoreCase(hash)
                 || MT8163_20240912_APK_SHA256.equalsIgnoreCase(hash)
                 || ATOTO_A5L_APK_SHA256.equalsIgnoreCase(hash)
                 || MT8163_20250919_APK_SHA256.equalsIgnoreCase(hash)) return HCN_LEGACY_25;

@@ -1387,9 +1387,9 @@ public final class RadioPlaybackService extends MediaBrowserService {
     }
 
     private void scheduleRoutingClaim(IRadioServiceAPI current, long epoch, RoutingReason reason, long generation) {
-        // The ZE service queues its analog route request. An Android audio track
-        // could displace that route. Leave media-key ownership to the normal session.
-        if (current instanceof ZeHcnRadioApi) return;
+        // The inspected UIS8581A services queue the analog route request.
+        // Leave media keys to the normal session while the factory radio starts.
+        if (RadioApiFactory.Detection.isUis8581(current, boundDetection)) return;
         // The September 2024 PRO.C renders FM through the factory app's own
         // AudioTrack. SourceService force-stops Radio+ if we play a second
         // track for the media keys and then ask stock to restore FM.
@@ -1804,8 +1804,14 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 && detection.profile == RadioBackendProfile.HCN_CURRENT_31;
     }
 
+    private boolean isVerifiedZe(IRadioServiceAPI current) {
+        RadioApiFactory.Detection detection = boundDetection;
+        return current instanceof ZeHcnRadioApi && current == radio && detection != null
+                && detection.listenerMode() == RadioMetadataReader.ListenerMode.JUNSUN_ZE;
+    }
+
     private HcnWheelHistory wheelHistoryFor(IRadioServiceAPI current) {
-        return isVerifiedV7(current) ? hcnWheelHistory : null;
+        return isVerifiedV7(current) || isVerifiedZe(current) ? hcnWheelHistory : null;
     }
 
     static void pinHcnWheelDown(KeyEvent event, int keyCode) {
@@ -1858,7 +1864,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
         // Snapshot the list when the command arrives. A later tab change must
         // not redirect a queued press, and no list must ever fall back to seek.
         boolean visibleFavorites = stationNavigationStore.favoritesSelected();
-        if (isVerifiedV7(radio)) {
+        if (wheelHistoryFor(radio) != null) {
             // Device-test log works from the normal station screen; no raw key,
             // frequency, station name or diagnostic dialog is needed.
             SupportTestLog.event(SupportTestLog.Event.HCN_LIST_STEP, next ? 1 : -1,
@@ -1897,7 +1903,9 @@ public final class RadioPlaybackService extends MediaBrowserService {
             HcnWheelHistory wheel = atReceipt != null && atReceipt == wheelHistoryFor(current) ? atReceipt : null;
             if (wheel != null) {
                 long now = SystemClock.uptimeMillis();
-                origin = wheel.originForTuner(keyDown, now, liveBand, liveFrequency);
+                origin = isVerifiedZe(current)
+                        ? wheel.originForZeTuner(keyDown, now, liveBand, liveFrequency)
+                        : wheel.originForTuner(keyDown, now, liveBand, liveFrequency);
                 if (origin == null && wheel.observedMoveDuring(keyDown, now)) {
                     // E.g. UP-only after a rebind: the tuner already moved, but
                     // we cannot reconstruct its starting point. Never add a second step.
@@ -1920,10 +1928,14 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     frequency,
                     next
             );
-            if (BuildConfig.REGLINK_STOCK_ASSISTED && isVerifiedV7(current) && target != null) {
+            if (BuildConfig.REGLINK_STOCK_ASSISTED && wheelHistoryFor(current) != null && target != null) {
                 SupportTestLog.event(SupportTestLog.Event.HCN_LIST_SLOTS,
                         WheelFieldTrace.slot(stations, band, frequency),
                         WheelFieldTrace.slot(stations, target.band, target.frequency));
+                if (wheel != null && isVerifiedZe(current)) {
+                    SupportTestLog.event(SupportTestLog.Event.ZE_KEY,
+                            WheelFieldTrace.slot(stations, liveBand, liveFrequency), origin != null ? 1 : 0);
+                }
             }
             WheelFieldTrace trace = WheelFieldTrace.INSTANCE;
             if (trace.active()) trace.line("list-step=" + (next ? "next" : "prev") + " stroke=" + trace.stroke(keyDown)
@@ -1938,7 +1950,9 @@ public final class RadioPlaybackService extends MediaBrowserService {
                 if (!validateStationTarget(current, target, epoch, requestRevision, previouslyRequested)) return;
                 boolean reuseV7Route = launcherRadio == null && isVerifiedV7(current) && previouslyRequested
                         && isCurrentPlayback(epoch, current) && !stationNavigationNeedsTakeover();
-                if (origin != null && reuseV7Route
+                boolean zePlaying = wheel != null && isVerifiedZe(current) && previouslyRequested
+                        && isCurrentPlayback(epoch, current) && !stationNavigationNeedsTakeover();
+                if (origin != null && (reuseV7Route || zePlaying)
                         && RadioTuneConfirmation.matches(normalizeBand(target.band), target.frequency,
                                 liveBand, liveFrequency)) {
                     // This exact physical press already landed on the correct

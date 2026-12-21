@@ -383,7 +383,9 @@ final class RadioServiceClient {
 
     boolean canUseObservedScanFallback() {
         IRadioServiceAPI current = service;
-        return current != null && RadioApiFactory.usesHcnFramework(current);
+        // A sweep may report a dial position or band edge as the last frequency.
+        // On UIS8581A only the presets returned by the radio confirm a station.
+        return RadioApiFactory.usesHcnFramework(current) && !RadioApiFactory.Detection.isUis8581(current, boundDetection);
     }
 
     AlternativeFrequencies.Kind afKind() {
@@ -451,9 +453,15 @@ final class RadioServiceClient {
 
     boolean canTuneForStationNames() {
         IRadioServiceAPI current = service;
+        return canTuneForStationNames(current) && !RadioApiFactory.Detection.isUis8581(current, boundDetection);
+    }
+
+    static boolean canTuneForStationNames(IRadioServiceAPI current) {
         // Reglink has at most a frequency-keyed, read-only cache. Retuning
         // every found station cannot ask the stock decoder to fill that cache.
-        return current != null && !(current instanceof ReglinkRadioApi);
+        // The ZE service always returns an empty PS. Finish with its presets
+        // and learn names from RadioPlayer during ordinary listening.
+        return current != null && !(current instanceof ReglinkRadioApi) && !(current instanceof ZeHcnRadioApi);
     }
 
     void perform(RemoteAction action) {
@@ -836,7 +844,9 @@ final class RadioServiceClient {
                     : nwdFrequency == null ? current.getCurrentBand() : nwdFrequency.band();
             int frequency = reglink != null ? reglink.khz : stationSnapshot != null ? stationSnapshot.frequency
                     : nwdFrequency == null ? current.getCurrentFreq() : nwdFrequency.khz;
+            boolean uis8581 = RadioApiFactory.Detection.isUis8581(current, boundDetection);
             if (!FrequencyRules.isValidReadback(band, frequency, current instanceof SyuRadioApi)) {
+                if (uis8581) metadataReader.discardUisSample();
                 return;
             }
             if (isCurrentPoll(current, generation)) RadioPlaybackService.observeVisibleFrequency(current, band, frequency);
@@ -849,10 +859,21 @@ final class RadioServiceClient {
                 tracedMetadataRead = true;
                 SupportTestLog.event(SupportTestLog.Event.HCN_INFO_BEGIN);
             }
-            RadioMetadataReader.Metadata metadata = hcn ? metadataReader.read(frequency) : null;
+            boolean ze = current instanceof ZeHcnRadioApi;
+            boolean uisAutoScan = uis8581 && current.IsAS();
+            RadioMetadataReader.Metadata metadata = hcn
+                    ? (uisAutoScan ? metadataReader.discardUisSample() : metadataReader.read(frequency)) : null;
             if (traceInfo) {
                 SupportTestLog.event(SupportTestLog.Event.HCN_INFO_END, metadata == null ? 0 : 1,
                         metadata != null && metadata.frequency == frequency ? 1 : 0);
+            }
+            // The player and tuner are separate calls. Do not assign a new
+            // station name to the previous preset if a retune raced this read.
+            if (uis8581 && metadata != null && !metadata.stationName.isEmpty()
+                    && (frequency != cachedMetadataFrequency || !metadata.stationName.equals(cachedRdsName))
+                    && current.getCurrentFreq() != frequency) {
+                metadataReader.discardUisSample();
+                return;
             }
             if (nwdFrequency != null) {
                 String text = ((NwdRadioApi) current).radioText();
@@ -861,7 +882,7 @@ final class RadioServiceClient {
                     metadata = new RadioMetadataReader.Metadata(frequency, serviceRdsName, text, "", false);
                 }
             }
-            if (band != cachedMetadataBand || frequency != cachedMetadataFrequency) {
+            if (uisAutoScan || band != cachedMetadataBand || frequency != cachedMetadataFrequency) {
                 cachedMetadataBand = band;
                 cachedMetadataFrequency = frequency;
                 cachedRdsName = "";
@@ -912,8 +933,12 @@ final class RadioServiceClient {
                 cachedRadioText = "";
                 radioTextStabilizer.reset();
             }
-            boolean autoScanning = current.IsAS();
+            boolean autoScanning = uis8581 ? uisAutoScan : current.IsAS();
             boolean scanning = autoScanning || current.IsPS() || current.IsScan();
+            if (ze && (lastDispatchedState == null || lastDispatchedState.autoScanning != autoScanning
+                    || lastDispatchedState.scanning != scanning)) {
+                SupportTestLog.event(SupportTestLog.Event.ZE_SCAN, (autoScanning ? 1 : 0) | (scanning ? 2 : 0), band);
+            }
             RadioState state = new RadioState(
                     band,
                     frequency,

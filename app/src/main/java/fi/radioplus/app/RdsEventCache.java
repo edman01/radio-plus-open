@@ -67,7 +67,23 @@ final class RdsEventCache {
             String radioTextValue,
             String rdsStateValue
     ) {
+        recordSnapshot(eventFrequency, stationNameValue, radioTextValue, rdsStateValue, false);
+    }
+
+    synchronized void recordSnapshot(
+            int eventFrequency,
+            String stationNameValue,
+            String radioTextValue,
+            String rdsStateValue,
+            boolean requireObserved
+    ) {
         if (eventFrequency <= 0) {
+            return;
+        }
+        // A late callback must not rebind the cache during a scan or after a
+        // conflicting tune. Drop ambiguous strings until the next live poll.
+        if (requireObserved && frequency != eventFrequency) {
+            clear();
             return;
         }
         onFrequencyObserved(eventFrequency);

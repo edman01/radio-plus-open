@@ -72,14 +72,20 @@ final class RadioMetadataReader {
     private long lastEventListenerAttempt;
     private boolean eventListenerFailureLogged;
     enum ListenerMode {
-        STANDARD, ATOTO, TUNING_ONLY, JUNSUN_V1_PRO_C, JUNSUN_ZE;
+        STANDARD, ATOTO, TUNING_ONLY, JUNSUN_V1_PRO_C, JUNSUN_ZE, UIS8581_LEGACY;
+
+        boolean isUis() {
+            return this == JUNSUN_ZE || this == UIS8581_LEGACY;
+        }
 
         boolean usesCachedEvents() {
-            return this == ATOTO || this == JUNSUN_V1_PRO_C || this == JUNSUN_ZE;
+            return this == ATOTO || this == JUNSUN_V1_PRO_C || isUis();
         }
     }
     final ListenerMode listenerMode;
     private RdsEventCache eventCache = new RdsEventCache();
+    private int lastZeStatus = -1;
+    private int zeReports;
 
     RadioMetadataReader() { this(ListenerMode.STANDARD); }
 
@@ -87,27 +93,70 @@ final class RadioMetadataReader {
 
     Metadata read() { return read(-1); }
 
+    synchronized Metadata discardUisSample() {
+        // A sweep or a retune during a read leaves no reliable frequency for PS events.
+        if (listenerMode.isUis()) eventCache.clear();
+        return null;
+    }
+
+    private Metadata zeResult(int state, Metadata result, boolean cachedPs) {
+        // Report only a small number of state changes. Never log the PS or RT.
+        int flags = (radioEventListener != null ? 1 : 0) | (cachedPs ? 2 : 0)
+                | (result != null && !result.stationName.isEmpty() ? 4 : 0)
+                | (result != null && !result.radioText.isEmpty() ? 8 : 0)
+                | (result != null && result.rdsAvailable ? 16 : 0);
+        int status = (state << 5) | flags;
+        if (status != lastZeStatus && zeReports < 32) {
+            lastZeStatus = status;
+            zeReports++;
+            SupportTestLog.event(SupportTestLog.Event.ZE_RDS, state, flags);
+        }
+        return result;
+    }
+
+    private Metadata zeEventsOnly(int tunedFrequency) {
+        if (listenerMode != ListenerMode.JUNSUN_ZE || !FrequencyRules.isValid(0, tunedFrequency)) return null;
+        synchronized (eventCache) {
+            if (!eventCache.rdsAvailable(tunedFrequency)) return zeResult(1, null, false);
+            String ps = eventCache.stationName(tunedFrequency);
+            return zeResult(4, new Metadata(tunedFrequency, ps, eventCache.radioText(tunedFrequency), "", true),
+                    !ps.isEmpty());
+        }
+    }
+
     synchronized Metadata read(int tunedFrequency) {
+        boolean ze = listenerMode == ListenerMode.JUNSUN_ZE;
+        boolean legacy = listenerMode == ListenerMode.UIS8581_LEGACY;
+        if (listenerMode.isUis() && tunedFrequency <= 0) {
+            eventCache.clear();
+            return null;
+        }
         if (listenerMode.usesCachedEvents() && tunedFrequency > 0) {
             // Establish the station before the ROM can deliver its first string.
             eventCache.onFrequencyObserved(tunedFrequency);
         }
-        if (!ensureInitialized() || getRadioInfo == null || frequencyField == null) {
-            return null;
-        }
+        if (!ensureInitialized()) return ze ? zeResult(0, null, false) : null;
+        if (getRadioInfo == null || frequencyField == null) return zeEventsOnly(tunedFrequency);
         try {
             Object info = getRadioInfo.invoke(radioPlayer);
             if (info == null) {
-                return null;
+                if (legacy) eventCache.clear();
+                return zeEventsOnly(tunedFrequency);
             }
             int frequency = frequencyField.getInt(info);
+            if (ze && frequency <= 0) return zeEventsOnly(tunedFrequency);
+            if (listenerMode.isUis() && frequency != tunedFrequency) {
+                // Discard ambiguous callbacks until the tuner is sampled again.
+                eventCache.clear();
+                return ze ? zeResult(2, null, false) : null;
+            }
             eventCache.onFrequencyObserved(frequency);
             String rdsState = fieldText(rdsStateField, info);
             String snapshotStationName = fieldText(stationNameField, info);
             String snapshotRadioText = fieldText(radioTextField, info);
             String eventStationName = eventCache.stationName(frequency);
             String eventRadioText = eventCache.radioText(frequency);
-            return new Metadata(
+            Metadata result = new Metadata(
                     frequency,
                     eventStationName.isEmpty()
                             ? snapshotStationName
@@ -116,10 +165,11 @@ final class RadioMetadataReader {
                     fieldText(programTypeField, info),
                     rdsEnabled(rdsState) || eventCache.rdsAvailable(frequency)
             );
+            return ze ? zeResult(3, result, !eventStationName.isEmpty()) : result;
         } catch (ReflectiveOperationException | RuntimeException error) {
             logFailure("RDS-metatietojen lukeminen epäonnistui", error);
             invalidate();
-            return null;
+            return ze ? zeResult(0, null, false) : null;
         }
     }
 
@@ -232,7 +282,8 @@ final class RadioMetadataReader {
         programTypeField = field(info, "mPTYtype");
         rdsStateField = field(info, "mRDSstate");
         setOnEventListener = listenerMode == ListenerMode.TUNING_ONLY
-                || events == null || !events.isInterface() || frequencyField == null
+                || events == null || !events.isInterface()
+                || (frequencyField == null && listenerMode != ListenerMode.JUNSUN_ZE)
                 ? null : method(type, "setOnEventListener", events);
         eventListenerClass = setOnEventListener == null ? null : events;
         available = true;
@@ -331,6 +382,7 @@ final class RadioMetadataReader {
     // into RadioPlayer or acquire the reader monitor on the delivery thread.
     private BiConsumer<Integer, Object> cachedListener() {
         RdsEventCache cache = eventCache;
+        boolean requireObserved = listenerMode.isUis();
         Field frequency = frequencyField, ps = stationNameField, rt = radioTextField, state = rdsStateField;
         return (event, value) -> {
             if (value instanceof String) {
@@ -338,7 +390,7 @@ final class RadioMetadataReader {
             } else if (value != null && frequency != null) {
                 try {
                     cache.recordSnapshot(frequency.getInt(value), fieldText(ps, value),
-                            fieldText(rt, value), fieldText(state, value));
+                            fieldText(rt, value), fieldText(state, value), requireObserved);
                 } catch (IllegalAccessException | RuntimeException ignored) {
                     // Unknown payload. The next poll can still read RadioInfo.
                 }

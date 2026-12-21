@@ -125,7 +125,8 @@ public final class RadioBackendInteropTest {
     @Test public void legacyUsesVerifiedTransactionMapAndParcelTypes() throws Exception {
         for (String hash : new String[]{RadioBackendProfile.MT8163_APK_SHA256,
                 RadioBackendProfile.MT8163_20240912_APK_SHA256, RadioBackendProfile.MT8163_20250919_APK_SHA256,
-                RadioBackendProfile.ATOTO_A5L_APK_SHA256}) {
+                RadioBackendProfile.ZA_20250725_APK_SHA256, RadioBackendProfile.ZA_20250825_APK_SHA256,
+                RadioBackendProfile.ZE_20251112_APK_SHA256, RadioBackendProfile.ATOTO_A5L_APK_SHA256}) {
             checkLegacyTuner(RadioBackendProfile.forApkSha256(hash));
         }
     }

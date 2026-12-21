@@ -51,8 +51,9 @@ final class StockRadioUpdate {
             return RadioBackendProfile.V7_20260918_APK_SHA256;
         if (baseline.length() != 65 + identity.length() || !baseline.startsWith(identity + ":")) return "";
         String original = baseline.substring(identity.length() + 1);
-        // The ZE service is approved only for the exact inspected APK.
-        if (RadioBackendProfile.ZE_20260317_APK_SHA256.equalsIgnoreCase(original)) return "";
+        // UIS8581A versions have incompatible service maps. Require exact APKs.
+        if (RadioBackendProfile.isUis8581Legacy(original)
+                || RadioBackendProfile.ZE_20260317_APK_SHA256.equalsIgnoreCase(original)) return "";
         return known(pkg, original) ? original : "";
     }
 
