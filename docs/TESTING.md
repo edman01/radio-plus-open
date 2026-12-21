@@ -51,7 +51,7 @@ Community Beta 19 includes the same startup fix. On this radio, Radio+
 skips the silent audio track used for media buttons and the second playback
 request. The support log marks this with `JUNSUN_STOCK_AUDIO`.
 
-To check Beta 19 on this firmware, park first and leave the factory radio enabled.
+To check this firmware, park first and leave the factory radio enabled.
 
 1. Open Radio+ and listen for at least ten seconds. Change stations twice
    and check that each RDS name matches the station you hear.
@@ -111,23 +111,27 @@ It includes [custom logos and saved stations](../CONTRIBUTING.md#stations-favori
 
 ## Junsun V1 Plus ZE checks
 
-Test Community Beta 19 while parked on a [Junsun V1 Plus with ZE
+Test Community Beta 20 while parked on a [Junsun V1 Plus with ZE
 firmware](COMPATIBILITY.md#junsun-v1-plus-ze).
 
 1. Find a strong local FM station in the factory app. Open Radio+ and
    tune to the same frequency. Wait ten seconds and check what you hear.
 2. Change stations, pause, then press Play. Confirm that the sound follows
-   each action. Switch to AM if available, then return to FM.
-3. Open another audio app, return to Radio+ and press Play. Check that FM
-   resumes. If possible, try a scan and check the RDS name on a known station.
-4. [Export the support log](#radio-closes-on-startup-or-audio-cuts-out).
+   each action. Switch to AM if available, then return to FM. Try another
+   audio app, return to Radio+ and press Play. Check that FM resumes.
+3. Run an [FM scan](EXPERIMENTAL.md#uis8581a-scanning). Check when the scan
+   indicator stops and whether each new result plays. Listen to a station that
+   shows an RDS name in the factory app and check whether Radio+ shows it too.
+4. Try **Next** twice, then **Previous** with the physical buttons. Compare
+   the order and sound with the on-screen arrows. [Report any difference in issue #18](https://github.com/edman01/radio-plus-open/issues/18).
+5. [Export the support log](#radio-closes-on-startup-or-audio-cuts-out).
    Include the firmware and MCU versions and say which steps produced sound.
    If the app says the radio is unsupported, the log can still identify the APK.
 
 ## ATOTO A5L checks
 
 Check the [factory AutoRadio version](COMPATIBILITY.md#atoto-a5l) first.
-While parked, start Community Beta 19, wait at least ten seconds and check
+While parked, start Community Beta 20, wait at least ten seconds and check
 whether the screen stays open. Listen for FM audio and watch for RDS updates
 on a known station. Switch stations, pause, resume and reopen Radio+.
 For the A5LTYB7T, share the results in [issue #16](https://github.com/edman01/radio-plus-open/issues/16).
@@ -175,7 +179,7 @@ first check that the [factory app matches](COMPATIBILITY.md#qf-7862s).
 
 ## Automatic FM scan
 
-Test Junsun SYU, QF or DUDUOS 7862 in Community Beta 19 while parked.
+Test Junsun SYU, QF or DUDUOS 7862 in Community Beta 20 while parked.
 Start FM in the factory app, press **Home**, then open Radio+.
 
 1. Choose **Tuning → Automatic scan**. The tuner should seek upwards, pass the
@@ -190,6 +194,24 @@ Start FM in the factory app, press **Home**, then open Radio+.
 
 Report the model, firmware, starting frequency and any station the scan missed.
 All three profiles still need confirmation in a car.
+
+## Community Beta 20 checks
+
+All 310 unit tests passed with the release settings. On an Android 13
+emulator, the signed Beta 20 APK installed over Beta 19. Radio+ opened
+with the same app user ID and original installation time. The debug build
+passed all 142 selected Android tests on the same emulator.
+
+In the Junsun V1 Plus simulation, a scan kept 18 stations and 8 favorites
+when the factory list was unavailable. The scan saved 108.0 MHz only when
+the factory radio confirmed it. The simulated buttons corrected a wrong
+preset and left a correct station change alone. The ATOTO A5L simulation
+sent one playback request at startup in each of three audio routing cases.
+
+The [new firmware profiles](COMPATIBILITY.md#new-in-community-beta-20)
+and these changes still need testing on physical head units. Please check
+[the V1 Plus](#junsun-v1-plus-ze-checks), [ATOTO startup](#atoto-a5l-checks)
+and [FYT/SYU station information](#junsun-fm-checks) while parked.
 
 ## Community Beta 19 checks
 

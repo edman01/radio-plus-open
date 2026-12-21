@@ -1,3 +1,21 @@
+# Radio+ v0.16.1 – Community Beta 20
+
+### Improvements
+- Improved automatic scanning, RDS station names and physical button controls on Junsun V1 Plus.
+- Improved startup reliability on ATOTO A5L.
+- Improved RDS handling on FYT/SYU head units.
+
+### New experimental support
+- Junsun XTDA72SC-F EU – AJ 2026.10.16.18
+- Junsun V1 Pro 8259P – UI02 V113
+- Roadanvi 8667Q – UI01 V15
+- Roadanvi 8259P – UI01 V13
+- UIS8581A – ZA July, August and September 2025, ZE November 2025
+
+Experimental support requires further testing on real head units. Please [report any issues on GitHub](https://github.com/edman01/radio-plus-open/issues/new?template=compatibility.yml).
+
+---
+
 # Radio+ v0.16.1 – Community Beta 19
 
 - Improved Radio+ compatibility with the **Junsun V1 PRO.C** running firmware `AJ_2024.09.28.12_3_2424`.

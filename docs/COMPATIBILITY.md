@@ -35,6 +35,7 @@ with factory radio `com.hcn.autoradio` version `V.1.0.202609181544-mt8768-beta`.
 | Head unit and firmware | What the owner confirmed |
 | --- | --- |
 | Junsun V1 Pro, 2 GB RAM | [Stations worked](https://www.reddit.com/r/Androidheadunits/comments/1wxcagw/comment/19tr7ja0pe90g/). The owner didn’t specify the firmware or chipset. |
+| [Junsun V1 Plus / UIS8581A](#junsun-v1-plus-ze), `UIS8581_ZE_2026.03.17.12_6` | [FM and AM played in Beta 18](https://github.com/edman01/radio-plus-open/issues/18#issuecomment-7836513317). The scan indicator stayed on, physical buttons sometimes selected the wrong station and RDS names were missing. |
 | Junsun V1 PRO.C / MT8163, AJ `2024.09.28.12_3_2424` | [Stations worked](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7476569612). The owner [confirmed the startup fix in PRO.C Test 1 with AF](https://github.com/edman01/radio-plus-open/issues/6#issuecomment-7891140178). Automatic scanning still needs confirmation. |
 | CMZX65-U1, Reglink S6.02 | [FM, tuning and favorites worked](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7066907001). On that build, presets stopped responding after switching to AM and back. |
 | CMZX65-U1, Reglink S6.18 | [Playback and station switching worked, including the AGAMA launcher arrows](https://github.com/edman01/radio-plus-open/issues/4#issuecomment-7370474360). |
@@ -64,11 +65,12 @@ check for the HCN package. Leave the factory app installed and enabled.
 
 ## Experimental support
 
-[Community Beta 19](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta19)
-includes the [Junsun V1 Plus ZE](#junsun-v1-plus-ze) profile and support for
+[Community Beta 20](https://github.com/edman01/radio-plus-open/releases/tag/v0.16.1-community-beta20)
+adds [eight firmware versions](#new-in-community-beta-20) and updates
+[Junsun V1 Plus ZE](#junsun-v1-plus-ze) support. It also includes
 [DUDUOS 7862](#duduos-7862), [ATOTO A5L](#atoto-a5l), [Junsun 10.6″](#junsun-106-inch),
 [QF 7862S](#qf-7862s) and the [nine firmware versions added in Beta 14](#new-in-community-beta-14).
-These configurations still need playback tests in a car.
+Check the [owner reports](#owner-reports-on-other-units) for results on earlier builds.
 See [setup instructions and feature limits](EXPERIMENTAL.md) before testing.
 
 | Head unit / platform | Firmware version | Stock radio package |
@@ -105,6 +107,31 @@ are unavailable. AM needs a valid device grid. K4811 starts from Android audio o
 the current radio source, not Bluetooth/other dedicated hardware sources.
 Read the [complete limitations](EXPERIMENTAL.md#k4811-limitations) before installing.
 
+### New in Community Beta 20
+
+Radio+ checks the installed factory APK against the files inspected for each
+firmware below. The model name and version number alone cannot confirm a match.
+All eight versions still need testing on physical head units.
+
+| Head unit / platform | Firmware inspected | Factory radio |
+| --- | --- | --- |
+| [Junsun XTDA72SC-F EU](https://github.com/edman01/radio-plus-open/issues/12) / MT8163 | `AJ_2026.10.16.18_3_2424` | AutoRadio `V.1.0.202609152111-mt8163-beta` |
+| Junsun V1 Pro / 8259P | UI02 V113 `20231122` | MainUI |
+| Roadanvi HB-F10-HD-Pro-4 / 8667Q | UI01 V15 `20231130` | MainUI |
+| Roadanvi HB-F10-HD-4 / 8259P | UI01 V13 `20231212` | MainUI |
+| UIS8581A | `ZA_2025.07.25.10` | AutoRadio `V.1.0.2507241042` |
+| UIS8581A | `ZA_2025.08.25.14` | AutoRadio `V.1.0.2508051140` |
+| UIS8581A | `ZA_2025.09.03.10` | AutoRadio `V.1.0.2508051140` |
+| UIS8581A | `ZE_2025.11.12.10` | AutoRadio `V.1.0.2511061418` |
+
+- **XTDA72SC-F EU** uses the newer HCN interface. AF controls depend on the
+  factory service reporting RDS support. Automatic AF handover needs a road test.
+- **MainUI** (`com.ts.MainUI`) supports manual tuning and Radio+ favorites.
+  Automatic scanning and LOCAL/DX are unavailable.
+- **UIS8581A** uses the older 25-method AutoRadio interface (`com.hcn.autoradio`)
+  on these four versions. August and September share the same APK. AF stays
+  in the factory app. See [how scanning works](EXPERIMENTAL.md#uis8581a-scanning).
+
 ### New in Community Beta 14
 
 Recognition requires a matching factory APK or service pair.
@@ -121,9 +148,8 @@ each physical head unit.
 | Junsun MT8163 AJ | `20260715` with AutoRadio `V.1.0.202606171039-mt8163-beta` | Updated HCN interface, AF controls when the service reports RDS support |
 
 The MainUI profiles share the [TS limits](EXPERIMENTAL.md#other-experimental-profiles).
-The two AJ radio apps use different command numbers. Unlisted AJ versions,
-including [the October 2026 report](https://github.com/edman01/radio-plus-open/issues/12),
-need a separate APK check.
+The two AJ radio apps use different command numbers. For October 2026,
+see [Beta 20](#new-in-community-beta-20). Unlisted AJ versions need a separate APK check.
 
 ### Junsun V1 Plus ZE
 
@@ -137,8 +163,9 @@ head units sold as V1 Plus can use different radio services.
 | `V.1.0.2512171412` | `a79036a1722cda179228e56fc563682ebed9773ef883654e2d8273f3f10d3019` |
 
 Radio+ manages its own favorites and leaves AF to the factory app.
-[FM and AM audio, tuning, scanning and RDS](TESTING.md#junsun-v1-plus-ze-checks)
-still need testing on a physical unit.
+The owner [confirmed FM and AM playback in Beta 18](#owner-reports-on-other-units).
+Beta 20 changes how Radio+ finishes a scan, reads RDS names and handles physical
+station buttons. [Check these changes on the head unit](TESTING.md#junsun-v1-plus-ze-checks).
 
 ### ATOTO A5L
 
@@ -147,8 +174,9 @@ Radio+ recognizes the factory radio APK from the [Android 9 A5L report](https://
 (`com.hcn.autoradio` version `V.1.0.2504251037`). It uses the 25-method HCN
 interface. Other A5L firmware versions may use a different radio service.
 
-Beta 16 changes how Radio+ starts playback and receives RDS updates after the
-[A5LTYB7T startup report](https://github.com/edman01/radio-plus-open/issues/16).
+After the [A5LTYB7T startup report](https://github.com/edman01/radio-plus-open/issues/16),
+Beta 20 skips the silent audio track and a second playback request at startup
+on this AutoRadio version.
 [In-car checks](TESTING.md#atoto-a5l-checks) are still needed to confirm whether
 Radio+ stays open and plays FM on this unit.
 
@@ -179,6 +207,8 @@ types 3 and 4, Radio+ can offer to open the factory radio at the requested
 frequency if the tuner does not confirm the change. The factory app may
 need to stay open in the background. With FM playing, tuner types 1, 3 and 4
 can also try [experimental automatic FM scanning](TESTING.md#automatic-fm-scan).
+If the service rejects a request for station names or RadioText, Beta 20
+retries that request once. An empty field alone does not trigger a retry.
 [Check playback, tuning and RDS in the car](TESTING.md#junsun-fm-checks).
 
 ### QF 7862S
