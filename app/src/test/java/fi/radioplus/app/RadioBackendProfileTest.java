@@ -195,6 +195,12 @@ public final class RadioBackendProfileTest {
     }
 
     @Test public void inspectedMainUiVersionsOnlyEnableTheirOwnTsProfile() {
+        assertMainUi(RadioBackendProfile.TS_8667Q_UI01_V15,
+                "9dbdf07bb15f16d06d773e14f0fff8b5a70257918f69cd534d498e49eff21003");
+        assertMainUi(RadioBackendProfile.TS_8259P_UI01_V13,
+                "0fe8136a86cd78c104a0c3d42b2b836ca78fadbf823e7714948cbc90a125592b");
+        assertMainUi(RadioBackendProfile.TS_8259P_V113,
+                "e35d4aff1b0c7dfa9510e392443455af4a1f36a830f5dbaaa09b3c42f492c5c2");
         assertMainUi(RadioBackendProfile.TS_8667Q_V22,
                 "b10030b68be9413a5ca5b74f7c38220cb4fd6daf8e602315e0cf6b6d9be66b14");
         assertMainUi(RadioBackendProfile.TS_8667Q_V28,

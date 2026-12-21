@@ -39,7 +39,14 @@ enum RadioBackendProfile {
     QF_EXT("QF / FM (stock-assisted test)", true),
     DUDU_7862_261118("DUDUOS / 7862 261118 · MainServer 26.1113D (experimental)", true),
     // The first 31 entries match the HCN contract. Entry 32 is unused.
-    HCN_ZE_31("HCN / UIS8581A ZE (experimental)", true);
+    HCN_ZE_31("HCN / UIS8581A ZE (experimental)", true),
+    // Both Roadanvi builds and the Junsun V113 preserve the V28 MainUI radio interface.
+    TS_8667Q_UI01_V15("TS / Roadanvi F10 Pro 8667Q UI01 V15 (experimental)",
+            "9dbdf07bb15f16d06d773e14f0fff8b5a70257918f69cd534d498e49eff21003"),
+    TS_8259P_UI01_V13("TS / Roadanvi F10 8259P UI01 V13 (experimental)",
+            "0fe8136a86cd78c104a0c3d42b2b836ca78fadbf823e7714948cbc90a125592b"),
+    TS_8259P_V113("TS / Junsun 8259P UI02 V113 (experimental)",
+            "e35d4aff1b0c7dfa9510e392443455af4a1f36a830f5dbaaa09b3c42f492c5c2");
 
     static final String SYU_SERVER_SHA256 = "369f9cbad17464534e576f767107e17a589f2beff5f6cef016ebfefcf28d4e1e";
     static final String SYU_RADIO_SHA256 = "053e170a1fef02afc939161baa1ff016a21643d7fdb2d9aceaec6da2528baa89";
