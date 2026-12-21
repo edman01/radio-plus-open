@@ -1378,6 +1378,10 @@ public final class RadioPlaybackService extends MediaBrowserService {
         return current instanceof LegacyHcnRadioApi && device != null && device.isJunsunV1ProC2024();
     }
 
+    static boolean usesAtotoFactoryAudio(IRadioServiceAPI current, RadioApiFactory.Detection device) {
+        return current instanceof LegacyHcnRadioApi && device != null && device.isAtotoA5L();
+    }
+
     private void scheduleRoutingClaim(IRadioServiceAPI current, long epoch) {
         scheduleRoutingClaim(current, epoch, RoutingReason.PLAY, 0L);
     }
@@ -1392,6 +1396,15 @@ public final class RadioPlaybackService extends MediaBrowserService {
         if (usesProCFactoryAudio(current, boundDetection)) {
             routingPulseStatus = "factory-fm";
             SupportTestLog.event(SupportTestLog.Event.JUNSUN_STOCK_AUDIO);
+            return;
+        }
+        // The A5L queues Play on the stock service. A silent media-key track
+        // can displace that route or leave its owner unreadable, causing a
+        // second Play before the first request has settled. Keep the normal
+        // MediaSession and let the factory app handle audio on this APK.
+        if (usesAtotoFactoryAudio(current, boundDetection)) {
+            routingPulseStatus = "factory-fm";
+            SupportTestLog.event(SupportTestLog.Event.ATOTO_STOCK_AUDIO);
             return;
         }
         boolean repair = reason != RoutingReason.PLAY;
@@ -1520,17 +1533,10 @@ public final class RadioPlaybackService extends MediaBrowserService {
                         holdForegroundFmKeys(current, epoch, live, reason);
                         return;
                     }
-                    RadioApiFactory.Detection detected = boundDetection;
-                    boolean atoto = current instanceof LegacyHcnRadioApi
-                            && detected != null && detected.isAtotoA5L();
-                    if (atoto) SupportTestLog.event(SupportTestLog.Event.ATOTO_KEYS_START);
                     routingPulseStatus = "running";
                     MediaKeyRoutingPulse.Result result = MediaKeyRoutingPulse.run(
                             () -> !live.getAsBoolean(), isVerifiedV7(current));
                     routingPulseStatus = result.status.name().toLowerCase(Locale.ROOT);
-                    if (atoto) SupportTestLog.event(SupportTestLog.Event.ATOTO_KEYS_END,
-                            result.status == MediaKeyRoutingPulse.Status.COMPLETED ? 1 : 0,
-                            result.trackReleased ? 1 : 0);
                     if (WheelFieldTrace.INSTANCE.active()) WheelFieldTrace.INSTANCE.line("route=" + reason
                             + " localMarker=" + result.status + " systemKeyTarget=unknown");
                     SteeringDiagnosticTrace.get().event("routing-pulse", result.diagnostic());
@@ -1559,13 +1565,6 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     } else if ((after.sourceKnown && !isRadioOrOwnSource(after))
                             || (isVerifiedV7(current) && after.audibleHcnRoute())
                             || hasLiveHcnSource(current, epoch, after)) return;
-                    // A5L queues transaction 25 on the factory service's handler. Do not
-                    // enqueue it twice when FM still owns the source after the marker.
-                    if (atoto && oemRouteActive && after.sourceKnown && after.hcnOwnsSource()
-                            && !(after.muteKnown && after.muted)) {
-                        SupportTestLog.event(SupportTestLog.Event.ATOTO_FM_RETAINED);
-                        return;
-                    }
                     if (!live.getAsBoolean()) return;
                     oemRouteActive = current.requestPlayAudio();
                     SteeringDiagnosticTrace.get().event("routing-pulse",

@@ -20,7 +20,7 @@ final class SupportTestLog {
         UI_CREATE, UI_RESUME, UI_PAUSE, UI_STOP, UI_DESTROY, UI_1S, UI_5S, UI_1S_LATE, UI_5S_LATE,
         HCN_POLL_BEGIN, HCN_INFO_BEGIN, HCN_INFO_END, HCN_STATE_READY, HCN_UI_BEGIN, HCN_UI_DONE,
         JUNSUN_PLAY_BEGIN, JUNSUN_PLAY_END, JUNSUN_KEYS_BEGIN, JUNSUN_KEYS_END, JUNSUN_STOCK_AUDIO,
-        ATOTO_KEYS_START, ATOTO_KEYS_END, ATOTO_FM_RETAINED, ATOTO_UI_READY, ATOTO_UI_5S, ATOTO_UI_PAUSED,
+        ATOTO_KEYS_START, ATOTO_KEYS_END, ATOTO_FM_RETAINED, ATOTO_STOCK_AUDIO, ATOTO_UI_READY, ATOTO_UI_5S, ATOTO_UI_PAUSED,
         HCN_UI_TILE, HCN_LIST_SLOTS, HCN_FEATURES, HCN_SCAN_STOP, LOGO_IMPORT, STATION_RENAME, STATION_SELECT, SYU_TYPE, SYU_READY, SYU_UNCONFIRMED, SYU_HOST, SYU_TEXT, SYU_ROUTE, SYU_FOCUS, SYU_TUNER, SYU_FACTORY_OPEN }
     enum Problem {
         STOCK_APK_UNKNOWN("The installed stock APK is not recognized. Send the stock radio/services APKs from this same firmware; do not replace them."),
@@ -210,7 +210,8 @@ final class SupportTestLog {
                 + "JUNSUN_STOCK_AUDIO means Radio+ skipped the media-key track and repeat Play. "
                 + "Older JUNSUN_KEYS_END a=marker completed, b=track released. "
                 + "Missing events alone cannot confirm a crash.\n"
-                + "ATOTO_KEYS_END a=marker completed, b=track released. ATOTO_FM_RETAINED means no repeat Play. "
+                + "ATOTO_STOCK_AUDIO means Radio+ skipped the media-key track and repeat Play. "
+                + "Older ATOTO_KEYS_END a=marker completed, b=track released. ATOTO_FM_RETAINED means no repeat Play. "
                 + "ATOTO_UI_5S confirms a main thread check five seconds after the first tuner state.\n"
                 + "SYU_TUNER a=type, b=live frequency (1), power on (27) or off (0). Not speaker output.\n"
                 + "SYU_FOCUS b=MCU Android focus result (1 granted, 0 refused, -1 unavailable). "

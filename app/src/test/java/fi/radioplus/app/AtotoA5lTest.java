@@ -64,6 +64,28 @@ public final class AtotoA5lTest {
                 "", hash, "").isAtotoA5L());
     }
 
+    @Test public void onlyTheVerifiedA5lAndLegacyEndpointUseTheAtotoAudioPath() {
+        String apk = RadioBackendProfile.ATOTO_A5L_APK_SHA256;
+        RadioBackendProfile legacy = RadioBackendProfile.HCN_LEGACY_25;
+        LegacyHcnRadioApi endpoint = new LegacyHcnRadioApi(null);
+        RadioApiFactory.Detection atoto = new RadioApiFactory.Detection(legacy, "", apk, "");
+        assertTrue(RadioPlaybackService.usesAtotoFactoryAudio(endpoint, atoto));
+        assertFalse(RadioPlaybackService.usesAtotoFactoryAudio(null, atoto));
+        assertFalse(RadioPlaybackService.usesAtotoFactoryAudio(new ZeHcnRadioApi(null), atoto));
+        assertFalse(RadioPlaybackService.usesAtotoFactoryAudio(endpoint, null));
+        assertFalse(RadioPlaybackService.usesAtotoFactoryAudio(endpoint,
+                new RadioApiFactory.Detection(legacy, "other", "", apk, "")));
+        for (RadioBackendProfile profile : RadioBackendProfile.values()) {
+            for (String hash : new String[]{apk, apk.substring(1), "", RadioBackendProfile.MT8163_APK_SHA256,
+                    RadioBackendProfile.MT8163_20240912_APK_SHA256, RadioBackendProfile.MT8163_20250919_APK_SHA256,
+                    RadioBackendProfile.V7_APK_SHA256, RadioBackendProfile.ZE_20260317_APK_SHA256}) {
+                RadioApiFactory.Detection device = new RadioApiFactory.Detection(profile, "", hash, "");
+                assertEquals(profile.name(), profile == legacy && apk.equals(hash),
+                        RadioPlaybackService.usesAtotoFactoryAudio(endpoint, device));
+            }
+        }
+    }
+
     @Test public void callbacksReturnWhileRadioInfoReadIsOutstanding() throws Exception {
         Events events = listen();
         player.waitForCallback = true;
