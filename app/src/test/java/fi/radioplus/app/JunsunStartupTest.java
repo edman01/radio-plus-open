@@ -92,7 +92,8 @@ public final class JunsunStartupTest {
         for (RadioBackendProfile profile : RadioBackendProfile.values()) {
             for (String hash : new String[]{APK, atoto, ze, RadioBackendProfile.V7_APK_SHA256,
                     RadioBackendProfile.MT8163_APK_SHA256, RadioBackendProfile.MT8163_20250919_APK_SHA256,
-                    RadioBackendProfile.MT8163_20260617_APK_SHA256, "", APK.substring(1)}) {
+                    RadioBackendProfile.MT8163_20260617_APK_SHA256,
+                    RadioBackendProfile.MT8163_20260915_APK_SHA256, "", APK.substring(1)}) {
                 RadioApiFactory.Detection device = new RadioApiFactory.Detection(profile, "", hash, "");
                 RadioMetadataReader.ListenerMode expected = RadioMetadataReader.ListenerMode.STANDARD;
                 if (profile == LEGACY && APK.equals(hash)) expected = RadioMetadataReader.ListenerMode.JUNSUN_V1_PRO_C;

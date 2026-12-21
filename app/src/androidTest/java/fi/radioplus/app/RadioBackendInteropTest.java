@@ -315,7 +315,8 @@ public final class RadioBackendInteropTest {
 
     @Test public void v7AndUpdatedAjUseTheSameFull31MethodPrefix() throws Exception {
         for (String hash : new String[]{RadioBackendProfile.V7_APK_SHA256,
-                RadioBackendProfile.V7_20260918_APK_SHA256, RadioBackendProfile.MT8163_20260617_APK_SHA256}) {
+                RadioBackendProfile.V7_20260918_APK_SHA256, RadioBackendProfile.MT8163_20260617_APK_SHA256,
+                RadioBackendProfile.MT8163_20260915_APK_SHA256}) {
             Tuner tuner = new Tuner(false);
             IRadioServiceAPI api = RadioApiFactory.create(RadioBackendProfile.forApkSha256(hash), tuner);
             IRadioCallBack callback = new IRadioCallBack.Stub() {
@@ -346,7 +347,11 @@ public final class RadioBackendInteropTest {
     }
 
     @Test public void updatedAjUsesTheHcnServiceAndReadsBackAfChanges() throws Exception {
-        String hash = RadioBackendProfile.MT8163_20260617_APK_SHA256;
+        assertAjAfControl(RadioBackendProfile.MT8163_20260617_APK_SHA256);
+        assertAjAfControl(RadioBackendProfile.MT8163_20260915_APK_SHA256);
+    }
+
+    private void assertAjAfControl(String hash) throws Exception {
         RadioBackendProfile profile = RadioBackendProfile.forApkSha256(hash);
         assertEquals(RadioBackendContract.SERVICE_COMPONENT, RadioBackendContract.serviceIntent(profile).getComponent());
         Tuner tuner = new Tuner(false);

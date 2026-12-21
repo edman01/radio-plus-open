@@ -13,7 +13,8 @@ final class AlternativeFrequencies {
         if (d == null || d.profile == RadioBackendProfile.UNKNOWN
                 || RadioBackendProfile.forApkSha256(d.sha256) != d.profile) return Kind.NONE;
         if (RadioBackendProfile.V7_20260918_APK_SHA256.equalsIgnoreCase(d.sha256)
-                || RadioBackendProfile.MT8163_20260617_APK_SHA256.equalsIgnoreCase(d.sha256)) return Kind.HCN;
+                || RadioBackendProfile.MT8163_20260617_APK_SHA256.equalsIgnoreCase(d.sha256)
+                || RadioBackendProfile.MT8163_20260915_APK_SHA256.equalsIgnoreCase(d.sha256)) return Kind.HCN;
         // This 25-method service has no AF transactions. The framework exposes
         // setAF(boolean) for this FM session, without a readable AF state.
         if (RadioBackendProfile.MT8163_20240912_APK_SHA256.equalsIgnoreCase(d.sha256))

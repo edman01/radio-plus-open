@@ -164,7 +164,11 @@ public final class RadioBackendProfileTest {
         String newApk = "cfd33701bef5876949f1b3abcdadb3d488f34c870088d9290d9d031f7fafc46d";
         assertEquals(RadioBackendProfile.HCN_LEGACY_25, RadioBackendProfile.forApkSha256(oldApk));
         assertEquals(RadioBackendProfile.HCN_AJ_31, RadioBackendProfile.forApkSha256(newApk));
-        for (String hash : new String[]{oldApk, newApk}) {
+        String octoberApk = "d879ae8c67f6e917b86632e070e454418ab42bf7c9e4a1c1df15d6d0472b3764";
+        assertEquals(RadioBackendProfile.HCN_AJ_31, RadioBackendProfile.forApkSha256(octoberApk));
+        assertEquals(RadioBackendProfile.UNKNOWN, RadioBackendProfile.forApkSha256(octoberApk.substring(0, 63) + "0"));
+        assertEquals(RadioBackendProfile.UNKNOWN, RadioBackendProfile.forApkSha256("AJ_2026.10.16.18_3_2424"));
+        for (String hash : new String[]{oldApk, newApk, octoberApk}) {
             RadioBackendProfile profile = RadioBackendProfile.forApkSha256(hash);
             assertTrue(profile.experimental);
             assertTrue(profile.isHcn());

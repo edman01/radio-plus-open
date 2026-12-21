@@ -36,6 +36,7 @@ public final class StockRadioUpdateTest {
                 RadioBackendProfile.V7_20260918_APK_SHA256, RadioBackendProfile.MT8163_APK_SHA256,
                 RadioBackendProfile.MT8163_20240912_APK_SHA256,
                 RadioBackendProfile.MT8163_20250919_APK_SHA256, RadioBackendProfile.MT8163_20260617_APK_SHA256,
+                RadioBackendProfile.MT8163_20260915_APK_SHA256,
                 RadioBackendProfile.NWD_230_RADIO_SHA256, RadioBackendProfile.NWD_G5_RADIO_SHA256,
                 RadioBackendProfile.NWD_QS8_RADIO_SHA256, RadioBackendProfile.SPD_RADIO_SHA256,
                 RadioBackendProfile.REGLINK_S574_SERVICE_SHA256, RadioBackendProfile.REGLINK_S602_SERVICE_SHA256,
