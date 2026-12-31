@@ -113,6 +113,7 @@ final class SupportTestLog {
         return (RadioBackendContract.PACKAGE_NAME.equals(packageName)
                 || "com.syu.ms".equals(packageName) || "com.syu.radio".equals(packageName)
                 || (BuildConfig.QF_TEST && RadioBackendProfile.QF_PACKAGE.equals(packageName))
+                || RadioBackendProfile.IMOTOR_PACKAGE.equals(packageName)
                 || "com.reglink.services".equals(packageName) || "com.reglink.apps.radio".equals(packageName)
                 || "com.reglink.apps.mtkradio".equals(packageName) || ReglinkRdsNames.PACKAGE.equals(packageName))
                 && sha256 != null && sha256.matches("[a-fA-F0-9]{64}");

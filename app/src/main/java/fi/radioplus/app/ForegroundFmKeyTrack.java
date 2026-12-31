@@ -9,12 +9,14 @@ import android.media.AudioTrack;
 final class ForegroundFmKeyTrack {
     private ForegroundFmKeyTrack() {}
 
-    static AudioTrack open() {
+    static AudioTrack open() { return open(true); }
+
+    static AudioTrack open(boolean v7) {
         AudioTrack track = null;
         try {
             int frames = 4800;
             track = new AudioTrack.Builder()
-                    .setAudioAttributes(MediaKeyRoutingPulse.routingAttributes(true))
+                    .setAudioAttributes(MediaKeyRoutingPulse.routingAttributes(v7))
                     .setAudioFormat(new AudioFormat.Builder().setSampleRate(48000)
                             .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
                             .setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())

@@ -2263,7 +2263,7 @@ public final class MainActivity extends Activity implements
         if (autoScanRequested || autoScanFinalizing || stationNameResolutionActive) return;
         if (!activityStarted || !radioConnected || start == null || start.autoScanning
                 || start.scanning || start.seeking || !FmSeekScan.valid(start.band, start.frequency)
-                || (qf == null ? !radioClient.isSyuRadio() : qf.isTuning())) {
+                || (qf == null ? !radioClient.supportsSeekScan() : qf.isTuning())) {
             toast(getString(R.string.message_042));
             return;
         }
@@ -2297,7 +2297,11 @@ public final class MainActivity extends Activity implements
                     favoritePage = 0;
                     favoritePageManuallySelected = false;
                     showStationCatalog(false);
-                    completeScan();
+                    if (qf == null && radioClient.canNameSeekScan()) {
+                        BooleanSupplier scanCurrent = scanMayTune;
+                        scanMayTune = () -> scanCurrent.getAsBoolean() && radioClient.canNameSeekScan();
+                        beginStationNameResolution(scan.band, scan.found(), completedScanAdded, true);
+                    } else completeScan();
                     break;
                 case ABORT:
                     failFmSweep();
@@ -2305,7 +2309,7 @@ public final class MainActivity extends Activity implements
             }
         };
         boolean started = scan.getAsBoolean() && radioConnected && (qf != null
-                ? qf.seekNext(scan, done) : radioClient.seekNextSyu(scan, done));
+                ? qf.seekNext(scan, done) : radioClient.seekNextFm(scan, done));
         if (!started && scan == fmSweep) failFmSweep();
     }
 
@@ -3305,7 +3309,7 @@ public final class MainActivity extends Activity implements
     boolean isValidReadback(RadioServiceClient.RadioState state) {
         if (qf != null) return QfTuning.isDisplayable(state.band, state.frequency);
         return FrequencyRules.isValidReadback(state.band, state.frequency,
-                radioClient != null && radioClient.isSyuRadio());
+                radioClient != null && radioClient.readsHalfSteps());
     }
 
     private void renderState(RadioServiceClient.RadioState state) {

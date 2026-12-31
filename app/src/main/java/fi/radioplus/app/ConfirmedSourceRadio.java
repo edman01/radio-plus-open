@@ -38,4 +38,10 @@ abstract class ConfirmedSourceRadio implements IRadioServiceAPI {
     abstract boolean requestPlayAudio(BooleanSupplier current, boolean explicit) throws RemoteException;
     abstract boolean requestPlayAudioForTuning(BooleanSupplier current) throws RemoteException;
     abstract boolean pauseRadioSource(BooleanSupplier current) throws RemoteException;
+
+    /** One step of an FM sweep that leaves the factory presets alone. */
+    boolean supportsSeekScan() { return false; }
+    int seekNext(FmSeekScan scan, BooleanSupplier current) throws RemoteException {
+        throw new CommandRejectedException("Automatic scan is not available");
+    }
 }

@@ -660,6 +660,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
             mediaSession.release();
             mediaSession = null;
         }
+        // The queued pause cannot run any more, and this tuner plays in system_server.
+        if (radio instanceof ImotorRadioApi) ((ImotorRadioApi) radio).stopPlayback();
         releaseBinding();
         executor.shutdownNow();
         super.onDestroy();
@@ -2439,7 +2441,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                     ? ((ReglinkRadioApi) current).snapshotForPoll() : null;
             int band = reglink != null ? reglink.band : stationSnapshot == null ? normalizeBand(current.getCurrentBand()) : stationSnapshot.band;
             int frequency = reglink != null ? reglink.khz : stationSnapshot == null ? current.getCurrentFreq() : stationSnapshot.frequency;
-            if (!FrequencyRules.isValidReadback(band, frequency, current instanceof SyuRadioApi)) {
+            if (!FrequencyRules.isValidReadback(band, frequency, RadioApiFactory.readsHalfSteps(current))) {
                 return;
             }
             if (history != null) observeHcn(history, band, frequency);
@@ -2464,7 +2466,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
             String radioText
     ) {
         if (mediaSession == null
-                || !FrequencyRules.isValidReadback(band, frequency, radio instanceof SyuRadioApi)) {
+                || !FrequencyRules.isValidReadback(band, frequency, RadioApiFactory.readsHalfSteps(radio))) {
             return;
         }
         FavoriteStation stored = findStoredStation(band, frequency);
@@ -2900,6 +2902,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
     }
 
     static boolean shouldIgnoreRawMediaKeys() {
+        if (RadioApiFactory.selectedUsesImotor()) return false;
         RadioPlaybackService current = runningInstance;
         return RadioApiFactory.selectedUsesQf() || RadioApiFactory.selectedUsesNwd()
                 || RadioApiFactory.selectedUsesConfirmedSource() || RadioApiFactory.selectedUsesReglink()
@@ -3231,8 +3234,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
         if (!publishedRadioText.isEmpty()) {
             return publishedRadioText;
         }
-        boolean syu = radio instanceof SyuRadioApi;
-        if (FrequencyRules.isValidReadback(publishedMediaBand, publishedMediaFrequency, syu)) {
+        boolean halfSteps = RadioApiFactory.readsHalfSteps(radio);
+        if (FrequencyRules.isValidReadback(publishedMediaBand, publishedMediaFrequency, halfSteps)) {
             if (!FrequencyRules.isFm(publishedMediaBand)) {
                 return String.format(
                         Locale.US,
@@ -3240,7 +3243,7 @@ public final class RadioPlaybackService extends MediaBrowserService {
                         publishedMediaFrequency
                 );
             }
-            if (syu) return "FM - " + FavoriteStation.formatFmFrequency(publishedMediaFrequency) + " MHz";
+            if (halfSteps) return "FM - " + FavoriteStation.formatFmFrequency(publishedMediaFrequency) + " MHz";
             return String.format(
                     Locale.US,
                     "FM - %.1f MHz",

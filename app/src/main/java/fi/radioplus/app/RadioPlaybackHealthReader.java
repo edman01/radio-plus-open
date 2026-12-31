@@ -47,6 +47,7 @@ final class RadioPlaybackHealthReader {
                     || "com.nwd.radio.service".equals(sourcePackage)
                     || "com.syu.ms".equals(sourcePackage)
                     || "com.spd.radio".equals(sourcePackage)
+                    || ImotorRadioApi.RADIO_SOURCE.equals(sourcePackage)
                     || "com.reglink.apps.radio".equals(sourcePackage);
         }
     }

@@ -445,9 +445,11 @@ final class SyuRadioApi extends ConfirmedSourceRadio implements SyuToolkit.Updat
 
     private boolean idleTuner() { return values[SCAN] == 0 && values[SEARCH] == 0; }
 
+    @Override boolean supportsSeekScan() { return true; }
+
     // A scan is a sequence of individual seeks on the already selected FM bank.
     // Keep callbacks free to run while the worker waits for the dial to settle.
-    synchronized int seekNext(FmSeekScan scan, BooleanSupplier current) throws RemoteException {
+    @Override synchronized int seekNext(FmSeekScan scan, BooleanSupplier current) throws RemoteException {
         BooleanSupplier active = guard(() -> scan.getAsBoolean() && current.getAsBoolean());
         int rawBand = FM_BASE + scan.band;
         int from = scan.from();
