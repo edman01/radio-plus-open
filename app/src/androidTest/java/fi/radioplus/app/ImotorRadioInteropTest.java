@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Parcel;
 import android.os.RemoteException;
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -278,6 +279,8 @@ public final class ImotorRadioInteropTest {
         assertTrue(api.readHealth().radioOwnsSource());
         assertTrue(api.readHealth().muted);
         assertFalse(api.holdsFocus()); // Station naming stops here.
+        assertFalse(api.canNameSeekScan());
+        rejected(() -> api.tuneToBand(0, 101_900, () -> true)); // Never tune while suspended.
         host.grant = false;
         assertTrue(api.requestPlayAudio(() -> true, true)); // Waits for the call.
         endpoint.radioMode = false; // The firmware leaves radio mode for Bluetooth calls.
@@ -376,5 +379,75 @@ public final class ImotorRadioInteropTest {
         assertTrue(api.IsSeek());
         assertTrue(api.pauseRadioSource(() -> true));
         assertEquals(Arrays.asList("cmd 186", "stop", "mode 0", "paused 0"), endpoint.writes);
+    }
+
+    @Test public void seekEventsToggleActiveSeekAndRejectWhenPaused() throws Exception {
+        ImotorRadioApi api = connect();
+        rejected(api::onSeekDownEvent);
+        rejected(api::onSeekUpEvent);
+        assertTrue(endpoint.writes.isEmpty());
+
+        assertTrue(api.requestPlayAudio(() -> true, true));
+        endpoint.writes.clear();
+        endpoint.finishSeek = false;
+        api.onSeekDownEvent();
+        assertTrue(api.IsSeek());
+        api.onSeekDownEvent();
+        assertFalse(api.IsSeek());
+        api.onSeekUpEvent();
+        assertTrue(api.IsSeek());
+        api.onSeekUpEvent();
+        assertFalse(api.IsSeek());
+        assertEquals(Arrays.asList("cmd 186", "stop", "cmd 187", "stop"), endpoint.writes);
+    }
+
+    @Test public void stopPlaybackAndCloseLeaveRadioModeCleanly() throws Exception {
+        ImotorRadioApi api = playing();
+        assertTrue(api.readsHalfSteps());
+        assertFalse(api.canSwitchBand());
+        assertFalse(api.ignoresRawMediaKeys());
+        assertTrue(api.canNameSeekScan());
+
+        api.stopPlayback();
+        host.runPosted();
+        assertEquals(Arrays.asList("mode 0", "paused 0"), endpoint.writes);
+        assertFalse(host.closed);
+        assertFalse(api.canNameSeekScan());
+
+        assertTrue(api.requestPlayAudio(() -> true, true));
+        endpoint.writes.clear();
+        api.close();
+        assertEquals(Arrays.asList("mode 0", "paused 0"), endpoint.writes);
+        assertNull(endpoint.callback);
+        assertTrue(host.closed);
+        endpoint.writes.clear();
+        assertFalse(api.requestPlayAudio(() -> true, true));
+        assertTrue(endpoint.writes.isEmpty());
+    }
+
+    @Test public void factoryRequiresHostAndMediaKeyPolicyDistinguishesVerifiedImotor() throws Exception {
+        try {
+            RadioApiFactory.create(RadioBackendProfile.IMOTOR_GKL089, endpoint);
+            fail("Expected host requirement");
+        } catch (RemoteException expected) { }
+
+        Field latest = RadioApiFactory.class.getDeclaredField("latest");
+        latest.setAccessible(true);
+        Object previous = latest.get(null);
+        try {
+            latest.set(null, new RadioApiFactory.Detection(
+                    RadioBackendProfile.IMOTOR_GKL089, RadioBackendProfile.IMOTOR_PACKAGE,
+                    "1.0", RadioBackendProfile.IMOTOR_RADIO_SHA256, ""));
+            assertFalse(RadioPlaybackService.shouldIgnoreRawMediaKeys());
+            assertTrue(RadioApiFactory.selectedSupportsStationSeek());
+
+            latest.set(null, new RadioApiFactory.Detection(
+                    RadioBackendProfile.UNKNOWN, RadioBackendProfile.IMOTOR_PACKAGE,
+                    "2.0", "", "Unverified APK"));
+            assertTrue(RadioPlaybackService.shouldIgnoreRawMediaKeys());
+            assertFalse(RadioApiFactory.selectedSupportsStationSeek());
+        } finally {
+            latest.set(null, previous);
+        }
     }
 }

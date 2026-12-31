@@ -2399,7 +2399,7 @@ public final class MainActivity extends Activity implements
             completeStoppedScan(0, 0);
             return;
         }
-        if (qf != null || radioClient.isSyuRadio()) return;
+        if (qf != null || radioClient.supportsSeekScan()) return;
         if (!autoScanRequested
                 && (currentState == null || !currentState.autoScanning)) {
             return;
@@ -3241,7 +3241,7 @@ public final class MainActivity extends Activity implements
         }
         // The OEM sweep path reads hardware presets. A seek sweep owns its
         // result callbacks and must never feed intermediate dials into that path.
-        if (fmSweep == null && qf == null && !radioClient.isSyuRadio()) observePresetScan(state);
+        if (fmSweep == null && qf == null && !radioClient.supportsSeekScan()) observePresetScan(state);
 
         FavoriteStation cachedStation = findKnownStation(state.band, state.frequency);
         if (fmSweep == null && cachedStation != null

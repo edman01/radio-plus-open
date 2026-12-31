@@ -660,8 +660,8 @@ public final class RadioPlaybackService extends MediaBrowserService {
             mediaSession.release();
             mediaSession = null;
         }
-        // The queued pause cannot run any more, and this tuner plays in system_server.
-        if (radio instanceof ImotorRadioApi) ((ImotorRadioApi) radio).stopPlayback();
+        // The queued pause cannot run any more, and some tuners play outside our process.
+        if (radio instanceof ConfirmedSourceRadio) ((ConfirmedSourceRadio) radio).stopPlayback();
         releaseBinding();
         executor.shutdownNow();
         super.onDestroy();
@@ -2902,13 +2902,13 @@ public final class RadioPlaybackService extends MediaBrowserService {
     }
 
     static boolean shouldIgnoreRawMediaKeys() {
-        if (RadioApiFactory.selectedUsesImotor()) return false;
         RadioPlaybackService current = runningInstance;
-        return RadioApiFactory.selectedUsesQf() || RadioApiFactory.selectedUsesNwd()
-                || RadioApiFactory.selectedUsesConfirmedSource() || RadioApiFactory.selectedUsesReglink()
-                || (current != null && (current.radio instanceof NwdRadioApi || current.radio instanceof ConfirmedSourceRadio || current.radio instanceof ReglinkRadioApi
-                || (current.boundDetection != null && (current.boundDetection.profile.isNwd()
-                        || current.boundDetection.profile.usesConfirmedSource() || current.boundDetection.profile.isReglink()))));
+        return RadioApiFactory.selectedIgnoresRawMediaKeys()
+                || (current != null && (current.radio instanceof NwdRadioApi
+                || (current.radio instanceof ConfirmedSourceRadio
+                    && ((ConfirmedSourceRadio) current.radio).ignoresRawMediaKeys())
+                || current.radio instanceof ReglinkRadioApi
+                || (current.boundDetection != null && current.boundDetection.profile.ignoresRawMediaKeys())));
     }
 
     private void resetRawMediaKeyDecisions() {

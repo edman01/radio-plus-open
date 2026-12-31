@@ -23,6 +23,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.BiPredicate;
 
 /** Selects a known contract by inspecting the installed stock APK, without loading its code. */
 final class RadioApiFactory {
@@ -283,12 +284,16 @@ final class RadioApiFactory {
                     SupportTestLog.problem(SupportTestLog.Problem.STOCK_COMBINATION);
                 }
             }
-            if (candidate.profile.isSpd() && !verifiedSpdFramework()) {
+            if (candidate.profile.isSpd() && !verifiedFrameworkPair(
+                    "/system/framework/framework.jar", "/system/framework/services.jar",
+                    RadioBackendProfile::verifiedSpdDependencies)) {
                 candidate = new Detection(RadioBackendProfile.UNKNOWN, stockPackage,
                         candidate.stockVersion, candidate.sha256,
                         "The SPD audio-source framework has not been verified");
             }
-            if (candidate.profile.isImotor() && !verifiedImotorFramework()) {
+            if (candidate.profile.isImotor() && !verifiedFrameworkPair(
+                    "/system/framework/com.imotor.framework.jar", "/system/framework/com.imotor.services.jar",
+                    RadioBackendProfile::verifiedImotorFramework)) {
                 candidate = new Detection(RadioBackendProfile.UNKNOWN, stockPackage,
                         candidate.stockVersion, candidate.sha256,
                         "The iMotor radio framework has not been verified");
@@ -411,21 +416,11 @@ final class RadioApiFactory {
         return StockRadioUpdate.hex(digest.digest());
     }
 
-    private static boolean verifiedSpdFramework() {
+    private static boolean verifiedFrameworkPair(String first, String second,
+            BiPredicate<String, String> verifier) {
         try {
-            return RadioBackendProfile.verifiedSpdDependencies(
-                    inspectedFileHash(new File("/system/framework/framework.jar")),
-                    inspectedFileHash(new File("/system/framework/services.jar")));
-        } catch (IOException | RuntimeException | NoSuchAlgorithmException error) {
-            return false;
-        }
-    }
-
-    private static boolean verifiedImotorFramework() {
-        try {
-            return RadioBackendProfile.verifiedImotorFramework(
-                    inspectedFileHash(new File("/system/framework/com.imotor.framework.jar")),
-                    inspectedFileHash(new File("/system/framework/com.imotor.services.jar")));
+            return verifier.test(inspectedFileHash(new File(first)),
+                    inspectedFileHash(new File(second)));
         } catch (IOException | RuntimeException | NoSuchAlgorithmException error) {
             return false;
         }
@@ -475,7 +470,7 @@ final class RadioApiFactory {
 
     /** SYU, QF and iMotor tuners may report 50 kHz channels. Saving still uses the 100 kHz grid. */
     static boolean readsHalfSteps(IRadioServiceAPI api) {
-        return api instanceof SyuRadioApi || api instanceof ImotorRadioApi;
+        return api instanceof ConfirmedSourceRadio && ((ConfirmedSourceRadio) api).readsHalfSteps();
     }
 
     static boolean selectedSupportsScanning() {
@@ -517,20 +512,15 @@ final class RadioApiFactory {
         Detection detection = latest;
         return detection != null && "com.nwd.radio.service".equals(detection.stockPackage);
     }
-    static boolean selectedUsesConfirmedSource() {
+    static boolean selectedIgnoresRawMediaKeys() {
         Detection detection = latest;
-        return selectedUsesSpd() || (detection != null && ("com.syu.ms".equals(detection.stockPackage)
-                || RadioBackendProfile.IMOTOR_PACKAGE.equals(detection.stockPackage)));
-    }
-
-    // Radio+ holds media focus on iMotor firmware, so its media buttons arrive as usual.
-    static boolean selectedUsesImotor() {
-        Detection detection = latest;
-        return detection != null && detection.profile.isImotor();
-    }
-    static boolean selectedUsesSpd() {
-        Detection detection = latest;
-        return detection != null && "com.spd.radio".equals(detection.stockPackage);
+        if (detection == null) return false;
+        if (detection.profile != RadioBackendProfile.UNKNOWN) return detection.profile.ignoresRawMediaKeys();
+        return "com.nwd.radio.service".equals(detection.stockPackage)
+                || "com.spd.radio".equals(detection.stockPackage)
+                || "com.syu.ms".equals(detection.stockPackage)
+                || "com.reglink.services".equals(detection.stockPackage)
+                || RadioBackendProfile.IMOTOR_PACKAGE.equals(detection.stockPackage);
     }
     static boolean selectedUsesReglink() {
         Detection detection = latest;
@@ -551,11 +541,7 @@ final class RadioApiFactory {
     }
     static boolean selectedSupportsStationSeek() {
         Detection detection = latest;
-        return detection != null && detection.profile != RadioBackendProfile.UNKNOWN
-                && detection.profile != RadioBackendProfile.QF_EXT
-                && !detection.profile.isReglink()
-                && (!detection.profile.usesConfirmedSource() || detection.profile.isImotor())
-                && !detection.profile.isNwdMcu();
+        return detection != null && detection.profile.supportsStationSeek();
     }
 
     static String unsupportedMessage(Context context) {

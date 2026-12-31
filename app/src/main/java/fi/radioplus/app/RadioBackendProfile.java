@@ -244,6 +244,10 @@ enum RadioBackendProfile {
     boolean isSyu() { return this == SYU_250613 || this == DUDU_7862_261118; }
     boolean usesConfirmedSource() { return isSpd() || isSyu() || isImotor(); }
     boolean isImotor() { return this == IMOTOR_GKL089; }
+    boolean ignoresRawMediaKeys() { return this == QF_EXT || isNwd() || isReglink() || isSpd() || isSyu(); }
+    boolean supportsStationSeek() {
+        return this != UNKNOWN && this != QF_EXT && !isReglink() && !isSpd() && !isSyu() && !isNwdMcu();
+    }
 
     static boolean verifiedImotorFramework(String framework, String services) {
         return IMOTOR_FRAMEWORK_SHA256.equalsIgnoreCase(framework)

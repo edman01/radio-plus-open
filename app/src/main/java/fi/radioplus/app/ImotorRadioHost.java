@@ -72,7 +72,7 @@ final class ImotorRadioHost implements ImotorRadioApi.Host {
         // Like the factory app, register silent media playback. Android sends
         // Next and Previous to the app that most recently started a track.
         ForegroundFmKeyTrack.close(keys);
-        keys = ForegroundFmKeyTrack.open(false);
+        keys = ForegroundFmKeyTrack.openForMedia();
         return true;
     }
 

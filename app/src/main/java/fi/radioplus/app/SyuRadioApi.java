@@ -439,7 +439,9 @@ final class SyuRadioApi extends ConfirmedSourceRadio implements SyuToolkit.Updat
         return raw == 0 || raw == 1 || (raw >= FM_BASE && raw < FM_BASE + 3);
     }
 
-    boolean canSwitchBand() {
+    @Override boolean readsHalfSteps() { return true; }
+
+    @Override boolean canSwitchBand() {
         return type == 1 && live() && value(AM_SUPPORTED) == 1 && validBank(value(BAND));
     }
 

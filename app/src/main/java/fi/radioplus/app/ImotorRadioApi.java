@@ -6,7 +6,6 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.os.RemoteException;
 import android.os.SystemClock;
-import com.hcn.autoradio.IRadioCallBack;
 import com.hcn.autoradio.IRadioServiceAPI;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.BooleanSupplier;
@@ -72,11 +71,13 @@ final class ImotorRadioApi extends ConfirmedSourceRadio {
     private final Host host;
     private final long timeout;
     private final AtomicLong cancellation = new AtomicLong();
-    // Guards everything below. Never wait for a command while holding it, except state.wait().
+    // Serializes short RADIO_MODE / PAUSED transitions; never held across await().
+    private final Object tuner = new Object();
+    // Guards everything below. Leaf lock: never acquires tuner or calls Binder.
     private final Object state = new Object();
     private Focus focus = Focus.NONE;
     private long session;
-    private boolean closed, synced;
+    private boolean closing, closed, synced;
     private int workMode, dial, status;
     private long lastChange;
     // The last name the tuner decoded, and that name while it may belong to an earlier station.
@@ -204,11 +205,13 @@ final class ImotorRadioApi extends ConfirmedSourceRadio {
     }
 
     private boolean idle() { synchronized (state) { return workMode == 0; } }
-    private boolean focused(Focus... accepted) {
-        synchronized (state) {
-            for (Focus value : accepted) if (focus == value) return true;
-            return false;
-        }
+    private Focus focus() { synchronized (state) { return focus; } }
+    private boolean isClosing() { synchronized (state) { return closing || closed; } }
+    private boolean holds(long id, Focus expected) {
+        synchronized (state) { return !closing && !closed && session == id && focus == expected; }
+    }
+    private boolean abandoned(long id) {
+        synchronized (state) { return session == id && focus == Focus.NONE; }
     }
 
     private BooleanSupplier guard(BooleanSupplier current) {
@@ -228,46 +231,49 @@ final class ImotorRadioApi extends ConfirmedSourceRadio {
 
     @Override public boolean requestPlayAudio() throws RemoteException { return requestPlayAudio(CURRENT, false); }
 
-    @Override boolean requestPlayAudioForTuning(BooleanSupplier current) throws RemoteException {
-        return requestPlayAudio(current, true);
-    }
-
     @Override synchronized boolean requestPlayAudio(BooleanSupplier caller, boolean explicit) throws RemoteException {
         BooleanSupplier current = guard(caller);
-        if (!isCurrent(current)) return false;
-        if (focused(Focus.HELD) && audible()) return true;
+        if (!isCurrent(current) || isClosing()) return false;
+        if (focus() == Focus.HELD && audible()) return true;
         if (!explicit) throw rejected("iMotor playback requires an explicit request");
-        if (!focused(Focus.HELD)) {
+        if (focus() != Focus.HELD) {
             long id;
-            synchronized (state) { id = session + 1; }
+            synchronized (state) {
+                if (closing || closed) return false;
+                id = session + 1;
+            }
             Runnable granted = () -> {
                 synchronized (state) {
                     session = id;
                     focus = Focus.HELD;
+                    state.notifyAll();
                 }
             };
             if (!host.requestFocus(id, granted, change -> onFocus(id, change))) {
                 // For example during a phone call. Our suspended FM resumes when it ends.
-                if (focused(Focus.SUSPENDED)) return true;
+                if (focus() == Focus.SUSPENDED) return true;
                 throw rejected("Media focus is not available");
             }
         }
-        startTuner();
         long id = sessionId();
+        startTuner(id);
         watchAudio(id, 2);
-        if (await(this::audible, () -> isCurrent(current) && focused(Focus.HELD, Focus.SUSPENDED), timeout)) return true;
+        if (await(this::audible, () -> isCurrent(current) && focus() != Focus.NONE, timeout)) return true;
         if (!isCurrent(current)) return false;
-        if (focused(Focus.SUSPENDED)) return true;
+        if (focus() == Focus.SUSPENDED) return true;
         leave(id, false);
         throw rejected("iMotor playback was not confirmed");
     }
 
     private long sessionId() { synchronized (state) { return session; } }
 
-    private void startTuner() throws RemoteException {
-        host.rememberPlaying(true);
-        wire.call(ImotorRadioWire.SET_STATE, ImotorRadioWire.STATE_PAUSED, 0);
-        wire.call(ImotorRadioWire.RADIO_MODE, 1);
+    private void startTuner(long id) throws RemoteException {
+        synchronized (tuner) {
+            if (!holds(id, Focus.HELD)) return;
+            host.rememberPlaying(true);
+            wire.call(ImotorRadioWire.SET_STATE, ImotorRadioWire.STATE_PAUSED, 0);
+            wire.call(ImotorRadioWire.RADIO_MODE, 1);
+        }
     }
 
     /** The service stops its player during a seek and restarts it on the station it finds. */
@@ -277,8 +283,8 @@ final class ImotorRadioApi extends ConfirmedSourceRadio {
     // after we turned it on. Repeat this absolute command, never a tune, while we hold focus.
     private void watchAudio(long id, int checks) {
         host.post(() -> {
-            if (sessionId() != id || !focused(Focus.HELD)) return;
-            try { if (!audible()) startTuner(); }
+            if (!holds(id, Focus.HELD)) return;
+            try { if (!audible()) startTuner(id); }
             catch (RemoteException gone) { return; }
             if (checks > 1) watchAudio(id, checks - 1);
         }, AUDIO_CHECK_MS);
@@ -291,12 +297,22 @@ final class ImotorRadioApi extends ConfirmedSourceRadio {
                 // The new owner may be the factory radio, which needs radio mode to stay on.
                 leave(id, true);
             } else if (change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
-                synchronized (state) { if (session != id || focus != Focus.HELD) return; focus = Focus.SUSPENDED; }
-                // Traffic announcements stay audible in this state.
-                wire.call(ImotorRadioWire.SET_STATE, ImotorRadioWire.STATE_PAUSED, 1);
+                synchronized (tuner) {
+                    synchronized (state) {
+                        if (closing || closed || session != id || focus != Focus.HELD) return;
+                        focus = Focus.SUSPENDED;
+                        state.notifyAll();
+                    }
+                    // Traffic announcements stay audible in this state.
+                    wire.call(ImotorRadioWire.SET_STATE, ImotorRadioWire.STATE_PAUSED, 1);
+                }
             } else if (change == AudioManager.AUDIOFOCUS_GAIN) {
-                synchronized (state) { if (session != id || focus != Focus.SUSPENDED) return; focus = Focus.HELD; }
-                startTuner();
+                synchronized (state) {
+                    if (closing || closed || session != id || focus != Focus.SUSPENDED) return;
+                    focus = Focus.HELD;
+                    state.notifyAll();
+                }
+                startTuner(id);
                 watchAudio(id, 2);
             }
             // Keep playing under navigation prompts, as the factory radio does.
@@ -317,37 +333,47 @@ final class ImotorRadioApi extends ConfirmedSourceRadio {
     }
 
     private void stopTuner(long id, boolean lostFocus) throws RemoteException {
+        BooleanSupplier stillAbandoned = () -> abandoned(id);
         if (lostFocus) {
             // The firmware records the new owner just after it reports the loss.
             String self = host.packageName();
-            await(() -> !self.equals(host.focusOwner()), CURRENT, 600);
+            await(() -> !self.equals(host.focusOwner()), stillAbandoned, 600);
+            if (!abandoned(id)) return;
             if (factoryOwns(host.focusOwner())) {
-                host.rememberPlaying(false);
+                synchronized (tuner) { if (abandoned(id)) host.rememberPlaying(false); }
                 return;
             }
         }
+        if (!abandoned(id)) return;
         if (!idle()) {
             // The amplifier stays muted if radio mode ends in the middle of a seek.
             wire.call(ImotorRadioWire.STOP_SEEK);
-            await(this::idle, CURRENT, 1_500);
+            await(this::idle, stillAbandoned, 1_500);
         }
-        synchronized (state) { if (session != id || focus != Focus.NONE) return; }
-        wire.call(ImotorRadioWire.RADIO_MODE, 0);
-        wire.call(ImotorRadioWire.SET_STATE, ImotorRadioWire.STATE_PAUSED, 0);
-        host.rememberPlaying(false);
+        synchronized (tuner) {
+            if (!abandoned(id)) return;
+            wire.call(ImotorRadioWire.RADIO_MODE, 0);
+            wire.call(ImotorRadioWire.SET_STATE, ImotorRadioWire.STATE_PAUSED, 0);
+            host.rememberPlaying(false);
+        }
     }
 
     @Override synchronized boolean pauseRadioSource(BooleanSupplier current) throws RemoteException {
-        if (!isCurrent(current) || focused(Focus.NONE)) return false;
+        if (!isCurrent(current) || focus() == Focus.NONE) return false;
         leave(sessionId(), false);
-        return await(() -> !host.tunerAudible(), CURRENT, timeout);
+        return await(() -> !host.tunerAudible(), current, timeout);
     }
 
     /** False during a call and as soon as another app takes media focus. */
-    boolean holdsFocus() { return focused(Focus.HELD); }
+    boolean holdsFocus() { return focus() == Focus.HELD; }
+
+    @Override boolean readsHalfSteps() { return true; }
+    @Override boolean canSwitchBand() { return false; }
+    @Override boolean canNameSeekScan() { return holdsFocus(); }
+    @Override boolean ignoresRawMediaKeys() { return false; }
 
     /** Stops FM when the playback service ends while the screen still holds this connection. */
-    void stopPlayback() {
+    @Override void stopPlayback() {
         cancelPendingAudioStart();
         long id = sessionId();
         host.post(() -> {
@@ -356,12 +382,12 @@ final class ImotorRadioApi extends ConfirmedSourceRadio {
         }, 0);
     }
 
-    @Override boolean hasPendingAudioStart() { return false; }
     @Override void cancelPendingAudioStart() { cancellation.incrementAndGet(); }
 
     @Override RadioPlaybackHealthReader.Snapshot readHealth() {
-        if (focused(Focus.SUSPENDED)) return new RadioPlaybackHealthReader.Snapshot(true, RADIO_SOURCE, true, true);
-        if (focused(Focus.HELD)) return new RadioPlaybackHealthReader.Snapshot(true, RADIO_SOURCE, true, !audible());
+        Focus currentFocus = focus();
+        if (currentFocus == Focus.SUSPENDED) return new RadioPlaybackHealthReader.Snapshot(true, RADIO_SOURCE, true, true);
+        if (currentFocus == Focus.HELD) return new RadioPlaybackHealthReader.Snapshot(true, RADIO_SOURCE, true, !audible());
         String owner = host.focusOwner();
         if (owner == null || owner.equals(host.packageName())) {
             return new RadioPlaybackHealthReader.Snapshot(false, "", false, false);
@@ -369,12 +395,18 @@ final class ImotorRadioApi extends ConfirmedSourceRadio {
         return new RadioPlaybackHealthReader.Snapshot(true, owner.isEmpty() ? "none" : owner, true, true);
     }
 
-    private void close() {
-        long id = sessionId();
+    void close() {
+        cancelPendingAudioStart();
+        long id;
+        synchronized (state) {
+            if (closing || closed) return;
+            closing = true;
+            id = session;
+            state.notifyAll();
+        }
         try { leave(id, false); }
         catch (RemoteException gone) { /* The service has already stopped. */ }
         synchronized (state) {
-            if (closed) return;
             closed = true;
             state.notifyAll();
         }
@@ -412,13 +444,13 @@ final class ImotorRadioApi extends ConfirmedSourceRadio {
         if (wire.call(ImotorRadioWire.FREQUENCY) == target) return isCurrent(current);
         wire.call(ImotorRadioWire.PLAY, 0, target);
         if (await(() -> idle() && wire.call(ImotorRadioWire.FREQUENCY) == target,
-                () -> isCurrent(current) && focused(Focus.HELD, Focus.SUSPENDED), timeout)) return true;
+                () -> isCurrent(current) && focus() == Focus.HELD, timeout)) return true;
         if (!isCurrent(current)) return false;
         throw rejected("iMotor tuning was not confirmed");
     }
 
     private void requireRadioMode() throws RemoteException {
-        if (focused(Focus.NONE)) throw rejected("iMotor tuning requires active FM playback");
+        if (focus() != Focus.HELD) throw rejected("iMotor tuning requires active FM playback");
     }
 
     private boolean stopSeek(BooleanSupplier current) throws RemoteException {
@@ -432,7 +464,7 @@ final class ImotorRadioApi extends ConfirmedSourceRadio {
     @Override boolean supportsSeekScan() { return true; }
 
     @Override synchronized int seekNext(FmSeekScan scan, BooleanSupplier caller) throws RemoteException {
-        BooleanSupplier current = guard(() -> scan.getAsBoolean() && caller.getAsBoolean() && focused(Focus.HELD));
+        BooleanSupplier current = guard(() -> scan.getAsBoolean() && caller.getAsBoolean() && focus() == Focus.HELD);
         int from = scan.from() / 10;
         if (scan.band != 0 || !isCurrent(current) || !idle() || wire.call(ImotorRadioWire.FREQUENCY) != from) {
             throw rejected("iMotor scan is not available");
@@ -473,30 +505,6 @@ final class ImotorRadioApi extends ConfirmedSourceRadio {
     }
 
     @Override public int getCurrentBand() { return 0; }
-    @Override public int getCurrentFreq() throws RemoteException { return station().frequency; }
-    @Override public String getCurrentFreqRdsPs() throws RemoteException { return station().ps; }
     @Override public boolean IsSeek() { return !idle(); }
     @Override public boolean IsStereo() { synchronized (state) { return status < 0; } }
-    @Override public boolean IsAS() { return false; }
-    @Override public boolean IsPS() { return false; }
-    @Override public boolean IsScan() { return false; }
-    @Override public boolean IsDxLocal() { return false; }
-    @Override public boolean getFreqIsFavorite(int band, int frequency) { return false; }
-    @Override public boolean currentFreqIsFavorite() { return false; }
-
-    private static CommandRejectedException unsupported() { return rejected("Not available on iMotor radios"); }
-    @Override public void onBandEvent() throws RemoteException { throw unsupported(); }
-    @Override public void onASEvent() throws RemoteException { throw unsupported(); }
-    @Override public void onPSEvent() throws RemoteException { throw unsupported(); }
-    @Override public void onLocDxEvent() throws RemoteException { throw unsupported(); }
-    @Override public void onScanEvent() throws RemoteException { throw unsupported(); }
-    @Override public void gotoFreq2(String frequency) throws RemoteException { throw unsupported(); }
-    @Override public void gotoFreqIndex(int index) throws RemoteException { throw unsupported(); }
-    @Override public void favoriteCurrentFreq() throws RemoteException { throw unsupported(); }
-    @Override public void requestAudioFocus() throws RemoteException { throw unsupported(); }
-    @Override public void releaseAudioFocus() throws RemoteException { throw unsupported(); }
-    @Override public void registerRadioClientBinder(IBinder binder) throws RemoteException { throw unsupported(); }
-    @Override public void unRegisterRadioClientBinder() throws RemoteException { throw unsupported(); }
-    @Override public void registerRadioCallback(IRadioCallBack callback) throws RemoteException { throw unsupported(); }
-    @Override public void unRegisterRadioCallback(IRadioCallBack callback) throws RemoteException { throw unsupported(); }
 }

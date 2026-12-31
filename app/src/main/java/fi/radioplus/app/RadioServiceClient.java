@@ -383,7 +383,7 @@ final class RadioServiceClient {
      */
     boolean canNameSeekScan() {
         IRadioServiceAPI current = service;
-        return current instanceof ImotorRadioApi && ((ImotorRadioApi) current).holdsFocus();
+        return current instanceof ConfirmedSourceRadio && ((ConfirmedSourceRadio) current).canNameSeekScan();
     }
 
     boolean readsHalfSteps() { return RadioApiFactory.readsHalfSteps(service); }
@@ -487,8 +487,7 @@ final class RadioServiceClient {
 
     boolean canSwitchBand() {
         IRadioServiceAPI current = service;
-        if (current instanceof ImotorRadioApi) return false; // This tuner has no AM.
-        return !(current instanceof SyuRadioApi) || ((SyuRadioApi) current).canSwitchBand();
+        return !(current instanceof ConfirmedSourceRadio) || ((ConfirmedSourceRadio) current).canSwitchBand();
     }
 
     boolean requestBandChange(int displayedBand) {
@@ -603,10 +602,15 @@ final class RadioServiceClient {
 
     void tuneTo(int targetBand, int frequency) {
         if (FrequencyRules.isValid(targetBand, frequency)) StationNameResolutionPolicy.userSelectedPlayback();
-        tuneTo(targetBand, frequency, () -> true);
+        tuneTo(targetBand, frequency, () -> true, true);
     }
 
     void tuneTo(int targetBand, int frequency, BooleanSupplier selectionCurrent) {
+        tuneTo(targetBand, frequency, selectionCurrent, false);
+    }
+
+    private void tuneTo(int targetBand, int frequency, BooleanSupplier selectionCurrent,
+            boolean explicitPlayback) {
         long generation = pollingGeneration;
         IRadioServiceAPI current = service;
         if (!FrequencyRules.isValid(targetBand, frequency)) {
@@ -640,7 +644,10 @@ final class RadioServiceClient {
                 ConfirmedSourceRadio sourceRadio = (ConfirmedSourceRadio) remote;
                 sourceRadio.validateTuningTarget(targetBand, frequency);
                 if (!mayTune.getAsBoolean()) return;
-                if (!sourceRadio.requestPlayAudioForTuning(mayTune)) {
+                boolean playing = explicitPlayback
+                        ? sourceRadio.requestPlayAudioForTuning(mayTune)
+                        : sourceRadio.requestPlayAudio(mayTune, false);
+                if (!playing) {
                     if (!mayTune.getAsBoolean()) return;
                     throw new ConfirmedSourceRadio.CommandRejectedException("Radio playback was not confirmed");
                 }

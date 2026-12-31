@@ -16,6 +16,10 @@ public final class ImotorProfileTest {
         assertEquals("com.imotor.fmam", profile.stockPackage());
         assertTrue(profile.isImotor() && profile.experimental && profile.isEnabledForDeviceControl());
         assertTrue(profile.usesConfirmedSource());
+        assertFalse(profile.ignoresRawMediaKeys());
+        assertTrue(profile.supportsStationSeek());
+        assertTrue(SPD_V9_34.ignoresRawMediaKeys() && SYU_250613.ignoresRawMediaKeys());
+        assertFalse(SPD_V9_34.supportsStationSeek() || SYU_250613.supportsStationSeek());
         assertFalse(profile.isHcn() || profile.isTs() || profile.isNwd() || profile.isSpd()
                 || profile.isSyu() || profile.isReglink());
     }
