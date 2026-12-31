@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Stöðvamerki á netinu</string>
+    <string name="logo_repos_hint">Sækja merki úr söfnum sem þú velur</string>
+    <string name="logo_repos_intro">Bættu við merkjasafni sem þú treystir. Radio+ fer aðeins á netið þegar þú bætir við safni eða leitar að merkjum.</string>
+    <string name="logo_repos_add">Bæta við safni</string>
+    <string name="logo_repos_address">Slóð safnsins (https://…)</string>
+    <string name="logo_repos_invalid">Sláðu inn slóð sem byrjar á https://</string>
+    <string name="logo_repos_failed">Ekki tókst að hlaða safninu. Athugaðu slóðina og nettenginguna.</string>
+    <string name="logo_repos_remove">Fjarlægja safn</string>
+    <string name="logo_repos_count">Merki: %1$d</string>
+    <string name="logo_match_find">Finna merki</string>
+    <string name="logo_match_loading">Hleður…</string>
+    <string name="logo_match_title">Athugaðu samsvaranir</string>
+    <string name="logo_match_hint">Ýttu á stöð til að velja annað merki. Ekkert breytist fyrr en þú vistar.</string>
+    <string name="logo_match_choose">Ýttu til að velja.</string>
+    <string name="logo_match_none">Engin samsvörun</string>
+    <string name="logo_match_skip">Ekki breyta merkinu</string>
+    <string name="logo_match_save">Vista merki (%1$d)</string>
+    <string name="logo_match_saving">Sæki %1$d/%2$d…</string>
+    <string name="logo_match_saved">Vistuð merki: %1$d</string>
+    <string name="logo_match_failed">Mistókst: %1$d</string>
+</resources>

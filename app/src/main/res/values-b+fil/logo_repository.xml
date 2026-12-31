@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Mga online na logo ng istasyon</string>
+    <string name="logo_repos_hint">Mag-download ng mga logo mula sa mga repository na pinili mo</string>
+    <string name="logo_repos_intro">Magdagdag ng repository ng logo na pinagkakatiwalaan mo. Kumokonekta lang sa internet ang Radio+ kapag nagdaragdag ka ng repository o naghahanap ng mga logo.</string>
+    <string name="logo_repos_add">Magdagdag ng repository</string>
+    <string name="logo_repos_address">Address ng repository (https://…)</string>
+    <string name="logo_repos_invalid">Maglagay ng address na nagsisimula sa https://</string>
+    <string name="logo_repos_failed">Hindi ma-load ang repository. Suriin ang address at ang iyong koneksyon sa internet.</string>
+    <string name="logo_repos_remove">Alisin ang repository</string>
+    <string name="logo_repos_count">Mga logo: %1$d</string>
+    <string name="logo_match_find">Maghanap ng mga logo</string>
+    <string name="logo_match_loading">Naglo-load…</string>
+    <string name="logo_match_title">Suriin ang mga tugma</string>
+    <string name="logo_match_hint">I-tap ang istasyon para pumili ng ibang logo. Walang magbabago hangga’t hindi ka nagse-save.</string>
+    <string name="logo_match_choose">I-tap para pumili.</string>
+    <string name="logo_match_none">Walang nahanap na tugma</string>
+    <string name="logo_match_skip">Huwag palitan ang logo</string>
+    <string name="logo_match_save">I-save ang mga logo (%1$d)</string>
+    <string name="logo_match_saving">Nagda-download %1$d/%2$d…</string>
+    <string name="logo_match_saved">Mga na-save na logo: %1$d</string>
+    <string name="logo_match_failed">Nabigo: %1$d</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:minHeight="76dp" android:gravity="center_vertical" android:baselineAligned="false"
+    android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp">
+    <ImageView
+        android:id="@+id/match_logo" android:layout_width="96dp" android:layout_height="60dp"
+        android:layout_marginEnd="16dp" android:importantForAccessibility="no" />
+    <LinearLayout
+        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <TextView
+            android:id="@android:id/text1" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium" android:textSize="20sp" android:textColor="#F0F3F7"
+            android:maxLines="2" android:ellipsize="end" />
+        <TextView
+            android:id="@android:id/text2" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="2dp" android:textSize="16sp" android:textColor="#ADBED0"
+            android:maxLines="2" android:ellipsize="end" />
+    </LinearLayout>
+    <ImageView
+        android:id="@android:id/icon" android:layout_width="26dp" android:layout_height="26dp"
+        android:layout_marginStart="12dp" />
+</LinearLayout>

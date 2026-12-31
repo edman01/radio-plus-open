@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Senderlogos aus dem Internet</string>
+    <string name="logo_repos_hint">Logos aus Sammlungen deiner Wahl laden</string>
+    <string name="logo_repos_intro">Füge eine vertrauenswürdige Logosammlung hinzu. Radio+ geht nur online, wenn du eine Sammlung hinzufügst oder Logos suchst.</string>
+    <string name="logo_repos_add">Sammlung hinzufügen</string>
+    <string name="logo_repos_address">Adresse der Sammlung (https://…)</string>
+    <string name="logo_repos_invalid">Gib eine Adresse ein, die mit https:// beginnt</string>
+    <string name="logo_repos_failed">Die Sammlung konnte nicht geladen werden. Prüfe die Adresse und die Internetverbindung.</string>
+    <string name="logo_repos_remove">Sammlung entfernen</string>
+    <string name="logo_repos_count">Logos: %1$d</string>
+    <string name="logo_match_find">Logos suchen</string>
+    <string name="logo_match_loading">Wird geladen…</string>
+    <string name="logo_match_title">Treffer prüfen</string>
+    <string name="logo_match_hint">Tippe auf einen Sender, um ein anderes Logo zu wählen. Vor dem Speichern ändert sich nichts.</string>
+    <string name="logo_match_choose">Zum Auswählen tippen.</string>
+    <string name="logo_match_none">Kein Treffer</string>
+    <string name="logo_match_skip">Logo nicht ändern</string>
+    <string name="logo_match_save">Logos speichern (%1$d)</string>
+    <string name="logo_match_saving">Download %1$d/%2$d…</string>
+    <string name="logo_match_saved">Gespeicherte Logos: %1$d</string>
+    <string name="logo_match_failed">Fehlgeschlagen: %1$d</string>
+</resources>

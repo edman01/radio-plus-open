@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">شعارات المحطات عبر الإنترنت</string>
+    <string name="logo_repos_hint">تنزيل الشعارات من المستودعات التي تختارها</string>
+    <string name="logo_repos_intro">أضف مستودع شعارات تثق به. لا يتصل Radio+ بالإنترنت إلا عند إضافة مستودع أو البحث عن شعارات.</string>
+    <string name="logo_repos_add">إضافة مستودع</string>
+    <string name="logo_repos_address">عنوان المستودع (https://…)</string>
+    <string name="logo_repos_invalid">أدخل عنوانًا يبدأ بـ https://</string>
+    <string name="logo_repos_failed">تعذّر تحميل المستودع. تحقق من العنوان ومن اتصال الإنترنت.</string>
+    <string name="logo_repos_remove">إزالة المستودع</string>
+    <string name="logo_repos_count">الشعارات: %1$d</string>
+    <string name="logo_match_find">البحث عن شعارات</string>
+    <string name="logo_match_loading">جارٍ التحميل…</string>
+    <string name="logo_match_title">تحقق من النتائج المطابقة</string>
+    <string name="logo_match_hint">انقر على محطة لاختيار شعار آخر. لن يتغير شيء حتى تحفظ.</string>
+    <string name="logo_match_choose">انقر للاختيار.</string>
+    <string name="logo_match_none">لا توجد نتيجة مطابقة</string>
+    <string name="logo_match_skip">عدم تغيير الشعار</string>
+    <string name="logo_match_save">حفظ الشعارات (%1$d)</string>
+    <string name="logo_match_saving">جارٍ التنزيل %1$d/%2$d…</string>
+    <string name="logo_match_saved">الشعارات المحفوظة: %1$d</string>
+    <string name="logo_match_failed">فشل: %1$d</string>
+</resources>

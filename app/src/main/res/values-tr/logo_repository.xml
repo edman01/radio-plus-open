@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Çevrimiçi istasyon logoları</string>
+    <string name="logo_repos_hint">Seçtiğiniz depolardan logo indirin</string>
+    <string name="logo_repos_intro">Güvendiğiniz bir logo deposu ekleyin. Radio+ yalnızca depo eklediğinizde veya logo aradığınızda internete bağlanır.</string>
+    <string name="logo_repos_add">Depo ekle</string>
+    <string name="logo_repos_address">Depo adresi (https://…)</string>
+    <string name="logo_repos_invalid">https:// ile başlayan bir adres girin</string>
+    <string name="logo_repos_failed">Depo yüklenemedi. Adresi ve internet bağlantınızı kontrol edin.</string>
+    <string name="logo_repos_remove">Depoyu kaldır</string>
+    <string name="logo_repos_count">Logo sayısı: %1$d</string>
+    <string name="logo_match_find">Logo bul</string>
+    <string name="logo_match_loading">Yükleniyor…</string>
+    <string name="logo_match_title">Eşleşmeleri kontrol edin</string>
+    <string name="logo_match_hint">Başka bir logo seçmek için istasyona dokunun. Kaydedene kadar hiçbir şey değişmez.</string>
+    <string name="logo_match_choose">Seçmek için dokunun.</string>
+    <string name="logo_match_none">Eşleşme bulunamadı</string>
+    <string name="logo_match_skip">Logoyu değiştirme</string>
+    <string name="logo_match_save">Logoları kaydet (%1$d)</string>
+    <string name="logo_match_saving">İndiriliyor %1$d/%2$d…</string>
+    <string name="logo_match_saved">Kaydedilen logolar: %1$d</string>
+    <string name="logo_match_failed">Başarısız: %1$d</string>
+</resources>

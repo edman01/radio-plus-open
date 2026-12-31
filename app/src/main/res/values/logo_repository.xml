@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Online station logos</string>
+    <string name="logo_repos_hint">Download logos from repositories you choose</string>
+    <string name="logo_repos_intro">Add a logo repository you trust. Radio+ goes online only when you add a repository or look for logos.</string>
+    <string name="logo_repos_add">Add repository</string>
+    <string name="logo_repos_address">Repository address (https://…)</string>
+    <string name="logo_repos_invalid">Enter an address that starts with https://</string>
+    <string name="logo_repos_failed">Couldn’t load the repository. Check the address and your internet connection.</string>
+    <string name="logo_repos_remove">Remove repository</string>
+    <string name="logo_repos_count">Logos: %1$d</string>
+    <string name="logo_match_find">Find logos</string>
+    <string name="logo_match_loading">Loading…</string>
+    <string name="logo_match_title">Check the matches</string>
+    <string name="logo_match_hint">Tap a station to choose another logo. Nothing changes until you save.</string>
+    <string name="logo_match_choose">Tap to choose.</string>
+    <string name="logo_match_none">No match found</string>
+    <string name="logo_match_skip">Don’t change the logo</string>
+    <string name="logo_match_save">Save logos (%1$d)</string>
+    <string name="logo_match_saving">Downloading %1$d/%2$d…</string>
+    <string name="logo_match_saved">Logos saved: %1$d</string>
+    <string name="logo_match_failed">Failed: %1$d</string>
+</resources>

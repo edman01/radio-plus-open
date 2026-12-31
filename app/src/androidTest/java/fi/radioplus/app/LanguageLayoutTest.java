@@ -423,7 +423,7 @@ public final class LanguageLayoutTest {
                     for (String method : new String[]{"showAboutDialog", "showHelpDialog",
                             "showSteeringKeySetup", "showSteeringDiagnostics", "fieldTest", "exportSupportLog",
                             "showLanguageDialog", "showLevelPicker", "showReceptionModeDialog",
-                            "showStationActionsDialog", "showManualTuningDialog"}) {
+                            "showStationActionsDialog", "showManualTuningDialog", "showLogoRepositories"}) {
                         instrumentation.runOnMainSync(() -> {
                             // Show the supported HCN layout without connecting to hardware.
                             // UNKNOWN correctly blocks tuning and sensitivity in the real app.

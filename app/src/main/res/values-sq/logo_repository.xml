@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Logo stacionesh në internet</string>
+    <string name="logo_repos_hint">Shkarkoni logo nga depot që zgjidhni</string>
+    <string name="logo_repos_intro">Shtoni një depo logosh që i besoni. Radio+ lidhet me internetin vetëm kur shtoni një depo ose kërkoni logo.</string>
+    <string name="logo_repos_add">Shto depo</string>
+    <string name="logo_repos_address">Adresa e deposë (https://…)</string>
+    <string name="logo_repos_invalid">Shkruani një adresë që fillon me https://</string>
+    <string name="logo_repos_failed">Depoja nuk u ngarkua. Kontrolloni adresën dhe lidhjen me internetin.</string>
+    <string name="logo_repos_remove">Hiq depon</string>
+    <string name="logo_repos_count">Logo: %1$d</string>
+    <string name="logo_match_find">Gjej logo</string>
+    <string name="logo_match_loading">Po ngarkohet…</string>
+    <string name="logo_match_title">Kontrolloni përputhjet</string>
+    <string name="logo_match_hint">Prekni një stacion për të zgjedhur një logo tjetër. Asgjë nuk ndryshon derisa të ruani.</string>
+    <string name="logo_match_choose">Prekni për të zgjedhur.</string>
+    <string name="logo_match_none">Nuk u gjet përputhje</string>
+    <string name="logo_match_skip">Mos e ndrysho logon</string>
+    <string name="logo_match_save">Ruaj logot (%1$d)</string>
+    <string name="logo_match_saving">Po shkarkohet %1$d/%2$d…</string>
+    <string name="logo_match_saved">Logo të ruajtura: %1$d</string>
+    <string name="logo_match_failed">Dështuan: %1$d</string>
+</resources>

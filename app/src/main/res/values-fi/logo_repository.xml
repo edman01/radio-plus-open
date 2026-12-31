@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Asemalogot verkosta</string>
+    <string name="logo_repos_hint">Lataa logoja valitsemistasi logokirjastoista</string>
+    <string name="logo_repos_intro">Lisää luotettava logokirjasto. Radio+ käyttää verkkoa vain, kun lisäät kirjaston tai etsit logoja.</string>
+    <string name="logo_repos_add">Lisää kirjasto</string>
+    <string name="logo_repos_address">Kirjaston osoite (https://…)</string>
+    <string name="logo_repos_invalid">Anna osoite, jonka alussa on https://</string>
+    <string name="logo_repos_failed">Kirjastoa ei voitu ladata. Tarkista osoite ja verkkoyhteys.</string>
+    <string name="logo_repos_remove">Poista kirjasto</string>
+    <string name="logo_repos_count">Logoja: %1$d</string>
+    <string name="logo_match_find">Etsi logoja</string>
+    <string name="logo_match_loading">Ladataan…</string>
+    <string name="logo_match_title">Tarkista ehdotukset</string>
+    <string name="logo_match_hint">Vaihda logo napauttamalla asemaa. Mikään ei muutu ennen tallennusta.</string>
+    <string name="logo_match_choose">Valitse napauttamalla.</string>
+    <string name="logo_match_none">Ei sopivaa logoa</string>
+    <string name="logo_match_skip">Älä vaihda logoa</string>
+    <string name="logo_match_save">Tallenna logot (%1$d)</string>
+    <string name="logo_match_saving">Ladataan %1$d/%2$d…</string>
+    <string name="logo_match_saved">Logoja tallennettu: %1$d</string>
+    <string name="logo_match_failed">Epäonnistui: %1$d</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Zenderlogo’s online</string>
+    <string name="logo_repos_hint">Download logo’s uit verzamelingen die je kiest</string>
+    <string name="logo_repos_intro">Voeg een logoverzameling toe die je vertrouwt. Radio+ gaat alleen online als je een verzameling toevoegt of logo’s zoekt.</string>
+    <string name="logo_repos_add">Verzameling toevoegen</string>
+    <string name="logo_repos_address">Adres van de verzameling (https://…)</string>
+    <string name="logo_repos_invalid">Voer een adres in dat begint met https://</string>
+    <string name="logo_repos_failed">De verzameling kan niet worden geladen. Controleer het adres en de internetverbinding.</string>
+    <string name="logo_repos_remove">Verzameling verwijderen</string>
+    <string name="logo_repos_count">Logo’s: %1$d</string>
+    <string name="logo_match_find">Logo’s zoeken</string>
+    <string name="logo_match_loading">Laden…</string>
+    <string name="logo_match_title">Controleer de resultaten</string>
+    <string name="logo_match_hint">Tik op een zender om een ander logo te kiezen. Er verandert niets totdat je opslaat.</string>
+    <string name="logo_match_choose">Tik om te kiezen.</string>
+    <string name="logo_match_none">Geen resultaat</string>
+    <string name="logo_match_skip">Logo niet wijzigen</string>
+    <string name="logo_match_save">Logo’s opslaan (%1$d)</string>
+    <string name="logo_match_saving">Downloaden %1$d/%2$d…</string>
+    <string name="logo_match_saved">Logo’s opgeslagen: %1$d</string>
+    <string name="logo_match_failed">Mislukt: %1$d</string>
+</resources>

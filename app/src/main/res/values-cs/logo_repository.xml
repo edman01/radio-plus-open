@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Loga stanic online</string>
+    <string name="logo_repos_hint">Stahovat loga z vybraných repozitářů</string>
+    <string name="logo_repos_intro">Přidejte důvěryhodný repozitář log. Radio+ se připojí k internetu, jen když přidáte repozitář nebo hledáte loga.</string>
+    <string name="logo_repos_add">Přidat repozitář</string>
+    <string name="logo_repos_address">Adresa repozitáře (https://…)</string>
+    <string name="logo_repos_invalid">Zadejte adresu začínající https://</string>
+    <string name="logo_repos_failed">Repozitář se nepodařilo načíst. Zkontrolujte adresu a připojení k internetu.</string>
+    <string name="logo_repos_remove">Odebrat repozitář</string>
+    <string name="logo_repos_count">Počet log: %1$d</string>
+    <string name="logo_match_find">Najít loga</string>
+    <string name="logo_match_loading">Načítání…</string>
+    <string name="logo_match_title">Zkontrolujte shody</string>
+    <string name="logo_match_hint">Klepnutím na stanici vyberete jiné logo. Dokud neuložíte, nic se nezmění.</string>
+    <string name="logo_match_choose">Klepnutím vyberte.</string>
+    <string name="logo_match_none">Žádná shoda</string>
+    <string name="logo_match_skip">Neměnit logo</string>
+    <string name="logo_match_save">Uložit loga (%1$d)</string>
+    <string name="logo_match_saving">Stahování %1$d/%2$d…</string>
+    <string name="logo_match_saved">Uložená loga: %1$d</string>
+    <string name="logo_match_failed">Neúspěšné: %1$d</string>
+</resources>
