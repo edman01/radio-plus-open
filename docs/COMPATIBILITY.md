@@ -234,6 +234,9 @@ controls are unavailable in this profile. Use the factory app to pause playback.
 
 **Experimental.** This profile covers the RK3326 head unit that reports model
 `auto_rk_t20`, Android 11 and build `RD2A.211001.002.V1.09.01-20250907`.
+It is sold under the **Hikity** and **Podofo** brands. Other units from these brands
+can use different radio software.
+
 Radio+ checks the exact factory radio APK (`com.imotor.fmam`, 1.0) and the
 firmware's `com.imotor.framework.jar` and `com.imotor.services.jar`. It also
 requires a tuner that reports FM without AM.
