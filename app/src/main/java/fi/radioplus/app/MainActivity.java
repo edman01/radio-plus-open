@@ -541,7 +541,7 @@ public final class MainActivity extends Activity implements
                         FavoriteLogoStore.delete(this, token);
                         return;
                     }
-                    new LogoChoiceStore(this).forget(latest);
+                    LogoRepositoryStore.forgetChoice(this, latest);
                     favoriteAdapter.invalidateCustomLogo(token);
                     saveStationMetadata(latest.withLogo(token));
                     refreshFavorites();
@@ -3032,7 +3032,7 @@ public final class MainActivity extends Activity implements
         if (!latest.logo.equals(logoToken)) {
             FavoriteLogoStore.delete(this, latest.logo);
         }
-        new LogoChoiceStore(this).forget(latest);
+        LogoRepositoryStore.forgetChoice(this, latest);
         saveStationMetadata(latest.withLogo(logoToken));
         refreshFavorites();
         refreshPlayingLogo(latest);
@@ -3054,17 +3054,17 @@ public final class MainActivity extends Activity implements
         logoRepositoryDialog.show();
     }
 
-    private void applyRepositoryLogos(java.util.Map<FavoriteStation, String> tokens) {
-        if (destroyed) return;
+    private void applyRepositoryLogos(Map<FavoriteStation, String> tokens) {
         tokens.forEach((station, token) -> {
             FavoriteStation latest = findKnownStation(station.band, station.frequency);
             if (latest == null) {
                 FavoriteLogoStore.delete(this, token);
                 return;
             }
-            favoriteAdapter.invalidateCustomLogo(token);
+            if (!destroyed) favoriteAdapter.invalidateCustomLogo(token);
             saveStationMetadata(latest.withLogo(token));
         });
+        if (destroyed) return;
         refreshFavorites();
         if (palette.split && currentState != null) renderState(currentState);
     }

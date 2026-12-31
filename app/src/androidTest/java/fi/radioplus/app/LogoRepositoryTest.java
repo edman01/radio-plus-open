@@ -48,7 +48,7 @@ public final class LogoRepositoryTest {
     private final Context context = instrumentation.getTargetContext();
     private final SharedPreferences preferences =
             context.getSharedPreferences("radio_plus_logo_repositories", Context.MODE_PRIVATE);
-    private final LogoChoiceStore choices = new LogoChoiceStore(context);
+    private final LogoRepositoryStore store = new LogoRepositoryStore(context);
     private final FakeDownloader downloader = new FakeDownloader(context);
     // Bands outside the tuner range keep the fixtures apart from real stations.
     private final FavoriteStation nova = new FavoriteStation(90, 1, "NOVA");
@@ -63,7 +63,8 @@ public final class LogoRepositoryTest {
 
     @Before public void setUp() throws Exception {
         previous = preferences.getString("repositories", null);
-        preferences.edit().clear().commit();
+        preferences.edit().remove("repositories").commit();
+        for (FavoriteStation station : Arrays.asList(nova, nrj, custom, unnamed, broken)) store.forgetChoice(station);
         downloader.files.put(BASE, text("{\"name\":\"First\",\"logos\":["
                 + "{\"name\":\"Radio Nova\",\"url\":\"nova.png\"},{\"name\":\"NRJ\",\"url\":\"nrj.png\"},"
                 + "{\"name\":\"Skyrock\",\"url\":\"skyrock.png\"},{\"name\":\"Broken FM\",\"url\":\"missing.png\"}]}"));
@@ -76,7 +77,6 @@ public final class LogoRepositoryTest {
         try (FileOutputStream output = new FileOutputStream(source)) { output.write(image(Color.BLACK)); }
         FavoriteLogoStore.importLogo(context, custom, Uri.fromFile(source));
         source.delete();
-        LogoRepositoryStore store = new LogoRepositoryStore(context);
         store.save(new LogoRepositoryStore.Repository(BASE, "First"));
         store.save(new LogoRepositoryStore.Repository(OTHER, "Second"));
         activity = (MainActivity) instrumentation.startActivitySync(new Intent(context, MainActivity.class)
@@ -84,20 +84,22 @@ public final class LogoRepositoryTest {
     }
 
     @After public void tearDown() {
-        for (FavoriteStation station : Arrays.asList(nova, nrj, custom, unnamed, broken)) choices.forget(station);
+        for (FavoriteStation station : Arrays.asList(nova, nrj, custom, unnamed, broken)) store.forgetChoice(station);
         downloader.release.countDown();
         instrumentation.runOnMainSync(() -> {
             if (dialog != null) dialog.dismiss();
             activity.finish();
         });
         for (int i = 1; i <= 5; i++) FavoriteLogoStore.delete(context, "file:station_90_" + i + ".png");
-        preferences.edit().clear().putString("repositories", previous).commit();
+        preferences.edit().putString("repositories", previous).commit();
     }
 
     @Test public void indexKeepsOnlyUsableHttpsImages() throws Exception {
-        LogoIndex index = LogoIndex.parse(BASE, "\uFEFF{\"logos\":["
-                + "{\"name\":\" ici \",\"aliases\":[\"France Bleu\",\"\",\"ici\"],\"url\":\"img/ici 1.png\"},"
+        LogoIndex index = LogoIndex.parse(BASE, "\uFEFF{\"name\":null,\"logos\":["
+                + "{\"name\":\" ici \",\"aliases\":[\"France Bleu\",null,\"\",\"ici\"],\"url\":\"img/ici 1.png\"},"
                 + "{\"name\":\"CDN\",\"url\":\"https://cdn.example.org/a.webp?v=2\"},"
+                + "{\"name\":null,\"url\":\"null-name.png\"},"
+                + "{\"name\":\"NullUrl\",\"url\":null},"
                 + "{\"name\":\"Cleartext\",\"url\":\"http://example.org/a.png\"},"
                 + "{\"name\":\"Vector\",\"url\":\"a.SVG\"},{\"name\":\"No image\"},{\"url\":\"unnamed.png\"},"
                 + "{\"name\":\"Local\",\"url\":\"file:///data/a.png\"},null,3]}");
@@ -122,7 +124,6 @@ public final class LogoRepositoryTest {
     }
 
     @Test public void repositoriesKeepTheirOrderWithoutDuplicates() {
-        LogoRepositoryStore store = new LogoRepositoryStore(context);
         store.save(new LogoRepositoryStore.Repository(BASE, "Renamed"));
         List<LogoRepositoryStore.Repository> stored = store.load();
         assertEquals(2, stored.size());
@@ -185,10 +186,15 @@ public final class LogoRepositoryTest {
         assertEquals("Logos already in use are not downloaded again",
                 activity.getString(R.string.logo_match_save, 1), primary().getText().toString());
 
+        choose("NRJ", 2);
+        assertEquals("Re-selecting the active logo does not queue a download",
+                activity.getString(R.string.logo_match_save, 1), primary().getText().toString());
         choose("NRJ", 1);
         assertEquals("NRJ · First", detail("NRJ"));
+        assertEquals(activity.getString(R.string.logo_match_save, 2), primary().getText().toString());
         choose("NRJ", 0);
         assertEquals("The saved logo is still in use", "NRJ · example.com", detail("NRJ"));
+        assertEquals(activity.getString(R.string.logo_match_save, 1), primary().getText().toString());
     }
 
     @Test public void aChoiceSurvivesClosingWithoutSaving() {
@@ -210,23 +216,23 @@ public final class LogoRepositoryTest {
         assertEquals(skipped, detail("NRJ"));
         assertEquals("Also when the match is certain", skipped, detail("NOVA"));
         instrumentation.runOnMainSync(dialog::dismiss);
-        choices.forget(nrj);
+        store.forgetChoice(nrj);
         showMatches();
         assertNotEquals("Forgetting asks again", skipped, detail("NRJ"));
     }
 
     @Test public void aRenamedStationIsMatchedAgain() {
-        choices.skip(nova);
-        assertTrue(choices.skipped(nova));
-        assertFalse(choices.skipped(nova.withName("Radio Nova")));
-        choices.choose(nova, BASE);
-        assertFalse(choices.skipped(nova));
-        assertEquals(BASE, choices.url(nova));
+        store.skip(nova);
+        assertTrue(store.skipped(nova));
+        assertFalse(store.skipped(nova.withName("Radio Nova")));
+        store.choose(nova, BASE);
+        assertFalse(store.skipped(nova));
+        assertEquals(BASE, store.choiceUrl(nova));
     }
 
     @Test public void removingALogoByHandForgetsTheChoice() throws Exception {
         FavoriteStation station = new StationStore(context).load().get(0);
-        choices.choose(station, BASE);
+        store.choose(station, BASE);
         java.lang.reflect.Method remove = MainActivity.class.getDeclaredMethod(
                 "setFavoriteLogo", FavoriteStation.class, String.class);
         remove.setAccessible(true);
@@ -235,7 +241,7 @@ public final class LogoRepositoryTest {
                 remove.invoke(activity, station, StationLogoResolver.NO_LOGO);
             } catch (ReflectiveOperationException error) { throw new AssertionError(error); }
         });
-        assertNull(choices.url(station));
+        assertNull(store.choiceUrl(station));
         new StationStore(context).save(station);
     }
 

@@ -138,6 +138,27 @@ final class FavoriteLogoStore {
         return candidate;
     }
 
+    static Bitmap decodeFile(File file, int maxDimension) {
+        if (file == null || !file.isFile()) return null;
+        String path = file.getPath();
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(path, options);
+        if (options.outWidth <= 0 || options.outHeight <= 0) return null;
+        options.inSampleSize = 1;
+        int largestSide = Math.max(options.outWidth, options.outHeight);
+        while (largestSide / options.inSampleSize > maxDimension) {
+            options.inSampleSize *= 2;
+        }
+        options.inJustDecodeBounds = false;
+        Bitmap bitmap = BitmapFactory.decodeFile(path, options);
+        if (bitmap != null) {
+            // Imported pixel dimensions are not density-independent resources.
+            bitmap.setDensity(Bitmap.DENSITY_NONE);
+        }
+        return bitmap;
+    }
+
     static void delete(Context context, String logoToken) {
         File file = fileForToken(context, logoToken);
         if (file != null && file.isFile()) {

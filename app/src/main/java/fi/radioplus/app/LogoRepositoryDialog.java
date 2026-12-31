@@ -1,12 +1,14 @@
 package fi.radioplus.app;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
@@ -52,56 +54,27 @@ final class LogoRepositoryDialog extends Dialog {
     private final LogoDownloader downloader;
     private final Consumer<Map<FavoriteStation, String>> saved;
     private final LogoRepositoryStore store;
-    private final LogoChoiceStore choices;
     private final ExecutorService executor = Executors.newFixedThreadPool(4);
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final LruCache<String, Bitmap> previews = new LruCache<>(48);
+    private final Set<String> loadingPreviews = new HashSet<>();
     private final Set<String> failedPreviews = new HashSet<>();
     private final int accent;
 
-    private final TextView heading, status;
+    private final TextView heading, intro, status;
     private final ListView list;
     private final View busy;
     private final Button add, primary;
 
     private List<LogoRepositoryStore.Repository> repositories;
     /** Null while the repository list is shown. */
-    private List<Row> rows;
+    private List<LogoMatcher.Row> rows;
     private AlertDialog child;
     /** Results of older work are dropped after Back, Cancel or closing. */
     private volatile int work;
-    /** Set while logo files are being replaced, which Back must not interrupt. */
-    private volatile boolean importing;
-
-    static final class Row {
-        final FavoriteStation station;
-        final List<LogoMatcher.Match> matches;
-        final boolean hasLogo;
-        /** The repository logo the station already uses, if known. */
-        final LogoIndex.Logo current;
-        /** The logo to download when the user saves. */
-        LogoIndex.Logo chosen;
-        /** There are matches, but none is certain enough to select. */
-        boolean undecided;
-
-        Row(FavoriteStation station, List<LogoMatcher.Match> matches, boolean hasLogo, LogoChoiceStore choices) {
-            this.station = station;
-            this.matches = matches;
-            this.hasLogo = hasLogo;
-            LogoIndex.Logo remembered = null;
-            String url = choices.url(station);
-            for (LogoMatcher.Match match : matches) {
-                if (match.logo.url.equals(url)) remembered = match.logo;
-            }
-            current = hasLogo ? remembered : null;
-            // Never replace artwork the user already has without being asked.
-            if (hasLogo || matches.isEmpty() || choices.skipped(station)) return;
-            chosen = remembered != null ? remembered : LogoMatcher.confident(matches);
-            undecided = chosen == null;
-        }
-
-        LogoIndex.Logo shown() { return chosen != null ? chosen : current; }
-    }
+    /** Guarded by {@code this}: keeps {@link #onStop()} from clearing files mid-import. */
+    private boolean importing;
+    private boolean closed;
 
     LogoRepositoryDialog(Activity activity, List<FavoriteStation> stations, LogoDownloader downloader,
             Consumer<Map<FavoriteStation, String>> saved) {
@@ -111,7 +84,6 @@ final class LogoRepositoryDialog extends Dialog {
         this.downloader = downloader;
         this.saved = saved;
         store = new LogoRepositoryStore(activity);
-        choices = new LogoChoiceStore(activity);
         accent = new RadioPalette(activity).menuAccent;
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         setTitle(R.string.logo_repos_title);
@@ -119,11 +91,14 @@ final class LogoRepositoryDialog extends Dialog {
         setCanceledOnTouchOutside(false);
         heading = findViewById(R.id.logos_heading);
         if (Build.VERSION.SDK_INT >= 28) heading.setAccessibilityHeading(true);
+        intro = findViewById(R.id.logos_intro);
         status = findViewById(R.id.logos_status);
         busy = findViewById(R.id.logos_busy);
         list = findViewById(R.id.logos_list);
         add = findViewById(R.id.logos_add);
         primary = findViewById(R.id.logos_primary);
+        add.setBackground(buttonBackground());
+        primary.setBackground(buttonBackground());
         findViewById(R.id.logos_back).setOnClickListener(v -> back());
         add.setOnClickListener(v -> askAddress(""));
         primary.setOnClickListener(v -> {
@@ -150,6 +125,7 @@ final class LogoRepositoryDialog extends Dialog {
         rows = null;
         repositories = store.load();
         heading.setText(R.string.logo_repos_title);
+        intro.setText(R.string.logo_repos_intro);
         List<LogoRepositoryStore.Repository> shown = repositories;
         list.setAdapter(new Rows(shown.size()) {
             @Override void bind(int position, View row) {
@@ -161,14 +137,9 @@ final class LogoRepositoryDialog extends Dialog {
                 remove.setContentDescription(activity.getString(R.string.logo_repos_remove));
             }
         });
-        setIntro(R.string.logo_repos_intro);
         add.setVisibility(View.VISIBLE);
         primary.setText(R.string.logo_match_find);
         setBusy(null);
-    }
-
-    private void setIntro(int text) {
-        ((TextView) findViewById(R.id.logos_intro)).setText(text);
     }
 
     private void askAddress(String initial) {
@@ -242,7 +213,7 @@ final class LogoRepositoryDialog extends Dialog {
                 if (index == null) unavailable.add(source.name);
                 else logos.addAll(index.logos);
             }
-            List<Row> found = logos.isEmpty() ? null : match(logos);
+            List<LogoMatcher.Row> found = logos.isEmpty() ? null : match(logos);
             post(task, () -> {
                 if (!unavailable.isEmpty()) toast(String.join(", ", unavailable) + "\n"
                         + activity.getString(R.string.logo_repos_failed));
@@ -252,37 +223,31 @@ final class LogoRepositoryDialog extends Dialog {
         });
     }
 
-    private List<Row> match(List<LogoIndex.Logo> logos) {
+    private List<LogoMatcher.Row> match(List<LogoIndex.Logo> logos) {
         LogoMatcher matcher = new LogoMatcher(logos);
-        List<Row> result = new ArrayList<>();
+        List<LogoMatcher.Row> result = new ArrayList<>();
         for (FavoriteStation station : stations) {
             // A frequency is not a name to search for.
             String name = station.hasGeneratedFrequencyName() ? "" : station.name;
             File logo = FavoriteLogoStore.fileForToken(activity, station.logo);
-            result.add(new Row(station, matcher.match(name), logo != null && logo.isFile(), choices));
+            result.add(new LogoMatcher.Row(station, matcher.match(name), logo != null && logo.isFile(),
+                    store.choiceUrl(station), store.skipped(station)));
         }
-        // Decisions first, stations without a match last.
-        Collections.sort(result, (a, b) -> Integer.compare(rank(a), rank(b)));
+        Collections.sort(result, (a, b) -> Integer.compare(a.rank(), b.rank()));
         return result;
     }
 
-    private static int rank(Row row) {
-        return row.undecided ? 0 : row.matches.isEmpty() ? 2 : 1;
-    }
-
-    private void showMatches(List<Row> found) {
+    private void showMatches(List<LogoMatcher.Row> found) {
         rows = found;
         heading.setText(R.string.logo_match_title);
-        setIntro(R.string.logo_match_hint);
+        intro.setText(R.string.logo_match_hint);
         list.setAdapter(new Rows(found.size()) {
             @Override public boolean areAllItemsEnabled() { return false; }
             @Override public boolean isEnabled(int position) { return !found.get(position).matches.isEmpty(); }
 
             @Override void bind(int position, View view) {
-                Row row = found.get(position);
-                String name = AppLanguage.stationName(activity, row.station.name);
-                String frequency = row.station.frequencyLabel();
-                text(view, name.isEmpty() ? frequency : name + " · " + frequency, describe(row));
+                LogoMatcher.Row row = found.get(position);
+                text(view, stationTitle(row.station), describe(row));
                 view.setAlpha(row.matches.isEmpty() ? .55f : 1f);
                 TextView detail = view.findViewById(android.R.id.text2);
                 detail.setTextColor(row.undecided ? accent : 0xffadbed0);
@@ -300,7 +265,7 @@ final class LogoRepositoryDialog extends Dialog {
         setBusy(null);
     }
 
-    private String describe(Row row) {
+    private String describe(LogoMatcher.Row row) {
         LogoIndex.Logo shown = row.shown();
         if (shown != null) return shown.name() + " · " + shown.repository;
         if (row.undecided) return activity.getString(R.string.logo_repos_count, row.matches.size())
@@ -308,12 +273,10 @@ final class LogoRepositoryDialog extends Dialog {
         return activity.getString(row.matches.isEmpty() ? R.string.logo_match_none : R.string.logo_match_skip);
     }
 
-    private void chooseLogo(Row row) {
-        String name = AppLanguage.stationName(activity, row.station.name);
+    private void chooseLogo(LogoMatcher.Row row) {
         Rows options = new Rows(row.matches.size() + 1) {
             @Override void bind(int position, View view) {
                 LogoIndex.Logo logo = position == 0 ? null : row.matches.get(position - 1).logo;
-                view.setBackgroundColor(Color.TRANSPARENT);
                 text(view, logo == null ? activity.getString(R.string.logo_match_skip) : logo.name(),
                         logo == null ? "" : logo.repository);
                 preview(view.findViewById(R.id.match_logo), logo);
@@ -324,13 +287,12 @@ final class LogoRepositoryDialog extends Dialog {
                 icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             }
         };
-        showChild(new AlertDialog.Builder(activity).setTitle(name + " · " + row.station.frequencyLabel())
+        showChild(new AlertDialog.Builder(activity).setTitle(stationTitle(row.station))
                 .setAdapter(options, (dialog, position) -> {
-                    row.chosen = position == 0 ? null : row.matches.get(position - 1).logo;
-                    row.undecided = false;
+                    row.select(position == 0 ? null : row.matches.get(position - 1).logo);
                     // With a logo in place, the choice only counts once it has replaced that logo.
-                    if (!row.hasLogo && row.chosen == null) choices.skip(row.station);
-                    else if (!row.hasLogo) choices.choose(row.station, row.chosen.url);
+                    if (!row.hasLogo && row.chosen == null) store.skip(row.station);
+                    else if (!row.hasLogo) store.choose(row.station, row.chosen.url);
                     ((BaseAdapter) list.getAdapter()).notifyDataSetChanged();
                     updateButtons(true);
                 }).setNegativeButton(R.string.message_017, null).create());
@@ -338,7 +300,7 @@ final class LogoRepositoryDialog extends Dialog {
 
     private void saveLogos() {
         Map<FavoriteStation, LogoIndex.Logo> selection = new LinkedHashMap<>();
-        for (Row row : rows) if (row.chosen != null) selection.put(row.station, row.chosen);
+        for (LogoMatcher.Row row : rows) if (row.chosen != null) selection.put(row.station, row.chosen);
         int total = selection.size();
         int task = start(activity.getString(R.string.logo_match_saving, 0, total));
         executor.execute(() -> {
@@ -355,27 +317,42 @@ final class LogoRepositoryDialog extends Dialog {
                 int progress = ++done;
                 post(task, () -> status.setText(activity.getString(R.string.logo_match_saving, progress, total)));
             }
-            if (task != work) return;
-            importing = true;
-            SupportTestLog.event(SupportTestLog.Event.LOGO_IMPORT);
+            synchronized (this) {
+                if (task != work || closed) return;
+                importing = true;
+            }
             Map<FavoriteStation, String> tokens = new LinkedHashMap<>();
-            files.forEach((station, file) -> {
-                try {
-                    tokens.put(station, FavoriteLogoStore.importLogo(activity, station, Uri.fromFile(file)));
-                } catch (Exception error) {
-                    Log.w(TAG, "Station logo import failed", error);
+            boolean clearAfterImport;
+            try {
+                SupportTestLog.event(SupportTestLog.Event.LOGO_IMPORT);
+                files.forEach((station, file) -> {
+                    try {
+                        tokens.put(station, FavoriteLogoStore.importLogo(activity, station, Uri.fromFile(file)));
+                    } catch (Exception error) {
+                        Log.w(TAG, "Station logo import failed", error);
+                    }
+                });
+            } finally {
+                synchronized (this) {
+                    importing = false;
+                    clearAfterImport = closed;
                 }
-            });
+                if (clearAfterImport) {
+                    downloader.clear();
+                    executor.shutdownNow();
+                }
+            }
             // The files are already replaced, so apply them even if the dialog just closed.
             mainHandler.post(() -> {
-                importing = false;
                 for (FavoriteStation station : tokens.keySet()) {
-                    choices.choose(station, selection.get(station).url);
+                    store.choose(station, selection.get(station).url);
                 }
                 saved.accept(tokens);
-                int failed = total - tokens.size();
-                toast(activity.getString(R.string.logo_match_saved, tokens.size()) + (failed == 0 ? ""
-                        : " · " + activity.getString(R.string.logo_match_failed, failed)));
+                if (!activity.isFinishing() && !activity.isDestroyed()) {
+                    int failed = total - tokens.size();
+                    toast(activity.getString(R.string.logo_match_saved, tokens.size()) + (failed == 0 ? ""
+                            : " · " + activity.getString(R.string.logo_match_failed, failed)));
+                }
                 if (task == work) dismiss();
             });
         });
@@ -393,25 +370,35 @@ final class LogoRepositoryDialog extends Dialog {
 
     private void preview(ImageView view, LogoIndex.Logo logo) {
         String url = logo == null ? null : logo.url;
-        view.setTag(url);
         Bitmap cached = url == null ? null : previews.get(url);
         showPreview(view, cached);
-        if (url == null || cached != null || failedPreviews.contains(url)) return;
+        if (url == null || cached != null || failedPreviews.contains(url) || !loadingPreviews.add(url)) return;
+        int task = work;
         executor.execute(() -> {
-            // Skip rows that were scrolled past; they load when they are shown again.
-            if (!url.equals(view.getTag())) return;
+            if (task != work) {
+                mainHandler.post(() -> loadingPreviews.remove(url));
+                return;
+            }
             Bitmap bitmap = null;
             try {
-                bitmap = decode(downloader.image(url));
+                bitmap = FavoriteLogoStore.decodeFile(downloader.image(url), PREVIEW_DIMENSION);
             } catch (Exception error) {
                 Log.w(TAG, "Logo preview could not be loaded", error);
             }
             Bitmap result = bitmap;
             mainHandler.post(() -> {
-                if (result == null) failedPreviews.add(url);
-                else previews.put(url, result);
-                // The row may show another station by now.
-                if (url.equals(view.getTag())) showPreview(view, result);
+                loadingPreviews.remove(url);
+                if (result == null) {
+                    failedPreviews.add(url);
+                    return;
+                }
+                previews.put(url, result);
+                if (task != work) return;
+                if (list.getAdapter() instanceof BaseAdapter) ((BaseAdapter) list.getAdapter()).notifyDataSetChanged();
+                if (child != null && child.isShowing() && child.getListView() != null
+                        && child.getListView().getAdapter() instanceof BaseAdapter) {
+                    ((BaseAdapter) child.getListView().getAdapter()).notifyDataSetChanged();
+                }
             });
         });
     }
@@ -421,18 +408,6 @@ final class LogoRepositoryDialog extends Dialog {
                 : new StationLogoDrawable(bitmap, activity.getResources().getDisplayMetrics().density);
         view.setImageDrawable(logo);
         view.setBackgroundColor(logo == null ? 0xff171f2a : logo.backdrop());
-    }
-
-    private static Bitmap decode(File file) {
-        BitmapFactory.Options options = new BitmapFactory.Options();
-        options.inJustDecodeBounds = true;
-        BitmapFactory.decodeFile(file.getPath(), options);
-        options.inSampleSize = 1;
-        while (Math.max(options.outWidth, options.outHeight) / options.inSampleSize > PREVIEW_DIMENSION) {
-            options.inSampleSize *= 2;
-        }
-        options.inJustDecodeBounds = false;
-        return BitmapFactory.decodeFile(file.getPath(), options);
     }
 
     private int start(String message) {
@@ -453,15 +428,17 @@ final class LogoRepositoryDialog extends Dialog {
     private void updateButtons(boolean idle) {
         int count = 0;
         if (rows != null) {
-            for (Row row : rows) if (row.chosen != null) count++;
+            for (LogoMatcher.Row row : rows) if (row.chosen != null) count++;
             primary.setText(activity.getString(R.string.logo_match_save, count));
         }
         add.setEnabled(idle);
         primary.setEnabled(idle && (rows == null ? !repositories.isEmpty() : count > 0));
     }
 
+    private synchronized boolean isImporting() { return importing; }
+
     private void back() {
-        if (importing) return;
+        if (isImporting()) return;
         boolean working = busy.getVisibility() == View.VISIBLE;
         work++;
         if (working) setBusy(null);
@@ -473,10 +450,19 @@ final class LogoRepositoryDialog extends Dialog {
     @Override public void onBackPressed() { back(); }
 
     @Override protected void onStop() {
+        boolean activeImport;
+        synchronized (this) {
+            closed = true;
+            activeImport = importing;
+        }
         work++;
         if (child != null) child.dismiss();
-        executor.shutdownNow();
-        downloader.clear();
+        if (activeImport) {
+            executor.shutdown();
+        } else {
+            executor.shutdownNow();
+            downloader.clear();
+        }
         super.onStop();
     }
 
@@ -485,10 +471,21 @@ final class LogoRepositoryDialog extends Dialog {
         if (focused) DisplayPreferences.applyBars(getWindow(), DisplayPreferences.fullScreen(activity));
     }
 
+    @SuppressLint("DiscouragedApi")
     private void showChild(AlertDialog dialog) {
         if (child != null && child.isShowing()) return;
         child = dialog;
         dialog.show();
+        int titleId = activity.getResources().getIdentifier("alertTitle", "id", "android");
+        if (titleId != 0) {
+            TextView title = dialog.findViewById(titleId);
+            if (title != null) title.setTextSize(26f);
+        }
+        TextView message = dialog.findViewById(android.R.id.message);
+        if (message != null) {
+            message.setTextSize(21f);
+            message.setLineSpacing(0f, 1.12f);
+        }
         for (int id : new int[]{AlertDialog.BUTTON_NEGATIVE, AlertDialog.BUTTON_POSITIVE}) {
             Button button = dialog.getButton(id);
             if (button == null) continue;
@@ -498,6 +495,28 @@ final class LogoRepositoryDialog extends Dialog {
             button.setMinHeight(dp(56));
         }
         DisplayPreferences.applyBars(dialog.getWindow(), DisplayPreferences.fullScreen(activity));
+    }
+
+    private StateListDrawable buttonBackground() {
+        StateListDrawable states = new StateListDrawable();
+        states.addState(new int[]{android.R.attr.state_pressed}, buttonShape(0xff26313c, accent));
+        states.addState(new int[]{android.R.attr.state_focused}, buttonShape(0xff171f2a, accent));
+        states.addState(new int[]{}, buttonShape(0xff171f2a, 0xff364354));
+        return states;
+    }
+
+    private GradientDrawable buttonShape(int fill, int stroke) {
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(fill);
+        shape.setStroke(dp(1), stroke);
+        shape.setCornerRadius(dp(8));
+        return shape;
+    }
+
+    private String stationTitle(FavoriteStation station) {
+        String name = AppLanguage.stationName(activity, station.name);
+        String frequency = station.frequencyLabel();
+        return name.isEmpty() ? frequency : name + " · " + frequency;
     }
 
     private void toast(String message) {

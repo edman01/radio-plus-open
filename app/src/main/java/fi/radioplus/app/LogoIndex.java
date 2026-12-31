@@ -46,7 +46,7 @@ final class LogoIndex {
         } catch (StackOverflowError nested) {
             throw new JSONException("Index is nested too deeply");
         }
-        String title = clean(root.optString("name"));
+        String title = clean(optText(root, "name"));
         if (title.isEmpty()) title = URI.create(url).getHost();
         JSONArray entries = root.getJSONArray("logos");
         ArrayList<Logo> logos = new ArrayList<>();
@@ -54,12 +54,12 @@ final class LogoIndex {
             JSONObject entry = entries.optJSONObject(i);
             if (entry == null) continue;
             ArrayList<String> names = new ArrayList<>();
-            addName(names, entry.optString("name"));
+            addName(names, optText(entry, "name"));
             JSONArray aliases = entry.optJSONArray("aliases");
             for (int j = 0; aliases != null && j < aliases.length() && names.size() < MAX_NAMES; j++) {
-                addName(names, aliases.optString(j));
+                addName(names, optText(aliases, j));
             }
-            String image = resolve(url, entry.optString("url"));
+            String image = resolve(url, optText(entry, "url"));
             // Android cannot decode SVG, so never offer one as a match.
             if (names.isEmpty() || image == null || isSvg(image)) continue;
             logos.add(new Logo(image, Collections.unmodifiableList(names), title));
@@ -72,40 +72,50 @@ final class LogoIndex {
     static String repositoryUrl(String typed) {
         String text = typed == null ? "" : typed.trim();
         if (text.isEmpty()) return null;
-        if (!text.contains("://")) text = "https://" + text;
-        String url = https(URI::create, text);
-        if (url == null) return null;
-        URI parsed = URI.create(url);
-        String path = parsed.getPath();
-        return parsed.getRawQuery() == null && (path == null || path.isEmpty() || path.endsWith("/"))
-                ? resolve(path == null || path.isEmpty() ? url + "/" : url, "index.json") : url;
+        URI uri = parseHttps(null, text.contains("://") ? text : "https://" + text);
+        if (uri == null) return null;
+        String path = uri.getPath();
+        if (uri.getRawQuery() == null && (path == null || path.isEmpty() || path.endsWith("/"))) {
+            uri = uri.resolve((path == null || path.isEmpty() ? "/" : "") + "index.json");
+        }
+        return stripFragment(uri);
     }
 
     /** Image addresses can be absolute or relative to the index. */
     static String resolve(String base, String address) {
         if (address == null || address.trim().isEmpty()) return null;
-        return https(URI.create(base)::resolve, address.trim());
+        return stripFragment(parseHttps(URI.create(base), address.trim()));
     }
 
-    private interface Parser { URI parse(String text); }
-
-    private static String https(Parser parser, String text) {
+    private static URI parseHttps(URI base, String text) {
         try {
-            URI uri = parser.parse(text.replace(" ", "%20"));
-            boolean valid = "https".equalsIgnoreCase(uri.getScheme())
-                    && uri.getHost() != null && uri.getRawUserInfo() == null;
-            if (!valid) return null;
-            String clean = uri.toASCIIString();
-            int fragment = clean.indexOf('#');
-            return fragment < 0 ? clean : clean.substring(0, fragment);
+            String encoded = text.replace(" ", "%20");
+            URI uri = base == null ? URI.create(encoded) : base.resolve(encoded);
+            return "https".equalsIgnoreCase(uri.getScheme())
+                    && uri.getHost() != null && uri.getRawUserInfo() == null ? uri : null;
         } catch (IllegalArgumentException invalid) {
             return null;
         }
     }
 
+    private static String stripFragment(URI uri) {
+        if (uri == null) return null;
+        String clean = uri.toASCIIString();
+        int fragment = clean.indexOf('#');
+        return fragment < 0 ? clean : clean.substring(0, fragment);
+    }
+
     private static boolean isSvg(String url) {
         String path = URI.create(url).getPath();
         return path != null && path.toLowerCase(Locale.ROOT).endsWith(".svg");
+    }
+
+    private static String optText(JSONObject object, String key) {
+        return object.isNull(key) ? "" : object.optString(key, "");
+    }
+
+    private static String optText(JSONArray array, int index) {
+        return array.isNull(index) ? "" : array.optString(index, "");
     }
 
     private static void addName(List<String> names, String value) {

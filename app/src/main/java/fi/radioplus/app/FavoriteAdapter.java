@@ -2,7 +2,6 @@ package fi.radioplus.app;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
@@ -293,29 +292,8 @@ final class FavoriteAdapter extends BaseAdapter {
         String path = file.getAbsolutePath();
         Bitmap bitmap = customLogoCache.get(path);
         if (bitmap == null) {
-            bitmap = decodeCustomLogo(path);
+            bitmap = FavoriteLogoStore.decodeFile(file, MAX_RENDER_LOGO_DIMENSION);
             if (bitmap != null) customLogoCache.put(path, bitmap);
-        }
-        return bitmap;
-    }
-
-    private static Bitmap decodeCustomLogo(String path) {
-        BitmapFactory.Options bounds = new BitmapFactory.Options();
-        bounds.inJustDecodeBounds = true;
-        BitmapFactory.decodeFile(path, bounds);
-        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
-            return null;
-        }
-        BitmapFactory.Options options = new BitmapFactory.Options();
-        options.inSampleSize = 1;
-        int largestSide = Math.max(bounds.outWidth, bounds.outHeight);
-        while (largestSide / options.inSampleSize > MAX_RENDER_LOGO_DIMENSION) {
-            options.inSampleSize *= 2;
-        }
-        Bitmap bitmap = BitmapFactory.decodeFile(path, options);
-        if (bitmap != null) {
-            // Imported pixel dimensions are not density-independent resources.
-            bitmap.setDensity(Bitmap.DENSITY_NONE);
         }
         return bitmap;
     }

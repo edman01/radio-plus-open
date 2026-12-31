@@ -11,9 +11,18 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
-/** The repository addresses the user added, in the order they were added. */
+/**
+ * Stores user-added logo repositories and remembered per-station logo choices.
+ *
+ * <p>If a station has a custom logo, a remembered address is always the source of
+ * that logo. Importing or removing a logo by hand therefore forgets it.</p>
+ */
 final class LogoRepositoryStore {
-    private static final String KEY = "repositories";
+    private static final String PREFS = "radio_plus_logo_repositories";
+    private static final String KEY_REPOSITORIES = "repositories";
+    private static final String CHOICE_PREFIX = "choice:";
+    /** Followed by the station name, because another name can have better matches. */
+    private static final String SKIPPED = "skipped:";
 
     static final class Repository {
         final String url, name;
@@ -27,13 +36,13 @@ final class LogoRepositoryStore {
     private final SharedPreferences preferences;
 
     LogoRepositoryStore(Context context) {
-        preferences = context.getSharedPreferences("radio_plus_logo_repositories", Context.MODE_PRIVATE);
+        preferences = context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
     List<Repository> load() {
         ArrayList<Repository> result = new ArrayList<>();
         try {
-            JSONArray array = new JSONArray(preferences.getString(KEY, "[]"));
+            JSONArray array = new JSONArray(preferences.getString(KEY_REPOSITORIES, "[]"));
             for (int i = 0; i < array.length(); i++) {
                 JSONObject item = array.getJSONObject(i);
                 result.add(new Repository(item.getString("url"), item.getString("name")));
@@ -64,6 +73,36 @@ final class LogoRepositoryStore {
         persist(repositories);
     }
 
+    /** Null when no repository logo was chosen. */
+    String choiceUrl(FavoriteStation station) {
+        String value = preferences.getString(choiceKey(station), null);
+        return value == null || value.startsWith(SKIPPED) ? null : value;
+    }
+
+    boolean skipped(FavoriteStation station) {
+        return (SKIPPED + station.name).equals(preferences.getString(choiceKey(station), null));
+    }
+
+    void choose(FavoriteStation station, String url) {
+        preferences.edit().putString(choiceKey(station), url).apply();
+    }
+
+    void skip(FavoriteStation station) {
+        preferences.edit().putString(choiceKey(station), SKIPPED + station.name).apply();
+    }
+
+    void forgetChoice(FavoriteStation station) {
+        preferences.edit().remove(choiceKey(station)).apply();
+    }
+
+    static void forgetChoice(Context context, FavoriteStation station) {
+        new LogoRepositoryStore(context).forgetChoice(station);
+    }
+
+    private static String choiceKey(FavoriteStation station) {
+        return CHOICE_PREFIX + station.key();
+    }
+
     private void persist(List<Repository> repositories) {
         JSONArray array = new JSONArray();
         try {
@@ -73,6 +112,6 @@ final class LogoRepositoryStore {
         } catch (JSONException impossible) {
             throw new IllegalStateException(impossible);
         }
-        preferences.edit().putString(KEY, array.toString()).apply();
+        preferences.edit().putString(KEY_REPOSITORIES, array.toString()).apply();
     }
 }

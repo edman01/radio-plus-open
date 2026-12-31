@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * Ranks repository logos by how closely their names resemble a station name.
@@ -26,6 +27,9 @@ final class LogoMatcher {
     static final double CONFIDENT = 0.85;
     private static final double LEAD = 0.05;
     private static final Set<String> GENERIC = new HashSet<>(Arrays.asList("radio", "fm", "am"));
+    private static final Pattern DIACRITICS = Pattern.compile("[\\u0300-\\u036f]");
+    private static final Pattern NON_WORD = Pattern.compile("[^\\p{L}\\p{M}\\p{N}]+");
+    private static final Pattern NON_DIGIT = Pattern.compile("[^\\p{Nd}]+");
 
     static final class Match {
         final LogoIndex.Logo logo;
@@ -35,6 +39,45 @@ final class LogoMatcher {
             this.logo = logo;
             this.score = score;
         }
+    }
+
+    /** Review state for one station against its ranked logo matches. */
+    static final class Row {
+        final FavoriteStation station;
+        final List<Match> matches;
+        final boolean hasLogo;
+        /** The repository logo the station already uses, if known. */
+        final LogoIndex.Logo current;
+        /** The logo to download when the user saves. */
+        LogoIndex.Logo chosen;
+        /** There are matches, but none is certain enough to select. */
+        boolean undecided;
+
+        Row(FavoriteStation station, List<Match> matches, boolean hasLogo,
+                String rememberedUrl, boolean skipped) {
+            this.station = station;
+            this.matches = matches;
+            this.hasLogo = hasLogo;
+            LogoIndex.Logo remembered = null;
+            for (Match match : matches) {
+                if (match.logo.url.equals(rememberedUrl)) remembered = match.logo;
+            }
+            current = hasLogo ? remembered : null;
+            // Never replace artwork the user already has without being asked.
+            if (hasLogo || matches.isEmpty() || skipped) return;
+            chosen = remembered != null ? remembered : confident(matches);
+            undecided = chosen == null;
+        }
+
+        LogoIndex.Logo shown() { return chosen != null ? chosen : current; }
+
+        void select(LogoIndex.Logo picked) {
+            chosen = picked == current ? null : picked;
+            undecided = false;
+        }
+
+        /** Decisions first, stations without a match last. */
+        int rank() { return undecided ? 0 : matches.isEmpty() ? 2 : 1; }
     }
 
     private static final class Entry {
@@ -91,9 +134,8 @@ final class LogoMatcher {
                 && !station.numbers.equals(logo.numbers)) return 0;
         // Sharing only the word "Radio" says nothing about the station.
         if (station.coreWords.isEmpty() || logo.coreWords.isEmpty()) return 0;
-        boolean sameGenericWords = station.words.size() - station.coreWords.size()
-                == logo.words.size() - logo.coreWords.size();
-        double score = (sameGenericWords ? 1 : 0.95) * similarity(station.core, logo.core);
+        double score = (station.genericWords.equals(logo.genericWords) ? 1 : 0.95)
+                * similarity(station.core, logo.core);
         score = Math.max(score, abbreviation(station, logo));
         // "NRJ PARIS" is probably NRJ, while "Nova" may not be Nova Classics.
         if (logo.core.length() >= 2 && station.words.containsAll(logo.coreWords)) {
@@ -147,22 +189,24 @@ final class LogoMatcher {
     /** A name reduced to lowercase words without accents or punctuation. */
     private static final class Name {
         final List<String> words = new ArrayList<>();
-        /** Without "Radio" or "FM". */
+        /** Without "Radio", "FM" or "AM". */
         final List<String> coreWords = new ArrayList<>();
+        final List<String> genericWords = new ArrayList<>();
         final List<String> numbers = new ArrayList<>();
         final String compact, core;
 
         Name(String text) {
-            String plain = Normalizer.normalize(text == null ? "" : text, Normalizer.Form.NFKD)
-                    .replaceAll("[\\u0300-\\u036f]", "").toLowerCase(Locale.ROOT)
+            String plain = DIACRITICS.matcher(Normalizer.normalize(text == null ? "" : text, Normalizer.Form.NFKD))
+                    .replaceAll("").toLowerCase(Locale.ROOT)
                     .replace("ß", "ss").replace("æ", "ae").replace("œ", "oe").replace('ø', 'o')
                     .replace('ł', 'l').replace('đ', 'd').replace('ı', 'i');
-            for (String word : plain.split("[^\\p{L}\\p{M}\\p{N}]+")) {
+            for (String word : NON_WORD.split(plain)) {
                 if (word.isEmpty()) continue;
                 words.add(word);
-                if (!GENERIC.contains(word)) coreWords.add(word);
+                if (GENERIC.contains(word)) genericWords.add(word);
+                else coreWords.add(word);
             }
-            for (String number : plain.split("[^\\p{Nd}]+")) {
+            for (String number : NON_DIGIT.split(plain)) {
                 if (!number.isEmpty()) numbers.add(number);
             }
             compact = String.join("", words);

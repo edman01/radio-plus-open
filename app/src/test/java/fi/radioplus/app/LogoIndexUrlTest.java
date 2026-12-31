@@ -14,6 +14,7 @@ public final class LogoIndexUrlTest {
     @Test public void foldersUseIndexJson() {
         assertEquals("https://example.org/index.json", LogoIndex.repositoryUrl("example.org"));
         assertEquals("https://example.org/fr/index.json", LogoIndex.repositoryUrl("https://example.org/fr/"));
+        assertEquals("https://example.org/fr/index.json", LogoIndex.repositoryUrl("https://example.org/fr/#top"));
     }
 
     @Test public void otherSchemesAndCredentialsAreRejected() {

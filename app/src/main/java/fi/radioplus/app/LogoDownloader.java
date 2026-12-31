@@ -2,6 +2,8 @@ package fi.radioplus.app;
 
 import android.content.Context;
 
+import org.json.JSONException;
+
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
@@ -32,7 +34,7 @@ class LogoDownloader {
     }
 
     /** Blocks; call from a worker thread. */
-    LogoIndex index(String url) throws Exception {
+    LogoIndex index(String url) throws IOException, JSONException {
         return LogoIndex.parse(url, new String(fetch(url, MAX_INDEX_BYTES), StandardCharsets.UTF_8));
     }
 

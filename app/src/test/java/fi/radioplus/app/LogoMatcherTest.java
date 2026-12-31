@@ -99,6 +99,8 @@ public final class LogoMatcherTest {
         assertTrue(match("Radio", "Radio Suomi", "FM Radio").isEmpty());
         assertTrue(match("Radio 1", "Radio X").isEmpty());
         assertEquals("Only the generic word differs", "Radio Nova", selected("Nova FM", "Radio Nova"));
+        assertEquals("Exact generic word outranks a different one",
+                "Radio Nova", selected("Radio Nova", "Nova FM", "Radio Nova"));
     }
 
     @Test public void veryShortNamesStillMatch() {
@@ -117,5 +119,32 @@ public final class LogoMatcherTest {
         assertEquals(1, matches.size());
         assertEquals("ici", matches.get(0).logo.name());
         assertEquals(1, matches.get(0).score, 0);
+    }
+
+    @Test public void rowSelectionKeepsCurrentLogoAndRanksDecisionsFirst() {
+        FavoriteStation nrj = new FavoriteStation(0, 99_500, "NRJ");
+        List<LogoMatcher.Match> ties = new LogoMatcher(Arrays.asList(
+                logo("a/nrj.png", "NRJ"), logo("b/nrj.png", "NRJ"))).match("NRJ");
+
+        LogoMatcher.Row undecided = new LogoMatcher.Row(nrj, ties, false, null, false);
+        assertTrue(undecided.undecided);
+        assertEquals(0, undecided.rank());
+
+        LogoMatcher.Row existing = new LogoMatcher.Row(nrj, ties, true, ties.get(1).logo.url, false);
+        assertFalse(existing.undecided);
+        assertNull(existing.chosen);
+        assertEquals(ties.get(1).logo, existing.shown());
+        assertEquals(1, existing.rank());
+
+        existing.select(ties.get(1).logo);
+        assertNull("Re-selecting the active logo needs no download", existing.chosen);
+        existing.select(ties.get(0).logo);
+        assertEquals(ties.get(0).logo, existing.chosen);
+        existing.select(null);
+        assertNull(existing.chosen);
+        assertEquals(ties.get(1).logo, existing.shown());
+
+        LogoMatcher.Row unmatched = new LogoMatcher.Row(nrj, Arrays.asList(), false, null, false);
+        assertEquals(2, unmatched.rank());
     }
 }
