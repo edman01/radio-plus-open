@@ -10,7 +10,7 @@ import static org.junit.Assert.*;
 
 public final class LogoMatcherTest {
     private static LogoIndex.Logo logo(String url, String... names) {
-        return new LogoIndex.Logo("https://example.org/" + url, Arrays.asList(names), "Test");
+        return new LogoIndex.Logo("https://example.org/" + url, Arrays.asList(names), "Test", "test-id");
     }
 
     private static List<LogoMatcher.Match> match(String station, String... logos) {
@@ -166,14 +166,14 @@ public final class LogoMatcherTest {
         assertTrue(undecided.undecided);
         assertEquals(0, undecided.rank());
 
-        LogoMatcher.Row existing = new LogoMatcher.Row(nrj, ties, true, ties.get(1).logo.url, false);
+        LogoMatcher.Row existing = new LogoMatcher.Row(nrj, ties, true, LogoIndex.urlId(ties.get(1).logo.url), false);
         assertFalse(existing.undecided);
         assertNull(existing.chosen);
         assertEquals(ties.get(1).logo, existing.shown());
         assertEquals(1, existing.rank());
 
         existing.select(ties.get(1).logo);
-        assertNull("Re-selecting the active logo needs no download", existing.chosen);
+        assertSame("Explicitly selecting the same logo requests a refresh", existing.current, existing.chosen);
         existing.select(ties.get(0).logo);
         assertEquals(ties.get(0).logo, existing.chosen);
         existing.select(null);

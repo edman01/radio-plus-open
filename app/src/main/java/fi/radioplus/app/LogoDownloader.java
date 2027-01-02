@@ -12,15 +12,12 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 
 /**
  * The only network access in Radio+. It fetches the repositories the user added.
  *
- * <p>Previews stay in the cache until the dialog closes, so confirming a match
- * does not download the same image again.</p>
+ * <p>Previews stay cached for one search. Confirming a match reuses the
+ * preview, while a new search can pick up updated artwork at the same URL.</p>
  */
 class LogoDownloader {
     private static final int TIMEOUT_MS = 15_000;
@@ -28,6 +25,7 @@ class LogoDownloader {
     private static final int MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
     private final File directory;
+    private volatile int generation;
 
     LogoDownloader(Context context) {
         directory = new File(context.getCacheDir(), "logo_downloads");
@@ -40,21 +38,27 @@ class LogoDownloader {
 
     /** Blocks; call from a worker thread. */
     File image(String url) throws IOException {
-        File file = new File(directory, fileName(url));
+        int search = generation;
+        File file = new File(directory, LogoIndex.urlId(url));
         if (file.isFile()) return file;
         byte[] data = fetch(url, MAX_IMAGE_BYTES);
         Files.createDirectories(directory.toPath());
         File temporary = File.createTempFile("logo", ".tmp", directory);
         try {
             Files.write(temporary.toPath(), data);
-            Files.move(temporary.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            synchronized (this) {
+                // A download can finish after Back, a new search or closing the dialog.
+                if (search != generation) throw new IOException("Logo search ended");
+                if (!file.isFile()) Files.move(temporary.toPath(), file.toPath());
+            }
         } finally {
             Files.deleteIfExists(temporary.toPath());
         }
         return file;
     }
 
-    void clear() {
+    synchronized void clear() {
+        generation++;
         File[] files = directory.listFiles();
         if (files == null) return;
         for (File file : files) {
@@ -68,6 +72,7 @@ class LogoDownloader {
         if (!"https".equals(address.getProtocol())) throw new IOException("Only HTTPS is allowed");
         HttpURLConnection connection = (HttpURLConnection) address.openConnection();
         try {
+            connection.setUseCaches(false);
             connection.setConnectTimeout(TIMEOUT_MS);
             connection.setReadTimeout(TIMEOUT_MS);
             // Android's default value would reveal the head unit model and firmware.
@@ -85,18 +90,6 @@ class LogoDownloader {
             }
         } finally {
             connection.disconnect();
-        }
-    }
-
-    private static String fileName(String url) {
-        try {
-            StringBuilder name = new StringBuilder();
-            for (byte value : MessageDigest.getInstance("SHA-256").digest(url.getBytes(StandardCharsets.UTF_8))) {
-                name.append(Character.forDigit((value >> 4) & 0xf, 16)).append(Character.forDigit(value & 0xf, 16));
-            }
-            return name.toString();
-        } catch (NoSuchAlgorithmException impossible) {
-            throw new IllegalStateException(impossible);
         }
     }
 }

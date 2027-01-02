@@ -169,6 +169,28 @@ public final class LogoRepositoryTest {
         assertFalse(FavoriteLogoStore.fileForToken(context, "file:station_90_1.png").exists());
     }
 
+    @Test public void cancelledPreviewCannotRepopulateTheCache() throws Exception {
+        String url = "https://example.com/nrj.png";
+        downloader.clear();
+        downloader.block = true;
+        java.util.concurrent.FutureTask<File> preview = new java.util.concurrent.FutureTask<>(
+                () -> downloader.image(url));
+        new Thread(preview).start();
+        assertTrue(downloader.blocked.await(5, TimeUnit.SECONDS));
+        downloader.clear();
+        downloader.release.countDown();
+        try {
+            preview.get(5, TimeUnit.SECONDS);
+            fail("A stale preview was cached");
+        } catch (java.util.concurrent.ExecutionException expected) {
+            assertTrue(expected.getCause() instanceof IOException);
+        }
+        downloader.files.put(url, image(Color.YELLOW));
+        File fresh = downloader.image(url);
+        assertEquals(Color.YELLOW, BitmapFactory.decodeFile(fresh.getPath()).getPixel(10, 10));
+        downloader.clear();
+    }
+
     @Test public void aSavedChoiceIsShownInsteadOfAskingAgain() {
         showMatches();
         choose("NRJ", 2);
@@ -187,14 +209,48 @@ public final class LogoRepositoryTest {
                 activity.getString(R.string.logo_match_save, 1), primary().getText().toString());
 
         choose("NRJ", 2);
-        assertEquals("Re-selecting the active logo does not queue a download",
-                activity.getString(R.string.logo_match_save, 1), primary().getText().toString());
+        assertEquals("Re-selecting the active logo refreshes its contents",
+                activity.getString(R.string.logo_match_save, 2), primary().getText().toString());
         choose("NRJ", 1);
         assertEquals("NRJ · First", detail("NRJ"));
         assertEquals(activity.getString(R.string.logo_match_save, 2), primary().getText().toString());
         choose("NRJ", 0);
         assertEquals("The saved logo is still in use", "NRJ · example.com", detail("NRJ"));
         assertEquals(activity.getString(R.string.logo_match_save, 1), primary().getText().toString());
+    }
+
+    @Test public void sameAddressRefreshesOnlyAfterExplicitSelectionAndSave() throws Exception {
+        showMatches();
+        choose("NRJ", 2);
+        click(R.id.logos_primary);
+        waitFor(() -> saved != null && !dialog.isShowing());
+        FavoriteStation existing = nrj.withLogo(saved.get(nrj));
+        File file = FavoriteLogoStore.fileForToken(context, existing.logo);
+        assertEquals(Color.BLUE, BitmapFactory.decodeFile(file.getPath()).getPixel(10, 10));
+
+        saved = null;
+        downloader.files.put("https://example.com/nrj.png", image(Color.YELLOW));
+        showMatches(nova, existing, custom, unnamed, broken);
+        choose("NRJ", 2);
+        assertEquals(Color.BLUE, BitmapFactory.decodeFile(file.getPath()).getPixel(10, 10));
+        click(R.id.logos_primary);
+        waitFor(() -> saved != null && !dialog.isShowing());
+        assertEquals(existing.logo, saved.get(existing));
+        assertEquals(Color.YELLOW, BitmapFactory.decodeFile(file.getPath()).getPixel(10, 10));
+    }
+
+    @Test public void removingARepositoryForgetsOnlyItsChoices() {
+        String image = "https://images.example.org/p.png?token=private-test-marker";
+        store.choose(nova, choice(BASE, image));
+        store.choose(nrj, choice(OTHER, image));
+        assertFalse(preferences.getAll().toString().contains("private-test-marker"));
+        store.remove(BASE);
+        assertNull(store.choiceId(nova));
+        assertEquals(LogoIndex.urlId(image), store.choiceId(nrj));
+    }
+
+    private static LogoIndex.Logo choice(String repository, String image) {
+        return new LogoIndex.Logo(image, Collections.singletonList("Test"), "Test", LogoIndex.urlId(repository));
     }
 
     @Test public void aChoiceSurvivesClosingWithoutSaving() {
@@ -225,14 +281,14 @@ public final class LogoRepositoryTest {
         store.skip(nova);
         assertTrue(store.skipped(nova));
         assertFalse(store.skipped(nova.withName("Radio Nova")));
-        store.choose(nova, BASE);
+        store.choose(nova, choice(BASE, BASE));
         assertFalse(store.skipped(nova));
-        assertEquals(BASE, store.choiceUrl(nova));
+        assertEquals(LogoIndex.urlId(BASE), store.choiceId(nova));
     }
 
     @Test public void removingALogoByHandForgetsTheChoice() throws Exception {
         FavoriteStation station = new StationStore(context).load().get(0);
-        store.choose(station, BASE);
+        store.choose(station, choice(BASE, BASE));
         java.lang.reflect.Method remove = MainActivity.class.getDeclaredMethod(
                 "setFavoriteLogo", FavoriteStation.class, String.class);
         remove.setAccessible(true);
@@ -241,7 +297,7 @@ public final class LogoRepositoryTest {
                 remove.invoke(activity, station, StationLogoResolver.NO_LOGO);
             } catch (ReflectiveOperationException error) { throw new AssertionError(error); }
         });
-        assertNull(store.choiceUrl(station));
+        assertNull(store.choiceId(station));
         new StationStore(context).save(station);
     }
 

@@ -31,7 +31,9 @@ provider are fetched by that provider under its own account and privacy rules.
 ## From a logo repository
 
 A logo repository is a web address with a list of logos and their station names.
-Radio+ needs an internet connection to search it. Saved logos work offline.
+Use a repository for your country or region. Different stations can share an RDS
+name, so check the previews before saving. Images may come from other servers.
+Saved logos work offline.
 
 1. Run an automatic scan first. Radio+ matches logos by station name, so name any
    stations that only show a frequency.
@@ -39,15 +41,16 @@ Radio+ needs an internet connection to search it. Saved logos work offline.
    the address. You can add several repositories.
 3. Choose **Find logos** and check the matches. Clear matches are already selected.
    If several logos fit or Radio+ is unsure, tap the station and choose one.
-4. Choose **Save logos**. Nothing changes before this step.
+4. Choose **Save logos** to apply your selections to the station list and favorites.
 
-Radio+ remembers what you choose for each station, including **Don’t change the logo**,
-and does not ask again next time. Tap the station to choose differently. Importing or
-removing its logo by hand clears the choice.
+For stations without a logo, Radio+ remembers your selection for the next search,
+including **Don’t change the logo**, even if you leave before saving. Importing or
+removing a logo by hand clears that choice.
 
-Stations that already have a custom logo keep it unless you tap them and choose
-another one. If an image cannot be downloaded, the station keeps its current logo.
-Removing a repository does not remove the logos you saved.
+Radio+ keeps existing logos unless you explicitly select a replacement. If a
+repository updates an image at the same address, choose **Find logos**, select
+that image again and save. A failed download leaves the existing logo in place.
+Removing a repository clears its remembered image choices and keeps saved logos.
 
 ### Create a repository
 
@@ -71,9 +74,12 @@ GitHub Pages. If the address ends with `/`, Radio+ looks for `index.json` there.
 | `logos[].aliases` | Optional. Up to 15 other names, such as a former name or the RDS name. |
 | `logos[].url` | Required. A PNG, JPEG or WebP image, either as a full `https://` address or relative to the index. |
 
-Matching ignores case, accents, punctuation and the words “Radio”, “FM” and “AM”.
-It allows for typos and shortened RDS names such as `FR INTER`. Names with different
-numbers never match. An index can be up to 4 MB with 20,000 logos, and each image up
+Matching ignores case, accents and most punctuation. It treats `+` as part of the
+station name and distinguishes stations with different numbers. Shortened RDS
+names such as `FR INTER` and small typos can still match. Include the exact
+RDS name in `aliases` to distinguish a station from similar names.
+
+An index can be up to 4 MB with 20,000 logos, and each image up
 to 5 MB. Entries with SVG images or `http://` addresses are skipped.
 
 Only publish images you have permission to share.

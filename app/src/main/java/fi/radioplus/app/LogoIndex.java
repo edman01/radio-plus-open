@@ -5,6 +5,9 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -20,12 +23,13 @@ final class LogoIndex {
         final String url;
         /** The display name comes first, followed by any aliases. */
         final List<String> names;
-        final String repository;
+        final String repository, repositoryId;
 
-        Logo(String url, List<String> names, String repository) {
+        Logo(String url, List<String> names, String repository, String repositoryId) {
             this.url = url;
             this.names = names;
             this.repository = repository;
+            this.repositoryId = repositoryId;
         }
 
         String name() { return names.get(0); }
@@ -49,6 +53,7 @@ final class LogoIndex {
         String title = clean(optText(root, "name"));
         if (title.isEmpty()) title = URI.create(url).getHost();
         JSONArray entries = root.getJSONArray("logos");
+        String repositoryId = urlId(url);
         ArrayList<Logo> logos = new ArrayList<>();
         for (int i = 0; i < entries.length() && logos.size() < MAX_LOGOS; i++) {
             JSONObject entry = entries.optJSONObject(i);
@@ -62,10 +67,23 @@ final class LogoIndex {
             String image = resolve(url, optText(entry, "url"));
             // Android cannot decode SVG, so never offer one as a match.
             if (names.isEmpty() || image == null || isSvg(image)) continue;
-            logos.add(new Logo(image, Collections.unmodifiableList(names), title));
+            logos.add(new Logo(image, Collections.unmodifiableList(names), title, repositoryId));
         }
         if (logos.isEmpty()) throw new JSONException("Index has no usable logos");
         return new LogoIndex(title, Collections.unmodifiableList(logos));
+    }
+
+    /** Stable cache and preference key without keeping image URLs or their query strings. */
+    static String urlId(String url) {
+        try {
+            StringBuilder name = new StringBuilder();
+            for (byte value : MessageDigest.getInstance("SHA-256").digest(url.getBytes(StandardCharsets.UTF_8))) {
+                name.append(Character.forDigit((value >> 4) & 0xf, 16)).append(Character.forDigit(value & 0xf, 16));
+            }
+            return name.toString();
+        } catch (NoSuchAlgorithmException impossible) {
+            throw new IllegalStateException(impossible);
+        }
     }
 
     /** Returns null unless the typed address is a plain HTTPS one. */

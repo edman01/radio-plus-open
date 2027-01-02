@@ -57,7 +57,7 @@ final class LogoRepositoryDialog extends Dialog {
     private final ExecutorService executor = Executors.newFixedThreadPool(4);
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final LruCache<String, Bitmap> previews = new LruCache<>(48);
-    private final Set<String> loadingPreviews = new HashSet<>();
+    private final Map<String, Integer> loadingPreviews = new LinkedHashMap<>();
     private final Set<String> failedPreviews = new HashSet<>();
     private final int accent;
 
@@ -202,9 +202,13 @@ final class LogoRepositoryDialog extends Dialog {
             toast(activity.getString(R.string.message_055));
             return;
         }
+        previews.evictAll();
+        failedPreviews.clear();
+        loadingPreviews.clear();
         List<LogoRepositoryStore.Repository> sources = repositories;
         int task = start(activity.getString(R.string.logo_match_loading));
         executor.execute(() -> {
+            downloader.clear();
             List<LogoIndex.Logo> logos = new ArrayList<>();
             List<String> unavailable = new ArrayList<>();
             for (LogoRepositoryStore.Repository source : sources) {
@@ -231,7 +235,7 @@ final class LogoRepositoryDialog extends Dialog {
             String name = station.hasGeneratedFrequencyName() ? "" : station.name;
             File logo = FavoriteLogoStore.fileForToken(activity, station.logo);
             result.add(new LogoMatcher.Row(station, matcher.match(name), logo != null && logo.isFile(),
-                    store.choiceUrl(station), store.skipped(station)));
+                    store.choiceId(station), store.skipped(station)));
         }
         Collections.sort(result, (a, b) -> Integer.compare(a.rank(), b.rank()));
         return result;
@@ -292,7 +296,7 @@ final class LogoRepositoryDialog extends Dialog {
                     row.select(position == 0 ? null : row.matches.get(position - 1).logo);
                     // With a logo in place, the choice only counts once it has replaced that logo.
                     if (!row.hasLogo && row.chosen == null) store.skip(row.station);
-                    else if (!row.hasLogo) store.choose(row.station, row.chosen.url);
+                    else if (!row.hasLogo) store.choose(row.station, row.chosen);
                     ((BaseAdapter) list.getAdapter()).notifyDataSetChanged();
                     updateButtons(true);
                 }).setNegativeButton(R.string.message_017, null).create());
@@ -312,7 +316,7 @@ final class LogoRepositoryDialog extends Dialog {
                 try {
                     files.put(entry.getKey(), downloader.image(entry.getValue().url));
                 } catch (Exception error) {
-                    Log.w(TAG, "Station logo download failed", error);
+                    logFailure("Station logo download failed", error);
                 }
                 int progress = ++done;
                 post(task, () -> status.setText(activity.getString(R.string.logo_match_saving, progress, total)));
@@ -329,7 +333,7 @@ final class LogoRepositoryDialog extends Dialog {
                     try {
                         tokens.put(station, FavoriteLogoStore.importLogo(activity, station, Uri.fromFile(file)));
                     } catch (Exception error) {
-                        Log.w(TAG, "Station logo import failed", error);
+                        logFailure("Station logo import failed", error);
                     }
                 });
             } finally {
@@ -345,7 +349,7 @@ final class LogoRepositoryDialog extends Dialog {
             // The files are already replaced, so apply them even if the dialog just closed.
             mainHandler.post(() -> {
                 for (FavoriteStation station : tokens.keySet()) {
-                    store.choose(station, selection.get(station).url);
+                    store.choose(station, selection.get(station));
                 }
                 saved.accept(tokens);
                 if (!activity.isFinishing() && !activity.isDestroyed()) {
@@ -358,12 +362,17 @@ final class LogoRepositoryDialog extends Dialog {
         });
     }
 
+    private static void logFailure(String message, Exception error) {
+        // Network and JSON exceptions may include private URLs or parts of the index.
+        Log.w(TAG, message + " (" + error.getClass().getSimpleName() + ")");
+    }
+
     /** Blocks; returns null when the repository cannot be used. */
     private LogoIndex load(String url) {
         try {
             return downloader.index(url);
         } catch (Exception error) {
-            Log.w(TAG, "Logo repository could not be loaded", error);
+            logFailure("Logo repository could not be loaded", error);
             return null;
         }
     }
@@ -372,28 +381,29 @@ final class LogoRepositoryDialog extends Dialog {
         String url = logo == null ? null : logo.url;
         Bitmap cached = url == null ? null : previews.get(url);
         showPreview(view, cached);
-        if (url == null || cached != null || failedPreviews.contains(url) || !loadingPreviews.add(url)) return;
+        if (url == null || cached != null || failedPreviews.contains(url)) return;
         int task = work;
+        if (loadingPreviews.putIfAbsent(url, task) != null) return;
         executor.execute(() -> {
             if (task != work) {
-                mainHandler.post(() -> loadingPreviews.remove(url));
+                mainHandler.post(() -> loadingPreviews.remove(url, task));
                 return;
             }
             Bitmap bitmap = null;
             try {
                 bitmap = FavoriteLogoStore.decodeFile(downloader.image(url), PREVIEW_DIMENSION);
             } catch (Exception error) {
-                Log.w(TAG, "Logo preview could not be loaded", error);
+                logFailure("Logo preview could not be loaded", error);
             }
             Bitmap result = bitmap;
             mainHandler.post(() -> {
-                loadingPreviews.remove(url);
+                loadingPreviews.remove(url, task);
+                if (task != work) return;
                 if (result == null) {
                     failedPreviews.add(url);
                     return;
                 }
                 previews.put(url, result);
-                if (task != work) return;
                 if (list.getAdapter() instanceof BaseAdapter) ((BaseAdapter) list.getAdapter()).notifyDataSetChanged();
                 if (child != null && child.isShowing() && child.getListView() != null
                         && child.getListView().getAdapter() instanceof BaseAdapter) {
@@ -441,8 +451,13 @@ final class LogoRepositoryDialog extends Dialog {
         if (isImporting()) return;
         boolean working = busy.getVisibility() == View.VISIBLE;
         work++;
-        if (working) setBusy(null);
-        else if (rows != null) showRepositories();
+        if (working) {
+            setBusy(null);
+            if (rows != null) {
+                loadingPreviews.clear();
+                ((BaseAdapter) list.getAdapter()).notifyDataSetChanged();
+            }
+        } else if (rows != null) showRepositories();
         else dismiss();
     }
 

@@ -54,13 +54,18 @@ final class LogoMatcher {
         boolean undecided;
 
         Row(FavoriteStation station, List<Match> matches, boolean hasLogo,
-                String rememberedUrl, boolean skipped) {
+                String rememberedId, boolean skipped) {
             this.station = station;
             this.matches = matches;
             this.hasLogo = hasLogo;
             LogoIndex.Logo remembered = null;
-            for (Match match : matches) {
-                if (match.logo.url.equals(rememberedUrl)) remembered = match.logo;
+            if (rememberedId != null) {
+                for (Match match : matches) {
+                    if (LogoIndex.urlId(match.logo.url).equals(rememberedId)) {
+                        remembered = match.logo;
+                        break;
+                    }
+                }
             }
             current = hasLogo ? remembered : null;
             // Never replace artwork the user already has without being asked.
@@ -72,7 +77,8 @@ final class LogoMatcher {
         LogoIndex.Logo shown() { return chosen != null ? chosen : current; }
 
         void select(LogoIndex.Logo picked) {
-            chosen = picked == current ? null : picked;
+            // An explicit choice also refreshes artwork replaced at the same address.
+            chosen = picked;
             undecided = false;
         }
 
