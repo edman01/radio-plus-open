@@ -46,6 +46,7 @@ final class RadioSettingsDialog extends Dialog {
         void onSensitivity();
         void onAbout();
         default void onHelp() { }
+        default void onLogoRepositories() { }
         void onAutoStartChanged(boolean enabled);
         default void onRadioTextChanged(boolean enabled) { }
         default void onAfChanged(boolean enabled) { }
@@ -226,6 +227,8 @@ final class RadioSettingsDialog extends Dialog {
             addAction(R.id.settings_language, R.string.settings_language,
                     AppLanguage.displayName(activity),
                     listener::onLanguage);
+            addAction(R.id.settings_logos, R.string.logo_repos_title, R.string.logo_repos_hint,
+                    listener::onLogoRepositories);
             addAction(R.id.settings_about, R.string.settings_about,
                     activity.getString(R.string.about_version, BuildConfig.VERSION_NAME),
                     listener::onAbout);

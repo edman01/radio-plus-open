@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Stationslogotyper online</string>
+    <string name="logo_repos_hint">Hämta logotyper från samlingar du väljer</string>
+    <string name="logo_repos_intro">Lägg till en logotypsamling du litar på. Radio+ ansluter till internet bara när du lägger till en samling eller söker logotyper. Förhandsvisningar kan hämtas från andra servrar.</string>
+    <string name="logo_repos_add">Lägg till samling</string>
+    <string name="logo_repos_address">Samlingens adress (https://…)</string>
+    <string name="logo_repos_invalid">Ange en adress som börjar med https://</string>
+    <string name="logo_repos_failed">Samlingen kunde inte läsas in. Kontrollera adressen och internetanslutningen.</string>
+    <string name="logo_repos_remove">Ta bort samling</string>
+    <string name="logo_repos_count">Logotyper: %1$d</string>
+    <string name="logo_match_find">Sök logotyper</string>
+    <string name="logo_match_loading">Läser in…</string>
+    <string name="logo_match_title">Kontrollera träffarna</string>
+    <string name="logo_match_hint">Tryck på en station för att välja en annan logotyp. Inget ändras förrän du sparar.</string>
+    <string name="logo_match_choose">Tryck för att välja.</string>
+    <string name="logo_match_none">Ingen träff</string>
+    <string name="logo_match_skip">Ändra inte logotypen</string>
+    <string name="logo_match_save">Spara logotyper (%1$d)</string>
+    <string name="logo_match_saving">Hämtar %1$d/%2$d…</string>
+    <string name="logo_match_saved">Sparade logotyper: %1$d</string>
+    <string name="logo_match_failed">Misslyckades: %1$d</string>
+</resources>

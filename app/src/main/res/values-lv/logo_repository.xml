@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Staciju logotipi tiešsaistē</string>
+    <string name="logo_repos_hint">Lejupielādējiet logotipus no izvēlētām krātuvēm</string>
+    <string name="logo_repos_intro">Pievienojiet uzticamu logotipu krātuvi. Radio+ izmanto internetu tikai tad, kad pievienojat krātuvi vai meklējat logotipus. Priekšskatījuma attēli var tikt ielādēti no citiem serveriem.</string>
+    <string name="logo_repos_add">Pievienot krātuvi</string>
+    <string name="logo_repos_address">Krātuves adrese (https://…)</string>
+    <string name="logo_repos_invalid">Ievadiet adresi, kas sākas ar https://</string>
+    <string name="logo_repos_failed">Krātuvi neizdevās ielādēt. Pārbaudiet adresi un interneta savienojumu.</string>
+    <string name="logo_repos_remove">Noņemt krātuvi</string>
+    <string name="logo_repos_count">Logotipi: %1$d</string>
+    <string name="logo_match_find">Meklēt logotipus</string>
+    <string name="logo_match_loading">Ielādē…</string>
+    <string name="logo_match_title">Pārbaudiet atbilstības</string>
+    <string name="logo_match_hint">Pieskarieties stacijai, lai izvēlētos citu logotipu. Nekas nemainās, līdz saglabājat.</string>
+    <string name="logo_match_choose">Pieskarieties, lai izvēlētos.</string>
+    <string name="logo_match_none">Nav atbilstības</string>
+    <string name="logo_match_skip">Nemainīt logotipu</string>
+    <string name="logo_match_save">Saglabāt logotipus (%1$d)</string>
+    <string name="logo_match_saving">Lejupielādē %1$d/%2$d…</string>
+    <string name="logo_match_saved">Saglabātie logotipi: %1$d</string>
+    <string name="logo_match_failed">Neizdevās: %1$d</string>
+</resources>

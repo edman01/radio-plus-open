@@ -1,8 +1,9 @@
-# Import and remove station logos
+# Station logos
 
-Radio+ does not bundle, search for or download station logos. Import one image
-per station through Android's file picker. Use images you are allowed to use;
-this feature does not grant copyright or trademark permissions.
+Radio+ does not include station logos or a list of places to find them. Import
+images through Android's file picker, or [download them from a logo
+repository](#from-a-logo-repository) you add yourself. Use images you are allowed
+to use; these features do not grant copyright or trademark permissions.
 
 ![Illustration of the logo import and removal menu](images/logo-import-menu.png)
 
@@ -20,11 +21,68 @@ this feature does not grant copyright or trademark permissions.
 If USB storage is missing from the picker, use the device's file manager to copy
 the image to **Downloads**, then select it there. The file manager/document
 provider is part of your head unit, not Radio+. There is no bulk archive import
-or automatic filename-to-station matching.
+or automatic filename-to-station matching. To match many logos at once, use a
+[logo repository](#from-a-logo-repository).
 
 The app keeps a normalized copy in its private storage. Removing the USB drive
 after a successful import does not remove the logo. Images selected from a cloud
 provider are fetched by that provider under its own account and privacy rules.
+
+## From a logo repository
+
+A logo repository is a web address with a list of logos and their station names.
+Use a repository for your country or region. Different stations can share an RDS
+name, so check the previews before saving. Images may come from other servers.
+Saved logos work offline.
+
+1. Run an automatic scan first. Radio+ matches logos by station name, so name any
+   stations that only show a frequency.
+2. Open **Settings → General → Online station logos → Add repository** and enter
+   the address. You can add several repositories.
+3. Choose **Find logos** and check the matches. Clear matches are already selected.
+   If several logos fit or Radio+ is unsure, tap the station and choose one.
+4. Choose **Save logos** to apply your selections to the station list and favorites.
+
+For stations without a logo, Radio+ remembers your selection for the next search,
+including **Don’t change the logo**, even if you leave before saving. Importing or
+removing a logo by hand clears that choice.
+
+Radio+ keeps existing logos unless you explicitly select a replacement. If a
+repository updates an image at the same address, choose **Find logos**, select
+that image again and save. A failed download leaves the existing logo in place.
+Removing a repository clears its remembered image choices and keeps saved logos.
+
+### Create a repository
+
+Put the images and a JSON index on any web server that supports HTTPS, such as
+GitHub Pages. If the address ends with `/`, Radio+ looks for `index.json` there.
+
+```json
+{
+  "name": "My logos",
+  "logos": [
+    { "name": "Radio Example", "url": "logos/radio-example.png" },
+    { "name": "Example Hits", "aliases": ["EX HITS"], "url": "https://example.org/hits.png" }
+  ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `name` | Optional. The repository name shown in Radio+. |
+| `logos[].name` | Required. The station name to match. |
+| `logos[].aliases` | Optional. Up to 15 other names, such as a former name or the RDS name. |
+| `logos[].url` | Required. A PNG, JPEG or WebP image, either as a full `https://` address or relative to the index. |
+
+Matching ignores case, accents and most punctuation. It treats `+` as part of the
+station name and distinguishes stations with different numbers. Shortened RDS
+names such as `FR INTER` and small typos can still match. Include the exact
+RDS name in `aliases` to distinguish a station from similar names.
+
+An index can be up to 4 MB with 20,000 logos, and each image up
+to 5 MB. Entries with SVG images or `http://` addresses are skipped.
+
+Only publish images you have permission to share.
 
 ## Size and quality
 

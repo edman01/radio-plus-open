@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Logá staníc online</string>
+    <string name="logo_repos_hint">Sťahovať logá z vybraných repozitárov</string>
+    <string name="logo_repos_intro">Pridajte dôveryhodný repozitár log. Radio+ sa pripojí na internet, len keď pridáte repozitár alebo hľadáte logá. Ukážky sa môžu načítať z iných serverov.</string>
+    <string name="logo_repos_add">Pridať repozitár</string>
+    <string name="logo_repos_address">Adresa repozitára (https://…)</string>
+    <string name="logo_repos_invalid">Zadajte adresu začínajúcu sa na https://</string>
+    <string name="logo_repos_failed">Repozitár sa nepodarilo načítať. Skontrolujte adresu a pripojenie na internet.</string>
+    <string name="logo_repos_remove">Odstrániť repozitár</string>
+    <string name="logo_repos_count">Počet log: %1$d</string>
+    <string name="logo_match_find">Nájsť logá</string>
+    <string name="logo_match_loading">Načítava sa…</string>
+    <string name="logo_match_title">Skontrolujte zhody</string>
+    <string name="logo_match_hint">Ťuknutím na stanicu vyberiete iné logo. Kým neuložíte, nič sa nezmení.</string>
+    <string name="logo_match_choose">Ťuknutím vyberte.</string>
+    <string name="logo_match_none">Žiadna zhoda</string>
+    <string name="logo_match_skip">Nemeniť logo</string>
+    <string name="logo_match_save">Uložiť logá (%1$d)</string>
+    <string name="logo_match_saving">Sťahuje sa %1$d/%2$d…</string>
+    <string name="logo_match_saved">Uložené logá: %1$d</string>
+    <string name="logo_match_failed">Neúspešné: %1$d</string>
+</resources>

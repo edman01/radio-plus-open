@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Loghi delle stazioni online</string>
+    <string name="logo_repos_hint">Scarica i loghi dai repository che scegli</string>
+    <string name="logo_repos_intro">Aggiungi un repository di loghi affidabile. Radio+ si collega a Internet solo quando aggiungi un repository o cerchi loghi. Le anteprime possono essere caricate da altri server.</string>
+    <string name="logo_repos_add">Aggiungi repository</string>
+    <string name="logo_repos_address">Indirizzo del repository (https://…)</string>
+    <string name="logo_repos_invalid">Inserisci un indirizzo che inizia con https://</string>
+    <string name="logo_repos_failed">Impossibile caricare il repository. Controlla l’indirizzo e la connessione a Internet.</string>
+    <string name="logo_repos_remove">Rimuovi repository</string>
+    <string name="logo_repos_count">Loghi: %1$d</string>
+    <string name="logo_match_find">Cerca loghi</string>
+    <string name="logo_match_loading">Caricamento…</string>
+    <string name="logo_match_title">Controlla le corrispondenze</string>
+    <string name="logo_match_hint">Tocca una stazione per scegliere un altro logo. Nulla cambia finché non salvi.</string>
+    <string name="logo_match_choose">Tocca per scegliere.</string>
+    <string name="logo_match_none">Nessuna corrispondenza</string>
+    <string name="logo_match_skip">Non cambiare il logo</string>
+    <string name="logo_match_save">Salva loghi (%1$d)</string>
+    <string name="logo_match_saving">Download %1$d/%2$d…</string>
+    <string name="logo_match_saved">Loghi salvati: %1$d</string>
+    <string name="logo_match_failed">Non riusciti: %1$d</string>
+</resources>

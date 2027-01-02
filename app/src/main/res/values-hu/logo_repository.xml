@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Online állomáslogók</string>
+    <string name="logo_repos_hint">Logók letöltése az Ön által választott tárakból</string>
+    <string name="logo_repos_intro">Adjon hozzá egy megbízható logótárat. A Radio+ csak tár hozzáadásakor vagy logók keresésekor csatlakozik az internethez. Az előnézeti képek más szerverekről is betöltődhetnek.</string>
+    <string name="logo_repos_add">Tár hozzáadása</string>
+    <string name="logo_repos_address">A tár címe (https://…)</string>
+    <string name="logo_repos_invalid">Adjon meg egy https:// kezdetű címet</string>
+    <string name="logo_repos_failed">A tár nem tölthető be. Ellenőrizze a címet és az internetkapcsolatot.</string>
+    <string name="logo_repos_remove">Tár eltávolítása</string>
+    <string name="logo_repos_count">Logók: %1$d</string>
+    <string name="logo_match_find">Logók keresése</string>
+    <string name="logo_match_loading">Betöltés…</string>
+    <string name="logo_match_title">Találatok ellenőrzése</string>
+    <string name="logo_match_hint">Koppintson egy állomásra másik logó választásához. Mentésig semmi sem változik.</string>
+    <string name="logo_match_choose">Koppintson a választáshoz.</string>
+    <string name="logo_match_none">Nincs találat</string>
+    <string name="logo_match_skip">Ne változzon a logó</string>
+    <string name="logo_match_save">Logók mentése (%1$d)</string>
+    <string name="logo_match_saving">Letöltés: %1$d/%2$d…</string>
+    <string name="logo_match_saved">Mentett logók: %1$d</string>
+    <string name="logo_match_failed">Sikertelen: %1$d</string>
+</resources>

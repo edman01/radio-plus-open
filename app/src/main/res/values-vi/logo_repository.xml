@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Logo đài trực tuyến</string>
+    <string name="logo_repos_hint">Tải logo từ các kho bạn chọn</string>
+    <string name="logo_repos_intro">Thêm một kho logo mà bạn tin cậy. Radio+ chỉ kết nối Internet khi bạn thêm kho hoặc tìm logo. Ảnh xem trước có thể được tải từ máy chủ khác.</string>
+    <string name="logo_repos_add">Thêm kho</string>
+    <string name="logo_repos_address">Địa chỉ kho (https://…)</string>
+    <string name="logo_repos_invalid">Nhập địa chỉ bắt đầu bằng https://</string>
+    <string name="logo_repos_failed">Không thể tải kho. Hãy kiểm tra địa chỉ và kết nối Internet.</string>
+    <string name="logo_repos_remove">Xóa kho</string>
+    <string name="logo_repos_count">Số logo: %1$d</string>
+    <string name="logo_match_find">Tìm logo</string>
+    <string name="logo_match_loading">Đang tải…</string>
+    <string name="logo_match_title">Kiểm tra kết quả khớp</string>
+    <string name="logo_match_hint">Chạm vào một đài để chọn logo khác. Không có gì thay đổi cho đến khi bạn lưu.</string>
+    <string name="logo_match_choose">Chạm để chọn.</string>
+    <string name="logo_match_none">Không có kết quả khớp</string>
+    <string name="logo_match_skip">Không đổi logo</string>
+    <string name="logo_match_save">Lưu logo (%1$d)</string>
+    <string name="logo_match_saving">Đang tải xuống %1$d/%2$d…</string>
+    <string name="logo_match_saved">Logo đã lưu: %1$d</string>
+    <string name="logo_match_failed">Thất bại: %1$d</string>
+</resources>

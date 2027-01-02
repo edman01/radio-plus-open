@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Sigle de posturi online</string>
+    <string name="logo_repos_hint">Descarcă sigle din depozitele alese de tine</string>
+    <string name="logo_repos_intro">Adaugă un depozit de sigle de încredere. Radio+ se conectează la internet doar când adaugi un depozit sau cauți sigle. Previzualizările pot fi încărcate de pe alte servere.</string>
+    <string name="logo_repos_add">Adaugă depozit</string>
+    <string name="logo_repos_address">Adresa depozitului (https://…)</string>
+    <string name="logo_repos_invalid">Introdu o adresă care începe cu https://</string>
+    <string name="logo_repos_failed">Depozitul nu a putut fi încărcat. Verifică adresa și conexiunea la internet.</string>
+    <string name="logo_repos_remove">Elimină depozitul</string>
+    <string name="logo_repos_count">Sigle: %1$d</string>
+    <string name="logo_match_find">Caută sigle</string>
+    <string name="logo_match_loading">Se încarcă…</string>
+    <string name="logo_match_title">Verifică potrivirile</string>
+    <string name="logo_match_hint">Atinge un post pentru a alege altă siglă. Nimic nu se schimbă până nu salvezi.</string>
+    <string name="logo_match_choose">Atinge pentru a alege.</string>
+    <string name="logo_match_none">Nicio potrivire</string>
+    <string name="logo_match_skip">Nu schimba sigla</string>
+    <string name="logo_match_save">Salvează siglele (%1$d)</string>
+    <string name="logo_match_saving">Se descarcă %1$d/%2$d…</string>
+    <string name="logo_match_saved">Sigle salvate: %1$d</string>
+    <string name="logo_match_failed">Eșuate: %1$d</string>
+</resources>

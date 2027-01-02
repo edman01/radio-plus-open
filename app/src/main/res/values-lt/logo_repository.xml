@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Stočių logotipai internete</string>
+    <string name="logo_repos_hint">Atsisiųskite logotipus iš pasirinktų saugyklų</string>
+    <string name="logo_repos_intro">Pridėkite patikimą logotipų saugyklą. Radio+ jungiasi prie interneto tik tada, kai pridedate saugyklą arba ieškote logotipų. Peržiūros vaizdai gali būti įkeliami iš kitų serverių.</string>
+    <string name="logo_repos_add">Pridėti saugyklą</string>
+    <string name="logo_repos_address">Saugyklos adresas (https://…)</string>
+    <string name="logo_repos_invalid">Įveskite adresą, prasidedantį https://</string>
+    <string name="logo_repos_failed">Nepavyko įkelti saugyklos. Patikrinkite adresą ir interneto ryšį.</string>
+    <string name="logo_repos_remove">Pašalinti saugyklą</string>
+    <string name="logo_repos_count">Logotipai: %1$d</string>
+    <string name="logo_match_find">Ieškoti logotipų</string>
+    <string name="logo_match_loading">Įkeliama…</string>
+    <string name="logo_match_title">Patikrinkite atitikmenis</string>
+    <string name="logo_match_hint">Bakstelėkite stotį, kad pasirinktumėte kitą logotipą. Kol neišsaugosite, niekas nepasikeis.</string>
+    <string name="logo_match_choose">Bakstelėkite ir pasirinkite.</string>
+    <string name="logo_match_none">Atitikmens nerasta</string>
+    <string name="logo_match_skip">Nekeisti logotipo</string>
+    <string name="logo_match_save">Išsaugoti logotipus (%1$d)</string>
+    <string name="logo_match_saving">Atsisiunčiama %1$d/%2$d…</string>
+    <string name="logo_match_saved">Išsaugota logotipų: %1$d</string>
+    <string name="logo_match_failed">Nepavyko: %1$d</string>
+</resources>

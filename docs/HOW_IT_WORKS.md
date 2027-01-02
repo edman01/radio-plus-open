@@ -188,7 +188,7 @@ software remains responsible for access to the radio hardware and its audio path
 
 The public build does not bundle the stock radio APK, its service implementation,
 tuner drivers or firmware. It ships without a station-logo collection; users can
-[import their own permitted images](LOGOS.md).
+[import their own permitted images or add a logo repository](LOGOS.md).
 
 ## Compatibility and limitations
 

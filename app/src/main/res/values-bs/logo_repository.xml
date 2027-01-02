@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Logotipi stanica na internetu</string>
+    <string name="logo_repos_hint">Preuzmite logotipe iz spremišta koja odaberete</string>
+    <string name="logo_repos_intro">Dodajte spremište logotipa kojem vjerujete. Radio+ se povezuje na internet samo kada dodajete spremište ili tražite logotipe. Pregledi se mogu učitati s drugih servera.</string>
+    <string name="logo_repos_add">Dodaj spremište</string>
+    <string name="logo_repos_address">Adresa spremišta (https://…)</string>
+    <string name="logo_repos_invalid">Unesite adresu koja počinje sa https://</string>
+    <string name="logo_repos_failed">Spremište se nije moglo učitati. Provjerite adresu i internetsku vezu.</string>
+    <string name="logo_repos_remove">Ukloni spremište</string>
+    <string name="logo_repos_count">Logotipi: %1$d</string>
+    <string name="logo_match_find">Pronađi logotipe</string>
+    <string name="logo_match_loading">Učitavanje…</string>
+    <string name="logo_match_title">Provjerite podudaranja</string>
+    <string name="logo_match_hint">Dodirnite stanicu da odaberete drugi logotip. Ništa se ne mijenja dok ne sačuvate.</string>
+    <string name="logo_match_choose">Dodirnite da odaberete.</string>
+    <string name="logo_match_none">Nema podudaranja</string>
+    <string name="logo_match_skip">Ne mijenjaj logotip</string>
+    <string name="logo_match_save">Sačuvaj logotipe (%1$d)</string>
+    <string name="logo_match_saving">Preuzimanje %1$d/%2$d…</string>
+    <string name="logo_match_saved">Sačuvani logotipi: %1$d</string>
+    <string name="logo_match_failed">Neuspjelo: %1$d</string>
+</resources>

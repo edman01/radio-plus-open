@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Λογότυπα σταθμών στο διαδίκτυο</string>
+    <string name="logo_repos_hint">Λήψη λογοτύπων από αποθετήρια της επιλογής σας</string>
+    <string name="logo_repos_intro">Προσθέστε ένα αξιόπιστο αποθετήριο λογοτύπων. Το Radio+ συνδέεται στο διαδίκτυο μόνο όταν προσθέτετε αποθετήριο ή αναζητάτε λογότυπα. Οι προεπισκοπήσεις μπορεί να φορτωθούν από άλλους διακομιστές.</string>
+    <string name="logo_repos_add">Προσθήκη αποθετηρίου</string>
+    <string name="logo_repos_address">Διεύθυνση αποθετηρίου (https://…)</string>
+    <string name="logo_repos_invalid">Εισαγάγετε διεύθυνση που αρχίζει με https://</string>
+    <string name="logo_repos_failed">Δεν ήταν δυνατή η φόρτωση του αποθετηρίου. Ελέγξτε τη διεύθυνση και τη σύνδεση στο διαδίκτυο.</string>
+    <string name="logo_repos_remove">Κατάργηση αποθετηρίου</string>
+    <string name="logo_repos_count">Λογότυπα: %1$d</string>
+    <string name="logo_match_find">Εύρεση λογοτύπων</string>
+    <string name="logo_match_loading">Φόρτωση…</string>
+    <string name="logo_match_title">Έλεγχος αντιστοιχίσεων</string>
+    <string name="logo_match_hint">Πατήστε έναν σταθμό για να επιλέξετε άλλο λογότυπο. Τίποτα δεν αλλάζει μέχρι να αποθηκεύσετε.</string>
+    <string name="logo_match_choose">Πατήστε για επιλογή.</string>
+    <string name="logo_match_none">Δεν βρέθηκε αντιστοίχιση</string>
+    <string name="logo_match_skip">Να μην αλλάξει το λογότυπο</string>
+    <string name="logo_match_save">Αποθήκευση λογοτύπων (%1$d)</string>
+    <string name="logo_match_saving">Λήψη %1$d/%2$d…</string>
+    <string name="logo_match_saved">Αποθηκευμένα λογότυπα: %1$d</string>
+    <string name="logo_match_failed">Αποτυχίες: %1$d</string>
+</resources>

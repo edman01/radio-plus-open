@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Jaamalogod internetist</string>
+    <string name="logo_repos_hint">Laadi logosid enda valitud hoidlatest</string>
+    <string name="logo_repos_intro">Lisa usaldusväärne logohoidla. Radio+ kasutab internetti ainult siis, kui lisad hoidla või otsid logosid. Eelvaateid võidakse laadida teistest serveritest.</string>
+    <string name="logo_repos_add">Lisa hoidla</string>
+    <string name="logo_repos_address">Hoidla aadress (https://…)</string>
+    <string name="logo_repos_invalid">Sisesta aadress, mille alguses on https://</string>
+    <string name="logo_repos_failed">Hoidlat ei saanud laadida. Kontrolli aadressi ja internetiühendust.</string>
+    <string name="logo_repos_remove">Eemalda hoidla</string>
+    <string name="logo_repos_count">Logosid: %1$d</string>
+    <string name="logo_match_find">Otsi logosid</string>
+    <string name="logo_match_loading">Laadimine…</string>
+    <string name="logo_match_title">Kontrolli vasteid</string>
+    <string name="logo_match_hint">Teise logo valimiseks puuduta jaama. Enne salvestamist ei muutu midagi.</string>
+    <string name="logo_match_choose">Puuduta valimiseks.</string>
+    <string name="logo_match_none">Vastet ei leitud</string>
+    <string name="logo_match_skip">Ära muuda logo</string>
+    <string name="logo_match_save">Salvesta logod (%1$d)</string>
+    <string name="logo_match_saving">Allalaadimine %1$d/%2$d…</string>
+    <string name="logo_match_saved">Salvestatud logosid: %1$d</string>
+    <string name="logo_match_failed">Ebaõnnestus: %1$d</string>
+</resources>

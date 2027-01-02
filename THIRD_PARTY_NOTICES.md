@@ -26,7 +26,8 @@ OpenRadioFM's supported devices. See [experimental profiles](docs/EXPERIMENTAL.m
 
 ## Artwork
 
-The public app has no bundled station-logo collection or automatic logo download.
+The public app has no bundled station-logo collection or preset logo repository.
+Logos are only downloaded from [repositories the user adds](docs/LOGOS.md#from-a-logo-repository).
 Use images you have permission to use when importing custom logos.
 
 The README cover and screenshots of all three themes show station names

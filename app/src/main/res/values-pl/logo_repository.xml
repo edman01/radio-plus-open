@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Logo stacji z internetu</string>
+    <string name="logo_repos_hint">Pobieraj logo z wybranych repozytoriów</string>
+    <string name="logo_repos_intro">Dodaj zaufane repozytorium logo. Radio+ łączy się z internetem tylko podczas dodawania repozytorium lub szukania logo. Podglądy mogą być pobierane z innych serwerów.</string>
+    <string name="logo_repos_add">Dodaj repozytorium</string>
+    <string name="logo_repos_address">Adres repozytorium (https://…)</string>
+    <string name="logo_repos_invalid">Wpisz adres zaczynający się od https://</string>
+    <string name="logo_repos_failed">Nie udało się wczytać repozytorium. Sprawdź adres i połączenie z internetem.</string>
+    <string name="logo_repos_remove">Usuń repozytorium</string>
+    <string name="logo_repos_count">Liczba logo: %1$d</string>
+    <string name="logo_match_find">Szukaj logo</string>
+    <string name="logo_match_loading">Wczytywanie…</string>
+    <string name="logo_match_title">Sprawdź dopasowania</string>
+    <string name="logo_match_hint">Dotknij stacji, aby wybrać inne logo. Nic się nie zmieni, dopóki nie zapiszesz.</string>
+    <string name="logo_match_choose">Dotknij, aby wybrać.</string>
+    <string name="logo_match_none">Brak dopasowania</string>
+    <string name="logo_match_skip">Nie zmieniaj logo</string>
+    <string name="logo_match_save">Zapisz logo (%1$d)</string>
+    <string name="logo_match_saving">Pobieranie %1$d/%2$d…</string>
+    <string name="logo_match_saved">Zapisane logo: %1$d</string>
+    <string name="logo_match_failed">Niepowodzenia: %1$d</string>
+</resources>

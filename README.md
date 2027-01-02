@@ -33,8 +33,8 @@ Everyone is welcome to contribute, whether by testing Radio+ on their own head u
 - In Simple, swipe to browse while listening. The station name appears above the centered logo. Tap a card to tune in.
 - Split shows the current station on the right while you browse stations or favorites on the left.
 - [Customize each theme](docs/HOW_IT_WORKS.md#display-settings) with its own colors, text and logo sizes, station arrows and center glow. Choose whether to show the frequency.
-- Use custom station logos from your head unit or a USB drive.<br>
-  *For copyright reasons, the APK doesn’t include station logos, but you can [import your own](docs/LOGOS.md).*
+- Use custom station logos from your head unit or a USB drive, or [match and download them](docs/LOGOS.md#from-a-logo-repository) from a logo repository you add.<br>
+  *For copyright reasons, the APK doesn’t include station logos or repositories, but you can [import your own](docs/LOGOS.md).*
 - Hide the Android status and navigation bars with **Full screen**.
 - Choose from [40 languages](docs/LOCALIZATION.md) or follow Android’s language setting.
 

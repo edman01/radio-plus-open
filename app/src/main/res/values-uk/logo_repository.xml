@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Логотипи станцій з інтернету</string>
+    <string name="logo_repos_hint">Завантажувати логотипи з вибраних сховищ</string>
+    <string name="logo_repos_intro">Додайте сховище логотипів, якому довіряєте. Radio+ виходить в інтернет, лише коли ви додаєте сховище або шукаєте логотипи. Зображення для попереднього перегляду можуть завантажуватися з інших серверів.</string>
+    <string name="logo_repos_add">Додати сховище</string>
+    <string name="logo_repos_address">Адреса сховища (https://…)</string>
+    <string name="logo_repos_invalid">Введіть адресу, що починається з https://</string>
+    <string name="logo_repos_failed">Не вдалося завантажити сховище. Перевірте адресу та з’єднання з інтернетом.</string>
+    <string name="logo_repos_remove">Вилучити сховище</string>
+    <string name="logo_repos_count">Логотипів: %1$d</string>
+    <string name="logo_match_find">Знайти логотипи</string>
+    <string name="logo_match_loading">Завантаження…</string>
+    <string name="logo_match_title">Перевірте збіги</string>
+    <string name="logo_match_hint">Торкніться станції, щоб вибрати інший логотип. Нічого не зміниться, доки ви не збережете.</string>
+    <string name="logo_match_choose">Торкніться, щоб вибрати.</string>
+    <string name="logo_match_none">Збігів немає</string>
+    <string name="logo_match_skip">Не змінювати логотип</string>
+    <string name="logo_match_save">Зберегти логотипи (%1$d)</string>
+    <string name="logo_match_saving">Завантаження %1$d/%2$d…</string>
+    <string name="logo_match_saved">Збережено логотипів: %1$d</string>
+    <string name="logo_match_failed">Не вдалося: %1$d</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Logótipos de estações online</string>
+    <string name="logo_repos_hint">Transferir logótipos dos repositórios que escolher</string>
+    <string name="logo_repos_intro">Adicione um repositório de logótipos de confiança. O Radio+ só acede à Internet quando adiciona um repositório ou procura logótipos. As pré-visualizações podem ser carregadas de outros servidores.</string>
+    <string name="logo_repos_add">Adicionar repositório</string>
+    <string name="logo_repos_address">Endereço do repositório (https://…)</string>
+    <string name="logo_repos_invalid">Introduza um endereço que comece por https://</string>
+    <string name="logo_repos_failed">Não foi possível carregar o repositório. Verifique o endereço e a ligação à Internet.</string>
+    <string name="logo_repos_remove">Remover repositório</string>
+    <string name="logo_repos_count">Logótipos: %1$d</string>
+    <string name="logo_match_find">Procurar logótipos</string>
+    <string name="logo_match_loading">A carregar…</string>
+    <string name="logo_match_title">Verificar correspondências</string>
+    <string name="logo_match_hint">Toque numa estação para escolher outro logótipo. Nada muda até guardar.</string>
+    <string name="logo_match_choose">Toque para escolher.</string>
+    <string name="logo_match_none">Sem correspondência</string>
+    <string name="logo_match_skip">Não alterar o logótipo</string>
+    <string name="logo_match_save">Guardar logótipos (%1$d)</string>
+    <string name="logo_match_saving">A transferir %1$d/%2$d…</string>
+    <string name="logo_match_saved">Logótipos guardados: %1$d</string>
+    <string name="logo_match_failed">Falhas: %1$d</string>
+</resources>

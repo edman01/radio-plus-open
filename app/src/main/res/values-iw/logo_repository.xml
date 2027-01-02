@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">סמלי תחנות מהאינטרנט</string>
+    <string name="logo_repos_hint">הורדת סמלים ממאגרים לבחירתך</string>
+    <string name="logo_repos_intro">יש להוסיף מאגר סמלים מהימן. Radio+ מתחבר לאינטרנט רק בעת הוספת מאגר או חיפוש סמלים. תמונות התצוגה המקדימה עשויות להיטען משרתים אחרים.</string>
+    <string name="logo_repos_add">הוספת מאגר</string>
+    <string name="logo_repos_address">כתובת המאגר (https://…)</string>
+    <string name="logo_repos_invalid">יש להזין כתובת שמתחילה ב-https://</string>
+    <string name="logo_repos_failed">לא ניתן לטעון את המאגר. יש לבדוק את הכתובת ואת החיבור לאינטרנט.</string>
+    <string name="logo_repos_remove">הסרת המאגר</string>
+    <string name="logo_repos_count">סמלים: %1$d</string>
+    <string name="logo_match_find">חיפוש סמלים</string>
+    <string name="logo_match_loading">בטעינה…</string>
+    <string name="logo_match_title">בדיקת ההתאמות</string>
+    <string name="logo_match_hint">יש להקיש על תחנה כדי לבחור סמל אחר. שום דבר לא ישתנה עד לשמירה.</string>
+    <string name="logo_match_choose">יש להקיש כדי לבחור.</string>
+    <string name="logo_match_none">לא נמצאה התאמה</string>
+    <string name="logo_match_skip">לא לשנות את הסמל</string>
+    <string name="logo_match_save">שמירת סמלים (%1$d)</string>
+    <string name="logo_match_saving">מתבצעת הורדה %1$d/%2$d…</string>
+    <string name="logo_match_saved">סמלים שנשמרו: %1$d</string>
+    <string name="logo_match_failed">נכשלו: %1$d</string>
+</resources>

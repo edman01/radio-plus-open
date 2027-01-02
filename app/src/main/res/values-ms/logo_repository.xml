@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Logo stesen dalam talian</string>
+    <string name="logo_repos_hint">Muat turun logo daripada repositori pilihan anda</string>
+    <string name="logo_repos_intro">Tambah repositori logo yang anda percayai. Radio+ hanya menggunakan Internet apabila anda menambah repositori atau mencari logo. Pratonton mungkin dimuatkan daripada pelayan lain.</string>
+    <string name="logo_repos_add">Tambah repositori</string>
+    <string name="logo_repos_address">Alamat repositori (https://…)</string>
+    <string name="logo_repos_invalid">Masukkan alamat yang bermula dengan https://</string>
+    <string name="logo_repos_failed">Repositori tidak dapat dimuatkan. Semak alamat dan sambungan Internet anda.</string>
+    <string name="logo_repos_remove">Alih keluar repositori</string>
+    <string name="logo_repos_count">Logo: %1$d</string>
+    <string name="logo_match_find">Cari logo</string>
+    <string name="logo_match_loading">Memuatkan…</string>
+    <string name="logo_match_title">Semak padanan</string>
+    <string name="logo_match_hint">Ketik stesen untuk memilih logo lain. Tiada apa-apa berubah sehingga anda menyimpan.</string>
+    <string name="logo_match_choose">Ketik untuk memilih.</string>
+    <string name="logo_match_none">Tiada padanan</string>
+    <string name="logo_match_skip">Jangan tukar logo</string>
+    <string name="logo_match_save">Simpan logo (%1$d)</string>
+    <string name="logo_match_saving">Memuat turun %1$d/%2$d…</string>
+    <string name="logo_match_saved">Logo disimpan: %1$d</string>
+    <string name="logo_match_failed">Gagal: %1$d</string>
+</resources>

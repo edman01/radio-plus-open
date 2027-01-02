@@ -44,8 +44,9 @@ Radio+ stores stations, favorites, imported logo copies, language and settings
 in app-private storage. It reads tuner state and RDS information from the
 installed stock radio service.
 
-The app has no internet permission, accounts or server. It includes no analytics,
-advertising, billing or remote crash-reporting SDK.
+The app has no accounts or server. It includes no analytics, advertising, billing
+or remote crash-reporting SDK. It uses the internet permission only for
+[logo repositories](#logo-repositories) you add.
 
 Android media controls, notifications and compatible local media clients
 can display playback information and station lists. Diagnostic events may appear
@@ -57,6 +58,23 @@ The accessibility service is off unless you enable it in Android settings.
 It handles supported next/previous/play/pause/mute keys while Radio+ is visible.
 It does not request screen-content access or read typed text. You can disable it
 in Android accessibility settings at any time.
+
+## Logo repositories
+
+Radio+ includes no repository addresses. It goes online only when you add a
+repository or choose **Find logos**. It then downloads the repository index and
+the logos shown or selected, over HTTPS.
+
+Your station names are matched on the device and are not sent. As with any
+download, the servers see your IP address and which files are requested. From
+the requested logos they may be able to tell which stations you receive. An index
+can point to images on other servers. Radio+ identifies itself only as `RadioPlus`,
+without the head unit model or firmware.
+
+The addresses you add are stored in app-private storage until you remove them.
+Radio+ remembers your choices using hashes of repository and image addresses.
+It does not store a separate copy of the image address in your preferences.
+Removing a repository clears its image choices. Downloaded logos stay on the device.
 
 ## Imported images and deletion
 

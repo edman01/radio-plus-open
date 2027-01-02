@@ -111,6 +111,7 @@ public final class MainActivity extends Activity implements
     private String syuSelection = "";
     private RadioSettingsDialog settingsDialog;
     private TroubleshootingDialog helpDialog;
+    private LogoRepositoryDialog logoRepositoryDialog;
     private long afRequest;
     private AlertDialog aboutDialog;
     private AlertDialog firmwareNotice;
@@ -475,6 +476,7 @@ public final class MainActivity extends Activity implements
         if (firmwareNotice != null) firmwareNotice.dismiss();
         if (wheelSession != null) wheelSession.close();
         if (helpDialog != null) helpDialog.dismiss();
+        if (logoRepositoryDialog != null) logoRepositoryDialog.dismiss();
         if (settingsDialog != null) {
             settingsDialog.dismiss();
         }
@@ -539,6 +541,7 @@ public final class MainActivity extends Activity implements
                         FavoriteLogoStore.delete(this, token);
                         return;
                     }
+                    LogoRepositoryStore.forgetChoice(this, latest);
                     favoriteAdapter.invalidateCustomLogo(token);
                     saveStationMetadata(latest.withLogo(token));
                     refreshFavorites();
@@ -942,6 +945,7 @@ public final class MainActivity extends Activity implements
                     @Override public void onSensitivity() { showReceptionModeDialog(); }
                     @Override public void onAbout() { showAboutDialog(); }
                     @Override public void onHelp() { showHelpDialog(); }
+                    @Override public void onLogoRepositories() { showLogoRepositories(); }
                     @Override public void onAutoStartChanged(boolean enabled) {
                         setAutoStartEnabled(enabled);
                     }
@@ -3028,6 +3032,7 @@ public final class MainActivity extends Activity implements
         if (!latest.logo.equals(logoToken)) {
             FavoriteLogoStore.delete(this, latest.logo);
         }
+        LogoRepositoryStore.forgetChoice(this, latest);
         saveStationMetadata(latest.withLogo(logoToken));
         refreshFavorites();
         refreshPlayingLogo(latest);
@@ -3036,6 +3041,32 @@ public final class MainActivity extends Activity implements
                 : logoToken.isEmpty()
                 ? tr("Automaattinen logo käytössä", "Automatic logo enabled")
                 : tr("Logo vaihdettu", "Logo changed"));
+    }
+
+    private void showLogoRepositories() {
+        if (logoRepositoryDialog != null && logoRepositoryDialog.isShowing()) return;
+        List<FavoriteStation> stations = new ArrayList<>(stationStore.load());
+        for (FavoriteStation favorite : favoriteStore.load()) {
+            if (!stations.contains(favorite)) stations.add(favorite);
+        }
+        logoRepositoryDialog = new LogoRepositoryDialog(this, stations, new LogoDownloader(this),
+                this::applyRepositoryLogos);
+        logoRepositoryDialog.show();
+    }
+
+    private void applyRepositoryLogos(Map<FavoriteStation, String> tokens) {
+        tokens.forEach((station, token) -> {
+            FavoriteStation latest = findKnownStation(station.band, station.frequency);
+            if (latest == null) {
+                FavoriteLogoStore.delete(this, token);
+                return;
+            }
+            if (!destroyed) favoriteAdapter.invalidateCustomLogo(token);
+            saveStationMetadata(latest.withLogo(token));
+        });
+        if (destroyed) return;
+        refreshFavorites();
+        if (palette.split && currentState != null) renderState(currentState);
     }
 
     private void openLogoPicker(FavoriteStation station) {

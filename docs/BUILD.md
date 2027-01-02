@@ -4,7 +4,7 @@ Use **JDK 17**, **Gradle 8.11.1**, Android SDK **Platform 33** and [Build Tools
 **34.0.0**](https://developer.android.com/build/releases/agp-8-7-0-release-notes#compatibility).
 This source release has no Gradle wrapper. Install Gradle or configure
 that version in Android Studio. Set `ANDROID_HOME` to your SDK directory.
-The first build needs internet access to download dependencies. The app has no internet permission.
+The first build needs internet access to download dependencies. The app itself only goes online for [logo repositories](LOGOS.md#from-a-logo-repository).
 
 ## Build and test
 

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Stasjonslogoer på nett</string>
+    <string name="logo_repos_hint">Last ned logoer fra samlinger du velger</string>
+    <string name="logo_repos_intro">Legg til en logosamling du stoler på. Radio+ går bare på nett når du legger til en samling eller søker etter logoer. Forhåndsvisninger kan hentes fra andre servere.</string>
+    <string name="logo_repos_add">Legg til samling</string>
+    <string name="logo_repos_address">Adressen til samlingen (https://…)</string>
+    <string name="logo_repos_invalid">Skriv inn en adresse som starter med https://</string>
+    <string name="logo_repos_failed">Samlingen kunne ikke lastes inn. Kontroller adressen og internettforbindelsen.</string>
+    <string name="logo_repos_remove">Fjern samling</string>
+    <string name="logo_repos_count">Logoer: %1$d</string>
+    <string name="logo_match_find">Finn logoer</string>
+    <string name="logo_match_loading">Laster inn…</string>
+    <string name="logo_match_title">Kontroller forslagene</string>
+    <string name="logo_match_hint">Trykk på en stasjon for å velge en annen logo. Ingenting endres før du lagrer.</string>
+    <string name="logo_match_choose">Trykk for å velge.</string>
+    <string name="logo_match_none">Ingen passende logo</string>
+    <string name="logo_match_skip">Ikke endre logoen</string>
+    <string name="logo_match_save">Lagre logoer (%1$d)</string>
+    <string name="logo_match_saving">Laster ned %1$d/%2$d…</string>
+    <string name="logo_match_saved">Lagrede logoer: %1$d</string>
+    <string name="logo_match_failed">Mislyktes: %1$d</string>
+</resources>

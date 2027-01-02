@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logo_repos_title">Logos de stations en ligne</string>
+    <string name="logo_repos_hint">Télécharger des logos depuis les dépôts de votre choix</string>
+    <string name="logo_repos_intro">Ajoutez un dépôt de logos de confiance. Radio+ se connecte à Internet uniquement lorsque vous ajoutez un dépôt ou cherchez des logos. Les aperçus peuvent provenir d’autres serveurs.</string>
+    <string name="logo_repos_add">Ajouter un dépôt</string>
+    <string name="logo_repos_address">Adresse du dépôt (https://…)</string>
+    <string name="logo_repos_invalid">Saisissez une adresse commençant par https://</string>
+    <string name="logo_repos_failed">Impossible de charger le dépôt. Vérifiez l’adresse et votre connexion Internet.</string>
+    <string name="logo_repos_remove">Supprimer le dépôt</string>
+    <string name="logo_repos_count">Logos : %1$d</string>
+    <string name="logo_match_find">Chercher des logos</string>
+    <string name="logo_match_loading">Chargement…</string>
+    <string name="logo_match_title">Vérifier les correspondances</string>
+    <string name="logo_match_hint">Touchez une station pour choisir un autre logo. Rien ne change avant l’enregistrement.</string>
+    <string name="logo_match_choose">Touchez pour choisir.</string>
+    <string name="logo_match_none">Aucune correspondance</string>
+    <string name="logo_match_skip">Ne pas changer le logo</string>
+    <string name="logo_match_save">Enregistrer les logos (%1$d)</string>
+    <string name="logo_match_saving">Téléchargement %1$d/%2$d…</string>
+    <string name="logo_match_saved">Logos enregistrés : %1$d</string>
+    <string name="logo_match_failed">Échecs : %1$d</string>
+</resources>
