@@ -100,6 +100,12 @@ If Radio+ closes on startup, open **Radio+ report** in the app list to [save the
 
 Spotted a translation mistake? [Suggest a correction](CONTRIBUTING.md#report-a-translation-error).
 
+## Contributors
+
+[edman01](https://github.com/edman01) created Radio+. [na-ji](https://github.com/na-ji) added [online station logos](https://github.com/edman01/radio-plus-open/pull/27).
+
+[![View all Radio+ contributors](https://contrib.rocks/image?repo=edman01/radio-plus-open)](https://github.com/edman01/radio-plus-open/graphs/contributors)
+
 ---
 
 Radio+ is independent of Junsun. [MIT license](LICENSE) · [Privacy](docs/PRIVACY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
