@@ -61,10 +61,11 @@ final class FmSeekScan implements BooleanSupplier {
         return Step.ABORT;
     }
 
-    int count() {
-        int n = 0;
-        for (int khz : hits) if (FrequencyRules.isValid(band, khz)) n++;
-        return n;
+    int count() { return found().length; }
+
+    int[] found() {
+        return hits.stream().mapToInt(Integer::intValue)
+                .filter(khz -> FrequencyRules.isValid(band, khz)).toArray();
     }
 
     // Never round a 50 kHz readback into a station we cannot tune. QF's three

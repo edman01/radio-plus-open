@@ -26,6 +26,11 @@ final class RadioBackendContract {
     }
 
     static Intent serviceIntent(RadioBackendProfile profile) {
+        if (profile.isImotor()) {
+            // Our own service returns the framework Binder.
+            return new Intent().setComponent(new ComponentName(
+                    BuildConfig.APPLICATION_ID, ImotorBridgeService.class.getName()));
+        }
         if (profile.isAssistedReglink()) {
             return new Intent("com.reglink.action.DroidCarService").setComponent(
                     new ComponentName("com.reglink.services", "com.reglink.services.DroidCarService"));

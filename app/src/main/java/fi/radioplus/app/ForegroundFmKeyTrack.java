@@ -1,5 +1,6 @@
 package fi.radioplus.app;
 
+import android.media.AudioAttributes;
 import android.media.AudioFormat;
 import android.media.AudioTrack;
 
@@ -9,12 +10,16 @@ import android.media.AudioTrack;
 final class ForegroundFmKeyTrack {
     private ForegroundFmKeyTrack() {}
 
-    static AudioTrack open() {
+    static AudioTrack open() { return open(MediaKeyRoutingPulse.routingAttributes(true)); }
+
+    static AudioTrack openForMedia() { return open(MediaKeyRoutingPulse.routingAttributes(false)); }
+
+    private static AudioTrack open(AudioAttributes attributes) {
         AudioTrack track = null;
         try {
             int frames = 4800;
             track = new AudioTrack.Builder()
-                    .setAudioAttributes(MediaKeyRoutingPulse.routingAttributes(true))
+                    .setAudioAttributes(attributes)
                     .setAudioFormat(new AudioFormat.Builder().setSampleRate(48000)
                             .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
                             .setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())

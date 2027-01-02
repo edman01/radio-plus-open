@@ -230,6 +230,29 @@ controls are unavailable in this profile. Use the factory app to pause playback.
 
 [Check tuning and speaker audio in the car](TESTING.md#qf-fm-checks).
 
+### iMotor GKL089 development profile
+
+**Experimental.** This profile covers the RK3326 head unit that reports model
+`auto_rk_t20`, Android 11 and build `RD2A.211001.002.V1.09.01-20250907`.
+It is sold under the **Hikity** and **Podofo** brands. Other units from these brands
+can use different radio software.
+
+Radio+ checks the exact factory radio APK (`com.imotor.fmam`, 1.0) and the
+firmware's `com.imotor.framework.jar` and `com.imotor.services.jar`. It also
+requires a tuner that reports FM without AM.
+
+Radio+ supports FM tuning, favorites, RDS station names, station seek and automatic
+scanning that leaves the factory presets unchanged. It holds Android media focus while
+playing, so Next and Previous follow the selected Radio+ list. AM, LOCAL/DX,
+RadioText and AF controls are unavailable.
+
+After a scan, Radio+ visits each unnamed station to collect its RDS name. This can take
+several minutes. Tap the scan indicator to stop and keep the stations found so far.
+
+Tuning, automatic scanning and station names worked on the owner's unit. Steering wheel
+buttons, calls, switching between audio apps and sleep/wake still need
+[in-car checks](TESTING.md#imotor-fm-checks).
+
 ### G5 development profile
 
 The G5 profile requires the inspected

@@ -46,7 +46,9 @@ enum RadioBackendProfile {
     TS_8259P_UI01_V13("TS / Roadanvi F10 8259P UI01 V13 (experimental)",
             "0fe8136a86cd78c104a0c3d42b2b836ca78fadbf823e7714948cbc90a125592b"),
     TS_8259P_V113("TS / Junsun 8259P UI02 V113 (experimental)",
-            "e35d4aff1b0c7dfa9510e392443455af4a1f36a830f5dbaaa09b3c42f492c5c2");
+            "e35d4aff1b0c7dfa9510e392443455af4a1f36a830f5dbaaa09b3c42f492c5c2"),
+    // GKL089 / RK3326, Android 11. im_radio_service in system_server plays FM.
+    IMOTOR_GKL089("iMotor / GKL089 V1.09.01 (experimental)", true);
 
     static final String SYU_SERVER_SHA256 = "369f9cbad17464534e576f767107e17a589f2beff5f6cef016ebfefcf28d4e1e";
     static final String SYU_RADIO_SHA256 = "053e170a1fef02afc939161baa1ff016a21643d7fdb2d9aceaec6da2528baa89";
@@ -54,6 +56,12 @@ enum RadioBackendProfile {
     static final String DUDU_SERVER_SHA256 = "698cc109fe999699fbc0cf51a850de7a2ded1b7f6b945728b680f76885b41aca";
     static final String DUDU_RADIO_SHA256 = "0dd3a55fad0b2019213056030dd0bb52ca5db72ce790b9b1f7494ffca4a0c43c";
     static final String DUDU_MEDIA_SHA256 = "ce570cffa9b4b23829a0e343f09d5cf08bd59ab9e9ef26094f9f568367720796";
+
+    // V1.09.01-20250907. The commands and audio handling are in the two framework files.
+    static final String IMOTOR_PACKAGE = "com.imotor.fmam";
+    static final String IMOTOR_RADIO_SHA256 = "f3182266f8b562f0f21898d860a54703e3eb86a2b779832ed6a1bf02ea9c1a80";
+    static final String IMOTOR_FRAMEWORK_SHA256 = "be8d78994a898fbfd97690fe689b080822d0c58a0d098ff5726bb55d59015757";
+    static final String IMOTOR_SERVICES_SHA256 = "22c57f1a25a376259464510487f35bef96d0df6b834f5fee3b456ed6d11f0318";
 
     static final String QF_PACKAGE = "com.android.fmradio.ext";
     static final String QF_SHA256 = "a24ee7a764f0c36df14f36b048dd97afe267d5c9ea21b5cec87366308d60bda7";
@@ -163,6 +171,7 @@ enum RadioBackendProfile {
         if (SYU_SERVER_SHA256.equalsIgnoreCase(hash)) return SYU_250613;
         if (DUDU_SERVER_SHA256.equalsIgnoreCase(hash)) return DUDU_7862_261118;
         if (QF_SHA256.equalsIgnoreCase(hash)) return QF_EXT;
+        if (IMOTOR_RADIO_SHA256.equalsIgnoreCase(hash)) return IMOTOR_GKL089;
         if (ZE_20260317_APK_SHA256.equalsIgnoreCase(hash)) return HCN_ZE_31;
         if (V7_APK_SHA256.equalsIgnoreCase(hash)
                 || V7_20260918_APK_SHA256.equalsIgnoreCase(hash)) return HCN_CURRENT_31;
@@ -190,6 +199,7 @@ enum RadioBackendProfile {
     String stockPackage() {
         if (isSyu()) return "com.syu.ms";
         if (this == QF_EXT) return QF_PACKAGE;
+        if (isImotor()) return IMOTOR_PACKAGE;
         if (isSpd()) return "com.spd.radio";
         if (isReglink()) return "com.reglink.services";
         if (isNwd()) return "com.nwd.radio.service";
@@ -232,7 +242,18 @@ enum RadioBackendProfile {
     }
     boolean isReglink() { return this == REGLINK_S540 || isAssistedReglink(); }
     boolean isSyu() { return this == SYU_250613 || this == DUDU_7862_261118; }
-    boolean usesConfirmedSource() { return isSpd() || isSyu(); }
+    boolean usesConfirmedSource() { return isSpd() || isSyu() || isImotor(); }
+    boolean isImotor() { return this == IMOTOR_GKL089; }
+    boolean ignoresRawMediaKeys() { return this == QF_EXT || isNwd() || isReglink() || isSpd() || isSyu(); }
+    boolean supportsStationSeek() {
+        return this != UNKNOWN && this != QF_EXT && !isReglink() && !isSpd() && !isSyu() && !isNwdMcu();
+    }
+
+    static boolean verifiedImotorFramework(String framework, String services) {
+        return IMOTOR_FRAMEWORK_SHA256.equalsIgnoreCase(framework)
+                && IMOTOR_SERVICES_SHA256.equalsIgnoreCase(services);
+    }
+
     boolean isSpd() { return this == SPD_V9_34; }
 
     static boolean verifiedSpdDependencies(String framework, String services) {

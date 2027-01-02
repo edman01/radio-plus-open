@@ -372,6 +372,22 @@ final class RadioServiceClient {
         }
     }
 
+    boolean supportsSeekScan() {
+        IRadioServiceAPI current = service;
+        return current instanceof ConfirmedSourceRadio && ((ConfirmedSourceRadio) current).supportsSeekScan();
+    }
+
+    /**
+     * Only this tuner reports names a few seconds after an ordinary tune and tells us at once
+     * when it loses the audio. Collecting names must never take the audio back.
+     */
+    boolean canNameSeekScan() {
+        IRadioServiceAPI current = service;
+        return current instanceof ConfirmedSourceRadio && ((ConfirmedSourceRadio) current).canNameSeekScan();
+    }
+
+    boolean readsHalfSteps() { return RadioApiFactory.readsHalfSteps(service); }
+
     boolean isSyuRadio() {
         return service instanceof SyuRadioApi;
     }
@@ -471,7 +487,7 @@ final class RadioServiceClient {
 
     boolean canSwitchBand() {
         IRadioServiceAPI current = service;
-        return !(current instanceof SyuRadioApi) || ((SyuRadioApi) current).canSwitchBand();
+        return !(current instanceof ConfirmedSourceRadio) || ((ConfirmedSourceRadio) current).canSwitchBand();
     }
 
     boolean requestBandChange(int displayedBand) {
@@ -487,15 +503,15 @@ final class RadioServiceClient {
         return true;
     }
 
-    boolean seekNextSyu(FmSeekScan scan, java.util.function.IntConsumer done) {
+    boolean seekNextFm(FmSeekScan scan, java.util.function.IntConsumer done) {
         IRadioServiceAPI current = service;
         long generation = pollingGeneration;
-        if (!(current instanceof SyuRadioApi) || !isCurrentPoll(current, generation)) return false;
+        if (!supportsSeekScan() || !isCurrentPoll(current, generation)) return false;
         try {
             actionExecutor.execute(() -> {
                 int result;
                 try {
-                    result = ((SyuRadioApi) current).seekNext(scan,
+                    result = ((ConfirmedSourceRadio) current).seekNext(scan,
                             () -> isCurrentPoll(current, generation));
                 } catch (RemoteException | RuntimeException unavailable) {
                     result = -1;
@@ -586,10 +602,15 @@ final class RadioServiceClient {
 
     void tuneTo(int targetBand, int frequency) {
         if (FrequencyRules.isValid(targetBand, frequency)) StationNameResolutionPolicy.userSelectedPlayback();
-        tuneTo(targetBand, frequency, () -> true);
+        tuneTo(targetBand, frequency, () -> true, true);
     }
 
     void tuneTo(int targetBand, int frequency, BooleanSupplier selectionCurrent) {
+        tuneTo(targetBand, frequency, selectionCurrent, false);
+    }
+
+    private void tuneTo(int targetBand, int frequency, BooleanSupplier selectionCurrent,
+            boolean explicitPlayback) {
         long generation = pollingGeneration;
         IRadioServiceAPI current = service;
         if (!FrequencyRules.isValid(targetBand, frequency)) {
@@ -623,7 +644,10 @@ final class RadioServiceClient {
                 ConfirmedSourceRadio sourceRadio = (ConfirmedSourceRadio) remote;
                 sourceRadio.validateTuningTarget(targetBand, frequency);
                 if (!mayTune.getAsBoolean()) return;
-                if (!sourceRadio.requestPlayAudioForTuning(mayTune)) {
+                boolean playing = explicitPlayback
+                        ? sourceRadio.requestPlayAudioForTuning(mayTune)
+                        : sourceRadio.requestPlayAudio(mayTune, false);
+                if (!playing) {
                     if (!mayTune.getAsBoolean()) return;
                     throw new ConfirmedSourceRadio.CommandRejectedException("Radio playback was not confirmed");
                 }
@@ -845,7 +869,7 @@ final class RadioServiceClient {
             int frequency = reglink != null ? reglink.khz : stationSnapshot != null ? stationSnapshot.frequency
                     : nwdFrequency == null ? current.getCurrentFreq() : nwdFrequency.khz;
             boolean uis8581 = RadioApiFactory.Detection.isUis8581(current, boundDetection);
-            if (!FrequencyRules.isValidReadback(band, frequency, current instanceof SyuRadioApi)) {
+            if (!FrequencyRules.isValidReadback(band, frequency, RadioApiFactory.readsHalfSteps(current))) {
                 if (uis8581) metadataReader.discardUisSample();
                 return;
             }

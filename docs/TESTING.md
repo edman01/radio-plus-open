@@ -177,6 +177,24 @@ first check that the [factory app matches](COMPATIBILITY.md#qf-7862s).
    Reopen the stock radio and check its actual frequency. Include the firmware
    version and whether the stock app was still running when reporting results.
 
+## iMotor FM checks
+
+These steps apply to the [iMotor GKL089 profile](COMPATIBILITY.md#imotor-gkl089-development-profile).
+Park first and check that two FM stations play in the factory app.
+
+1. Open Radio+ and listen. Switch between both stations and check that the programme changes with the frequency.
+2. Pause and resume. Check for silence, then live sound from the same station.
+3. Start music in another app. FM should stop. Return to Radio+ and press Play.
+4. With Radio+ playing, open the factory radio. It should keep playing and Radio+ should show that it is paused.
+5. Take a phone call or trigger a voice assistant. FM should return afterwards.
+6. Press Next and Previous once each on the steering wheel. Check for one station change per press.
+7. Seek up and down, then run an automatic scan. Check that sound returns after each one and that the factory presets are unchanged.
+8. Let Radio+ collect names after the scan. Compare several with the factory radio. Start music in another app meanwhile and check that Radio+ leaves it playing.
+9. Let the head unit sleep, then wake it.
+
+The tuner plays in an Android system process. If Android ends Radio+ unexpectedly, FM can
+keep playing. Open Radio+ again or use the factory radio to stop it.
+
 ## Automatic FM scan
 
 Test Junsun SYU, QF or DUDUOS 7862 in Community Beta 20 while parked.
