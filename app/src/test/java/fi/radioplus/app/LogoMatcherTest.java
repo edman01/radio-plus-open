@@ -43,7 +43,8 @@ public final class LogoMatcherTest {
         assertEquals("France Musique", selected("FR MUSIQ", logos));
         assertEquals("Radio Nova", selected("NOVA", logos));
         assertEquals("Radio Suomipop", selected("SUOMIPOP", logos));
-        assertEquals("NRJ", selected("NRJ PARIS", "NRJ", "Nostalgie"));
+        assertNull("A qualifier needs review", selected("NRJ PARIS", "NRJ", "Nostalgie"));
+        assertEquals("NRJ", match("NRJ PARIS", "NRJ", "Nostalgie").get(0).logo.name());
         assertEquals("Nostalgie", selected("NOSTALGI", "NRJ", "Nostalgie"));
     }
 
@@ -119,6 +120,41 @@ public final class LogoMatcherTest {
         assertEquals(1, matches.size());
         assertEquals("ici", matches.get(0).logo.name());
         assertEquals(1, matches.get(0).score, 0);
+    }
+
+    @Test public void duplicateImageKeepsAliasesInEitherRepositoryOrder() {
+        LogoIndex.Logo first = logo("shared.png", "Morning");
+        LogoIndex.Logo second = logo("shared.png", "Daylight", "Sunrise");
+        for (List<LogoIndex.Logo> sources : Arrays.asList(Arrays.asList(first, second), Arrays.asList(second, first))) {
+            LogoMatcher matcher = new LogoMatcher(sources);
+            for (String name : Arrays.asList("Morning", "Daylight", "Sunrise")) {
+                List<LogoMatcher.Match> matches = matcher.match(name);
+                assertEquals(1, matches.size());
+                assertSame(name.equals("Morning") ? first : second, LogoMatcher.confident(matches));
+            }
+        }
+    }
+
+    @Test public void ambiguousStationNamesStayAvailableForReview() {
+        assertNull(selected("ROCK", "Rock FM", "Rockklassiker"));
+        assertNull(selected("RADIO-W", "Radio West"));
+        assertEquals(2, match("RADIO-W", "Radio West", "ORF Radio Wien").size());
+        assertNull(selected("Grt Hits", "Hits Radio", "Greatest Hits Radio"));
+        assertEquals(2, match("Grt Hits", "Hits Radio", "Greatest Hits Radio").size());
+        assertEquals(1, match("RMC", "Radio Monte Carlo").size());
+        assertNull(selected("RMC", "Radio Monte Carlo"));
+    }
+
+    @Test public void variantsDoNotInheritTheParentLogo() {
+        assertNull(selected("LOS40 CL", "LOS40"));
+        assertNull(selected("LOS40 DC", "LOS40"));
+        assertNull(selected("LOS40 UR", "LOS40"));
+        assertNull(selected("COPE+", "COPE"));
+        assertNull(selected("COPE", "COPE+"));
+        assertEquals("COPE+", selected("COPE+", "COPE", "COPE+"));
+        LogoMatcher withAlias = new LogoMatcher(Arrays.asList(
+                logo("rock.png", "Rock FM"), logo("other.png", "Rockklassiker", "ROCK")));
+        assertEquals("Rockklassiker", LogoMatcher.confident(withAlias.match("ROCK")).name());
     }
 
     @Test public void rowSelectionKeepsCurrentLogoAndRanksDecisionsFirst() {
