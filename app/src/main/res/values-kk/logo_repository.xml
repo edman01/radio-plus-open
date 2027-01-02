@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Интернеттегі станция логотиптері</string>
     <string name="logo_repos_hint">Таңдаған қоймалардан логотиптерді жүктеп алу</string>
-    <string name="logo_repos_intro">Өзіңіз сенетін логотип қоймасын қосыңыз. Radio+ интернетке қойма қосқанда немесе логотип іздегенде ғана қосылады.</string>
+    <string name="logo_repos_intro">Өзіңіз сенетін логотип қоймасын қосыңыз. Radio+ интернетке қойма қосқанда немесе логотип іздегенде ғана қосылады. Алдын ала қарау суреттері басқа серверлерден жүктелуі мүмкін.</string>
     <string name="logo_repos_add">Қойма қосу</string>
     <string name="logo_repos_address">Қойма мекенжайы (https://…)</string>
     <string name="logo_repos_invalid">https:// деп басталатын мекенжайды енгізіңіз</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Logá staníc online</string>
     <string name="logo_repos_hint">Sťahovať logá z vybraných repozitárov</string>
-    <string name="logo_repos_intro">Pridajte dôveryhodný repozitár log. Radio+ sa pripojí na internet, len keď pridáte repozitár alebo hľadáte logá.</string>
+    <string name="logo_repos_intro">Pridajte dôveryhodný repozitár log. Radio+ sa pripojí na internet, len keď pridáte repozitár alebo hľadáte logá. Ukážky sa môžu načítať z iných serverov.</string>
     <string name="logo_repos_add">Pridať repozitár</string>
     <string name="logo_repos_address">Adresa repozitára (https://…)</string>
     <string name="logo_repos_invalid">Zadajte adresu začínajúcu sa na https://</string>

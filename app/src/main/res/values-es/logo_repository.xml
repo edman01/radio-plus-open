@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Logos de emisoras en línea</string>
     <string name="logo_repos_hint">Descarga logos de los repositorios que elijas</string>
-    <string name="logo_repos_intro">Añade un repositorio de logos de confianza. Radio+ solo se conecta a Internet cuando añades un repositorio o buscas logos.</string>
+    <string name="logo_repos_intro">Añade un repositorio de logos de confianza. Radio+ solo se conecta a Internet cuando añades un repositorio o buscas logos. Las vistas previas pueden cargarse desde otros servidores.</string>
     <string name="logo_repos_add">Añadir repositorio</string>
     <string name="logo_repos_address">Dirección del repositorio (https://…)</string>
     <string name="logo_repos_invalid">Introduce una dirección que empiece por https://</string>

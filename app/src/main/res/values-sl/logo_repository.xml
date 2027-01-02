@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Logotipi postaj na spletu</string>
     <string name="logo_repos_hint">Prenesite logotipe iz izbranih zbirk</string>
-    <string name="logo_repos_intro">Dodajte zbirko logotipov, ki ji zaupate. Radio+ se poveže z internetom samo, ko dodate zbirko ali iščete logotipe.</string>
+    <string name="logo_repos_intro">Dodajte zbirko logotipov, ki ji zaupate. Radio+ se poveže z internetom samo, ko dodate zbirko ali iščete logotipe. Predogledi se lahko naložijo iz drugih strežnikov.</string>
     <string name="logo_repos_add">Dodaj zbirko</string>
     <string name="logo_repos_address">Naslov zbirke (https://…)</string>
     <string name="logo_repos_invalid">Vnesite naslov, ki se začne s https://</string>

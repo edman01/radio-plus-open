@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Loghi delle stazioni online</string>
     <string name="logo_repos_hint">Scarica i loghi dai repository che scegli</string>
-    <string name="logo_repos_intro">Aggiungi un repository di loghi affidabile. Radio+ si collega a Internet solo quando aggiungi un repository o cerchi loghi.</string>
+    <string name="logo_repos_intro">Aggiungi un repository di loghi affidabile. Radio+ si collega a Internet solo quando aggiungi un repository o cerchi loghi. Le anteprime possono essere caricate da altri server.</string>
     <string name="logo_repos_add">Aggiungi repository</string>
     <string name="logo_repos_address">Indirizzo del repository (https://…)</string>
     <string name="logo_repos_invalid">Inserisci un indirizzo che inizia con https://</string>

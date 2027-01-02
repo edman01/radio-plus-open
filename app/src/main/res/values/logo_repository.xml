@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Online station logos</string>
     <string name="logo_repos_hint">Download logos from repositories you choose</string>
-    <string name="logo_repos_intro">Add a logo repository you trust. Radio+ goes online only when you add a repository or look for logos.</string>
+    <string name="logo_repos_intro">Add a logo repository you trust. Radio+ goes online only when you add a repository or look for logos. Previews may load from other servers.</string>
     <string name="logo_repos_add">Add repository</string>
     <string name="logo_repos_address">Repository address (https://…)</string>
     <string name="logo_repos_invalid">Enter an address that starts with https://</string>

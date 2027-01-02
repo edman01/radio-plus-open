@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Sigle de posturi online</string>
     <string name="logo_repos_hint">Descarcă sigle din depozitele alese de tine</string>
-    <string name="logo_repos_intro">Adaugă un depozit de sigle de încredere. Radio+ se conectează la internet doar când adaugi un depozit sau cauți sigle.</string>
+    <string name="logo_repos_intro">Adaugă un depozit de sigle de încredere. Radio+ se conectează la internet doar când adaugi un depozit sau cauți sigle. Previzualizările pot fi încărcate de pe alte servere.</string>
     <string name="logo_repos_add">Adaugă depozit</string>
     <string name="logo_repos_address">Adresa depozitului (https://…)</string>
     <string name="logo_repos_invalid">Introdu o adresă care începe cu https://</string>

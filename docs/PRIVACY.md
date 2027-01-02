@@ -72,7 +72,9 @@ can point to images on other servers. Radio+ identifies itself only as `RadioPlu
 without the head unit model or firmware.
 
 The addresses you add are stored in app-private storage until you remove them.
-Radio+ also stores there which logo you chose for each station.
+Radio+ remembers your choices using hashes of repository and image addresses.
+It does not store a separate copy of the image address in your preferences.
+Removing a repository clears its image choices. Downloaded logos stay on the device.
 
 ## Imported images and deletion
 

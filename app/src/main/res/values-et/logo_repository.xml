@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Jaamalogod internetist</string>
     <string name="logo_repos_hint">Laadi logosid enda valitud hoidlatest</string>
-    <string name="logo_repos_intro">Lisa usaldusväärne logohoidla. Radio+ kasutab internetti ainult siis, kui lisad hoidla või otsid logosid.</string>
+    <string name="logo_repos_intro">Lisa usaldusväärne logohoidla. Radio+ kasutab internetti ainult siis, kui lisad hoidla või otsid logosid. Eelvaateid võidakse laadida teistest serveritest.</string>
     <string name="logo_repos_add">Lisa hoidla</string>
     <string name="logo_repos_address">Hoidla aadress (https://…)</string>
     <string name="logo_repos_invalid">Sisesta aadress, mille alguses on https://</string>

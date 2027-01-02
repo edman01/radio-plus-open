@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Asemalogot verkosta</string>
     <string name="logo_repos_hint">Lataa logoja valitsemistasi logokirjastoista</string>
-    <string name="logo_repos_intro">Lisää luotettava logokirjasto. Radio+ käyttää verkkoa vain, kun lisäät kirjaston tai etsit logoja.</string>
+    <string name="logo_repos_intro">Lisää luotettava logokirjasto. Radio+ käyttää verkkoa vain, kun lisäät kirjaston tai etsit logoja. Esikatselukuvat voivat latautua muilta palvelimilta.</string>
     <string name="logo_repos_add">Lisää kirjasto</string>
     <string name="logo_repos_address">Kirjaston osoite (https://…)</string>
     <string name="logo_repos_invalid">Anna osoite, jonka alussa on https://</string>

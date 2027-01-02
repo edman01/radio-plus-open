@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Logotipi stanica na internetu</string>
     <string name="logo_repos_hint">Preuzmite logotipe iz spremišta koja odaberete</string>
-    <string name="logo_repos_intro">Dodajte spremište logotipa kojem vjerujete. Radio+ se povezuje na internet samo kada dodajete spremište ili tražite logotipe.</string>
+    <string name="logo_repos_intro">Dodajte spremište logotipa kojem vjerujete. Radio+ se povezuje na internet samo kada dodajete spremište ili tražite logotipe. Pregledi se mogu učitati s drugih servera.</string>
     <string name="logo_repos_add">Dodaj spremište</string>
     <string name="logo_repos_address">Adresa spremišta (https://…)</string>
     <string name="logo_repos_invalid">Unesite adresu koja počinje sa https://</string>

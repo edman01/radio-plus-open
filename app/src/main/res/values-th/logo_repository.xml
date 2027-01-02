@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">โลโก้สถานีออนไลน์</string>
     <string name="logo_repos_hint">ดาวน์โหลดโลโก้จากคลังที่คุณเลือก</string>
-    <string name="logo_repos_intro">เพิ่มคลังโลโก้ที่คุณเชื่อถือ Radio+ จะเชื่อมต่ออินเทอร์เน็ตเฉพาะเมื่อคุณเพิ่มคลังหรือค้นหาโลโก้เท่านั้น</string>
+    <string name="logo_repos_intro">เพิ่มคลังโลโก้ที่คุณเชื่อถือ Radio+ จะเชื่อมต่ออินเทอร์เน็ตเฉพาะเมื่อคุณเพิ่มคลังหรือค้นหาโลโก้เท่านั้น ภาพตัวอย่างอาจโหลดจากเซิร์ฟเวอร์อื่น</string>
     <string name="logo_repos_add">เพิ่มคลัง</string>
     <string name="logo_repos_address">ที่อยู่คลัง (https://…)</string>
     <string name="logo_repos_invalid">ป้อนที่อยู่ที่ขึ้นต้นด้วย https://</string>

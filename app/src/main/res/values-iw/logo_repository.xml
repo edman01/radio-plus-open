@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">סמלי תחנות מהאינטרנט</string>
     <string name="logo_repos_hint">הורדת סמלים ממאגרים לבחירתך</string>
-    <string name="logo_repos_intro">יש להוסיף מאגר סמלים מהימן. Radio+ מתחבר לאינטרנט רק בעת הוספת מאגר או חיפוש סמלים.</string>
+    <string name="logo_repos_intro">יש להוסיף מאגר סמלים מהימן. Radio+ מתחבר לאינטרנט רק בעת הוספת מאגר או חיפוש סמלים. תמונות התצוגה המקדימה עשויות להיטען משרתים אחרים.</string>
     <string name="logo_repos_add">הוספת מאגר</string>
     <string name="logo_repos_address">כתובת המאגר (https://…)</string>
     <string name="logo_repos_invalid">יש להזין כתובת שמתחילה ב-https://</string>

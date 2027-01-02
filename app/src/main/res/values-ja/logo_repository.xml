@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">オンラインの放送局ロゴ</string>
     <string name="logo_repos_hint">選んだリポジトリからロゴをダウンロード</string>
-    <string name="logo_repos_intro">信頼できるロゴのリポジトリを追加してください。Radio+ がインターネットに接続するのは、リポジトリの追加時とロゴの検索時だけです。</string>
+    <string name="logo_repos_intro">信頼できるロゴのリポジトリを追加してください。Radio+ がインターネットに接続するのは、リポジトリの追加時とロゴの検索時だけです。プレビュー画像が別のサーバーから読み込まれる場合があります。</string>
     <string name="logo_repos_add">リポジトリを追加</string>
     <string name="logo_repos_address">リポジトリのアドレス (https://…)</string>
     <string name="logo_repos_invalid">https:// で始まるアドレスを入力してください</string>

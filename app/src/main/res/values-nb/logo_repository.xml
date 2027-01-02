@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Stasjonslogoer på nett</string>
     <string name="logo_repos_hint">Last ned logoer fra samlinger du velger</string>
-    <string name="logo_repos_intro">Legg til en logosamling du stoler på. Radio+ går bare på nett når du legger til en samling eller søker etter logoer.</string>
+    <string name="logo_repos_intro">Legg til en logosamling du stoler på. Radio+ går bare på nett når du legger til en samling eller søker etter logoer. Forhåndsvisninger kan hentes fra andre servere.</string>
     <string name="logo_repos_add">Legg til samling</string>
     <string name="logo_repos_address">Adressen til samlingen (https://…)</string>
     <string name="logo_repos_invalid">Skriv inn en adresse som starter med https://</string>

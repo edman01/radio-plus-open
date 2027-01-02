@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Stationslogotyper online</string>
     <string name="logo_repos_hint">Hämta logotyper från samlingar du väljer</string>
-    <string name="logo_repos_intro">Lägg till en logotypsamling du litar på. Radio+ ansluter till internet bara när du lägger till en samling eller söker logotyper.</string>
+    <string name="logo_repos_intro">Lägg till en logotypsamling du litar på. Radio+ ansluter till internet bara när du lägger till en samling eller söker logotyper. Förhandsvisningar kan hämtas från andra servrar.</string>
     <string name="logo_repos_add">Lägg till samling</string>
     <string name="logo_repos_address">Samlingens adress (https://…)</string>
     <string name="logo_repos_invalid">Ange en adress som börjar med https://</string>

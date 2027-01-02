@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">شعارات المحطات عبر الإنترنت</string>
     <string name="logo_repos_hint">تنزيل الشعارات من المستودعات التي تختارها</string>
-    <string name="logo_repos_intro">أضف مستودع شعارات تثق به. لا يتصل Radio+ بالإنترنت إلا عند إضافة مستودع أو البحث عن شعارات.</string>
+    <string name="logo_repos_intro">أضف مستودع شعارات تثق به. لا يتصل Radio+ بالإنترنت إلا عند إضافة مستودع أو البحث عن شعارات. قد تُحمَّل المعاينات من خوادم أخرى.</string>
     <string name="logo_repos_add">إضافة مستودع</string>
     <string name="logo_repos_address">عنوان المستودع (https://…)</string>
     <string name="logo_repos_invalid">أدخل عنوانًا يبدأ بـ https://</string>

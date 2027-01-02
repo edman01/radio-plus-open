@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Zenderlogo’s online</string>
     <string name="logo_repos_hint">Download logo’s uit verzamelingen die je kiest</string>
-    <string name="logo_repos_intro">Voeg een logoverzameling toe die je vertrouwt. Radio+ gaat alleen online als je een verzameling toevoegt of logo’s zoekt.</string>
+    <string name="logo_repos_intro">Voeg een logoverzameling toe die je vertrouwt. Radio+ gaat alleen online als je een verzameling toevoegt of logo’s zoekt. Voorbeelden kunnen van andere servers worden geladen.</string>
     <string name="logo_repos_add">Verzameling toevoegen</string>
     <string name="logo_repos_address">Adres van de verzameling (https://…)</string>
     <string name="logo_repos_invalid">Voer een adres in dat begint met https://</string>

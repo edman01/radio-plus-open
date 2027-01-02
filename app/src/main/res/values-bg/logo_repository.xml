@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Лога на станции онлайн</string>
     <string name="logo_repos_hint">Изтегляне на лога от избрани от вас хранилища</string>
-    <string name="logo_repos_intro">Добавете хранилище за лога, на което имате доверие. Radio+ се свързва с интернет само когато добавяте хранилище или търсите лога.</string>
+    <string name="logo_repos_intro">Добавете хранилище за лога, на което имате доверие. Radio+ се свързва с интернет само когато добавяте хранилище или търсите лога. Визуализациите може да се зареждат от други сървъри.</string>
     <string name="logo_repos_add">Добавяне на хранилище</string>
     <string name="logo_repos_address">Адрес на хранилището (https://…)</string>
     <string name="logo_repos_invalid">Въведете адрес, който започва с https://</string>

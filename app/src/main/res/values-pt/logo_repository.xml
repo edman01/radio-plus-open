@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Logótipos de estações online</string>
     <string name="logo_repos_hint">Transferir logótipos dos repositórios que escolher</string>
-    <string name="logo_repos_intro">Adicione um repositório de logótipos de confiança. O Radio+ só acede à Internet quando adiciona um repositório ou procura logótipos.</string>
+    <string name="logo_repos_intro">Adicione um repositório de logótipos de confiança. O Radio+ só acede à Internet quando adiciona um repositório ou procura logótipos. As pré-visualizações podem ser carregadas de outros servidores.</string>
     <string name="logo_repos_add">Adicionar repositório</string>
     <string name="logo_repos_address">Endereço do repositório (https://…)</string>
     <string name="logo_repos_invalid">Introduza um endereço que comece por https://</string>

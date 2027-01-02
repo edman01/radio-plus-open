@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Stöðvamerki á netinu</string>
     <string name="logo_repos_hint">Sækja merki úr söfnum sem þú velur</string>
-    <string name="logo_repos_intro">Bættu við merkjasafni sem þú treystir. Radio+ fer aðeins á netið þegar þú bætir við safni eða leitar að merkjum.</string>
+    <string name="logo_repos_intro">Bættu við merkjasafni sem þú treystir. Radio+ fer aðeins á netið þegar þú bætir við safni eða leitar að merkjum. Forskoðunarmyndir geta komið frá öðrum netþjónum.</string>
     <string name="logo_repos_add">Bæta við safni</string>
     <string name="logo_repos_address">Slóð safnsins (https://…)</string>
     <string name="logo_repos_invalid">Sláðu inn slóð sem byrjar á https://</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Mga online na logo ng istasyon</string>
     <string name="logo_repos_hint">Mag-download ng mga logo mula sa mga repository na pinili mo</string>
-    <string name="logo_repos_intro">Magdagdag ng repository ng logo na pinagkakatiwalaan mo. Kumokonekta lang sa internet ang Radio+ kapag nagdaragdag ka ng repository o naghahanap ng mga logo.</string>
+    <string name="logo_repos_intro">Magdagdag ng repository ng logo na pinagkakatiwalaan mo. Kumokonekta lang sa internet ang Radio+ kapag nagdaragdag ka ng repository o naghahanap ng mga logo. Maaaring manggaling sa ibang server ang mga preview.</string>
     <string name="logo_repos_add">Magdagdag ng repository</string>
     <string name="logo_repos_address">Address ng repository (https://…)</string>
     <string name="logo_repos_invalid">Maglagay ng address na nagsisimula sa https://</string>

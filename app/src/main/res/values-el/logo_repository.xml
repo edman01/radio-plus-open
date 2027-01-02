@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Λογότυπα σταθμών στο διαδίκτυο</string>
     <string name="logo_repos_hint">Λήψη λογοτύπων από αποθετήρια της επιλογής σας</string>
-    <string name="logo_repos_intro">Προσθέστε ένα αξιόπιστο αποθετήριο λογοτύπων. Το Radio+ συνδέεται στο διαδίκτυο μόνο όταν προσθέτετε αποθετήριο ή αναζητάτε λογότυπα.</string>
+    <string name="logo_repos_intro">Προσθέστε ένα αξιόπιστο αποθετήριο λογοτύπων. Το Radio+ συνδέεται στο διαδίκτυο μόνο όταν προσθέτετε αποθετήριο ή αναζητάτε λογότυπα. Οι προεπισκοπήσεις μπορεί να φορτωθούν από άλλους διακομιστές.</string>
     <string name="logo_repos_add">Προσθήκη αποθετηρίου</string>
     <string name="logo_repos_address">Διεύθυνση αποθετηρίου (https://…)</string>
     <string name="logo_repos_invalid">Εισαγάγετε διεύθυνση που αρχίζει με https://</string>

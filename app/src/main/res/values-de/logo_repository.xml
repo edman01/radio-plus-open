@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Senderlogos aus dem Internet</string>
     <string name="logo_repos_hint">Logos aus Sammlungen deiner Wahl laden</string>
-    <string name="logo_repos_intro">Füge eine vertrauenswürdige Logosammlung hinzu. Radio+ geht nur online, wenn du eine Sammlung hinzufügst oder Logos suchst.</string>
+    <string name="logo_repos_intro">Füge eine vertrauenswürdige Logosammlung hinzu. Radio+ geht nur online, wenn du eine Sammlung hinzufügst oder Logos suchst. Vorschaubilder können von anderen Servern geladen werden.</string>
     <string name="logo_repos_add">Sammlung hinzufügen</string>
     <string name="logo_repos_address">Adresse der Sammlung (https://…)</string>
     <string name="logo_repos_invalid">Gib eine Adresse ein, die mit https:// beginnt</string>

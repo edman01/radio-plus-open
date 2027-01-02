@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Stationslogoer online</string>
     <string name="logo_repos_hint">Hent logoer fra samlinger, du vælger</string>
-    <string name="logo_repos_intro">Tilføj en logosamling, du har tillid til. Radio+ går kun online, når du tilføjer en samling eller søger efter logoer.</string>
+    <string name="logo_repos_intro">Tilføj en logosamling, du har tillid til. Radio+ går kun online, når du tilføjer en samling eller søger efter logoer. Forhåndsvisninger kan hentes fra andre servere.</string>
     <string name="logo_repos_add">Tilføj samling</string>
     <string name="logo_repos_address">Samlingens adresse (https://…)</string>
     <string name="logo_repos_invalid">Indtast en adresse, der starter med https://</string>

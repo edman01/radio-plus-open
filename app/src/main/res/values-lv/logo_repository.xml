@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Staciju logotipi tiešsaistē</string>
     <string name="logo_repos_hint">Lejupielādējiet logotipus no izvēlētām krātuvēm</string>
-    <string name="logo_repos_intro">Pievienojiet uzticamu logotipu krātuvi. Radio+ izmanto internetu tikai tad, kad pievienojat krātuvi vai meklējat logotipus.</string>
+    <string name="logo_repos_intro">Pievienojiet uzticamu logotipu krātuvi. Radio+ izmanto internetu tikai tad, kad pievienojat krātuvi vai meklējat logotipus. Priekšskatījuma attēli var tikt ielādēti no citiem serveriem.</string>
     <string name="logo_repos_add">Pievienot krātuvi</string>
     <string name="logo_repos_address">Krātuves adrese (https://…)</string>
     <string name="logo_repos_invalid">Ievadiet adresi, kas sākas ar https://</string>

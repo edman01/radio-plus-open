@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Çevrimiçi istasyon logoları</string>
     <string name="logo_repos_hint">Seçtiğiniz depolardan logo indirin</string>
-    <string name="logo_repos_intro">Güvendiğiniz bir logo deposu ekleyin. Radio+ yalnızca depo eklediğinizde veya logo aradığınızda internete bağlanır.</string>
+    <string name="logo_repos_intro">Güvendiğiniz bir logo deposu ekleyin. Radio+ yalnızca depo eklediğinizde veya logo aradığınızda internete bağlanır. Önizlemeler başka sunuculardan yüklenebilir.</string>
     <string name="logo_repos_add">Depo ekle</string>
     <string name="logo_repos_address">Depo adresi (https://…)</string>
     <string name="logo_repos_invalid">https:// ile başlayan bir adres girin</string>

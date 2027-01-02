@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Логотипи станцій з інтернету</string>
     <string name="logo_repos_hint">Завантажувати логотипи з вибраних сховищ</string>
-    <string name="logo_repos_intro">Додайте сховище логотипів, якому довіряєте. Radio+ виходить в інтернет, лише коли ви додаєте сховище або шукаєте логотипи.</string>
+    <string name="logo_repos_intro">Додайте сховище логотипів, якому довіряєте. Radio+ виходить в інтернет, лише коли ви додаєте сховище або шукаєте логотипи. Зображення для попереднього перегляду можуть завантажуватися з інших серверів.</string>
     <string name="logo_repos_add">Додати сховище</string>
     <string name="logo_repos_address">Адреса сховища (https://…)</string>
     <string name="logo_repos_invalid">Введіть адресу, що починається з https://</string>

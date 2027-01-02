@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Stočių logotipai internete</string>
     <string name="logo_repos_hint">Atsisiųskite logotipus iš pasirinktų saugyklų</string>
-    <string name="logo_repos_intro">Pridėkite patikimą logotipų saugyklą. Radio+ jungiasi prie interneto tik tada, kai pridedate saugyklą arba ieškote logotipų.</string>
+    <string name="logo_repos_intro">Pridėkite patikimą logotipų saugyklą. Radio+ jungiasi prie interneto tik tada, kai pridedate saugyklą arba ieškote logotipų. Peržiūros vaizdai gali būti įkeliami iš kitų serverių.</string>
     <string name="logo_repos_add">Pridėti saugyklą</string>
     <string name="logo_repos_address">Saugyklos adresas (https://…)</string>
     <string name="logo_repos_invalid">Įveskite adresą, prasidedantį https://</string>

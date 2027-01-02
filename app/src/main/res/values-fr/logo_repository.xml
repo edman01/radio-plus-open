@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Logos de stations en ligne</string>
     <string name="logo_repos_hint">Télécharger des logos depuis les dépôts de votre choix</string>
-    <string name="logo_repos_intro">Ajoutez un dépôt de logos de confiance. Radio+ se connecte à Internet uniquement lorsque vous ajoutez un dépôt ou cherchez des logos.</string>
+    <string name="logo_repos_intro">Ajoutez un dépôt de logos de confiance. Radio+ se connecte à Internet uniquement lorsque vous ajoutez un dépôt ou cherchez des logos. Les aperçus peuvent provenir d’autres serveurs.</string>
     <string name="logo_repos_add">Ajouter un dépôt</string>
     <string name="logo_repos_address">Adresse du dépôt (https://…)</string>
     <string name="logo_repos_invalid">Saisissez une adresse commençant par https://</string>

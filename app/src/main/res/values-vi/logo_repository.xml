@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">Logo đài trực tuyến</string>
     <string name="logo_repos_hint">Tải logo từ các kho bạn chọn</string>
-    <string name="logo_repos_intro">Thêm một kho logo mà bạn tin cậy. Radio+ chỉ kết nối Internet khi bạn thêm kho hoặc tìm logo.</string>
+    <string name="logo_repos_intro">Thêm một kho logo mà bạn tin cậy. Radio+ chỉ kết nối Internet khi bạn thêm kho hoặc tìm logo. Ảnh xem trước có thể được tải từ máy chủ khác.</string>
     <string name="logo_repos_add">Thêm kho</string>
     <string name="logo_repos_address">Địa chỉ kho (https://…)</string>
     <string name="logo_repos_invalid">Nhập địa chỉ bắt đầu bằng https://</string>

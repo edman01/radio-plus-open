@@ -2,7 +2,7 @@
 <resources>
     <string name="logo_repos_title">ऑनलाइन स्टेशन लोगो</string>
     <string name="logo_repos_hint">अपनी चुनी हुई रिपॉज़िटरी से लोगो डाउनलोड करें</string>
-    <string name="logo_repos_intro">भरोसेमंद लोगो रिपॉज़िटरी जोड़ें। Radio+ केवल तभी इंटरनेट से जुड़ता है जब आप रिपॉज़िटरी जोड़ते हैं या लोगो खोजते हैं।</string>
+    <string name="logo_repos_intro">भरोसेमंद लोगो रिपॉज़िटरी जोड़ें। Radio+ केवल तभी इंटरनेट से जुड़ता है जब आप रिपॉज़िटरी जोड़ते हैं या लोगो खोजते हैं। प्रीव्यू दूसरे सर्वर से लोड हो सकते हैं।</string>
     <string name="logo_repos_add">रिपॉज़िटरी जोड़ें</string>
     <string name="logo_repos_address">रिपॉज़िटरी का पता (https://…)</string>
     <string name="logo_repos_invalid">https:// से शुरू होने वाला पता डालें</string>
